@@ -1245,3 +1245,9 @@
 .beely .beely-checkout-line .beely-stepper span { min-width:18px; }
 .beely .beely-checkout-line .beely-line-end .beely-link { padding:2px 6px; min-height:28px; }
 @media(prefers-reduced-motion:reduce){.beely .beely-wheel button{transition:none}}
+
+.beely .beely-item-backdrop { background:rgb(22 20 25 / var(--sheet-dim,.44)); }
+.beely .beely-item-sheet { will-change:transform; backface-visibility:hidden; }
+#app > .outlet-confirm-popup { z-index:65; position:fixed; inset:0; display:grid; place-items:center; padding:24px; background:rgb(0 0 0 / .32); }
+#app > .outlet-confirm-popup .dialog { width:min(100%,380px); border-radius:20px; background:var(--m-card); color:var(--m-ink); }
+#app > .outlet-confirm-popup .menu-tools { display:grid; gap:8px; }

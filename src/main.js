@@ -594,6 +594,8 @@ function renderActiveModal() {
       );
     case "brands":
       return brandsModal();
+    case "confirm-outlet":
+      return outletsModal().replace("beely-item-backdrop", "beely-item-backdrop outlet-underlay");
     case "outlets":
       return outletsModal();
     case "scan":
@@ -1455,7 +1457,7 @@ async function placeDemoOrder() {
     };
   const order = pendingOrder.order;
   submitting = true;
-  const dialog = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
+  const dialog = $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit) .dialog");
   dialog.inert = true;
   $('[data-action="place-order"]').textContent = "Sending order…";
   try {
@@ -1806,7 +1808,7 @@ function renderConfirm() {
   const target = brandChange
     ? getBrand(state.pendingBrand).name
     : activeBrand().outlets.find((o) => o.id === state.pendingOutlet)?.name;
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small" role="dialog" aria-modal="true" aria-label="Switch order location"><div class="dialog-content"><div class="dialog-kicker">YOUR BASKET</div><h2 class="dialog-title">Switch to ${esc(target)}?</h2><p class="dialog-desc">Your current basket is for a different ${brandChange ? "brand" : "outlet"}. Switching will clear it.</p><div class="menu-tools"><button class="secondary-button" data-action="close">Keep my basket</button><button class="primary-button" data-action="confirm-switch">Switch and clear basket</button></div></div></div></div>`;
+  return `<div class="modal-backdrop outlet-confirm-popup" data-action="backdrop"><div class="dialog small" role="dialog" aria-modal="true" aria-label="Switch order location"><div class="dialog-content"><div class="dialog-kicker">YOUR BASKET</div><h2 class="dialog-title">Switch to ${esc(target)}?</h2><p class="dialog-desc">Your cart contains ${state.cart.reduce((n, item) => n + item.qty, 0)} item(s) from ${esc(activeOutlet().name)}. Switching to ${esc(target)} will empty your cart. You can then order from the new location.</p><div class="menu-tools"><button class="secondary-button" data-action="close">Stay here</button><button class="primary-button" data-action="confirm-switch">Switch & clear cart</button></div></div></div></div>`;
 }
 function refreshResults() {
   if (!$("#results")) return;
@@ -1953,7 +1955,7 @@ function sheetScroller() {
   return (
     $(".beely-sheet-scroll") ||
     $(".modal-backdrop:not(.checkout-underlay) .beely-checkout-content") ||
-    $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog")
+    $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit) .dialog")
   );
 }
 let previousModal = null,
@@ -1973,7 +1975,7 @@ function render() {
     state.preferences = null;
   }
   const old = sheetScroller();
-  const previousBackdrop = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit)");
+  const previousBackdrop = $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit)");
   const checkoutOffset = $(".beely-checkout-content")?.scrollTop || 0;
   const stacking = state.returnToCheckout && state.modal !== "checkout" && state.cart.length;
   const wasStacked = !!$(".checkout-underlay");
@@ -2001,15 +2003,15 @@ function render() {
   if (checkoutBody && (stacking || wasStacked)) checkoutBody.scrollTop = checkoutOffset;
   const confirmation = renderConfirm();
   if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
-  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit) .dialog");
   if (!same)
     animateSheet(
-      stacking && previousBackdrop?.classList.contains("beely-checkout") ? null : previousBackdrop,
-      wasStacked && state.modal === "checkout" ? null : $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit)"),
+      (state.modal === "confirm-outlet" && previousModal === "outlets") || (stacking && previousBackdrop?.classList.contains("beely-checkout")) ? null : previousBackdrop,
+      (previousModal === "confirm-outlet" && state.modal === "outlets") || (wasStacked && state.modal === "checkout") ? null : $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit)"),
       app,
       () => handleAction("close", { dataset: {} }),
     );
-  else $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog")?.style.setProperty("animation", "none");
+  else $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit) .dialog")?.style.setProperty("animation", "none");
   if (sheet && state.modal === "schedule")
     bindDateTimeSheet(sheet, scheduleDays, (value) => {
       selectedSchedule = value;
@@ -2019,6 +2021,7 @@ function render() {
     node.inert =
       node.classList.contains("beely-sheet-exit") ||
       node.classList.contains("checkout-underlay") ||
+      node.classList.contains("outlet-underlay") ||
       (!!sheet && !node.classList.contains("modal-backdrop"));
   if (sheet) {
     sheet.setAttribute("role", "dialog");
@@ -2047,7 +2050,7 @@ function render() {
   recordOrderingNavigation();
 }
 document.addEventListener("keydown", (e) => {
-  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.outlet-underlay):not(.beely-sheet-exit) .dialog");
   if (!sheet || e.key !== "Tab") return;
   const controls = $$(
     "button:enabled,input,select,textarea,a[href]",

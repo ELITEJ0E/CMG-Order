@@ -953,7 +953,7 @@ for (const brand of brands.filter(b => ["yitcha","firebird","green-table"].inclu
     brand.outlets.push({...brand.outlets[0], id:brand.id+"-demo-"+suffix, name, address:name+", Selangor / Kuala Lumpur"});
   }
   const extras = brand.id === "yitcha" ? [["Mee Goreng Mamak","Noodles",12.9],["Ayam Goreng Berempah","Rice & Nasi Lemak",16.9],["Iced Lemon Tea","Drinks",5.9]] : brand.id === "firebird" ? [["Spicy Chicken Burger","Burgers",18.9],["Herb Grilled Chicken","Grill & Roast",24.9],["Garlic Rice Bowl","Rice Bowls",17.9]] : [["Roasted Pumpkin Bowl","Signature Bowls",21.9],["Falafel Wrap","Wraps",17.9],["Garden Crunch Salad","Salads",16.9]];
-  extras.forEach(([name,category,price],i)=>brand.products.push({id:brand.id+"-demo-food-"+i,code:"DEMO"+(i+1),name,local:name,category,price,description:"Freshly prepared "+name.toLowerCase()+".",image:"",labels:[],options:[],popular:true}));
+  extras.forEach(([name,category,price],i)=>brand.products.push({id:brand.id+"-demo-food-"+i,code:"DEMO"+(i+1),name,local:name,category,price,description:"Freshly prepared "+name.toLowerCase()+".",image:({"yitcha":["beely-dish-2","beely-dish-3","d04"],"firebird":["f03","f01","f02"],"green-table":["g01","g03","g04"]}[brand.id] || [])[i],labels:[],options:[],popular:true}));
 }
 export const appConfig = {
   currency: "MYR",

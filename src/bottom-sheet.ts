@@ -127,6 +127,7 @@ export function animateSheet(
   if (!panel || !handle) return;
   let start: number | undefined;
   let closing = false;
+  let lastY = 0, lastTime = 0, velocity = 0;
   handle.addEventListener("pointerdown", (event) => {
     if (
       closing || !event.isPrimary ||
@@ -137,30 +138,39 @@ export function animateSheet(
       return;
     panel.getAnimations().forEach(animation => animation.cancel());
     start = event.clientY;
+    lastY = event.clientY; lastTime = performance.now(); velocity = 0;
     handle.setPointerCapture(event.pointerId);
   });
   handle.addEventListener("pointermove", (event) => {
-    if (start !== undefined && !reducedMotion.matches)
-      panel.style.transform = `translateY(${Math.max(0, event.clientY - start)}px)`;
+    if (start !== undefined && !reducedMotion.matches) {
+      const now = performance.now();
+      velocity = .65 * velocity + .35 * (event.clientY - lastY) / Math.max(1, now - lastTime);
+      lastY = event.clientY; lastTime = now;
+      const y = Math.max(0, event.clientY - start);
+      panel.style.transform = `translate3d(0,${y}px,0)`;
+      next.style.setProperty("--sheet-dim", String(Math.max(0, .44 * (1-y/Math.max(panel.offsetHeight,1)))));
+    }
   });
   handle.addEventListener("pointerup", (event) => {
     if (start === undefined) return;
     const distance = event.clientY - start;
     start = undefined;
-    if (distance > 72) {
+    if (distance > 72 || (distance > 18 && velocity > .55 && performance.now()-lastTime < 100)) {
       closing = true;
       if (reducedMotion.matches) { close(); return; }
       // Finish the gesture on the mounted panel before changing history or DOM.
       const from = panel.style.transform || `translateY(${Math.max(0, distance)}px)`;
       const duration = Math.max(120, Math.min(280, (1 - distance / Math.max(panel.offsetHeight, 1)) * 300));
       const slide = panel.animate([{ transform: from }, { transform: "translateY(100%)" }], { duration, easing: "cubic-bezier(.22,.61,.36,1)", fill: "forwards" });
-      const fade = next.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: "ease-out", fill: "forwards" });
+      const fade = next.animate([{ backgroundColor: getComputedStyle(next).backgroundColor, backdropFilter: getComputedStyle(next).backdropFilter }, { backgroundColor: "transparent", backdropFilter: "blur(0px)" }], { duration, easing: "ease-out", fill: "forwards" });
       Promise.allSettled([slide.finished, fade.finished]).then(() => {
         if (!next.isConnected) return;
         next.dataset.swipeDismissed = "true";
+        next.style.visibility = "hidden";
         close();
       });
     } else {
+      next.style.removeProperty("--sheet-dim");
       const from = panel.style.transform;
       panel.style.removeProperty("transform");
       if (from && !reducedMotion.matches)
@@ -172,6 +182,6 @@ export function animateSheet(
   });
   handle.addEventListener("pointercancel", () => {
     start = undefined;
-    if (!closing) panel.style.removeProperty("transform");
+    if (!closing) { panel.style.removeProperty("transform"); next.style.removeProperty("--sheet-dim"); }
   });
 }
