@@ -1,0 +1,42 @@
+# CMG Order 2.0
+
+A local demo of three brands, six outlets, 18 dishes, a customer app, kitchen board and back office. Payments and contact details are simulated. Use sample customer data.
+
+## Open the demo
+
+Extract the whole ZIP. Use Node.js 22.12 or newer.
+
+- **Windows** · Double-click **Start-CMG.cmd**. Keep the terminal open. The browser opens the customer and staff views together.
+- **Any platform** · Run **npm run demo** from the extracted folder and open [the demo](http://127.0.0.1:4173/demo/). The compiled files are included, so this route needs no package installation.
+- Use the staff code printed by the server for both the kitchen and back office. The code changes when the server restarts unless CMG_KITCHEN_PIN is set. Press Ctrl+C in the terminal to stop.
+
+| Screen | Local route |
+| --- | --- |
+| Phone beside kitchen or office | [/demo/](http://127.0.0.1:4173/demo/) |
+| Brand selection | [/](http://127.0.0.1:4173/) |
+| Yitcha using the CMG link format | [Table 8](http://127.0.0.1:4173/menu/?storeID=yitcha-kd&storeName=Kota+Damansara&tableNo=8) |
+| Original FeedMe alias | [Table 8](http://127.0.0.1:4173/menu/?outlet=5ff695dec9468a001b7084ae&table=8) |
+| Firebird voice demo | [Firebird](http://127.0.0.1:4173/menu/?storeID=firebird-pj&tableNo=8) |
+| Staff queue | [/kitchen/](http://127.0.0.1:4173/kitchen/) |
+| Outlet controls | [/office/](http://127.0.0.1:4173/office/) |
+
+## Walkthrough
+
+1. Select a dish in the phone view. Choose the required options and add a note. Add a second portion. View vouchers and apply CMG10 or WELCOME5 if eligible.
+2. Place a demo order. Accept the ticket on the kitchen board, start preparation, mark ready and complete it. Follow the status on the customer side. My orders shows history and the reorder preview.
+3. Switch to Back office. Select the same outlet, change a price, pause an item, set serving hours or change the available order methods. Save and compare the menu. A second editor with an old revision must reload before saving.
+4. Set a table number. Open its generated menu link or save the SVG. Loopback links work on the same machine. A phone needs a reachable host. Use HTTPS for live camera and microphone access. Number entry and typed orders work without either.
+5. In Firebird, tap the microphone and say or type “two chicken burgers with cheese”. Review suggested choices before adding. Matching uses a small English vocabulary scoped to the active brand. Speech recognition may use the browser provider. The app does not store audio.
+
+## Source and build
+
+Run **npm ci** followed by **npm start** for development. **npm run build** checks the TypeScript files and bundles the web app. The Node server uses built-in modules. Opening HTML directly or serving dist alone omits the staff and order APIs.
+
+- src/menu.ts, src/main.js and src/ordering.css implement the customer experience.
+- src/data.js, src/catalog.js and src/store.js define sample menus, outlet controls, prices and browser state.
+- src/office.ts and src/emp.ts handle outlet changes, QR generation and the EMP request reference.
+- scripts/kitchen-api.mjs handles catalogue, staff access, order submission and status. src/kitchen.js renders the board.
+- EMP-REFERENCE.md separates recovered client details from the new demo API. REVERSE-ENGINEERING.md preserves the earlier reference review.
+
+The browser retains guest details, favourites, rewards and receipts. The local server stores settings under .cmg/settings.json. The kitchen queue is in memory and resets on restart. There is one demo staff code across all outlets. The sample QR is an outlet selector and does not prove physical presence. Payments, real EMP authentication, POS and delivery dispatch are disconnected. The photos are generated illustrations. Use brand-approved menus and photography before commercial use.
+
