@@ -36,7 +36,7 @@ const aliases = {
   f01: ["chicken plate", "grilled chicken plate"],
   f04: ["corn ribs"],
   f05: ["lemon tea"],
-  n26: ["prawn wantan noodles", "prawn wantan hor fun"],
+  n26: ["prawn wantan noodles", "prawn wantan hor fun", "prawn wantan ho fun", "prawn wan tan hor fun", "prawn wonton hor fun", "prawn wantan mee", "prawn wan tan mee"],
   n02: ["curry mee", "curry noodles"],
   r01: ["nasi lemak"],
   g01: ["avocado bowl"],
@@ -54,7 +54,7 @@ const choiceAliases = {
 };
 const ignored = new Set(
   words(
-    "i would like id i want could can may please have get order add for me give us the a an and with also some piece pieces pc pcs x number no of each",
+    "i would like id i want could can may please have get order add for me give us the a an and with also some extra tambah piece pieces pc pcs x number no of each",
   ),
 );
 function match(haystack, needle, at) {

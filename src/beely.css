@@ -1261,3 +1261,9 @@
 .beely-order-summary > .beely-summary-row > span { display:flex; align-items:flex-start; }
 .beely-receipt-name { flex:1; min-width:0; }
 .beely-receipt-name small,.beely-receipt-payment small { display:block; }
+
+.voice-live-sheet { position:fixed; inset:auto 0 0; margin:0 auto; width:min(100%,640px); max-height:85dvh; overflow:auto; border-radius:24px 24px 0 0; border:0; background:var(--m-card,#fff); color:var(--m-ink,#111); }
+.voice-live-sheet .primary-button { background:var(--m-p,#1900e8); }
+.voice-wave { display:flex; align-items:center; justify-content:center; gap:4px; height:90px; }
+.voice-wave i { width:5px; height:65px; background:var(--m-p,#1900e8); border-radius:5px; transform:scaleY(.12); transition:transform 70ms linear; }
+.voice-live-sheet::backdrop { background:#0006; }
