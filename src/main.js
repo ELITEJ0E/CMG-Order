@@ -1,5 +1,12 @@
+import {
+  applyBrandTheme,
+  collectionTime,
+  loadPublishedThemes,
+  orderMode,
+} from "./beely.js";
 const scrollMemory = new Map();
-import { menu, card, categories, results } from "./menu.ts";
+const kitchenMessages = new Map();
+import { menu, card, results } from "./menu.ts";
 import { settings, activate, orderTime } from "./catalog.js";
 import { offers, filters, repeat, reorderInfo } from "./sheets.js";
 import { adjust, config, issue, finish } from "./store.js";
@@ -101,7 +108,7 @@ function go(page) {
   render();
   const saved = page === "menu" && scrollMemory.get(key);
   if (saved && saved.category === state.category) {
-    $(".cat-line").scrollLeft = saved.left || 0;
+    if ($(".cat-line")) $(".cat-line").scrollLeft = saved.left || 0;
     window.scrollTo({ top: saved.y, behavior: "instant" });
   } else window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -173,7 +180,7 @@ function restaurantCard(brand) {
   return `<button class="restaurant-card" data-action="choose-brand" data-brand="${brand.id}"><span class="restaurant-photo" style="display:block;background-image:url('${brand.heroImage}')"><span class="restaurant-logo">${esc(brand.initial)}</span></span><span class="restaurant-info" style="display:block;text-align:left"><strong>${esc(brand.name)}</strong><small>${esc(brand.cuisine)}</small><span class="restaurant-meta">${icon("pin", 11)} ${esc(outlet.name)} · ${outlet.prep} min</span></span></button>`;
 }
 function menuView() {
-  return menu(renderFoodGrid, icon);
+  return menu(renderFoodGrid, icon, currentLogo);
 }
 
 function renderFoodGrid(items) {
@@ -244,17 +251,51 @@ function trackingView() {
   const order = currentOrder();
   if (!order)
     return `<section class="view-panel"><h1>No active order</h1><p class="view-intro">Place a demo order to see its live progress here.</p><button class="primary-button" data-action="page" data-page="menu">Browse menu</button></section>`;
-  const stages = ["received", "confirmed", "preparing", "ready", "completed"],
-    titles = [
-      "Order placed",
-      "Confirmed",
-      "In the kitchen",
-      "Ready",
-      "Completed",
-    ],
-    idx = stages.indexOf(order.status);
-  return `${orderContext()}<section class="view-panel"><h1>Your order is in good hands.</h1><p class="view-intro">Follow order ${esc(order.id)} from the ${esc(order.outletName)} kitchen.</p><div class="track-layout"><div class="track-card"><div class="track-top"><div><div class="track-id">ORDER ${esc(order.id)}</div><h2 style="font-size:16px;margin:5px 0">${titles[Math.max(idx, 0)]}</h2><div class="subline">${order.orderType === "dinein" ? `For table ${order.table}` : order.orderType === "pickup" ? `Pick-up · ${esc(order.outletName)}` : "Delivery demo · " + esc(order.outletName)}</div></div><span class="status-pill">${esc(order.status)}</span></div><div class="progress-track"><span class="progress-fill" style="width:${Math.max(0, idx) * 25}%"></span>${titles.map((x, i) => `<div class="progress-point ${i <= idx ? "done" : ""}"><i></i>${x}</div>`).join("")}</div><div class="notice">${order.status === "completed" ? "Thanks for ordering with CMG. We hope you enjoyed it." : `Estimated ready in about ${Math.max(0, order.eta - (idx > 1 ? 5 : 0))} min. We’ll keep this screen updated.`}</div><button class="secondary-button" style="margin-top:12px" data-action="refresh-kitchen">${order.kitchenSync === "pending" ? "Retry sending demo order" : "Refresh kitchen status"}</button><p class="kitchen-status-text" role="status">${kitchenLabel(order)}</p></div><div class="summary-card"><strong style="font-size:10px">Order summary</strong>${order.items.map((line) => `<div class="summary-row"><span>${line.qty} × ${esc(line.name)}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}<div class="summary-rule"></div><div class="summary-row total"><span>Total</span><b>${money(order.total)}</b></div><div class="field-note">${esc(order.brandName)} · ${esc(order.outletName)}<br>${new Date(order.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" })}</div></div></div><div style="margin-top:14px;display:flex;gap:8px"><button class="secondary-button" data-action="page" data-page="orders">View all orders</button><button class="secondary-button" data-action="page" data-page="menu">Order more</button></div></section>`;
+  const stage = [
+    "received",
+    "confirmed",
+    "preparing",
+    "ready",
+    "completed",
+  ].indexOf(order.status);
+  const done = stage >= 3;
+  const fulfilment =
+    order.orderType === "dinein"
+      ? `Serve at table ${order.table}`
+      : order.orderType === "pickup"
+        ? "Collect at the counter"
+        : "Deliver to your address";
+  return `<article class="beely-confirm">
+    <header class="beely-nav"><button data-action="page" data-page="menu" aria-label="Back to menu">‹</button>
+      <strong>Order confirmed</strong><button data-action="help" aria-label="Help">?</button></header>
+    <div class="beely-confirm-hero"><h1>${stage === 0 ? "Your order was received" : "Your order is confirmed"}</h1><span aria-hidden="true">✓</span></div>
+    <section><small>${orderMode(order.orderType)} · Estimated time</small><h2>${collectionTime(order)}</h2>
+      <ol class="beely-progress" aria-label="Order status">
+        ${[
+          "Received",
+          "Preparing",
+          order.orderType === "delivery" ? "Ready for dispatch" : "Food ready",
+        ]
+          .map(
+            (label, i) =>
+              `<li class="${i === 0 || (i === 1 && stage >= 2) || (i === 2 && done) ? "reached" : ""}">${label}</li>`,
+          )
+          .join("")}
+      </ol><p role="status">${stage === 4 ? "Order completed" : kitchenLabel(order)}</p>
+      <button class="beely-link" data-action="refresh-kitchen">Refresh status</button>
+    </section>
+    <section><small>${fulfilment}</small><h2>${esc(order.brandName)}</h2><p>${esc(order.outletName)}</p></section>
+    <section class="beely-order-summary"><h2>Order #${esc(order.id)}</h2>
+      ${order.items.map((line) => `<div class="beely-summary-row"><span>${line.qty} × ${esc(line.name)}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
+      ${summaryRows(order.subtotal, order.discount, order.pointsUsed, order.fee, order.total, "Order total")}
+      <small>Demo order summary · No payment charged</small>
+      <button class="beely-link" data-action="print-summary">Print order summary</button>
+    </section>
+    <section class="beely-earned">You have earned <b>${Math.floor(order.total * appConfig.rewards.pointsPerRm)} points</b> from this demo order.</section>
+    <button class="beely-primary" data-action="page" data-page="menu">Order more</button>
+  </article>`;
 }
+
 function mainView() {
   switch (state.page) {
     case "menu":
@@ -271,19 +312,29 @@ function mainView() {
       return homeView();
   }
 }
-function appFooter() {
-  return `<footer class="footer"><button data-action="help" class="text-action">Help</button><a target="_blank" rel="noopener" href="/office/">Back office ↗</a><a href="/kitchen/" target="_blank" rel="noopener">Kitchen ↗</a></footer>`;
-}
+let currentLogo = "";
 function renderContent() {
   try {
-    app.innerHTML = `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}${appFooter()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${state.cart.length ? `<button class="mobile-cart-button" data-action="cart-modal">${icon("cart", 15)} ${state.cart.reduce((n, l) => n + l.qty, 0)} item${state.cart.reduce((n, l) => n + l.qty, 0) === 1 ? "" : "s"} · ${money(total())}<span>View basket ${icon("arrow", 13)}</span></button>` : ""}${mobileNav()}${renderModal()}`;
+    currentLogo = applyBrandTheme(config()?.theme);
+    const beely = ["menu", "tracking"].includes(state.page);
+    const quantity = state.cart.reduce((sum, line) => sum + line.qty, 0);
+    app.classList.toggle("beely", beely);
+    app.innerHTML = beely
+      ? `<main class="beely-app">${mainView()}</main>${
+          state.page === "menu" && quantity
+            ? `<div class="beely-bar"><span class="beely-count">${quantity}</span><span>${quantity} ${quantity === 1 ? "item" : "items"} in cart<b>${money(total())}</b></span>
+          <button class="beely-primary" data-action="checkout" ${issue() ? "disabled" : ""}>Checkout ${icon("arrow", 18)}</button></div>`
+            : ""
+        }
+        ${state.page === "menu" && issue() && quantity ? `<p class="beely-cart-error" role="status">${esc(issue())}</p>` : ""}${renderModal()}`
+      : `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${mobileNav()}${renderModal()}`;
     document.documentElement.lang = state.language === "zh" ? "zh" : "en";
     document.title = `CMG Order · ${activeBrand().name}`;
-    if (state.searchOpen && state.page === "menu") {
+    if (state.searchOpen && state.page === "menu" && !state.modal) {
       const input = $("#menu-search");
       input?.focus();
       if (input && state.query)
-        input.setSelectionRange(state.query.length, state.query.length);
+        input.setSelectionRange(input.value.length, input.value.length);
     }
   } catch (error) {
     console.error(error);
@@ -314,8 +365,6 @@ function renderModal() {
       return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button>${cartPanel({ embedded: true })}</div></div>`;
     case "account":
       return accountModal();
-    case "success":
-      return successModal();
     case "help":
       return helpModal();
     default:
@@ -381,21 +430,82 @@ function orderSettingsModal() {
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
 }
+function summaryRows(subtotal, discount, points, fee, amount, totalLabel) {
+  const row = (label, value, style = "") =>
+    `<div class="beely-summary-row ${style}"><span>${label}</span><b>${value}</b></div>`;
+  return (
+    row("Subtotal", money(subtotal)) +
+    (fee ? row("Fees", money(fee)) : "") +
+    (discount ? row("Discount", "−" + money(discount), "saving") : "") +
+    (points ? row("Rewards", "−" + money(points / 100), "saving") : "") +
+    row(totalLabel, money(amount), "beely-total")
+  );
+}
 function checkoutModal() {
   const c = state.checkout,
-    type = state.orderType;
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog wide" role="dialog" aria-modal="true"><button class="dialog-close" data-action="close">×</button><div class="checkout-grid"><div class="checkout-main"><div class="dialog-kicker">${esc(activeBrand().name)} · CHECKOUT</div><h2 class="checkout-title">Review your order.</h2><p class="checkout-sub">One last look before we send it to the kitchen.</p><div class="notice">${type === "dinein" ? `${icon("scan", 12)} &nbsp; Dine in at table ${state.table} · ${state.partySize} guest${state.partySize === 1 ? "" : "s"}` : type === "pickup" ? `${icon("bag", 12)} &nbsp; Pick-up from ${esc(activeOutlet().address)}` : `${icon("pin", 12)} &nbsp; Delivery from ${esc(activeOutlet().name)}`}</div>${type === "delivery" ? `<form id="delivery-fields" class="form-grid" style="margin-top:11px"><div class="form-field"><label for="co-name">Name *</label><input id="co-name" data-checkout-field="name" name="name" value="${esc(c.name)}" placeholder="Your name" autocomplete="name" required></div><div class="form-field"><label for="co-phone">Mobile number *</label><input id="co-phone" data-checkout-field="phone" name="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789" autocomplete="tel" required></div><div class="form-field full"><label for="co-address">Delivery address *</label><input id="co-address" data-checkout-field="address" name="address" value="${esc(c.address)}" placeholder="Building, street and area" autocomplete="street-address" required></div><div class="form-field"><label for="co-unit">Unit / floor</label><input id="co-unit" data-checkout-field="unit" name="unit" value="${esc(c.unit)}" placeholder="e.g. 12-3A"></div><div class="form-field"><label for="co-slot">Delivery time</label><select id="co-slot" data-checkout-field="slot" name="slot">${slotOptions(c.slot, "delivery")}</select></div><div class="form-field full"><label for="co-delivery-note">Delivery instructions</label><input id="co-delivery-note" data-checkout-field="deliveryNote" name="deliveryNote" value="${esc(c.deliveryNote)}" placeholder="Gate code, drop-off details…"></div></form>` : type === "pickup" ? `<div class="form-grid" style="margin-top:11px"><div class="form-field"><label for="pickup-name">Name for pick-up</label><input id="pickup-name" name="name" data-checkout-field="name" value="${esc(c.name)}" placeholder="Your name"></div><div class="form-field"><label for="pickup-time">Pick-up time</label><select id="pickup-time" data-checkout-field="slot">${slotOptions(c.slot, "pickup")}</select></div></div>` : `<div class="form-grid" style="margin-top:11px"><div class="form-field"><label for="dine-name">Name (optional)</label><input id="dine-name" data-checkout-field="name" value="${esc(c.name)}" placeholder="Name for your order"></div><div class="form-field"><label for="dine-phone">Mobile (optional)</label><input id="dine-phone" data-checkout-field="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789"></div><div class="form-field full"><label for="co-order-note">Note for the restaurant</label><input id="co-order-note" data-checkout-field="orderNote" value="${esc(c.orderNote)}" placeholder="Anything we should know?"></div></div>`}<div class="checkout-section-title">PAYMENT</div><div class="payment-list">${[
-    ["ewallet", "E-wallet", "▣"],
-    ["card", "Credit or debit card", "▤"],
-    ["counter", "Pay at counter", "◉"],
-  ]
-    .map(
-      ([id, label, ico]) =>
-        `<button class="payment-option ${c.payment === id ? "active" : ""}" data-action="payment" data-payment="${id}"><span>${ico}</span>${label}<i class="radio">${c.payment === id ? "✓" : ""}</i></button>`,
-    )
-    .join(
-      "",
-    )}</div><p class="field-note">This is a demo checkout. No card or e-wallet charge will be made.</p><button class="primary-button full" style="margin-top:11px" data-action="place-order">Place demo order · ${money(total())}</button><p class="field-note">Your order appears on the local kitchen board.</p></div><aside class="checkout-summary"><strong style="font-size:11px">Order summary</strong><p style="font-size:8px;color:var(--muted);margin:3px 0 14px">${esc(activeOutlet().name)}</p>${state.cart.map((line) => `<div class="summary-row"><span>${line.qty} × ${esc(line.name)}${line.options && Object.keys(line.options).length ? `<br><small>${esc(optionSummary(getProduct(line.brandId, line.productId) || { options: [] }, line.options))}</small>` : ""}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}<div class="summary-rule"></div><div class="summary-row"><span>Subtotal</span><b>${money(cartSubtotal())}</b></div>${state.coupon ? `<div class="summary-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(discountForDisplay())}</b></div>` : ""}${state.redeemedPoints ? `<div class="summary-row"><span>Rewards</span><b>− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="summary-row"><span>${type === "delivery" ? "Delivery" : "Service"} fee</span><b>${type === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="summary-rule"></div><div class="summary-row total"><span>Total</span><b>${money(total())}</b></div><p class="field-note">${type === "delivery" ? `Free delivery on baskets over ${money(appConfig.delivery.freeOver)}.` : type === "pickup" ? `Pickup in about ${activeOutlet().prep} minutes.` : `Serving at table ${state.table}.`}</p></aside></div></div></div>`;
+    type = state.orderType,
+    outlet = activeOutlet();
+  const payment = state.checkoutStep === "payment";
+  const count = state.cart.reduce((sum, line) => sum + line.qty, 0);
+  const stepTitle = payment ? "Payment method" : "Checkout";
+  return `<div class="modal-backdrop beely-checkout">
+    <div class="dialog beely-checkout-dialog"><header class="beely-nav">
+      <button data-action="${payment ? "payment-back" : "checkout-back"}" aria-label="Back">‹</button><strong>${stepTitle}</strong><span></span></header>
+      <div class="beely-checkout-content">
+        <h2>${stepTitle}</h2>
+        ${
+          payment
+            ? `<div class="payment-list">${[
+                ["ewallet", "E-wallet"],
+                ["card", "Credit or debit card"],
+              ]
+                .map(
+                  ([id, label]) =>
+                    `<button class="payment-option" aria-pressed="${c.payment === id}" data-action="payment" data-payment="${id}">${label} ${c.payment === id ? "✓" : ""}</button>`,
+                )
+                .join("")}</div>
+          <p>Demo payment. No charge will be made.</p>`
+            : `
+          <div class="beely-store-line"><b>${esc(activeBrand().name)}</b><span>${orderMode(type)}</span></div>
+          <div class="beely-review-card"><div><b>${esc(outlet.name)}</b><small>${type === "dinein" ? `Table ${state.table}` : esc(outlet.address)}</small></div>
+            <button class="beely-link" data-action="checkout-settings">Edit</button></div>
+          ${
+            type === "delivery"
+              ? `<form id="delivery-fields" class="beely-fields">
+            ${[
+              ["name", "Name", "name"],
+              ["phone", "Mobile number", "tel"],
+              ["address", "Delivery address", "street-address"],
+              ["unit", "Unit / floor", ""],
+              ["deliveryNote", "Delivery instructions", ""],
+            ]
+              .map(
+                ([key, label, autocomplete]) =>
+                  `<label>${label}<input name="${key}" data-checkout-field="${key}" value="${esc(c[key])}" ${autocomplete ? `autocomplete="${autocomplete}" required` : ""}></label>`,
+              )
+              .join("")}
+          </form>`
+              : ""
+          }
+          ${type !== "dinein" ? `<label class="beely-time">${type === "pickup" ? "Collection time" : "Delivery time"}<select id="pickup-time" data-checkout-field="slot">${slotOptions(c.slot, type)}</select></label>` : ""}
+          <section><h3>Your order <small>(${count} ${count === 1 ? "item" : "items"})</small></h3>
+            ${state.cart.map(cartLine).join("")}</section>
+          <section><h3>Rewards</h3><div class="beely-rewards">
+            <span aria-hidden="true" class="beely-coin">✦</span><div><b>${state.points} points</b><small>${state.redeemedPoints ? `${state.points - state.redeemedPoints} points left` : "Available in this demo"}</small></div>
+            <button data-action="redeem-points" class="beely-switch" role="switch" aria-checked="${!!state.redeemedPoints}"
+              aria-label="Use demo rewards" ${state.points < appConfig.rewards.redeemEvery ? "disabled" : ""}></button></div></section>
+          <section><h3>Payment summary</h3>
+            <form class="beely-discount" data-form="coupon"><label>Discount code<input name="code" autocomplete="off" value="${esc(state.coupon?.code || "")}"></label>
+              <button class="beely-link">${state.coupon ? "Change code" : "Apply discount"}</button>
+              ${state.coupon ? '<button type="button" class="beely-link" data-action="remove-coupon">Remove</button>' : ""}</form>
+            <div class="beely-review-card beely-totals">${summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
+          </section>`
+        }
+        ${issue() ? `<p role="status">${esc(issue())}</p>` : ""}
+      </div>
+      <div class="beely-bar"><span>Total to pay<b>${money(total())}</b></span>
+        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${payment ? "Submit demo order" : "Choose payment method"} ${icon("arrow", 18)}</button></div>
+    </div></div>`;
 }
 function slotOptions(selected, type) {
   const options = [
@@ -412,10 +522,6 @@ function slotOptions(selected, type) {
     )
     .join("");
 }
-function successModal() {
-  const order = currentOrder();
-  return `<div class="modal-backdrop"><div class="dialog small"><div class="success-view"><span class="success-icon">✓</span><h2>Order received.</h2><p>${order ? `${esc(order.brandName)} has your order. You can follow the progress here.` : "Your order has been received."} This is a demo order. No payment was charged and no real restaurant was contacted.</p><span class="order-number">${esc(order?.id || "CMG-DEMO")}</span><div class="track-mini"><b>Order placed · ${esc(order?.outletName || "CMG")}</b><small>Estimated ready in about ${order?.eta || 20} min. Track live updates from the local kitchen board.</small></div><button class="primary-button full" style="margin-top:12px" data-action="success-track">Track my order</button><button class="secondary-button" style="margin-top:8px" data-action="success-close">Back to menu</button></div></div></div>`;
-}
 function accountModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
 }
@@ -426,6 +532,40 @@ function handleAction(action, button, ev) {
   const d = button.dataset;
   if (submitting) return;
   switch (action) {
+    case "beely-search":
+      state.searchOpen = !state.searchOpen;
+      if (!state.searchOpen) state.query = "";
+      render();
+      break;
+    case "checkout-back":
+      state.modal = null;
+      state.checkoutStep = null;
+      render();
+      break;
+    case "checkout-settings":
+      handleAction("order-settings", button, ev);
+      state.returnToCheckout = true;
+      break;
+    case "print-summary":
+      window.print();
+      break;
+    case "payment-back":
+      state.checkoutStep = null;
+      render();
+      break;
+    case "choose-payment": {
+      const fields = $("#delivery-fields");
+      if (fields && !fields.reportValidity()) break;
+      if (issue()) {
+        toast(issue());
+        break;
+      }
+      state.checkoutStep = "payment";
+      if (!["ewallet", "card"].includes(state.checkout.payment))
+        state.checkout.payment = "ewallet";
+      render();
+      break;
+    }
     case "filters":
       state.modal = "filters";
       render();
@@ -494,6 +634,12 @@ function handleAction(action, button, ev) {
       break;
     }
     case "close":
+      if (state.returnToCheckout) {
+        state.returnToCheckout = false;
+        state.modal = state.cart.length ? "checkout" : null;
+        render();
+        break;
+      }
       state.modal =
         (state.modal === "offers" && state.previous === "cart") ||
         (state.modal === "checkout" && matchMedia("(max-width:1120px)").matches)
@@ -524,7 +670,9 @@ function handleAction(action, button, ev) {
       break;
     case "save-order-settings":
       state.preferences = null;
-      state.modal = null;
+      state.modal =
+        state.returnToCheckout && state.cart.length ? "checkout" : null;
+      state.returnToCheckout = false;
       syncQrUrl();
       persist();
       render();
@@ -613,14 +761,17 @@ function handleAction(action, button, ev) {
         line = state.cart[index];
       if (line)
         updateLine(index, { qty: Math.min(99, line.qty + Number(d.delta)) });
+      if (!state.cart.length && state.modal === "checkout") state.modal = null;
       render();
       break;
     }
     case "remove-line":
       removeLine(Number(d.index));
+      if (!state.cart.length && state.modal === "checkout") state.modal = null;
       render();
       break;
     case "edit-line":
+      state.returnToCheckout = state.modal === "checkout";
       openItem(state.cart[Number(d.index)].productId, Number(d.index));
       break;
     case "remove-coupon":
@@ -630,6 +781,7 @@ function handleAction(action, button, ev) {
       break;
     case "checkout":
       if (!issue() && state.cart.length) {
+        state.checkoutStep = null;
         state.modal = "checkout";
         render();
       }
@@ -645,16 +797,6 @@ function handleAction(action, button, ev) {
     case "place-order":
       placeDemoOrder();
       break;
-    case "success-track":
-      state.modal = null;
-      state.page = "tracking";
-      render();
-      break;
-    case "success-close":
-      state.modal = null;
-      state.page = "menu";
-      render();
-      break;
     case "refresh-kitchen":
       refreshKitchen(true);
       break;
@@ -665,9 +807,10 @@ function handleAction(action, button, ev) {
       reorderOrder(Number(d.index));
       break;
     case "redeem-points":
-      state.redeemedPoints = state.redeemedPoints
-        ? 0
-        : appConfig.rewards.redeemEvery;
+      state.redeemedPoints =
+        state.redeemedPoints || state.points < appConfig.rewards.redeemEvery
+          ? 0
+          : appConfig.rewards.redeemEvery;
       render();
       break;
     case "copy-code":
@@ -827,7 +970,8 @@ function saveItem() {
       note,
       qty: state.itemQty,
     });
-    state.modal = null;
+    state.modal = state.returnToCheckout ? "checkout" : null;
+    state.returnToCheckout = false;
     state.editCartIndex = -1;
     render();
     toast("Basket item updated");
@@ -859,22 +1003,19 @@ async function placeDemoOrder() {
     return;
   }
   if (state.orderType === "delivery") {
-    const form = $("#delivery-fields"),
-      data = new FormData(form);
-    state.checkout = {
-      ...state.checkout,
-      ...Object.fromEntries(data.entries()),
-    };
-    if (!form.reportValidity()) return;
     if (
       !state.checkout.name.trim() ||
       !state.checkout.phone.trim() ||
       !state.checkout.address.trim()
     ) {
+      state.checkoutStep = null;
+      render();
       toast("Add your name, mobile number and delivery address.");
       return;
     }
     if (!/^\+?\d[\d\s-]{7,14}$/.test(state.checkout.phone.trim())) {
+      state.checkoutStep = null;
+      render();
       toast("Check the mobile number format.");
       return;
     }
@@ -914,13 +1055,14 @@ async function placeDemoOrder() {
     order.createdAt = receipt.updatedAt;
     finish(order);
     pendingOrder = null;
-    state.modal = "success";
+    state.checkoutStep = null;
     render();
     window.scrollTo(0, 0);
   } catch (error) {
     if (error.status === 400) {
       pendingOrder = null;
-      state.modal = "cart";
+      state.checkoutStep = null;
+      state.modal = "checkout";
       await refreshCatalog(true);
     }
     render();
@@ -1040,12 +1182,16 @@ function handleInput(event) {
   }
 }
 function handleChange(event) {
+  if (event.target.matches("[data-menu-category]")) {
+    handleAction("category", { dataset: { category: event.target.value } });
+    return;
+  }
   const key = event.target.dataset.checkoutField;
   if (key) state.checkout[key] = event.target.value;
   if (key === "slot" && state.modal === "checkout") {
     adjust();
     if (issue()) {
-      state.modal = "cart";
+      state.checkoutStep = null;
       toast(issue());
     }
     render();
@@ -1161,9 +1307,13 @@ app.addEventListener("keydown", (event) => {
     return;
   }
   if (event.key === "Escape" && state.modal) {
-    state.modal = null;
-    stopCamera();
-    render();
+    const action =
+      state.modal === "checkout"
+        ? state.checkoutStep === "payment"
+          ? "payment-back"
+          : "checkout-back"
+        : "close";
+    handleAction(action, { dataset: {} }, event);
   }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
@@ -1184,17 +1334,6 @@ function renderConfirm() {
 function refreshResults() {
   if (!$("#results")) return;
   $("#results").innerHTML = results(renderFoodGrid, icon);
-  $(".rail").innerHTML = categories();
-  const nav = $(".cat-line");
-  const old = nav.scrollLeft;
-  nav.innerHTML = categories();
-  nav.scrollLeft = old;
-  const active = $('[aria-pressed="true"]', nav);
-  if (active)
-    nav.scrollLeft =
-      active.offsetLeft -
-      nav.offsetLeft -
-      (nav.clientWidth - active.offsetWidth) / 2;
 }
 app.addEventListener(
   "error",
@@ -1300,7 +1439,7 @@ async function refreshCatalog(force = false) {
         return;
       }
       Object.assign(settings, next);
-      if (state.modal === "checkout") state.modal = "cart";
+      if (state.modal === "checkout") state.checkoutStep = null;
       if (state.modal === "scan") {
         adjust();
         return;
@@ -1324,6 +1463,14 @@ setInterval(() => {
   if (!document.hidden && !submitting && state.page === "menu")
     refreshCatalog();
 }, 30000);
+loadPublishedThemes()
+  .then(() => {
+    if (!state.modal) render();
+  })
+  .catch(() => {});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
+  applyBrandTheme(config()?.theme),
+);
 refreshCatalog();
 const initialCategory = new URLSearchParams(location.search).get("category");
 if (initialCategory && activeBrand().categories.includes(initialCategory))

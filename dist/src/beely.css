@@ -1,0 +1,556 @@
+/* Beely storefront uses the palette derived by the supplied theme engine. */
+.beely {
+  --brand: var(--m-p);
+  --muted: var(--m-muted);
+  --beely-radius: calc(var(--m-rb) * 1px);
+  --beely-pill: calc(var(--m-rp) * 1px);
+  min-height: 100dvh;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font-size: 1rem;
+}
+.beely input,
+.beely select,
+.beely textarea {
+  color: var(--m-ink);
+  background: var(--m-field);
+  border: 1px solid var(--m-field-line);
+  border-radius: var(--beely-radius);
+  font-size: 1rem;
+}
+.beely :is(button, select) {
+  min-height: 44px;
+}
+.beely :focus-visible {
+  outline: 2px solid var(--m-link);
+  outline-offset: 3px;
+}
+.beely-app {
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 12px 20px 128px;
+}
+.beely-app h1,
+.beely-app h2,
+.beely-checkout h2,
+.beely-checkout h3 {
+  margin: 0;
+  line-height: 1.18;
+}
+.beely-store,
+.beely-review-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--beely-radius);
+  background: var(--m-headbg);
+}
+.beely-store {
+  flex-wrap: wrap;
+}
+.beely-logo {
+  flex: 0 0 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--beely-radius);
+  overflow: hidden;
+  font-weight: 800;
+  background: var(--m-p);
+  color: var(--m-onp);
+}
+.beely-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.beely-identity {
+  min-width: 0;
+  flex: 1;
+}
+.beely-identity h1 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.beely-identity button,
+.beely-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--m-link);
+  font-weight: 700;
+  text-align: start;
+}
+.beely-identity button {
+  display: block;
+  color: var(--m-muted);
+}
+.beely-modes {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--beely-pill);
+  background: var(--m-tog-track);
+}
+.beely-modes button {
+  flex: 1;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--m-tog-off);
+  padding: 4px 8px;
+  font-weight: 700;
+}
+.beely-modes [aria-pressed="true"] {
+  background: var(--m-tog-on);
+  color: var(--m-tog-onink);
+  box-shadow: 0 1px 3px #0002;
+}
+.beely-controls {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  gap: 8px;
+  align-items: center;
+  min-height: 62px;
+  margin: 0 -4px;
+  padding: 8px 4px;
+  background: var(--m-bg);
+}
+.beely-controls button,
+.beely-controls select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--beely-pill);
+  background: var(--m-card);
+  color: var(--m-ink);
+  border: 1px solid var(--m-line);
+  font-weight: 700;
+}
+.beely-controls .beely-search {
+  padding: 0;
+}
+.beely-controls input {
+  grid-column: 1 / -1;
+  padding: 12px;
+  width: 100%;
+}
+#app.beely #results {
+  scroll-margin-top: 112px;
+  min-width: 0;
+}
+.beely-section,
+.beely-store-line,
+.beely-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.beely-section {
+  padding: 16px 0 8px;
+}
+.beely-section h2,
+.beely-confirm h2 {
+  font-size: 1.5rem;
+}
+.beely-section span,
+.beely small {
+  color: var(--m-muted);
+}
+.beely .food-grid {
+  display: block;
+}
+.beely-dish {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--m-line);
+}
+.beely-dish img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--beely-radius);
+  background: var(--m-ph);
+}
+.beely-dish p {
+  margin: 4px 0;
+  font-size: 0.875rem;
+  color: var(--m-muted);
+}
+.beely-quantity {
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  padding: 4px 8px;
+  background: var(--m-card);
+  border-radius: max(4px, calc(var(--beely-radius) - 8px));
+  font-weight: 700;
+}
+.beely-stock {
+  grid-column: 2 / -1;
+}
+.beely-add,
+.beely-primary {
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+}
+.beely-add {
+  border-radius: var(--beely-radius);
+  width: 44px;
+  color: var(--m-plus-ink);
+  background: var(--m-plus-bg);
+  font-size: 1.375rem;
+}
+.beely-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--beely-radius);
+  background: var(--m-p);
+  color: var(--m-onp);
+}
+.beely button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.beely-bar {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 496px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 8px;
+  border-radius: calc(var(--beely-radius) + 8px);
+  background: var(--m-card);
+  color: var(--m-ink);
+  box-shadow: 0 4px 24px #0003;
+  font-size: 0.875rem;
+}
+.beely-bar b,
+.beely-review-card small,
+.beely-rewards small {
+  display: block;
+}
+.beely-bar .beely-primary {
+  margin-inline-start: auto;
+  min-height: 48px;
+}
+.beely-count,
+.beely-coin {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: var(--beely-pill);
+  background: var(--m-surface);
+}
+.beely-cart-error {
+  position: fixed;
+  z-index: 5;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px;
+  background: var(--m-card);
+  text-align: center;
+  width: min(92vw, 480px);
+}
+.beely .beely-checkout {
+  align-items: stretch;
+  padding: 0;
+  background: var(--m-bg);
+}
+.beely .beely-checkout-dialog {
+  background: var(--m-bg);
+  color: var(--m-ink);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  width: min(100%, 520px);
+  max-width: none;
+  max-height: 100dvh;
+  height: 100dvh;
+}
+.beely-checkout-content {
+  padding: 12px 20px 120px;
+}
+.beely-checkout-content h2 {
+  font-size: 1.75rem;
+  margin-bottom: 16px;
+}
+.beely-checkout-content section {
+  margin-top: 20px;
+}
+.beely-checkout-content h3 {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+.beely-nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  text-align: center;
+  min-height: 56px;
+  background: var(--m-bg);
+  padding: 0 8px;
+}
+.beely-nav button {
+  background: none;
+  border: 0;
+  color: var(--m-ink);
+  font-size: 1.5rem;
+}
+.beely-store-line {
+  margin-bottom: 8px;
+}
+.beely-review-card {
+  justify-content: space-between;
+  background: var(--m-card);
+  margin-bottom: 12px;
+}
+.beely .cart-line {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  padding: 8px 0;
+  border-color: var(--m-line);
+  color: var(--m-ink);
+}
+.beely .cart-line :is(.line-name, .line-price) {
+  font-size: 0.9375rem;
+}
+.beely .cart-line .line-detail {
+  font-size: 0.875rem;
+  color: var(--m-muted);
+}
+.beely .cart-line .line-controls {
+  flex-wrap: wrap;
+}
+.beely .cart-line .line-controls button {
+  min-width: 44px;
+  height: auto;
+  color: var(--m-link);
+  background: var(--m-card);
+}
+.beely-fields,
+.beely-time,
+.beely-discount,
+.beely-discount label {
+  display: grid;
+  gap: 8px;
+}
+.beely-fields input,
+.beely-time select,
+.beely-discount input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.beely-fields label {
+  display: grid;
+  gap: 4px;
+}
+.beely-rewards,
+.beely-earned {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--m-rwline);
+  border-radius: var(--beely-radius);
+  background: var(--m-rwbg);
+  box-shadow: 0 0 16px var(--m-glow);
+}
+.beely-earned {
+  display: block;
+  margin-bottom: 16px;
+  background: var(--m-s);
+  color: var(--m-ons);
+}
+.beely-switch {
+  margin-left: auto;
+  flex: 0 0 52px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.beely-switch::before {
+  content: "";
+  display: block;
+  height: 28px;
+  background:
+    radial-gradient(circle at 13px center, white 9px, transparent 10px),
+    var(--m-sw-off);
+  border: 1px solid var(--m-sw-off-line);
+  border-radius: var(--beely-pill);
+}
+.beely-switch[aria-checked="true"]::before {
+  background:
+    radial-gradient(circle at 38px center, white 9px, transparent 10px),
+    var(--m-ok-fill);
+  border-color: var(--m-ok-fill);
+}
+.beely-totals {
+  display: block;
+}
+.beely-summary-row {
+  padding: 4px 0;
+}
+.beely-summary-row.saving {
+  color: var(--m-ok-text);
+}
+.beely-total {
+  border-top: 1px solid var(--m-line);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.beely-confirm-hero {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.beely-confirm-hero h1 {
+  font-size: 1.75rem;
+  max-width: 12ch;
+}
+.beely-confirm-hero span {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--beely-pill);
+  background: var(--m-ok-fill);
+  color: white;
+  font-size: 1.5rem;
+}
+.beely-confirm section {
+  border-top: 1px solid var(--m-line);
+  padding: 16px 0;
+}
+.beely-confirm .beely-earned {
+  padding: 16px;
+}
+.beely-progress {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 0;
+  color: var(--m-muted);
+  font-size: 0.875rem;
+}
+.beely-progress li {
+  border-top: 4px solid var(--m-line);
+  padding-top: 8px;
+}
+.beely-progress .reached {
+  border-color: var(--m-p);
+  color: var(--m-ink);
+  font-weight: 700;
+}
+.beely .payment-option {
+  background: var(--m-card);
+  color: var(--m-ink);
+  border-color: var(--m-line);
+  font-size: 1rem;
+}
+.beely .payment-option[aria-pressed="true"] {
+  border-color: var(--m-link);
+  color: var(--m-link);
+}
+.beely .modal-backdrop:not(.beely-checkout) .dialog {
+  background: var(--m-card);
+  color: var(--m-ink);
+  border-radius: calc(var(--beely-radius) + 8px);
+}
+.beely
+  .modal-backdrop:not(.beely-checkout)
+  :is(.primary-button, .checkout-button) {
+  background: var(--m-p);
+  color: var(--m-onp);
+}
+[data-beely-glass="true"] .beely :is(.beely-bar, .beely-controls, .beely-nav) {
+  background: var(--m-glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+[data-beely-corners="0"] .beely {
+  --beely-pill: 4px;
+}
+@media (max-width: 360px) {
+  .beely-dish {
+    grid-template-columns: 64px minmax(0, 1fr) 44px;
+  }
+  .beely-dish img {
+    width: 64px;
+    height: 64px;
+  }
+  .beely-bar .beely-primary {
+    padding-inline: 8px;
+  }
+}
+@media print {
+  .beely .beely-confirm > :not(.beely-order-summary),
+  #toast,
+  .beely-order-summary button {
+    display: none;
+  }
+  .beely,
+  .beely-app {
+    background: white;
+    color: black;
+    min-height: 0;
+  }
+}
+
+[data-beely-finish="dots"] .beely {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--m-tex-c) calc(var(--m-tex-o) * 100%), transparent)
+      0.4px,
+    transparent 0.5px
+  );
+  background-size: 4px 4px;
+}
+[data-beely-finish="paper"] .beely,
+[data-beely-finish="grain"] .beely {
+  position: relative;
+  isolation: isolate;
+}
+[data-beely-finish="paper"] .beely::before,
+[data-beely-finish="grain"] .beely::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/assets/beely-grain.webp");
+  opacity: var(--m-tex-o);
+}
+[data-beely-finish="paper"] .beely::before {
+  background-size: 48px;
+}

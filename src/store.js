@@ -42,10 +42,14 @@ const canRestoreCart =
   (!guestTable || (saved.orderType === "dinein" && saved.table === guestTable));
 export const state = {
   badLink: !!invalidRoute,
-  page: guestTable || location.pathname.startsWith("/menu") ? "menu" : "home",
+  page: "menu",
   brandId: urlBrand.id,
   outletId: selectedOutlet,
-  orderType: guestTable ? "dinein" : saved.orderType || "dinein",
+  orderType: guestTable
+    ? "dinein"
+    : route?.id
+      ? "pickup"
+      : saved.orderType || "pickup",
   table: guestTable || saved.table || 8,
   partySize: saved.partySize || 1,
   category: "Popular",

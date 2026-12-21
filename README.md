@@ -13,7 +13,7 @@ Extract the whole ZIP. Use Node.js 22.12 or newer.
 | Screen | Local route |
 | --- | --- |
 | Phone beside kitchen or office | [/demo/](http://127.0.0.1:4173/demo/) |
-| Brand selection | [/](http://127.0.0.1:4173/) |
+| Customer menu | [/](http://127.0.0.1:4173/) |
 | Yitcha using the CMG link format | [Table 8](http://127.0.0.1:4173/menu/?storeID=yitcha-kd&storeName=Kota+Damansara&tableNo=8) |
 | Original FeedMe alias | [Table 8](http://127.0.0.1:4173/menu/?outlet=5ff695dec9468a001b7084ae&table=8) |
 | Firebird voice demo | [Firebird](http://127.0.0.1:4173/menu/?storeID=firebird-pj&tableNo=8) |
@@ -37,6 +37,8 @@ Run **npm ci** followed by **npm start** for development. **npm run build** chec
 - src/office.ts and src/emp.ts handle outlet changes, QR generation and the EMP request reference.
 - scripts/kitchen-api.mjs handles catalogue, staff access, order submission and status. src/kitchen.js renders the board.
 - EMP-REFERENCE.md separates recovered client details from the new demo API. REVERSE-ENGINEERING.md preserves the earlier reference review.
+
+The customer storefront consumes the published brand snapshot in `assets/ordering-themes.json`, keyed by brand ID. Entries can provide a Beely preset or a main and points colour, a logo URL, and a light, dark, or automatic scheme. Rebuild after publishing a new snapshot. The local checkout submits demo orders to the included Node server and provides a printable order summary. Production payment, POS table sessions, OTP, receipts, messaging, and delivery are separate integrations.
 
 The browser retains guest details, favourites, rewards and receipts. The local server stores settings under .cmg/settings.json. The kitchen queue is in memory and resets on restart. There is one demo staff code across all outlets. The sample QR is an outlet selector and does not prove physical presence. Payments, real EMP authentication, POS and delivery dispatch are disconnected. The photos are generated illustrations. Use brand-approved menus and photography before commercial use.
 

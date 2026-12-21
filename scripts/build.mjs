@@ -19,7 +19,7 @@ await build({
   minify: true,
   legalComments: "external",
 });
-for (const file of ["styles.css", "kitchen.css", "ordering.css", "office.css"])
+for (const file of ["styles.css", "kitchen.css", "ordering.css", "office.css", "beely.css"])
   await copyFile("src/" + file, "dist/src/" + file);
 await cp("assets", "dist/assets", { recursive: true });
 await copyFile(

@@ -1,0 +1,5 @@
+{
+  "yitcha": { "preset": "Beely", "scheme": "auto" },
+  "firebird": { "preset": "Beely", "scheme": "auto" },
+  "green-table": { "preset": "Beely", "scheme": "auto" }
+}
