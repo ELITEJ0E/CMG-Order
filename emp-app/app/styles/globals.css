@@ -1,0 +1,429 @@
+@font-face {
+  font-family: "SubwaySansLCG";
+  src: url("/fonts/SubwaySansLCGApp-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SubwaySansLCG";
+  src: url("/fonts/SubwaySansLCGApp-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SubwaySansLCG";
+  src: url("/fonts/SubwaySansLCGApp-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SubwaySansLCG";
+  src: url("/fonts/SubwaySansLCGApp-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SubwaySansLCG";
+  src: url("/fonts/SubwaySansLCGApp-Super.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 43% 96%;
+    --foreground: 43 74% 89%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 187 51% 15%;
+
+    --popover: 187 51% 15%;
+    --popover-foreground: 43 74% 89%;
+
+    --primary: 187 51% 15%;
+    --primary-foreground: 43 74% 89%;
+
+    --secondary: 43 47% 79%;
+    --secondary-foreground: 187 51% 15%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 39 100% 47%;
+    --accent-foreground: 187 51% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --card: 24 9.8% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 209 100% 50%;
+    --primary-foreground: 209 100% 85%;
+    --secondary: 209 100% 85%;
+    --secondary-foreground: 209 100% 50%;
+    --tertiary: 209 100% 95%;
+    --tertiary-foreground: 209 100% 50%;
+    --quaternary-foreground: 209 100% 50%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 355.9 100% 94.3%;
+    --destructive-foreground: 355.5 90.3% 59.6%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 180 56.8% 14.5%;
+
+    --border: 43 47% 79%;
+    --input: 43 47% 79%;
+    --ring: 39 100% 47%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 39 100% 47%;
+    --chart-2: 187 51% 15%;
+    --chart-3: 43 47% 79%;
+    --chart-4: 0 84.2% 60.2%;
+    --chart-5: 210 40% 96.1%;
+  }
+
+  .dark {
+    --background: 20 43% 96%;
+    --foreground: 43 74% 89%;
+
+    --card: 187 51% 15%;
+    --card-foreground: 43 74% 89%;
+
+    --popover: 187 51% 15%;
+    --popover-foreground: 43 74% 89%;
+
+    --primary: 43 74% 89%;
+    --primary-foreground: 187 51% 15%;
+
+    --secondary: 43 47% 79%;
+    --secondary-foreground: 187 51% 15%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 39 100% 47%;
+    --accent-foreground: 187 51% 15%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 43 74% 89%;
+
+    --border: 43 47% 79%;
+    --input: 43 47% 79%;
+    --ring: 39 100% 47%;
+
+    --chart-1: 39 100% 47%;
+    --chart-2: 43 74% 89%;
+    --chart-3: 43 47% 79%;
+    --chart-4: 0 62.8% 30.6%;
+    --chart-5: 217.2 32.6% 17.5%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-white text-gray-900;
+    @apply font-primary;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  /* Override all secondary fonts when body is CN */
+  body.font-cn .font-secondary {
+    font-family: var(--font-noto-sc), sans-serif;
+  }
+
+  body.font-kr .font-secondary {
+    font-family: var(--font-noto-kr), sans-serif;
+  }
+}
+
+.lbl-text {
+  color: white;
+}
+.input {
+  background-color: white;
+  color: #666666;
+}
+
+.appetizerButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.appetizerButton span {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #6e6e6e;
+}
+
+.primaryBgColor {
+  background-color: #f9f3f0;
+}
+
+.primaryColor {
+  color: #f9f3f0;
+}
+
+.secondaryColor {
+  color: #cf9f60;
+}
+
+.secondaryBgColor {
+  background-color: #cf9f60;
+}
+
+.primaryFont {
+  font-family: "Quicksand", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 10px; /* Space between buttons */
+  justify-content: space-between; /* Distribute space evenly */
+  width: 100%; /* Make the container fill the screen */
+  box-sizing: border-box; /* Include padding in the width calculation */
+}
+
+.buttonActionColor,
+.buttonViewColor {
+  background-color: #cf9f60;
+  color: #103a3a;
+  border-radius: 50px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1; /* Equal width */
+  text-align: center;
+  border: none; /* Remove default button borders */
+}
+
+.buttonViewColor {
+  background-color: #fff;
+  color: #103a3a;
+  border: 1px solid #103a3a; /* Add the border for this button */
+}
+
+.divider {
+  border: 1px #e8e8e8;
+  border-style: solid;
+}
+
+.cardBorder {
+  border: 1px #dbdbdb;
+  border-style: solid;
+}
+
+.map-container .gm-style-cc,
+.map-container .gmnoprint {
+  opacity: 0.01;
+}
+
+.map-container a[href^="https://maps.google.com/maps"] {
+  opacity: 0.01;
+}
+
+.translate-z-0 {
+  transform: translateZ(0);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.shadow-top {
+  box-shadow:
+    0 -4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 -2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.title {
+  @apply font-primary text-primary-foreground text-base font-bold;
+}
+
+.header {
+  @apply font-primary text-primary-foreground text-2xl font-bold;
+}
+
+.subtitle {
+  @apply font-primary text-primary-foreground text-base font-normal;
+}
+
+.footertext {
+  @apply font-primary text-primary-foreground text-xs font-normal;
+}
+
+.auth-phone-text {
+  @apply font-primary text-secondary-foreground text-base font-normal;
+}
+
+.input-otp-group {
+  @apply gap-1 text-primary-foreground focus:outline-secondary-foreground;
+}
+
+.input-otp-slot {
+  @apply bg-neutral-50 rounded-sm h-12;
+}
+
+.text-size-14 {
+  @apply font-primary text-primary-foreground text-sm font-normal;
+}
+
+.resend-text {
+  @apply font-primary text-secondary-foreground text-sm font-bold;
+}
+
+.resent-otp-text {
+  @apply font-primary text-secondary-foreground font-bold underline;
+}
+
+.secondary-text-title {
+  @apply font-primary text-secondary-foreground text-2xl font-bold;
+}
+
+.footer-underline-medium {
+  @apply font-primary text-primary-foreground text-sm font-medium underline decoration-primary-foreground decoration-1;
+}
+
+.header1 {
+  @apply font-primary font-bold text-2xl text-primary-foreground;
+}
+
+.title1 {
+  @apply font-primary font-bold text-xl text-white;
+}
+
+.header-font-medium {
+  @apply font-primary text-primary-foreground text-2xl font-medium;
+}
+
+.label-font-bold {
+  @apply font-primary text-primary-foreground text-base font-bold;
+}
+
+.textarea {
+  @apply w-full h-32 border-2 border-neutral-50 bg-gray-100 rounded-lg p-3 text-[16px] focus:outline-none focus:border-secondary-foreground text-primary-foreground;
+}
+
+.textarea-count {
+  @apply font-primary text-primary-foreground text-sm font-medium;
+}
+
+.header2 {
+  @apply font-primary text-primary-foreground text-2xl font-medium;
+}
+
+.orderId-text {
+  @apply font-primary text-secondary-foreground text-[50px] font-bold;
+}
+
+.got-your-order-text {
+  @apply text-[26px] font-bold text-secondary-foreground font-primary;
+}
+
+.estimated-ready-time-text {
+  @apply font-primary text-lg font-medium text-primary-foreground;
+}
+
+.text-size-18-bold {
+  @apply font-primary text-primary-foreground text-lg font-bold;
+}
+
+.order-summary-store-name {
+  @apply font-primary text-primary-foreground text-xl font-bold;
+}
+
+.store-status-text {
+  @apply font-primary text-quaternary-foreground text-xs font-bold;
+}
+
+.store-distance-text {
+  @apply font-primary text-primary-foreground text-xs font-bold;
+}
+
+.store-operating-time-text {
+  @apply font-primary text-primary-foreground text-sm font-normal;
+}
+
+.store-phone-number-text {
+  @apply font-primary text-primary-foreground text-sm underline;
+}
+
+.order-date-time-text {
+  @apply font-primary text-secondary-foreground text-base font-bold;
+}
+
+.product-name-text {
+  @apply font-primary text-primary-foreground text-sm font-bold;
+}
+
+.topping-details-text {
+  @apply font-primary text-[#777777] text-xs font-normal;
+}
+
+.product-quantity-text {
+  @apply font-primary text-primary-foreground text-sm font-bold;
+}
+
+.order-price-text {
+  @apply font-primary text-primary-foreground text-[13px] font-normal;
+}
+
+.order-amount {
+  @apply font-primary text-primary-foreground text-[13px] font-bold;
+}
+
+.discount-amount {
+  @apply font-primary text-secondary-foreground text-xs font-bold;
+}
+
+.grand-total-text {
+  @apply font-primary text-primary-foreground text-[15px] font-normal;
+}
+
+.grand-total-amount {
+  @apply font-primary text-primary-foreground text-[15px] font-bold;
+}

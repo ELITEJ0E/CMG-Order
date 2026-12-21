@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: emp-app
+  name: emp-app
+  namespace: pub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emp-app
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: emp-app
+    spec:
+      containers:
+        - image: 10.8.8.71:5000/emp-app:main
+          name: emp-app
+          # resources:
+          #   requests:
+          #     memory: "1024Mi"
+          #     cpu: "128m"
+          #   limits:
+          #     memory: "1024Mi"
+          imagePullPolicy: Always
+          # livenessProbe:
+          #   httpGet:
+          #     path: /actuator/health
+          #     port: 8080
+          #   initialDelaySeconds: 20
+          #   periodSeconds: 10
+          #   timeoutSeconds: 5
+          #   failureThreshold: 3
+          #   successThreshold: 1
+          # readinessProbe:
+          #   httpGet:
+          #     path: /actuator/health
+          #     port: 8080
+          #   initialDelaySeconds: 20
+          #   periodSeconds: 10
+          #   timeoutSeconds: 5
+          #   failureThreshold: 3
+          #   successThreshold: 1
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["/bin/sh", "-c", "sleep 10"]
+          env:
+            - name: AUTH_SECRET
+              value: "DoenR26fqCiBjilUucD0wK0aQL1BLT+UldIFGcjPS0s="
+
+      terminationGracePeriodSeconds: 50
+
+status: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    app: emp-app
+  name: emp-app
+  namespace: pub
+spec:
+  ports:
+    - name: 3000-3000
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+      nodePort: 32104
+  selector:
+    app: emp-app
+  type: NodePort
+status:
+  loadBalancer: {}
+# ---
+# apiVersion: autoscaling/v2
+# kind: HorizontalPodAutoscaler
+# metadata:
+#   creationTimestamp: null
+#   name: emp-app
+# spec:
+#   maxReplicas: 1
+#   minReplicas: 1
+#   scaleTargetRef:
+#     apiVersion: apps/v1
+#     kind: Deployment
+#     name: emp-app
+#   metrics:
+#     - type: Resource
+#       resource:
+#         name: memory
+#         target:
+#           type: Utilization
+#           averageUtilization: 90
+#     - type: Resource
+#       resource:
+#         name: cpu
+#         target:
+#           type: Utilization
+#           averageUtilization: 70
+#

@@ -1,0 +1,45 @@
+.inProgressStatus{
+  background-color: #FFF7E6;
+  color: #ED9108;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.cancelledStatus{
+  background-color: #FFE2E4;
+  color: #F53B49;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.completedStatus{
+  background-color: #E1FFE3;
+  color:#00A866;
+  border-radius: 4px;
+  padding: 8px;
+
+}
+
+.orderContainer{
+  border: 1px #DBDBDB;
+  border-radius: 30px;
+}
+
+.darkGreyTextColor{
+  color: #797B7E;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.pointColor{
+  color:#2FCF6F;
+  font-weight: 600;
+}
+
+.errorColor{
+  color: #FF616D;
+  font-weight: 600;
+}
+
+
+

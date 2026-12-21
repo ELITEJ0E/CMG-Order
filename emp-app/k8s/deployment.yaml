@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: byod
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: byod
+  template:
+    metadata:
+      labels:
+        app: byod
+    spec:
+      containers:
+        - name: byod
+          image: lukeweecmg/byod:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+

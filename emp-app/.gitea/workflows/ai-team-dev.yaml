@@ -1,0 +1,72 @@
+name: Deploy Next.js App to GKE
+
+on:
+  push:
+    branches:
+      - ai-team-dev  # Trigger on pushes to the ai-team-dev branch
+
+env:
+  REGISTRY: gcr.io
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  IMAGE: emp-app
+  DEPLOYMENT_NAME: emp-app-ai-team-dev
+  GKE_CLUSTER: ${{ secrets.GKE_CLUSTER }}
+  GKE_REGION: ${{ secrets.GKE_REGION }}
+
+jobs:
+  # build-check:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout code
+  #       uses: actions/checkout@v3
+
+  #     - name: Set up Node.js
+  #       uses: actions/setup-node@v3
+  #       with:
+  #         node-version: '23'
+
+  #     - name: Install pnpm
+  #       run: npm install -g pnpm
+
+  #     - name: Install dependencies
+  #       run: pnpm install
+
+      # - name: Run lint check
+      #   run: pnpm lint  # Replace with your preferred check, e.g., npm test
+
+      # - name: Run build check
+      #   run: pnpm build  # Replace with your preferred check, e.g., npm test
+
+  deploy:
+    # needs: build-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        name: Checkout
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+   
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run lint check
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Publish
+        uses: South-Paw/action-netlify-cli@v2
+        with:
+          args: deploy --build --prod
+
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

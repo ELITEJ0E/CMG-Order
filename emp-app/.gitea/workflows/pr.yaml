@@ -1,0 +1,30 @@
+name: Pull Request Build Check
+run-name: Build Check ${{ gitea.event_name }} on ${{ gitea.ref }} from ${{ gitea.repository }}
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20" # Change this to your required Node.js version
+
+      - name: Install pnpm
+        run: npm i -g pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Run Lint
+        run: pnpm run lint
+
+      - name: Build
+        run: pnpm run build
