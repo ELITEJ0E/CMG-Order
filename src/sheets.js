@@ -1,3 +1,4 @@
+import { bottomSheet } from "./bottom-sheet.ts";
 import { closeControl } from "./controls.ts";
 import {
   state,
@@ -25,11 +26,12 @@ export function offers() {
   );
 }
 export function filters(icon) {
-  return shell(
-    "Filter menu",
-    `<p>Search across all categories</p>${["Vegetarian", "Vegan"].map((d) => `<button class="option-choice ${state.dietFilter === d ? "selected" : ""}" data-action="diet" data-diet="${d}">${icon("leaf")} ${d} ${state.dietFilter === d ? "✓" : ""}</button>`).join("")}
+  return bottomSheet(
+    `<div class="dialog-content"><h2 id="item-title">Filter menu</h2><p>Search across all categories</p>${["Vegetarian", "Vegan"].map((d) => `<button class="option-choice ${state.dietFilter === d ? "selected" : ""}" data-action="diet" data-diet="${d}">${icon("leaf")} ${d} ${state.dietFilter === d ? "✓" : ""}</button>`).join("")}
  <button class="option-choice ${state.menuView === "favorites" ? "selected" : ""}" data-action="favorites-view">${icon("heart")} Favourites ${state.menuView === "favorites" ? "✓" : ""}</button>
- <div class="filter-actions"><button class="text-action" data-action="clear-filters">Reset</button><button class="primary-button" data-action="close">Show results</button></div>`,
+ </div>`,
+    `<div class="filter-actions"><button class="text-action" data-action="clear-filters">Reset</button><button class="primary-button" data-action="close">Show results</button></div>`,
+    "Close filters",
   );
 }
 export function reorderInfo(order) {

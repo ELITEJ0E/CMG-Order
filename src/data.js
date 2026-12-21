@@ -947,6 +947,14 @@ export const brands = [
   },
 ];
 
+// Additional fictional outlets and dishes for the standalone catalogue only.
+for (const brand of brands.filter(b => ["yitcha","firebird","green-table"].includes(b.id))) {
+  for (const [suffix,name] of [["subang","Subang Jaya"],["puchong","Puchong"],["cheras","Cheras"]]) {
+    brand.outlets.push({...brand.outlets[0], id:brand.id+"-demo-"+suffix, name, address:name+", Selangor / Kuala Lumpur"});
+  }
+  const extras = brand.id === "yitcha" ? [["Mee Goreng Mamak","Noodles",12.9],["Ayam Goreng Berempah","Rice & Nasi Lemak",16.9],["Iced Lemon Tea","Drinks",5.9]] : brand.id === "firebird" ? [["Spicy Chicken Burger","Burgers",18.9],["Herb Grilled Chicken","Grill & Roast",24.9],["Garlic Rice Bowl","Rice Bowls",17.9]] : [["Roasted Pumpkin Bowl","Signature Bowls",21.9],["Falafel Wrap","Wraps",17.9],["Garden Crunch Salad","Salads",16.9]];
+  extras.forEach(([name,category,price],i)=>brand.products.push({id:brand.id+"-demo-food-"+i,code:"DEMO"+(i+1),name,local:name,category,price,description:"Freshly prepared "+name.toLowerCase()+".",image:"",labels:[],options:[],popular:true}));
+}
 export const appConfig = {
   currency: "MYR",
   locale: "en-MY",

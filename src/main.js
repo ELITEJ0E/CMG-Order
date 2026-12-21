@@ -379,6 +379,7 @@ function checkoutRewards() {
         <small id="reward-details">${applied ? `${money(applied / 100)} applied` : value ? `Use ${value.toLocaleString("en-MY")} points for ${money(value / 100)} off` : "No points available for this order"}</small></span>
       <span class="beely-switch" aria-hidden="true"></span>
     </button>
+    <p class="beely-earn">You will get <b>${Math.floor(cartSubtotal() * appConfig.rewards.pointsPerRm)} ${name}</b> from this order (estimated).</p>
   </section>`;
 }
 function ordersView() {
@@ -521,6 +522,7 @@ function renderContent() {
         }
         ${state.page === "menu" && issue() && quantity ? `<p class="beely-cart-error" role="status">${esc(issue())}</p>` : ""}${renderModal()}`
       : `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${mobileNav()}${renderModal()}`;
+    const oldMode = $(".beely-modes")?.dataset.mode;
     const currentSheet = $(".modal-backdrop.beely-item-backdrop");
     const template = document.createElement("template");
     template.innerHTML = markup;
@@ -548,6 +550,12 @@ function renderContent() {
       const exits = $$(".beely-sheet-exit");
       app.replaceChildren(template.content);
       app.append(...exits);
+    }
+    const modePill = $(".beely-modes");
+    if (modePill && oldMode && oldMode !== state.orderType) {
+      modePill.dataset.mode = oldMode;
+      void modePill.offsetWidth;
+      modePill.dataset.mode = state.orderType;
     }
     document.documentElement.lang = state.language === "zh" ? "zh" : "en";
     document.title = `CMG Order · ${activeBrand().name}`;
@@ -692,7 +700,7 @@ function brandsModal() {
 }
 function outletsModal() {
   const brand = activeBrand();
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
+  return `<div class="modal-backdrop beely-item-backdrop" data-action="backdrop"><div class="dialog beely-item-sheet"><div class="beely-sheet-top" data-sheet-handle><span></span>${closeControl()}</div><div class="beely-sheet-scroll"><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div><footer class="beely-sheet-footer" hidden></footer></div></div>`;
 }
 function orderSettingsModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">DINE IN · ${esc(activeOutlet().name)}</div><h2 class="dialog-title">Table details</h2><div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button aria-label="Decrease table number" data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button aria-label="Increase table number" data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button aria-label="Remove one guest" data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button aria-label="Add one guest" data-action="party-step" data-delta="1">+</button></div></div><button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save details</button></div></div></div>`;
@@ -700,12 +708,14 @@ function orderSettingsModal() {
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
 }
-function summaryRows(subtotal, discount, points, fee, amount, totalLabel) {
+function summaryRows(subtotal, discount, points, fee, amount, totalLabel, tax = 0, service = 0) {
   const row = (label, value, style = "") =>
     `<div class="beely-summary-row ${style}"><span>${label}</span><b>${value}</b></div>`;
   return (
-    row("Subtotal", money(subtotal)) +
-    (fee ? row("Fees", money(fee)) : "") +
+    row(`Subtotal (${state.cart.reduce((n, l) => n + l.qty, 0)} items)`, money(subtotal)) +
+    (fee ? row("Delivery fee", money(fee)) : "") +
+    (tax ? row("SST / Tax", money(tax)) : "") +
+    (service ? row("Service charge", money(service)) : "") +
     (discount ? row("Discount", "−" + money(discount), "saving") : "") +
     (points ? row("Rewards", "−" + money(points / 100), "saving") : "") +
     row(totalLabel, money(amount), "beely-total")
@@ -782,11 +792,11 @@ function checkoutModal() {
             ${live ? "" : `<button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : controlIcon("next", 16)}</span></button>`}
             <div class="beely-review-card beely-totals" aria-live="polite">${live
               ? totals
-                ? summaryRows(totals.subtotal / 100, 0, totals.points_discount, (totals.service_charge + totals.tax) / 100, totals.total / 100, "Total to pay")
+                ? summaryRows(totals.subtotal / 100, 0, totals.points_discount, 0, totals.total / 100, "Total to pay", totals.tax / 100, totals.service_charge / 100)
                 : live.quoteError
                   ? `<p>${esc(live.quoteError)}</p><button class="beely-link" data-action="genie-retry-quote">Retry</button>`
                   : "<p>Getting your total…</p>"
-              : summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
+              : summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee(), total(), "Total to pay", 0, serviceFee())}</div>
           </section>`
         }
         ${issue() ? `<p role="status">${esc(issue())}</p>` : ""}

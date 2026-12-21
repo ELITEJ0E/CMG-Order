@@ -61,7 +61,7 @@ export function animateSheet(
       animations.push(
         oldPanel.animate(
           [
-            { transform: "translateY(0) scale(1)", opacity: 1 },
+            { transform: oldPanel.style.transform || "translateY(0) scale(1)", opacity: 1 },
             { transform: `${exitTransform(previous)} scale(1)`, opacity: 0.92 },
           ],
           {
@@ -122,9 +122,10 @@ export function animateSheet(
   const panel = next.querySelector<HTMLElement>(".dialog");
   if (!panel || !handle) return;
   let start: number | undefined;
+  let closing = false;
   handle.addEventListener("pointerdown", (event) => {
     if (
-      !event.isPrimary ||
+      closing || !event.isPrimary ||
       event.button !== 0 ||
       !(event.target instanceof Element) ||
       event.target.closest("button")
@@ -142,6 +143,7 @@ export function animateSheet(
     const distance = event.clientY - start;
     start = undefined;
     if (distance > 72) {
+      closing = true;
       close();
     } else {
       const from = panel.style.transform;
@@ -155,6 +157,6 @@ export function animateSheet(
   });
   handle.addEventListener("pointercancel", () => {
     start = undefined;
-    panel.style.removeProperty("transform");
+    if (!closing) panel.style.removeProperty("transform");
   });
 }

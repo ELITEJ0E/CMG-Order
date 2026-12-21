@@ -128,7 +128,7 @@ export function scheduledTimestamp(slot, now = Date.now()) {
 }
 
 export function scheduleLabel(slot, now = Date.now()) {
-  if (slot === "asap" || !slot) return "As soon as possible";
+  if (slot === "asap" || !slot) return "NOW";
   const at = scheduledTimestamp(slot, now);
   if (at === null) return "Choose order time";
   const localDay = (stamp) => Math.floor((stamp + malaysiaOffset) / day);

@@ -119,9 +119,9 @@ export function menu(
     <div class="beely-logo">${logo ? `<img src="${escape(logo)}" alt="">` : escape(brand.initial)}</div>
     <div class="beely-identity"><h1>${escape(brand.name)}</h1><button data-action="outlets"><span>${escape(outlet.name)}</span>${controlIcon("down", 16)}</button>
     ${state.genie?.enabled && state.orderType !== "dinein"
-      ? '<small>As soon as possible</small>'
+      ? '<small>NOW</small>'
       : `<button data-action="order-settings" aria-haspopup="dialog"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button>`}</div>
-    <div class="beely-modes" aria-label="Order type">${mode("dinein", "Dine in")}${mode("pickup", "Takeaway")}</div>
+    <div class="beely-modes" data-mode="${state.orderType}" aria-label="Order type">${mode("dinein", "Dine in")}${mode("pickup", "Takeaway")}</div>
   </header>
   ${state.genie?.enabled && !state.genie.catalogue
     ? `<p class="beely-notice" role="status">${escape(state.genie.error || "Loading menu…")}</p>`
@@ -138,6 +138,7 @@ export function menu(
     )}
     <button data-action="filters" aria-pressed="${!!state.dietFilter}">${icon("sliders", 18)} Filters</button>
     <button class="beely-search" data-action="beely-search" aria-label="Search menu" aria-expanded="${state.searchOpen}">${icon("search", 20)}</button>
+    <button class="beely-voice" data-action="voice-order" aria-label="Voice ordering" ${state.searchOpen ? "" : "hidden"}>🎙 Voice order</button>
     <input type="search" id="menu-search" aria-label="Search dishes" placeholder="Search dishes" value="${escape(state.query)}" ${state.searchOpen ? "" : "hidden"}>
   </div>
   <div id="results">${results(grid, icon)}</div>`;

@@ -1204,3 +1204,14 @@
 .beely .checkout-underlay { z-index: 49; }
 .beely .checkout-underlay .dialog { animation: none; }
 .beely-modes button:disabled { opacity: .5; cursor: not-allowed; }
+
+.beely-modes { position:relative; isolation:isolate; }
+.beely-modes::before { content:""; position:absolute; inset:4px auto 4px 4px; width:calc((100% - 12px)/2); border-radius:inherit; background:var(--m-tog-on); box-shadow:0 1px 3px #0002; transition:transform .32s cubic-bezier(.32,.72,0,1); z-index:-1; }
+.beely-modes[data-mode="pickup"]::before { transform:translateX(calc(100% + 4px)); }
+.beely-modes .beely-mode.active { background:transparent; box-shadow:none; }
+.beely-controls .beely-voice { grid-column:1/-1; }
+.beely-controls .beely-voice[hidden] { display:none; }
+.beely-sheet-top { touch-action:none; }
+.beely .beely-item-backdrop .dialog.beely-item-sheet { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+.beely-earn { font-size:.875rem; margin-top:12px; }
+@media(prefers-reduced-motion:reduce){.beely-modes::before{transition:none}}
