@@ -523,7 +523,7 @@ function renderContent() {
         ${state.page === "menu" && issue() && quantity ? `<p class="beely-cart-error" role="status">${esc(issue())}</p>` : ""}${renderModal()}`
       : `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${mobileNav()}${renderModal()}`;
     const oldMode = $(".beely-modes")?.dataset.mode;
-    const currentSheet = $(".modal-backdrop.beely-item-backdrop");
+    const currentSheet = $(".modal-backdrop.beely-item-backdrop:not(.beely-sheet-exit)");
     const template = document.createElement("template");
     template.innerHTML = markup;
     const nextSheet = template.content.querySelector(
@@ -700,7 +700,10 @@ function brandsModal() {
 }
 function outletsModal() {
   const brand = activeBrand();
-  return `<div class="modal-backdrop beely-item-backdrop" data-action="backdrop"><div class="dialog beely-item-sheet"><div class="beely-sheet-top" data-sheet-handle><span></span>${closeControl()}</div><div class="beely-sheet-scroll"><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div><footer class="beely-sheet-footer" hidden></footer></div></div>`;
+  const outlets = [...new Map(brand.outlets.map(outlet => [outlet.id, outlet])).values()];
+  return `<div class="modal-backdrop beely-item-backdrop" data-action="backdrop"><div class="dialog beely-item-sheet beely-outlet-sheet" role="dialog" aria-modal="true" aria-labelledby="outlet-title">
+    <header class="beely-outlet-header"><div class="beely-sheet-top" data-sheet-handle><span></span>${closeControl("Close outlets")}</div><div class="beely-outlet-heading"><h2 id="outlet-title">Choose an outlet</h2><small>${esc(brand.name)}</small></div></header>
+    <div class="beely-sheet-scroll beely-outlet-list">${outlets.map(outlet => `<button type="button" class="beely-outlet-card" data-action="choose-outlet" data-outlet="${esc(outlet.id)}" aria-pressed="${outlet.id === state.outletId}"><img src="${esc(outlet.image || brand.heroImage)}" alt="" loading="lazy"><span class="beely-outlet-copy"><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)}</small><small>About ${outlet.prep} min</small></span><span class="beely-outlet-check" aria-hidden="true">${outlet.id === state.outletId ? "✓" : ""}</span></button>`).join("")}</div><footer class="beely-sheet-footer" hidden></footer></div></div>`;
 }
 function orderSettingsModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">DINE IN · ${esc(activeOutlet().name)}</div><h2 class="dialog-title">Table details</h2><div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button aria-label="Decrease table number" data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button aria-label="Increase table number" data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button aria-label="Remove one guest" data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button aria-label="Add one guest" data-action="party-step" data-delta="1">+</button></div></div><button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save details</button></div></div></div>`;
@@ -1452,7 +1455,7 @@ async function placeDemoOrder() {
     };
   const order = pendingOrder.order;
   submitting = true;
-  const dialog = $(".modal-backdrop:not(.checkout-underlay) .dialog");
+  const dialog = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
   dialog.inert = true;
   $('[data-action="place-order"]').textContent = "Sending order…";
   try {
@@ -1950,7 +1953,7 @@ function sheetScroller() {
   return (
     $(".beely-sheet-scroll") ||
     $(".modal-backdrop:not(.checkout-underlay) .beely-checkout-content") ||
-    $(".modal-backdrop:not(.checkout-underlay) .dialog")
+    $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog")
   );
 }
 let previousModal = null,
@@ -1970,7 +1973,7 @@ function render() {
     state.preferences = null;
   }
   const old = sheetScroller();
-  const previousBackdrop = $(".modal-backdrop:not(.checkout-underlay)");
+  const previousBackdrop = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit)");
   const checkoutOffset = $(".beely-checkout-content")?.scrollTop || 0;
   const stacking = state.returnToCheckout && state.modal !== "checkout" && state.cart.length;
   const wasStacked = !!$(".checkout-underlay");
@@ -1998,15 +2001,15 @@ function render() {
   if (checkoutBody && (stacking || wasStacked)) checkoutBody.scrollTop = checkoutOffset;
   const confirmation = renderConfirm();
   if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
-  const sheet = $(".modal-backdrop:not(.checkout-underlay) .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
   if (!same)
     animateSheet(
       stacking && previousBackdrop?.classList.contains("beely-checkout") ? null : previousBackdrop,
-      wasStacked && state.modal === "checkout" ? null : $(".modal-backdrop:not(.checkout-underlay)"),
+      wasStacked && state.modal === "checkout" ? null : $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit)"),
       app,
       () => handleAction("close", { dataset: {} }),
     );
-  else $(".modal-backdrop:not(.checkout-underlay) .dialog")?.style.setProperty("animation", "none");
+  else $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog")?.style.setProperty("animation", "none");
   if (sheet && state.modal === "schedule")
     bindDateTimeSheet(sheet, scheduleDays, (value) => {
       selectedSchedule = value;
@@ -2044,7 +2047,7 @@ function render() {
   recordOrderingNavigation();
 }
 document.addEventListener("keydown", (e) => {
-  const sheet = $(".modal-backdrop:not(.checkout-underlay) .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay):not(.beely-sheet-exit) .dialog");
   if (!sheet || e.key !== "Tab") return;
   const controls = $$(
     "button:enabled,input,select,textarea,a[href]",

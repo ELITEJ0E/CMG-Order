@@ -43,8 +43,11 @@ export function animateSheet(
   if (previous === next) return;
   const animations: Animation[] = [];
   if (previous && !reducedMotion.matches) {
-    previous.classList.remove("modal-backdrop");
+    // Preserve backdrop classes and geometry during dismissal.
+    const panelBefore = previous.querySelector<HTMLElement>(".dialog");
+    const from = panelBefore ? getComputedStyle(panelBefore).transform : "none";
     previous.classList.add("beely-sheet-exit");
+    previous.style.zIndex = "51";
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
     root.append(previous);
@@ -61,7 +64,7 @@ export function animateSheet(
       animations.push(
         oldPanel.animate(
           [
-            { transform: oldPanel.style.transform || "translateY(0) scale(1)", opacity: 1 },
+            { transform: from === "none" ? "translateY(0)" : from, opacity: 1 },
             { transform: `${exitTransform(previous)} scale(1)`, opacity: 0.92 },
           ],
           {
@@ -131,6 +134,7 @@ export function animateSheet(
       event.target.closest("button")
     )
       return;
+    panel.getAnimations().forEach(animation => animation.cancel());
     start = event.clientY;
     handle.setPointerCapture(event.pointerId);
   });

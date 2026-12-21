@@ -1215,3 +1215,19 @@
 .beely .beely-item-backdrop .dialog.beely-item-sheet { border-bottom-left-radius:0; border-bottom-right-radius:0; }
 .beely-earn { font-size:.875rem; margin-top:12px; }
 @media(prefers-reduced-motion:reduce){.beely-modes::before{transition:none}}
+
+/* Stable wheel geometry and a single scrollable outlet list. */
+.beely .beely-wheel button { border-radius:999px; background-clip:padding-box; appearance:none; -webkit-tap-highlight-color:transparent; transition:color 100ms ease; }
+.beely .beely-wheel button[aria-selected="true"] { border-radius:999px; }
+#app > .beely-sheet-exit.beely-item-backdrop { place-items:end center; padding:0; }
+.beely .beely-outlet-sheet { display:grid; grid-template-rows:auto minmax(0,1fr); max-height:85dvh; overflow:hidden; }
+.beely-outlet-header { background:var(--m-card); border-bottom:1px solid var(--m-line); }
+.beely-outlet-heading { padding:0 20px 16px; }
+.beely-outlet-heading h2 { margin:0 0 4px; }
+.beely-outlet-list { overflow-y:auto; overscroll-behavior:contain; padding:12px 16px max(20px,env(safe-area-inset-bottom)); display:grid; gap:10px; }
+.beely-outlet-card { display:grid; grid-template-columns:76px minmax(0,1fr) 24px; align-items:center; gap:12px; width:100%; padding:12px; border:1px solid var(--m-line); border-radius:var(--beely-radius); background:var(--m-card); color:var(--m-ink); text-align:left; }
+.beely-outlet-card[aria-pressed="true"] { border-color:var(--m-p); }
+.beely-outlet-card img { width:76px; height:76px; object-fit:cover; border-radius:8px; }
+.beely-outlet-copy { display:grid; gap:4px; }
+.beely-outlet-check { color:var(--m-p); font-weight:800; }
+.beely-outlet-sheet .beely-sheet-footer[hidden] { display:none; }

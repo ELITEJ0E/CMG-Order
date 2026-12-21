@@ -76,7 +76,8 @@ export function bindDateTimeSheet(
       const next = wheel.children[index] as HTMLButtonElement | undefined;
       if (!next?.dataset.wheelValue) return;
       for (const button of wheel.querySelectorAll("button")) {
-        button.setAttribute("aria-selected", String(button === next));
+        const value = String(button === next);
+        if (button.getAttribute("aria-selected") !== value) button.setAttribute("aria-selected", value);
         button.tabIndex = button === next ? 0 : -1;
       }
       choose(next.dataset.wheelValue);
