@@ -108,16 +108,40 @@ function go(page) {
       left: $(".cat-line")?.scrollLeft,
       category: state.category,
     });
-  state.page = page;
-  state.modal = null;
-  state.searchOpen = false;
-  stopCamera();
-  render();
-  const saved = page === "menu" && scrollMemory.get(key);
-  if (saved && saved.category === state.category) {
-    if ($(".cat-line")) $(".cat-line").scrollLeft = saved.left || 0;
-    window.scrollTo({ top: saved.y, behavior: "instant" });
-  } else window.scrollTo({ top: 0, behavior: "instant" });
+  transitionPage(() => {
+    state.page = page;
+    state.modal = null;
+    state.searchOpen = false;
+    stopCamera();
+    render();
+    const saved = page === "menu" && scrollMemory.get(key);
+    if (saved && saved.category === state.category) {
+      if ($(".cat-line")) $(".cat-line").scrollLeft = saved.left || 0;
+      window.scrollTo({ top: saved.y, behavior: "instant" });
+    } else window.scrollTo({ top: 0, behavior: "instant" });
+  });
+}
+function transitionPage(update) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && typeof document.startViewTransition === "function") {
+    try {
+      document.startViewTransition(update);
+      return;
+    } catch {
+      // Continue with the mounted-element animation when a transition is already active.
+    }
+  }
+  update();
+  if (reduce) return;
+  const screen = $(".beely-app, .page-shell");
+  if (!screen) return;
+  screen.animate(
+    [
+      { opacity: 0.82, transform: "translateX(14px)" },
+      { opacity: 1, transform: "translateX(0)" },
+    ],
+    { duration: 260, easing: "cubic-bezier(.22,.8,.24,1)" },
+  );
 }
 function syncQrUrl() {
   const params = new URLSearchParams({
@@ -1599,6 +1623,7 @@ window.addEventListener("popstate", (event) => {
     return;
   }
   const { frame } = entry;
+  const previousPage = state.page;
   const sameOutlet = frame.outletId === state.outletId;
   const mayRestore = sameOutlet && !submitting;
   const product =
@@ -1629,15 +1654,19 @@ window.addEventListener("popstate", (event) => {
   if (frame.orderId && state.page === "tracking")
     state.activeOrderId = frame.orderId;
   if (state.modal !== "scan") stopCamera();
-  try {
-    restoringHistory = true;
-    render();
-    scrollTo({ top: frame.scroll, behavior: "instant" });
-    const sheet = sheetScroller();
-    if (sheet) sheet.scrollTop = frame.sheetScroll;
-  } finally {
-    restoringHistory = false;
-  }
+  const restore = () => {
+    try {
+      restoringHistory = true;
+      render();
+      scrollTo({ top: frame.scroll, behavior: "instant" });
+      const sheet = sheetScroller();
+      if (sheet) sheet.scrollTop = frame.sheetScroll;
+    } finally {
+      restoringHistory = false;
+    }
+  };
+  if (previousPage !== state.page) transitionPage(restore);
+  else restore();
 });
 function sheetScroller() {
   return (
@@ -1660,7 +1689,7 @@ function render() {
     state.preferences = null;
   }
   const old = sheetScroller();
-  const previousItemSheet = $(".modal-backdrop.beely-item-backdrop");
+  const previousBackdrop = $(".modal-backdrop");
   const checkoutStep = state.modal === "checkout" ? state.checkoutStep : null;
   const same =
     state.modal &&
@@ -1684,12 +1713,14 @@ function render() {
   const confirmation = renderConfirm();
   if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
   const sheet = $(".modal-backdrop .dialog");
-  animateSheet(
-    previousItemSheet,
-    $(".modal-backdrop.beely-item-backdrop"),
-    app,
-    () => handleAction("close", { dataset: {} }),
-  );
+  if (!same)
+    animateSheet(
+      previousBackdrop,
+      $(".modal-backdrop"),
+      app,
+      () => handleAction("close", { dataset: {} }),
+    );
+  else $(".modal-backdrop .dialog")?.style.setProperty("animation", "none");
   if (sheet && state.modal === "schedule")
     bindDateTimeSheet(sheet, scheduleDays, (value) => {
       selectedSchedule = value;

@@ -1276,6 +1276,15 @@ img {
   background: #211b19a6;
   backdrop-filter: blur(4px);
 }
+#app > .beely-sheet-exit {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: end center;
+  padding: 0;
+  pointer-events: none;
+}
 .dialog {
   position: relative;
   width: min(620px, 100%);
@@ -1300,6 +1309,44 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@keyframes ordering-screen-enter {
+  from {
+    opacity: 0.82;
+    transform: translateX(2.2%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes ordering-screen-exit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.84;
+    transform: translateX(-1.6%);
+  }
+}
+::view-transition-old(root) {
+  animation: 190ms ease-in both ordering-screen-exit;
+}
+::view-transition-new(root) {
+  animation: 280ms cubic-bezier(.22,.8,.24,1) both ordering-screen-enter;
+}
+@media (min-width: 761px) {
+  #app > .beely-sheet-exit:not(.beely-checkout) {
+    place-items: center;
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
 .dialog-close {

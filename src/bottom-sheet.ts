@@ -16,6 +16,23 @@ export function bottomSheet(
 
 const easing = "cubic-bezier(.32,.72,0,1)";
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobileViewport = matchMedia("(max-width: 760px)");
+
+function enterTransform(backdrop: HTMLElement) {
+  if (backdrop.classList.contains("beely-checkout"))
+    return "translateX(100%)";
+  if (backdrop.classList.contains("beely-item-backdrop") || mobileViewport.matches)
+    return "translateY(100%)";
+  return "translateY(14px) scale(.985)";
+}
+
+function exitTransform(backdrop: HTMLElement) {
+  if (backdrop.classList.contains("beely-checkout"))
+    return "translateX(100%)";
+  if (backdrop.classList.contains("beely-item-backdrop") || mobileViewport.matches)
+    return "translateY(100%)";
+  return "translateY(12px) scale(.985)";
+}
 
 export function animateSheet(
   previous: HTMLElement | null,
@@ -24,61 +41,86 @@ export function animateSheet(
   close: () => void,
 ) {
   if (previous === next) return;
+  const animations: Animation[] = [];
   if (previous && !reducedMotion.matches) {
     previous.classList.remove("modal-backdrop");
     previous.classList.add("beely-sheet-exit");
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
     root.append(previous);
-    previous
-      .animate(
-        [
-          { backgroundColor: "rgb(22 20 25 / .44)" },
-          { backgroundColor: "transparent" },
-        ],
-        {
-          duration: 230,
-          fill: "forwards",
-        },
-      )
-      .finished.then(
-        () => previous.remove(),
-        () => previous.remove(),
-      );
-    previous
-      .querySelector(".beely-item-sheet")
-      ?.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(100%)" }],
-        { duration: 230, easing: "ease-in", fill: "forwards" },
-      );
-  }
-  if (!next) return;
-  const panel = next.querySelector<HTMLElement>(".beely-item-sheet");
-  const handle = next.querySelector<HTMLElement>("[data-sheet-handle]");
-  if (!panel || !handle) return;
-  if (!reducedMotion.matches) {
-    panel.style.transform = "translateY(100%)";
-    next.style.backgroundColor = "transparent";
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (!next.isConnected || next.classList.contains("beely-sheet-exit"))
-          return;
-        panel.style.removeProperty("transform");
-        next.style.removeProperty("background-color");
-        next.animate(
-          [
-            { backgroundColor: "transparent" },
-            { backgroundColor: "rgb(22 20 25 / .44)" },
-          ],
-          { duration: 280, easing },
-        );
-        panel.animate(
-          [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
-          { duration: 380, easing },
-        );
+    const oldPanel = previous.querySelector<HTMLElement>(".dialog");
+    animations.push(
+      previous.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 260,
+        easing: "ease-in",
+        fill: "forwards",
       }),
     );
+    if (oldPanel) {
+      oldPanel.style.animation = "none";
+      animations.push(
+        oldPanel.animate(
+          [
+            { transform: "translateY(0) scale(1)", opacity: 1 },
+            { transform: `${exitTransform(previous)} scale(1)`, opacity: 0.92 },
+          ],
+          {
+            duration: previous.classList.contains("beely-checkout") ? 320 : 260,
+            easing: "cubic-bezier(.4,0,.7,.2)",
+            fill: "forwards",
+          },
+        ),
+      );
+    }
   }
+  if (next && !reducedMotion.matches) {
+    const panel = next.querySelector<HTMLElement>(".dialog");
+    if (panel) {
+      const start = enterTransform(next);
+      panel.style.animation = "none";
+      panel.style.transform = start;
+      panel.style.opacity = "0.96";
+      next.style.opacity = "0";
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!next.isConnected || next.classList.contains("beely-sheet-exit"))
+            return;
+          panel.style.removeProperty("transform");
+          panel.style.removeProperty("opacity");
+          next.style.removeProperty("opacity");
+          animations.push(
+            next.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 280,
+              easing,
+            }),
+            panel.animate(
+              [
+                { transform: start, opacity: 0.96 },
+                { transform: "translateY(0) scale(1)", opacity: 1 },
+              ],
+              {
+                duration: next.classList.contains("beely-checkout") ? 420 : 360,
+                easing,
+              },
+            ),
+          );
+        }),
+      );
+    }
+  }
+  if (reducedMotion.matches) {
+    previous?.remove();
+    return;
+  }
+  if (previous) {
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(
+      () => previous.remove(),
+    );
+  }
+  if (!next) return;
+  const handle = next.querySelector<HTMLElement>("[data-sheet-handle]");
+  const panel = next.querySelector<HTMLElement>(".dialog");
+  if (!panel || !handle) return;
   let start: number | undefined;
   handle.addEventListener("pointerdown", (event) => {
     if (
