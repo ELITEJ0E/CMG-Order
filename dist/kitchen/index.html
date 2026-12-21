@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#c91f32" />
+    <meta name="robots" content="noindex" />
+    <title>Kitchen Board | CMG Order</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/kitchen.css" />
+  </head>
+  <body class="kitchen-body">
+    <header class="kitchen-header">
+      <a href="/" class="kitchen-link"
+        ><span class="logo-mark">CMG</span><span>Kitchen Board</span></a
+      ><a href="/office/" class="secondary-button">Back office</a
+      ><a href="/menu" class="secondary-button">Customer menu ↗</a>
+    </header>
+    <main class="kitchen-main">
+      <div class="kitchen-intro">
+        <div>
+          <div class="dialog-kicker">LOCAL DEMO · STAFF VIEW</div>
+          <h1>Keep orders moving.</h1>
+          <p>Orders appear here when customers confirm mock checkout.</p>
+        </div>
+        <div id="kitchen-connection" class="status-pill" role="status">
+          Not connected
+        </div>
+      </div>
+      <section id="kitchen-login" class="view-panel kitchen-login">
+        <h2>Connect your kitchen</h2>
+        <p>
+          Use the demo staff code printed in the terminal when you start the
+          app.
+        </p>
+        <form id="staff-form">
+          <label for="staff-code">Staff code</label>
+          <div class="kitchen-controls">
+            <input
+              id="staff-code"
+              type="password"
+              required
+              maxlength="128"
+              autocomplete="off"
+            /><button class="primary-button">Connect</button>
+          </div>
+        </form>
+      </section>
+      <div id="kitchen-live" hidden>
+        <div class="kitchen-toolbar">
+          <label for="outlet-filter"
+            >Outlet
+            <select id="outlet-filter"></select></label
+          ><button id="disconnect" class="secondary-button">Disconnect</button>
+        </div>
+        <div id="kitchen-board" class="kitchen-grid"></div>
+      </div>
+      <p id="kitchen-error" class="kitchen-error" role="status"></p>
+    </main>
+    <script type="module" src="/src/kitchen.js"></script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CMG Order | Demo</title>
+    <style>
+      @font-face {
+        font-family: Jakarta;
+        src: url(/assets/jakarta.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f0efed;
+        font:
+          14px Jakarta,
+          system-ui,
+          sans-serif;
+        color: #252328;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 390px minmax(0, 1fr);
+        gap: 24px;
+        padding: 0 24px 20px;
+        max-width: 1800px;
+        margin: auto;
+      }
+      header,
+      nav,
+      section > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      header {
+        padding: 16px 24px;
+      }
+      header strong {
+        font-size: 18px;
+        letter-spacing: -0.05em;
+      }
+      i {
+        color: #d51f35;
+        font-size: 24px;
+        letter-spacing: -2px;
+        margin-right: 7px;
+      }
+      iframe {
+        width: 100%;
+        height: calc(100dvh - 136px);
+        min-height: 530px;
+        border: 0;
+        border-radius: 20px;
+        background: white;
+        box-shadow: 0 3px 12px #38271610;
+      }
+      a,
+      button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+        font: inherit;
+        text-decoration: none;
+        color: inherit;
+        font-weight: 700;
+      }
+      nav button {
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      nav button[aria-pressed="true"] {
+        background: #242226;
+        color: white;
+      }
+      section > div {
+        height: 42px;
+        font-weight: 700;
+        color: #646161;
+        font-size: 13px;
+      }
+      section a {
+        color: #bc1d31;
+      }
+      @media (max-width: 930px) {
+        main {
+          display: block;
+          padding: 0 10px 24px;
+        }
+        header {
+          padding: 12px;
+        }
+        section:first-child {
+          max-width: 390px;
+          margin: auto;
+        }
+        iframe {
+          height: 80dvh;
+        }
+        nav {
+          gap: 4px;
+          font-size: 12px;
+        }
+        nav button {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><i>CMG</i>Order demo</strong>
+      <nav>
+        <button data-view="kitchen" aria-pressed="true">Kitchen</button
+        ><button data-view="office" aria-pressed="false">Back office</button
+        ><a href="/menu/">Full menu ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div>
+          Customer
+          <a
+            href="/menu/?storeID=yitcha-kd&tableNo=8"
+            target="_blank"
+            rel="noopener"
+            >Open separately ↗</a
+          >
+        </div>
+        <iframe
+          title="Customer phone"
+          src="/menu/?storeID=yitcha-kd&amp;tableNo=8"
+          allow="camera; microphone"
+        ></iframe>
+      </section>
+      <section id="staff">
+        <div>
+          <span>Kitchen</span
+          ><a href="/kitchen/" target="_blank" rel="noopener"
+            >Open separately ↗</a
+          >
+        </div>
+        <iframe title="Kitchen" id="kitchen" src="/kitchen/"></iframe>
+        <iframe title="Back office" id="office" src="/office/" hidden></iframe>
+      </section>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll("button"))
+        button.onclick = () => {
+          const view = button.dataset.view;
+          for (const x of document.querySelectorAll("button"))
+            x.setAttribute("aria-pressed", x === button);
+          for (const frame of document.querySelectorAll("#staff iframe"))
+            frame.hidden = frame.id !== view;
+          document.querySelector("#staff a").href = "/" + view + "/";
+          document.querySelector("#staff span").textContent =
+            button.textContent;
+          if (innerWidth <= 930)
+            document
+              .querySelector("#staff")
+              .scrollIntoView({ behavior: "smooth" });
+        };
+    </script>
+  </body>
+</html>

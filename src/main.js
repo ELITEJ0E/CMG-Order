@@ -1,0 +1,1437 @@
+const scrollMemory = new Map();
+import { menu, card, categories, results } from "./menu.ts";
+import { settings, activate, orderTime } from "./catalog.js";
+import { offers, filters, repeat, reorderInfo } from "./sheets.js";
+import { adjust, config, issue, finish } from "./store.js";
+import { kitchenRequest } from "./kitchen-client.js";
+let submitting = false,
+  pendingOrder = null;
+import { openVoice } from "./voice-ui.js";
+import { demoId, publishOrder, kitchenStatus } from "./kitchen-client.js";
+import { appConfig, brands, foodImage, getBrand, getProduct } from "./data.js";
+import {
+  activeBrand,
+  activeOutlet,
+  addLine,
+  applyCoupon,
+  cartSubtotal,
+  currentOrder,
+  deliveryFee,
+  makeOrder,
+  menuProducts,
+  parseQr,
+  persist,
+  productPrice,
+  removeLine,
+  reorder,
+  serviceFee,
+  state,
+  t,
+  toggleFavorite,
+  total,
+  updateLine,
+  validateOptions,
+} from "./store.js";
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        ch
+      ],
+  );
+const money = (value) =>
+  new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" }).format(
+    Number(value) || 0,
+  );
+const itemById = (id) => menuProducts().find((product) => product.id === id);
+const app = $("#app");
+
+const paths = {
+  sliders:
+    '<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+  ticket:
+    '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5zM9 5v3m0 3v2m0 3v3"/>',
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  menu: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  scan: '<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8h3v3H7zM14 8h3v3h-3zM7 14h3v3H7zM14 14h3v3h-3z"/>',
+  orders:
+    '<path d="M6 3h12a2 2 0 0 1 2 2v15H4V5a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  rewards:
+    '<path d="m12 3 2.4 5.1 5.6.8-4 3.9.9 5.6-4.9-2.7-4.9 2.7.9-5.6-4-3.9 5.6-.8z"/>',
+  profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  heart:
+    '<path d="M20.8 8.9c0 4.6-8.8 10-8.8 10S3.2 13.5 3.2 8.9A4.2 4.2 0 0 1 12 6.7a4.2 4.2 0 0 1 8.8 2.2z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  star: '<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z"/>',
+  bag: '<path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-.9.9-2 1.2-2 2.9M12 17.2h.01"/>',
+  leaf: '<path d="M20 4c-7 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-7 8-16z"/><path d="M4 20c3-5 7-8 12-10"/>',
+  close: '<path d="m18 6-12 12M6 6l12 12"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  cart: '<path d="M3 4h2l2.5 12h10.8L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+  filter:
+    '<path d="M4 7h16M7 12h10M10 17h4"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  sparkle:
+    '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  location:
+    '<path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12z"/><circle cx="12" cy="9" r="2"/>',
+};
+function icon(name, size = 18) {
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.sparkle}</svg>`;
+}
+function go(page) {
+  const key = state.outletId;
+  if (state.page === "menu")
+    scrollMemory.set(key, {
+      y: scrollY,
+      left: $(".cat-line")?.scrollLeft,
+      category: state.category,
+    });
+  state.page = page;
+  state.modal = null;
+  state.searchOpen = false;
+  stopCamera();
+  render();
+  const saved = page === "menu" && scrollMemory.get(key);
+  if (saved && saved.category === state.category) {
+    $(".cat-line").scrollLeft = saved.left || 0;
+    window.scrollTo({ top: saved.y, behavior: "instant" });
+  } else window.scrollTo({ top: 0, behavior: "instant" });
+}
+function syncQrUrl() {
+  const params = new URLSearchParams({
+    storeID: state.outletId,
+    storeName: activeOutlet().name,
+  });
+  if (state.orderType === "dinein") params.set("tableNo", String(state.table));
+  history.replaceState({}, "", "/menu/?" + params);
+}
+function toast(message) {
+  const node = $("#toast");
+  node.textContent = message;
+  node.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => node.classList.remove("show"), 2300);
+}
+function topbar() {
+  const brand = activeBrand();
+  return `<header class="topbar"><button class="logo" data-action="page" data-page="home"><i>CMG</i><span class="logo-title">Order</span></button><span class="top-divider"></span><button class="brand-switch" data-action="brands"><span class="brand-avatar" style="background:${brand.id === "yitcha" ? "#553b30" : brand.id === "firebird" ? "#833e2e" : "#547352"}">${esc(brand.initial)}</span><span><strong>${esc(brand.name)}</strong><small>${esc(activeOutlet().name)} <span class="caret">⌄</span></small></span></button><span class="top-spacer"></span><nav class="topnav">${[
+    ["home", "home"],
+    ["menu", "menu"],
+    ["orders", "orders"],
+    ["rewards", "rewards"],
+  ]
+    .map(
+      ([page, label]) =>
+        `<button data-action="page" data-page="${page}" class="${state.page === page ? "active" : ""}">${esc(t(label))}</button>`,
+    )
+    .join(
+      "",
+    )}</nav><div class="top-actions"><button class="scan-button" data-action="scan">${icon("scan", 15)}<span>${esc(t("scan"))}</span></button><button class="language-switch" data-action="language">${state.language === "en" ? "EN" : "中"}⌄</button><button class="user-button" data-action="page" data-page="profile" aria-label="Open profile">${esc(
+    (state.customer.name || "Guest")
+      .split(/\s+/)
+      .map((x) => x[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase(),
+  )}</button></div></header>`;
+}
+
+function mobileNav() {
+  return `<nav class="mobile-nav" aria-label="Main navigation">${[
+    ["home", "home"],
+    ["menu", "menu"],
+    ["orders", "orders"],
+    ["rewards", "rewards"],
+    ["profile", "profile"],
+  ]
+    .map(
+      ([page, ico]) =>
+        `<button class="${state.page === page ? "active" : ""}" data-action="page" data-page="${page}">${icon(ico, 17)}<span>${esc(t(page))}</span></button>`,
+    )
+    .join("")}</nav>`;
+}
+function orderContext() {
+  const type = state.orderType,
+    table = state.table;
+  return `<div class="crumb-row"><span class="breadcrumb">CMG Order <span>·</span> ${esc(activeBrand().name)} <span>·</span> ${esc(activeOutlet().name)}</span><div class="crumb-actions"><span class="open-label"><i class="open-dot"></i> ${config().open ? "Taking orders" : "Paused"} · ${esc(activeOutlet().hours)}</span><button class="table-chip" data-action="order-settings">${type === "dinein" ? `${icon("scan", 13)} Table ${table} · ${state.partySize} pax` : type === "pickup" ? `${icon("bag", 13)} Pick-up` : `${icon("pin", 13)} Delivery`} <span class="caret">⌄</span></button></div></div>`;
+}
+function homeView() {
+  const brand = activeBrand(),
+    recent = state.orders.slice(0, 1);
+  return `${orderContext()}<section class="hero" style="--hero-image:url('${brand.heroImage}')"><div class="hero-copy"><div class="eyebrow">${esc(brand.cuisine)} · ${esc(activeOutlet().name)}</div><h1>${esc(brand.heroTitle)}</h1><p>${esc(brand.heroText)}</p><div class="hero-bottom"><button class="button-white" data-action="page" data-page="menu">Explore the menu ${icon("arrow", 13)}</button><span class="hero-note">${icon("clock", 13)} &nbsp; ${activeOutlet().prep} min average</span></div></div>${config().offers.includes("CMG10") ? '<button class="hero-promo" style="border:0" data-action="offers"><b>10% off</b> · CMG10</button>' : ""}</section><div class="section-head"><div><h2>Choose a restaurant</h2><p>Browse all three menus.</p></div><button class="quiet-button" data-action="brands">All brands ${icon("arrow", 12)}</button></div><div class="brand-grid">${brands.map(restaurantCard).join("")}</div>${recent.length ? `<div class="section-head" style="margin-top:23px"><div><h2>Pick up where you left off</h2><p>Your latest order is ready to reorder.</p></div><button class="quiet-button" data-action="page" data-page="orders">Order history</button></div>${historyCard(recent[0], 0)}` : `<div class="section-head" style="margin-top:23px"><div><h2>Find your next favourite</h2><p>Browse today’s picks at ${esc(brand.short)}.</p></div></div>${renderFoodGrid(brand.products.filter((x) => x.popular).slice(0, 4))}`}`;
+}
+function restaurantCard(brand) {
+  const outlet = brand.outlets[0];
+  return `<button class="restaurant-card" data-action="choose-brand" data-brand="${brand.id}"><span class="restaurant-photo" style="display:block;background-image:url('${brand.heroImage}')"><span class="restaurant-logo">${esc(brand.initial)}</span></span><span class="restaurant-info" style="display:block;text-align:left"><strong>${esc(brand.name)}</strong><small>${esc(brand.cuisine)}</small><span class="restaurant-meta">${icon("pin", 11)} ${esc(outlet.name)} · ${outlet.prep} min</span></span></button>`;
+}
+function menuView() {
+  return menu(renderFoodGrid, icon);
+}
+
+function renderFoodGrid(items) {
+  if (!items.length)
+    return `<div class="empty-state"><strong>${state.menuView === "favorites" ? "No favourites saved yet" : "No dishes found"}</strong><p>${state.menuView === "favorites" ? "Tap the heart on any dish to keep it close." : "Try a different search or browse another category."}</p><button class="secondary-button" data-action="clear-filters">Clear filters</button></div>`;
+  return `<div class="food-grid">${items.map(foodCard).join("")}</div>`;
+}
+function foodCard(product) {
+  return card(product, icon, money);
+}
+function cartPanel({ embedded = false } = {}) {
+  const count = state.cart.reduce((n, line) => n + line.qty, 0),
+    sub = cartSubtotal();
+  return `<section class="cart-card"><header class="cart-header"><div><h2>${icon("bag", 21)} ${esc(t("cart"))}</h2><p>${esc(activeBrand().name)} · ${state.orderType === "dinein" ? `Table ${state.table}` : state.orderType === "pickup" ? "Pick-up" : "Delivery"}</p></div><span class="cart-count">${count} item${count === 1 ? "" : "s"}</span></header><div class="fulfillment-tabs">${[
+    ["dinein", "dinein"],
+    ["pickup", "pickup"],
+    ["delivery", "delivery"],
+  ]
+    .map(
+      ([v, l]) =>
+        `<button class="${state.orderType === v ? "active" : ""}" data-action="order-type" data-type="${v}" ${config().methods.includes(v) ? "" : "disabled"}>${esc(t(l))}</button>`,
+    )
+    .join(
+      "",
+    )}</div>${state.cart.length ? `<div class="cart-content">${state.cart.map(cartLine).join("")}</div>` : `<div class="cart-empty"><span class="empty-mark">${icon("bag", 23)}</span><strong>${esc(t("empty"))}</strong><p>Add a dish from the menu<br>to start your order.</p></div>`}<div class="coupon"><button class="browse-offers" data-action="offers">${icon("ticket", 17)} View vouchers <span>›</span></button>${state.coupon ? `<div class="coupon-applied"><span>${icon("check", 13)} ${esc(state.coupon.code)} · ${esc(state.coupon.label)}</span><button class="text-action" data-action="remove-coupon">Remove</button></div>` : `<form class="coupon-form" data-form="coupon"><input name="code" aria-label="Promo code" placeholder="Promo or voucher code"><button>APPLY</button></form>`}</div><div class="totals"><div class="total-row"><span>${esc(t("subtotal"))}</span><b>${money(sub)}</b></div>${state.coupon && state.coupon.kind !== "delivery" ? `<div class="total-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(Math.min(sub, discountForDisplay()))}</b></div>` : ""}${state.redeemedPoints ? `<div class="total-row"><span>Rewards redeemed</span><b class="red">− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="total-row"><span>${state.orderType === "delivery" ? "Delivery fee" : "Service fee"}</span><b>${state.orderType === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="total-row final"><span>${esc(t("total"))}</span><b>${money(total())}</b></div></div>${issue() ? `<p class="inline-error">${esc(issue())}</p>` : ""}<button class="checkout-button" data-action="checkout" ${!count || issue() ? "disabled" : ""}>${count ? `${esc(t("continue"))} · ${money(total())}` : "Add items to continue"}</button><div class="payment-note">${icon("check", 11)} &nbsp; You’ll review everything before placing the order</div></section><div class="points-nudge"><span class="points-symbol">${icon("sparkle", 15)}</span><span><b>Earn CMG Rewards</b><small>${Math.floor(total() * appConfig.rewards.pointsPerRm)} points on this order</small></span></div>`;
+}
+function discountForDisplay() {
+  if (!state.coupon) return 0;
+  if (state.coupon.kind === "percent")
+    return Math.round(cartSubtotal() * state.coupon.value) / 100;
+  if (state.coupon.kind === "amount")
+    return cartSubtotal() >= 25
+      ? Math.min(state.coupon.value, cartSubtotal())
+      : 0;
+  return 0;
+}
+function optionSummary(product, options) {
+  return (product.options || [])
+    .flatMap((group) =>
+      (options[group.id] || []).map((id) => {
+        const choice = group.choices.find((x) => x.id === id);
+        return choice?.name;
+      }),
+    )
+    .filter(Boolean)
+    .join(" · ");
+}
+function cartLine(line, index) {
+  const product = getProduct(line.brandId, line.productId);
+  return `<div class="cart-line"><img alt="" src="${product ? foodImage(product.image) : ""}"><div><p class="line-name">${esc(line.name)}</p><div class="line-detail">${esc(product ? optionSummary(product, line.options) : "")}${line.note ? ` · Note: ${esc(line.note)}` : ""}</div><div class="line-controls"><button data-action="line-qty" data-index="${index}" data-delta="-1" aria-label="Remove one">−</button><span style="font-size:9px;font-weight:900">${line.qty}</span><button data-action="line-qty" data-index="${index}" data-delta="1" aria-label="Add one">+</button><button class="edit-small" data-action="edit-line" data-index="${index}">Edit</button><button class="edit-small" data-action="remove-line" data-index="${index}">Remove</button></div></div><span class="line-price">${money(line.qty * line.unitPrice)}</span></div>`;
+}
+function ordersView() {
+  return `${orderContext()}<section class="view-panel"><div class="page-head"><div><h1>My orders</h1><p class="view-intro">Your receipts, current orders and easy reorders.</p></div><button class="secondary-button" data-action="page" data-page="menu">Browse menu</button></div>${state.orders.length ? `<div class="history-list">${state.orders.map(historyCard).join("")}</div>` : `<div class="empty-state"><strong>Your next favourite is waiting.</strong><p>Orders you place on this device will appear here.</p><button class="primary-button" data-action="page" data-page="menu">Explore restaurants</button></div>`}</section>`;
+}
+function historyCard(order, index) {
+  return `<article class="history-item"><div><strong>${esc(order.brandName)} · ${esc(order.id)}</strong><small>${new Date(order.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" })} · ${order.items.length} line${order.items.length === 1 ? "" : "s"} · ${money(order.total)}</small><small>${esc(order.items.map((x) => `${x.qty} × ${x.name}`).join(", "))}</small></div><button class="secondary-button" data-action="track" data-index="${index}">Track · ${esc(order.status)} ›</button><button class="secondary-button" data-action="reorder" data-index="${index}">Order again</button></article>`;
+}
+function rewardsView() {
+  const target = appConfig.rewards.redeemEvery,
+    canRedeem = state.points >= target;
+  return `${orderContext()}<section class="view-panel"><h1>Rewards that feel good.</h1><p class="view-intro">Earn points when you order from any participating CMG brand.</p><div class="rewards-banner"><div><h2>CMG Rewards</h2><p>${state.points < target ? `${target - state.points} more points to redeem RM${appConfig.rewards.redeemValue}.` : "You have enough points for a reward."}</p></div><div class="points-total">${state.points} <span style="font-size:12px">pts</span></div></div><div class="section-head" style="margin-top:22px"><div><h2>Use your points</h2><p>Redeem at checkout on your next order.</p></div></div><div class="reward-tile"><div><strong>RM${appConfig.rewards.redeemValue} off your basket</strong><small>${target} points · Applies at checkout</small></div><button class="secondary-button ${canRedeem ? "red" : ""}" data-action="redeem-points" ${!canRedeem ? "disabled" : ""}>${state.redeemedPoints ? "Added" : "Redeem"}</button></div><div class="reward-tile"><div><strong>Outlet vouchers</strong><small>Check offers for your current basket</small></div><button class="secondary-button" data-action="offers">View offers</button></div></section>`;
+}
+function profileView() {
+  const c = state.customer;
+  return `${orderContext()}<section class="view-panel"><div class="section-head" style="margin:0 0 4px"><div><h1>Your profile</h1><p class="view-intro">Your details stay on this device in the demo. Guest checkout is always available.</p></div><button class="secondary-button" data-action="account">Edit guest profile</button></div><div class="profile-card"><div class="section-head" style="margin:0 0 14px"><div><h2>Contact details</h2><p>Use these to make checkout quicker.</p></div><span class="status-pill">Guest account</span></div><form data-form="profile" class="form-grid"><div class="form-field"><label for="profile-name">Name</label><input id="profile-name" name="name" value="${esc(c.name)}" placeholder="Your name" autocomplete="name"></div><div class="form-field"><label for="profile-phone">Mobile number</label><input id="profile-phone" name="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789" autocomplete="tel"></div><div class="form-field full"><label for="profile-email">Email (optional)</label><input id="profile-email" name="email" type="email" value="${esc(c.email)}" placeholder="you@example.com" autocomplete="email"></div><div class="form-field full"><label for="profile-address">Default delivery address</label><input id="profile-address" name="address" value="${esc(c.address)}" placeholder="Building, street and area" autocomplete="street-address"></div><div class="form-field full"><button class="primary-button" style="justify-self:start">Save details</button></div></form></div><div class="settings-card" style="margin-top:13px"><div class="reward-tile"><div><strong>Language</strong><small>Choose the menu display language.</small></div><button class="secondary-button" data-action="language">${state.language === "en" ? "English" : "中文"}</button></div><div class="reward-tile"><div><strong>CMG Rewards balance</strong><small>Points earned across your recent demo orders.</small></div><b style="font-size:11px">${state.points} pts</b></div></div><div style="margin-top:13px"><button class="text-action" data-action="reset-demo">Reset demo data</button></div></section>`;
+}
+function trackingView() {
+  const order = currentOrder();
+  if (!order)
+    return `<section class="view-panel"><h1>No active order</h1><p class="view-intro">Place a demo order to see its live progress here.</p><button class="primary-button" data-action="page" data-page="menu">Browse menu</button></section>`;
+  const stages = ["received", "confirmed", "preparing", "ready", "completed"],
+    titles = [
+      "Order placed",
+      "Confirmed",
+      "In the kitchen",
+      "Ready",
+      "Completed",
+    ],
+    idx = stages.indexOf(order.status);
+  return `${orderContext()}<section class="view-panel"><h1>Your order is in good hands.</h1><p class="view-intro">Follow order ${esc(order.id)} from the ${esc(order.outletName)} kitchen.</p><div class="track-layout"><div class="track-card"><div class="track-top"><div><div class="track-id">ORDER ${esc(order.id)}</div><h2 style="font-size:16px;margin:5px 0">${titles[Math.max(idx, 0)]}</h2><div class="subline">${order.orderType === "dinein" ? `For table ${order.table}` : order.orderType === "pickup" ? `Pick-up · ${esc(order.outletName)}` : "Delivery demo · " + esc(order.outletName)}</div></div><span class="status-pill">${esc(order.status)}</span></div><div class="progress-track"><span class="progress-fill" style="width:${Math.max(0, idx) * 25}%"></span>${titles.map((x, i) => `<div class="progress-point ${i <= idx ? "done" : ""}"><i></i>${x}</div>`).join("")}</div><div class="notice">${order.status === "completed" ? "Thanks for ordering with CMG. We hope you enjoyed it." : `Estimated ready in about ${Math.max(0, order.eta - (idx > 1 ? 5 : 0))} min. We’ll keep this screen updated.`}</div><button class="secondary-button" style="margin-top:12px" data-action="refresh-kitchen">${order.kitchenSync === "pending" ? "Retry sending demo order" : "Refresh kitchen status"}</button><p class="kitchen-status-text" role="status">${kitchenLabel(order)}</p></div><div class="summary-card"><strong style="font-size:10px">Order summary</strong>${order.items.map((line) => `<div class="summary-row"><span>${line.qty} × ${esc(line.name)}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}<div class="summary-rule"></div><div class="summary-row total"><span>Total</span><b>${money(order.total)}</b></div><div class="field-note">${esc(order.brandName)} · ${esc(order.outletName)}<br>${new Date(order.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" })}</div></div></div><div style="margin-top:14px;display:flex;gap:8px"><button class="secondary-button" data-action="page" data-page="orders">View all orders</button><button class="secondary-button" data-action="page" data-page="menu">Order more</button></div></section>`;
+}
+function mainView() {
+  switch (state.page) {
+    case "menu":
+      return menuView();
+    case "orders":
+      return ordersView();
+    case "rewards":
+      return rewardsView();
+    case "profile":
+      return profileView();
+    case "tracking":
+      return trackingView();
+    default:
+      return homeView();
+  }
+}
+function appFooter() {
+  return `<footer class="footer"><button data-action="help" class="text-action">Help</button><a target="_blank" rel="noopener" href="/office/">Back office ↗</a><a href="/kitchen/" target="_blank" rel="noopener">Kitchen ↗</a></footer>`;
+}
+function renderContent() {
+  try {
+    app.innerHTML = `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}${appFooter()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${state.cart.length ? `<button class="mobile-cart-button" data-action="cart-modal">${icon("cart", 15)} ${state.cart.reduce((n, l) => n + l.qty, 0)} item${state.cart.reduce((n, l) => n + l.qty, 0) === 1 ? "" : "s"} · ${money(total())}<span>View basket ${icon("arrow", 13)}</span></button>` : ""}${mobileNav()}${renderModal()}`;
+    document.documentElement.lang = state.language === "zh" ? "zh" : "en";
+    document.title = `CMG Order · ${activeBrand().name}`;
+    if (state.searchOpen && state.page === "menu") {
+      const input = $("#menu-search");
+      input?.focus();
+      if (input && state.query)
+        input.setSelectionRange(state.query.length, state.query.length);
+    }
+  } catch (error) {
+    console.error(error);
+    app.innerHTML = `<main style="max-width:620px;margin:10vh auto;padding:24px;background:white;border-radius:18px"><h1>CMG Order couldn’t load this screen.</h1><p>Please refresh the demo. Your saved basket is kept on this device.</p><button onclick="location.reload()">Refresh</button></main>`;
+  }
+}
+function renderModal() {
+  switch (state.modal) {
+    case "filters":
+      return filters(icon);
+    case "offers":
+      return offers();
+    case "repeat":
+      return repeat(state.orders[state.repeatIndex], esc, money);
+    case "item":
+      return itemModal();
+    case "brands":
+      return brandsModal();
+    case "outlets":
+      return outletsModal();
+    case "scan":
+      return scannerModal();
+    case "order-settings":
+      return orderSettingsModal();
+    case "checkout":
+      return checkoutModal();
+    case "cart":
+      return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button>${cartPanel({ embedded: true })}</div></div>`;
+    case "account":
+      return accountModal();
+    case "success":
+      return successModal();
+    case "help":
+      return helpModal();
+    default:
+      return "";
+  }
+}
+function openItem(productId, index = -1) {
+  const product = itemById(productId);
+  if (!product || product.available === false) {
+    toast("This item is unavailable right now.");
+    return;
+  }
+  state.selectedProduct = product;
+  state.selectedOptions = {};
+  state.itemQty = 1;
+  state.itemNote = "";
+  state.editCartIndex = index;
+  if (index >= 0) {
+    const line = state.cart[index];
+    state.selectedOptions = JSON.parse(JSON.stringify(line.options || {}));
+    state.itemQty = line.qty;
+    state.itemNote = line.note || "";
+  }
+  state.modal = "item";
+  render();
+}
+function itemModal() {
+  const p = state.selectedProduct;
+  if (!p) return "";
+  const price = productPrice(p);
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog" role="dialog" aria-modal="true" aria-label="Customise ${esc(p.name)}"><button class="dialog-close" data-action="close" aria-label="Close">×</button><div class="dialog-image" style="background-image:url('${foodImage(p.image, 1050)}')"></div><div class="dialog-content"><div class="dialog-kicker">${esc(p.code)} · ${esc(p.local)}</div><h2 class="dialog-title">${esc(p.name)}</h2><p class="dialog-desc">${esc(p.description)}</p><div class="tag-row" style="position:static;margin-bottom:10px">${p.labels.map((label) => `<span class="food-tag ${/vegan|vegetarian/i.test(label) ? "green" : ""}">${icon(/vegan|vegetarian/i.test(label) ? "leaf" : "sparkle", 10)} ${esc(label)}</span>`).join("")}</div>${(p.options || []).map((group) => optionGroup(p, group)).join("")}<div class="option-group"><div class="option-head"><strong>Special request</strong><span class="option-hint">Optional · We’ll pass it to the kitchen</span></div><textarea id="item-note" placeholder="Allergies or preparation notes" maxlength="180">${esc(state.itemNote)}</textarea></div>${validateOptions(p) ? `<p class="inline-error">${esc(validateOptions(p))}</p>` : ""}<div class="dialog-bottom"><div><div class="dialog-kicker">${state.editCartIndex >= 0 ? "UPDATED ITEM TOTAL" : "ITEM TOTAL"}</div><strong style="font-size:12px">${money(price * state.itemQty)}</strong></div><div style="display:flex;gap:10px;align-items:center"><div class="qty-picker"><button data-action="item-qty" data-delta="-1" aria-label="Decrease quantity">−</button><b>${state.itemQty}</b><button data-action="item-qty" data-delta="1" aria-label="Increase quantity">+</button></div><button class="primary-button" data-action="add-item">${state.editCartIndex >= 0 ? "Save changes" : "Add to basket"} · ${money(price * state.itemQty)}</button></div></div></div></div></div>`;
+}
+function optionGroup(product, group) {
+  const selected = state.selectedOptions[group.id] || [];
+  return `<section class="option-group"><div class="option-head"><strong>${esc(group.title)}</strong>${group.required || group.min ? `<span class="required-badge">REQUIRED · CHOOSE ${group.min || 1}${group.max && group.max > 1 ? `–${group.max}` : ""}</span>` : `<span class="option-hint">${group.min ? `Choose ${group.min}` : "Optional"}${group.max ? ` · Up to ${group.max}` : ""}</span>`}</div><div class="option-grid">${group.choices
+    .map((choice) => {
+      const chosen = selected.includes(choice.id);
+      return `<button class="option-choice ${chosen ? "selected" : ""}" aria-pressed="${chosen}" data-action="option" data-group="${group.id}" data-choice="${choice.id}"><span>${esc(choice.name)}</span>${choice.price ? `<span class="choice-extra">+ ${money(choice.price)}</span>` : ""}<i class="radio">${chosen ? "✓" : ""}</i></button>`;
+    })
+    .join("")}</div></section>`;
+}
+function brandsModal() {
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG RESTAURANT NETWORK</div><h2 class="dialog-title">Choose where to order</h2><p class="dialog-desc">One familiar checkout across every brand.</p><div class="brand-grid">${brands.map((brand) => `<button class="restaurant-card" data-action="choose-brand" data-brand="${brand.id}"><span class="restaurant-photo" style="display:block;background-image:url('${brand.heroImage}')"><span class="restaurant-logo">${esc(brand.initial)}</span></span><span class="restaurant-info" style="display:block;text-align:left"><strong>${esc(brand.name)}</strong><small>${esc(brand.cuisine)}</small></span></button>`).join("")}</div></div></div></div>`;
+}
+function outletsModal() {
+  const brand = activeBrand();
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><p class="dialog-desc">Prices, menu availability and preparation times may vary by location.</p>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
+}
+function orderSettingsModal() {
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">ORDER PREFERENCES</div><h2 class="dialog-title">Set up your order</h2><p class="dialog-desc">Choose a fulfilment method. A table number from a QR link stays attached to dine-in orders.</p><div class="option-grid">${[
+    ["dinein", "Dine in"],
+    ["pickup", "Pick-up"],
+    ["delivery", "Delivery"],
+  ]
+    .map(
+      ([value, label]) =>
+        `<button class="option-choice ${state.orderType === value ? "selected" : ""}" data-action="order-type" data-type="${value}" ${config().methods.includes(value) ? "" : "disabled"}>${label}<i class="radio">${state.orderType === value ? "✓" : ""}</i></button>`,
+    )
+    .join(
+      "",
+    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><label for="service-time">Order time</label><select data-checkout-field="slot" id="service-time">${slotOptions(state.checkout.slot, state.orderType)}</select></div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
+}
+function scannerModal() {
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
+}
+function checkoutModal() {
+  const c = state.checkout,
+    type = state.orderType;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog wide" role="dialog" aria-modal="true"><button class="dialog-close" data-action="close">×</button><div class="checkout-grid"><div class="checkout-main"><div class="dialog-kicker">${esc(activeBrand().name)} · CHECKOUT</div><h2 class="checkout-title">Review your order.</h2><p class="checkout-sub">One last look before we send it to the kitchen.</p><div class="notice">${type === "dinein" ? `${icon("scan", 12)} &nbsp; Dine in at table ${state.table} · ${state.partySize} guest${state.partySize === 1 ? "" : "s"}` : type === "pickup" ? `${icon("bag", 12)} &nbsp; Pick-up from ${esc(activeOutlet().address)}` : `${icon("pin", 12)} &nbsp; Delivery from ${esc(activeOutlet().name)}`}</div>${type === "delivery" ? `<form id="delivery-fields" class="form-grid" style="margin-top:11px"><div class="form-field"><label for="co-name">Name *</label><input id="co-name" data-checkout-field="name" name="name" value="${esc(c.name)}" placeholder="Your name" autocomplete="name" required></div><div class="form-field"><label for="co-phone">Mobile number *</label><input id="co-phone" data-checkout-field="phone" name="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789" autocomplete="tel" required></div><div class="form-field full"><label for="co-address">Delivery address *</label><input id="co-address" data-checkout-field="address" name="address" value="${esc(c.address)}" placeholder="Building, street and area" autocomplete="street-address" required></div><div class="form-field"><label for="co-unit">Unit / floor</label><input id="co-unit" data-checkout-field="unit" name="unit" value="${esc(c.unit)}" placeholder="e.g. 12-3A"></div><div class="form-field"><label for="co-slot">Delivery time</label><select id="co-slot" data-checkout-field="slot" name="slot">${slotOptions(c.slot, "delivery")}</select></div><div class="form-field full"><label for="co-delivery-note">Delivery instructions</label><input id="co-delivery-note" data-checkout-field="deliveryNote" name="deliveryNote" value="${esc(c.deliveryNote)}" placeholder="Gate code, drop-off details…"></div></form>` : type === "pickup" ? `<div class="form-grid" style="margin-top:11px"><div class="form-field"><label for="pickup-name">Name for pick-up</label><input id="pickup-name" name="name" data-checkout-field="name" value="${esc(c.name)}" placeholder="Your name"></div><div class="form-field"><label for="pickup-time">Pick-up time</label><select id="pickup-time" data-checkout-field="slot">${slotOptions(c.slot, "pickup")}</select></div></div>` : `<div class="form-grid" style="margin-top:11px"><div class="form-field"><label for="dine-name">Name (optional)</label><input id="dine-name" data-checkout-field="name" value="${esc(c.name)}" placeholder="Name for your order"></div><div class="form-field"><label for="dine-phone">Mobile (optional)</label><input id="dine-phone" data-checkout-field="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789"></div><div class="form-field full"><label for="co-order-note">Note for the restaurant</label><input id="co-order-note" data-checkout-field="orderNote" value="${esc(c.orderNote)}" placeholder="Anything we should know?"></div></div>`}<div class="checkout-section-title">PAYMENT</div><div class="payment-list">${[
+    ["ewallet", "E-wallet", "▣"],
+    ["card", "Credit or debit card", "▤"],
+    ["counter", "Pay at counter", "◉"],
+  ]
+    .map(
+      ([id, label, ico]) =>
+        `<button class="payment-option ${c.payment === id ? "active" : ""}" data-action="payment" data-payment="${id}"><span>${ico}</span>${label}<i class="radio">${c.payment === id ? "✓" : ""}</i></button>`,
+    )
+    .join(
+      "",
+    )}</div><p class="field-note">This is a demo checkout. No card or e-wallet charge will be made.</p><button class="primary-button full" style="margin-top:11px" data-action="place-order">Place demo order · ${money(total())}</button><p class="field-note">Your order appears on the local kitchen board.</p></div><aside class="checkout-summary"><strong style="font-size:11px">Order summary</strong><p style="font-size:8px;color:var(--muted);margin:3px 0 14px">${esc(activeOutlet().name)}</p>${state.cart.map((line) => `<div class="summary-row"><span>${line.qty} × ${esc(line.name)}${line.options && Object.keys(line.options).length ? `<br><small>${esc(optionSummary(getProduct(line.brandId, line.productId) || { options: [] }, line.options))}</small>` : ""}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}<div class="summary-rule"></div><div class="summary-row"><span>Subtotal</span><b>${money(cartSubtotal())}</b></div>${state.coupon ? `<div class="summary-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(discountForDisplay())}</b></div>` : ""}${state.redeemedPoints ? `<div class="summary-row"><span>Rewards</span><b>− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="summary-row"><span>${type === "delivery" ? "Delivery" : "Service"} fee</span><b>${type === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="summary-rule"></div><div class="summary-row total"><span>Total</span><b>${money(total())}</b></div><p class="field-note">${type === "delivery" ? `Free delivery on baskets over ${money(appConfig.delivery.freeOver)}.` : type === "pickup" ? `Pickup in about ${activeOutlet().prep} minutes.` : `Serving at table ${state.table}.`}</p></aside></div></div></div>`;
+}
+function slotOptions(selected, type) {
+  const options = [
+    ["asap", type === "pickup" ? "As soon as possible" : "As soon as possible"],
+    ["30", "In about 30 minutes"],
+    ["60", "In about 1 hour"],
+    ["90", "In 90 minutes"],
+    ["120", "In 2 hours"],
+  ];
+  return options
+    .map(
+      ([v, label]) =>
+        `<option value="${v}" ${selected === v ? "selected" : ""}>${label}</option>`,
+    )
+    .join("");
+}
+function successModal() {
+  const order = currentOrder();
+  return `<div class="modal-backdrop"><div class="dialog small"><div class="success-view"><span class="success-icon">✓</span><h2>Order received.</h2><p>${order ? `${esc(order.brandName)} has your order. You can follow the progress here.` : "Your order has been received."} This is a demo order. No payment was charged and no real restaurant was contacted.</p><span class="order-number">${esc(order?.id || "CMG-DEMO")}</span><div class="track-mini"><b>Order placed · ${esc(order?.outletName || "CMG")}</b><small>Estimated ready in about ${order?.eta || 20} min. Track live updates from the local kitchen board.</small></div><button class="primary-button full" style="margin-top:12px" data-action="success-track">Track my order</button><button class="secondary-button" style="margin-top:8px" data-action="success-close">Back to menu</button></div></div></div>`;
+}
+function accountModal() {
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
+}
+function helpModal() {
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">HELP CENTRE</div><h2 class="dialog-title">How can we help?</h2><p class="dialog-desc">For this demo, your basket and order history are saved only in this browser.</p><div class="notice"><strong>Common questions</strong><br>• Need to change a dish? Edit it in your basket before checkout.<br>• Where is my order? Open My orders and tap the order status.<br>• Can I change outlets? Use the outlet selector before starting a new order.<br>• Is payment real? No, all checkout actions are simulated.</div><button class="secondary-button" style="margin-top:12px" data-action="close">Got it</button></div></div></div>`;
+}
+function handleAction(action, button, ev) {
+  const d = button.dataset;
+  if (submitting) return;
+  switch (action) {
+    case "filters":
+      state.modal = "filters";
+      render();
+      break;
+    case "offers":
+      state.previous = state.modal;
+      state.modal = "offers";
+      render();
+      break;
+    case "offer": {
+      const answer = applyCoupon(d.code);
+      if (answer.ok) state.modal = state.previous === "cart" ? "cart" : null;
+      render();
+      toast(answer.ok ? d.code + " applied" : answer.error);
+      break;
+    }
+    case "track":
+      state.activeOrderId = state.orders[Number(d.index)].id;
+      go("tracking");
+      refreshKitchen(true);
+      break;
+    case "repeat-confirm":
+      commitRepeat();
+      break;
+    case "page":
+      go(d.page);
+      break;
+    case "brands":
+      state.modal = "brands";
+      render();
+      break;
+    case "account":
+      state.modal = "account";
+      render();
+      break;
+    case "outlets":
+      state.modal = "outlets";
+      render();
+      break;
+    case "choose-brand":
+      chooseBrand(d.brand);
+      break;
+    case "choose-outlet":
+      chooseOutlet(d.outlet);
+      break;
+    case "scan":
+      state.modal = "scan";
+      render();
+      break;
+    case "start-camera":
+      startCamera();
+      break;
+    case "sample-qr": {
+      const result = parseQr(
+        `${location.origin}/menu?outlet=yitcha-kd&table=8`,
+      );
+      state.modal = null;
+      stopCamera();
+      syncQrUrl();
+      render();
+      toast(
+        result.ok
+          ? "Yitcha · Kota Damansara · Table 8"
+          : "Could not read that table QR",
+      );
+      break;
+    }
+    case "close":
+      state.modal =
+        (state.modal === "offers" && state.previous === "cart") ||
+        (state.modal === "checkout" && matchMedia("(max-width:1120px)").matches)
+          ? "cart"
+          : null;
+      state.selectedProduct = null;
+      state.editCartIndex = -1;
+      stopCamera();
+      render();
+      break;
+    case "backdrop":
+      if (button === ev.target) {
+        state.modal = null;
+        stopCamera();
+        render();
+      }
+      break;
+    case "order-settings":
+      state.preferences = {
+        orderType: state.orderType,
+        table: state.table,
+        partySize: state.partySize,
+        coupon: state.coupon,
+        slot: state.checkout.slot,
+      };
+      state.modal = "order-settings";
+      render();
+      break;
+    case "save-order-settings":
+      state.preferences = null;
+      state.modal = null;
+      syncQrUrl();
+      persist();
+      render();
+      break;
+    case "order-type":
+      if (!config().methods.includes(d.type)) {
+        toast("Unavailable at this outlet");
+        return;
+      }
+      state.checkout.slot = "asap";
+      state.orderType = d.type;
+      if (state.modal !== "order-settings") {
+        persist();
+        syncQrUrl();
+      }
+      render();
+      break;
+    case "table-step":
+      state.table = Math.max(1, Math.min(9999, state.table + Number(d.delta)));
+      render();
+      break;
+    case "party-step":
+      state.partySize = Math.max(
+        1,
+        Math.min(12, state.partySize + Number(d.delta)),
+      );
+      render();
+      break;
+    case "category":
+      state.category = d.category;
+      state.menuView = "all";
+      state.query = "";
+      state.dietFilter = "";
+      $("#menu-search").value = "";
+      refreshResults();
+      if ($("#results").getBoundingClientRect().top < 120)
+        $("#results").scrollIntoView({ block: "start" });
+      break;
+    case "diet":
+      state.dietFilter = state.dietFilter === d.diet ? "" : d.diet;
+      render();
+      break;
+    case "favorites-view":
+      state.menuView = state.menuView === "favorites" ? "all" : "favorites";
+      render();
+      break;
+    case "favorite":
+      toggleFavorite(d.id);
+      render();
+      break;
+    case "sort":
+      state.sort = state.sort === "recommended" ? "price" : "recommended";
+      refreshResults();
+      break;
+    case "search-toggle":
+      state.searchOpen = !state.searchOpen;
+      state.query = "";
+      render();
+      break;
+    case "clear-filters":
+      state.modal = null;
+      state.query = "";
+      state.dietFilter = "";
+      state.menuView = "all";
+      state.category = "Popular";
+      render();
+      break;
+    case "item":
+      openItem(d.id);
+      break;
+    case "option":
+      selectChoice(d.group, d.choice);
+      break;
+    case "item-qty":
+      state.itemQty = Math.min(
+        99,
+        Math.max(1, state.itemQty + Number(d.delta)),
+      );
+      render();
+      break;
+    case "add-item":
+      saveItem();
+      break;
+    case "line-qty": {
+      const index = Number(d.index),
+        line = state.cart[index];
+      if (line)
+        updateLine(index, { qty: Math.min(99, line.qty + Number(d.delta)) });
+      render();
+      break;
+    }
+    case "remove-line":
+      removeLine(Number(d.index));
+      render();
+      break;
+    case "edit-line":
+      openItem(state.cart[Number(d.index)].productId, Number(d.index));
+      break;
+    case "remove-coupon":
+      state.coupon = null;
+      persist();
+      render();
+      break;
+    case "checkout":
+      if (!issue() && state.cart.length) {
+        state.modal = "checkout";
+        render();
+      }
+      break;
+    case "cart-modal":
+      state.modal = "cart";
+      render();
+      break;
+    case "payment":
+      state.checkout.payment = d.payment;
+      render();
+      break;
+    case "place-order":
+      placeDemoOrder();
+      break;
+    case "success-track":
+      state.modal = null;
+      state.page = "tracking";
+      render();
+      break;
+    case "success-close":
+      state.modal = null;
+      state.page = "menu";
+      render();
+      break;
+    case "refresh-kitchen":
+      refreshKitchen(true);
+      break;
+    case "voice-order":
+      showVoice();
+      break;
+    case "reorder":
+      reorderOrder(Number(d.index));
+      break;
+    case "redeem-points":
+      state.redeemedPoints = state.redeemedPoints
+        ? 0
+        : appConfig.rewards.redeemEvery;
+      render();
+      break;
+    case "copy-code":
+      state.modal = null;
+      state.page = "menu";
+      navigator.clipboard?.writeText(d.code).catch(() => {});
+      toast(`${d.code} copied · Apply it in your basket`);
+      render();
+      break;
+    case "language":
+      state.language = state.language === "en" ? "zh" : "en";
+      persist();
+      render();
+      break;
+    case "help":
+      state.modal = "help";
+      render();
+      break;
+    case "confirm-switch":
+      confirmSwitch();
+      break;
+    case "reset-demo":
+      if (
+        confirm(
+          "Clear this browser’s CMG demo basket, profile and order history?",
+        )
+      ) {
+        localStorage.removeItem("cmg-order-demo-v2");
+        location.href = "/";
+      }
+      break;
+    default:
+      break;
+  }
+}
+function chooseBrand(brandId) {
+  if (!brands.some((x) => x.id === brandId)) return;
+  if (state.brandId === brandId) {
+    state.modal = "outlets";
+    render();
+    return;
+  }
+  if (state.cart.length && state.brandId !== brandId) {
+    state.pendingBrand = brandId;
+    state.modal = "confirm-switch";
+    render();
+    return;
+  }
+  state.badLink = false;
+  state.brandId = brandId;
+  state.outletId = getBrand(brandId).outlets[0].id;
+  state.page = "menu";
+  state.category = "Popular";
+  state.query = "";
+  state.dietFilter = "";
+  state.menuView = "all";
+  state.modal = null;
+  persist();
+  syncQrUrl();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function chooseOutlet(outletId) {
+  const current = activeBrand().outlets.some((x) => x.id === outletId);
+  if (!current) return;
+  if (state.cart.length && state.outletId !== outletId) {
+    state.pendingOutlet = outletId;
+    state.modal = "confirm-outlet";
+    render();
+    return;
+  }
+  state.badLink = false;
+  state.outletId = outletId;
+  state.modal = null;
+  state.page = "menu";
+  persist();
+  syncQrUrl();
+  render();
+}
+function confirmSwitch() {
+  if (state.modal === "confirm-switch") {
+    state.brandId = state.pendingBrand;
+    state.outletId = getBrand(state.brandId).outlets[0].id;
+    state.cart = [];
+    state.coupon = null;
+    state.redeemedPoints = 0;
+  } else if (state.modal === "confirm-outlet") {
+    state.outletId = state.pendingOutlet;
+    state.cart = [];
+    state.coupon = null;
+    state.redeemedPoints = 0;
+  }
+  state.badLink = false;
+  state.pendingBrand = null;
+  state.pendingOutlet = null;
+  state.category = "Popular";
+  state.query = "";
+  state.dietFilter = "";
+  state.menuView = "all";
+  state.modal = null;
+  state.page = "menu";
+  persist();
+  syncQrUrl();
+  render();
+}
+function selectChoice(groupId, choiceId) {
+  const product = state.selectedProduct,
+    group = product?.options.find((x) => x.id === groupId);
+  if (!group) return;
+  const selected = state.selectedOptions[groupId] || [],
+    next = selected.includes(choiceId)
+      ? selected.filter((x) => x !== choiceId)
+      : group.max === 1
+        ? [choiceId]
+        : selected.length < (group.max || 99)
+          ? [...selected, choiceId]
+          : selected;
+  if (
+    group.max !== 1 &&
+    next.length === selected.length &&
+    !selected.includes(choiceId)
+  ) {
+    toast(`Choose up to ${group.max} option${group.max === 1 ? "" : "s"}`);
+    return;
+  }
+  state.selectedOptions = { ...state.selectedOptions, [groupId]: next };
+  render();
+}
+function saveItem() {
+  const p = state.selectedProduct;
+  if (!p || p.available === false) {
+    toast("Item unavailable");
+    return;
+  }
+  const error = validateOptions(p);
+  if (error) {
+    toast(error);
+    const group = p.options.find(
+      (g) =>
+        (state.selectedOptions[g.id]?.length || 0) <
+        (g.min || Number(!!g.required)),
+    );
+    if (group)
+      document
+        .querySelector('[data-group="' + group.id + '"]')
+        ?.scrollIntoView({ block: "center" });
+    return;
+  }
+  const note = $("#item-note")?.value.trim() || "";
+  if (state.editCartIndex >= 0) {
+    const old = state.cart[state.editCartIndex];
+    const price = productPrice(p);
+    updateLine(state.editCartIndex, {
+      name: p.name,
+      unitPrice: price,
+      options: JSON.parse(JSON.stringify(state.selectedOptions)),
+      note,
+      qty: state.itemQty,
+    });
+    state.modal = null;
+    state.editCartIndex = -1;
+    render();
+    toast("Basket item updated");
+    return;
+  }
+  const crossBrand =
+    state.cart.length &&
+    state.cart.some((line) => line.brandId !== state.brandId);
+  if (crossBrand) {
+    toast("Clear the current basket before ordering from another brand.");
+    return;
+  }
+  const result = addLine(p, state.itemQty, state.selectedOptions, note);
+  if (!result.ok) {
+    toast(result.error);
+    return;
+  }
+  state.modal = null;
+  render();
+  toast(`${p.name} added to your basket`);
+}
+async function placeDemoOrder() {
+  if (submitting || issue()) {
+    toast(issue() || "Sending order");
+    return;
+  }
+  if (!state.cart.length) {
+    toast("Add a dish before placing an order.");
+    return;
+  }
+  if (state.orderType === "delivery") {
+    const form = $("#delivery-fields"),
+      data = new FormData(form);
+    state.checkout = {
+      ...state.checkout,
+      ...Object.fromEntries(data.entries()),
+    };
+    if (!form.reportValidity()) return;
+    if (
+      !state.checkout.name.trim() ||
+      !state.checkout.phone.trim() ||
+      !state.checkout.address.trim()
+    ) {
+      toast("Add your name, mobile number and delivery address.");
+      return;
+    }
+    if (!/^\+?\d[\d\s-]{7,14}$/.test(state.checkout.phone.trim())) {
+      toast("Check the mobile number format.");
+      return;
+    }
+    state.customer = {
+      ...state.customer,
+      name: state.checkout.name,
+      phone: state.checkout.phone,
+      address: state.checkout.address,
+      unit: state.checkout.unit,
+      deliveryNote: state.checkout.deliveryNote,
+    };
+  } else {
+    const name = $("#pickup-name")?.value ?? $("#dine-name")?.value;
+    if (name) state.checkout.name = name;
+    const phone = $("#dine-phone")?.value;
+    if (phone) state.checkout.phone = phone;
+    const note = $("#co-order-note")?.value;
+    if (note) state.checkout.orderNote = note;
+    if ($("#pickup-time")) state.checkout.slot = $("#pickup-time").value;
+  }
+  const draft = makeOrder(false);
+  const key = JSON.stringify({ ...draft, id: null, createdAt: null });
+  if (pendingOrder?.key !== key)
+    pendingOrder = {
+      key,
+      order: { ...draft, kitchenId: demoId(), kitchenToken: demoId() },
+    };
+  const order = pendingOrder.order;
+  submitting = true;
+  const dialog = $(".modal-backdrop .dialog");
+  dialog.inert = true;
+  $('[data-action="place-order"]').textContent = "Sending order…";
+  try {
+    const receipt = await publishOrder(order);
+    order.status = receipt.status;
+    order.kitchenSync = "synced";
+    order.createdAt = receipt.updatedAt;
+    finish(order);
+    pendingOrder = null;
+    state.modal = "success";
+    render();
+    window.scrollTo(0, 0);
+  } catch (error) {
+    if (error.status === 400) {
+      pendingOrder = null;
+      state.modal = "cart";
+      await refreshCatalog(true);
+    }
+    render();
+    toast(
+      error.status === 400
+        ? error.message
+        : "Kitchen confirmation unavailable. Basket saved. Retry with the same details.",
+    );
+  } finally {
+    submitting = false;
+  }
+}
+function reorderOrder(index) {
+  if (!state.orders[index]) return;
+  state.repeatIndex = index;
+  state.modal = "repeat";
+  render();
+}
+function commitRepeat() {
+  if (state.modal !== "repeat") return;
+  const order = state.orders[state.repeatIndex],
+    info = reorderInfo(order);
+  if (!info.valid.length) return;
+  const switched = state.outletId !== order.outletId;
+  state.outletId = order.outletId;
+  state.brandId = order.brandId;
+  state.badLink = false;
+  if (switched) state.checkout.slot = "asap";
+  if (switched)
+    state.orderType = config().methods.includes("pickup")
+      ? "pickup"
+      : config().methods[0];
+  state.category = "Popular";
+  state.query = "";
+  state.dietFilter = "";
+  state.menuView = "all";
+  state.cart = [];
+  state.coupon = null;
+  state.redeemedPoints = 0;
+  activate(
+    state.outletId,
+    orderTime(state.orderType === "dinein" ? "asap" : state.checkout.slot),
+  );
+  reorder(order);
+  syncQrUrl();
+  state.page = "menu";
+  state.modal = matchMedia("(max-width: 1120px)").matches ? "cart" : null;
+  render();
+  toast("Basket updated");
+}
+function submitForm(form) {
+  const data = Object.fromEntries(new FormData(form).entries());
+  switch (form.dataset.form) {
+    case "coupon": {
+      const result = applyCoupon(data.code);
+      if (result.ok) toast(`${result.label} applied`);
+      else toast(result.error);
+      render();
+      break;
+    }
+    case "qr": {
+      const value = String(data.qr || "").trim();
+      const result = parseQr(
+        /^\d{1,4}$/.test(value)
+          ? `${location.origin}/menu?outlet=${encodeURIComponent(state.outletId)}&table=${value}`
+          : value,
+      );
+      if (result.ok) {
+        state.modal = null;
+        stopCamera();
+        syncQrUrl();
+        render();
+        toast(`${result.brand} · ${result.outlet} · Table ${result.table}`);
+      } else
+        toast(
+          result.conflict
+            ? "Empty your basket before changing tables or outlets."
+            : "We couldn’t read that QR link. Check the link or enter a table number.",
+        );
+      break;
+    }
+    case "profile":
+      state.customer = { ...state.customer, ...data };
+      state.checkout = {
+        ...state.checkout,
+        name: data.name || "",
+        phone: data.phone || "",
+        email: data.email || "",
+        address: data.address || "",
+      };
+      persist();
+      render();
+      toast("Guest details saved on this device");
+      break;
+    case "account":
+      state.customer = { ...state.customer, ...data };
+      state.checkout = {
+        ...state.checkout,
+        name: data.name || "",
+        phone: data.phone || "",
+      };
+      state.modal = null;
+      persist();
+      render();
+      toast("Guest profile saved on this device");
+      break;
+  }
+}
+function handleInput(event) {
+  if (event.target.id === "menu-search") {
+    state.query = event.target.value;
+    refreshResults();
+  } else if (event.target.matches("[data-checkout-field]")) {
+    state.checkout[event.target.dataset.checkoutField] = event.target.value;
+  } else if (event.target.id === "item-note") {
+    state.itemNote = event.target.value;
+  }
+}
+function handleChange(event) {
+  const key = event.target.dataset.checkoutField;
+  if (key) state.checkout[key] = event.target.value;
+  if (key === "slot" && state.modal === "checkout") {
+    adjust();
+    if (issue()) {
+      state.modal = "cart";
+      toast(issue());
+    }
+    render();
+  }
+}
+async function startCamera() {
+  const box = $("#scanner-box"),
+    help = $("#scanner-help");
+  if (!navigator.mediaDevices?.getUserMedia) {
+    help.textContent =
+      "Use a secure connection for the camera or enter the table below.";
+    return;
+  }
+  const btn = $("button", box);
+  btn.disabled = true;
+  try {
+    let detector;
+    if (window.BarcodeDetector)
+      try {
+        detector = new BarcodeDetector({ formats: ["qr_code"] });
+      } catch {}
+    const canvas = document.createElement("canvas"),
+      ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const fallback = async (video) => {
+      const { default: decode } = await import("jsqr");
+      const scale = Math.min(
+        1,
+        640 / Math.max(video.videoWidth, video.videoHeight),
+      );
+      canvas.width = video.videoWidth * scale;
+      canvas.height = video.videoHeight * scale;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      return decode(
+        ctx.getImageData(0, 0, canvas.width, canvas.height).data,
+        canvas.width,
+        canvas.height,
+      )?.data;
+    };
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } },
+      audio: false,
+    });
+    if (!box.isConnected) {
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    state.scanner.stream = stream;
+    box.innerHTML =
+      '<div class="camera-wrap"><video id="qr-video" autoplay muted playsinline></video><span class="qr-frame"></span></div>';
+    const video = $("#qr-video");
+    video.srcObject = stream;
+    await video.play();
+    help.textContent = "Hold the table QR inside the frame.";
+    const frame = async () => {
+      if (!box.isConnected || stream !== state.scanner.stream) return;
+      try {
+        const value = detector
+          ? (await detector.detect(video))[0]?.rawValue
+          : await fallback(video);
+        if (value && box.isConnected) {
+          const answer = parseQr(value);
+          if (answer.ok) {
+            stopCamera();
+            state.modal = null;
+            syncQrUrl();
+            render();
+            toast(answer.outlet + " · Table " + answer.table);
+            return;
+          }
+          help.textContent = answer.conflict
+            ? "Empty your current basket before changing tables."
+            : "Unknown table. Try the link or table number.";
+        }
+      } catch {
+        detector = null;
+      }
+      setTimeout(frame, 220);
+    };
+    frame();
+  } catch {
+    stopCamera();
+    btn.disabled = false;
+    help.textContent =
+      "Camera unavailable. Paste a QR link or enter the table below.";
+  }
+}
+function stopCamera() {
+  if (state.scanner.stream) {
+    state.scanner.stream.getTracks().forEach((track) => track.stop());
+    state.scanner.stream = null;
+  }
+  state.scanner.detector = null;
+}
+function handleClick(event) {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  handleAction(button.dataset.action, button, event);
+}
+app.addEventListener("click", handleClick);
+app.addEventListener("submit", (event) => {
+  const form = event.target.closest("[data-form]");
+  if (!form) return;
+  event.preventDefault();
+  submitForm(form);
+});
+app.addEventListener("input", handleInput);
+app.addEventListener("change", handleChange);
+app.addEventListener("keydown", (event) => {
+  if (submitting) return;
+  if (event.key === "Enter" && event.target.id === "menu-search") {
+    event.target.blur();
+    $("#results").scrollIntoView({ block: "start" });
+    return;
+  }
+  if (event.key === "Escape" && state.modal) {
+    state.modal = null;
+    stopCamera();
+    render();
+  }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (state.page !== "menu") state.page = "menu";
+    state.searchOpen = true;
+    render();
+  }
+});
+
+function renderConfirm() {
+  if (!["confirm-switch", "confirm-outlet"].includes(state.modal)) return "";
+  const brandChange = state.modal === "confirm-switch";
+  const target = brandChange
+    ? getBrand(state.pendingBrand).name
+    : activeBrand().outlets.find((o) => o.id === state.pendingOutlet)?.name;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small" role="dialog" aria-modal="true" aria-label="Switch order location"><div class="dialog-content"><div class="dialog-kicker">YOUR BASKET</div><h2 class="dialog-title">Switch to ${esc(target)}?</h2><p class="dialog-desc">Your current basket is for a different ${brandChange ? "brand" : "outlet"}. Switching will clear it.</p><div class="menu-tools"><button class="secondary-button" data-action="close">Keep my basket</button><button class="primary-button" data-action="confirm-switch">Switch and clear basket</button></div></div></div></div>`;
+}
+function refreshResults() {
+  if (!$("#results")) return;
+  $("#results").innerHTML = results(renderFoodGrid, icon);
+  $(".rail").innerHTML = categories();
+  const nav = $(".cat-line");
+  const old = nav.scrollLeft;
+  nav.innerHTML = categories();
+  nav.scrollLeft = old;
+  const active = $('[aria-pressed="true"]', nav);
+  if (active)
+    nav.scrollLeft =
+      active.offsetLeft -
+      nav.offsetLeft -
+      (nav.clientWidth - active.offsetWidth) / 2;
+}
+app.addEventListener(
+  "error",
+  (event) => {
+    const img = event.target;
+    if (img instanceof HTMLImageElement && !img.dataset.fallback) {
+      img.dataset.fallback = "1";
+      img.src = activeBrand().heroImage;
+    }
+  },
+  true,
+);
+let previousModal = null,
+  focusBack = null;
+function render() {
+  if (state.preferences && state.modal !== "order-settings") {
+    const { slot, ...rest } = state.preferences;
+    Object.assign(state, rest);
+    state.checkout.slot = slot;
+    state.preferences = null;
+  }
+  const old = $(".modal-backdrop .dialog");
+  const same = state.modal && state.modal === previousModal;
+  const offset = same ? old?.scrollTop : 0;
+  const left = $(".cat-line")?.scrollLeft || 0;
+  const focused = document.activeElement;
+  if (!previousModal && state.modal) focusBack = focused?.dataset;
+  const target = same
+    ? focused?.dataset
+    : !state.modal && previousModal
+      ? focusBack
+      : null;
+  if (state.modal !== "order-settings" && adjust())
+    toast("Your basket was updated to match this menu.");
+  renderContent();
+  const confirmation = renderConfirm();
+  if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
+  const sheet = $(".modal-backdrop .dialog");
+  document.body.classList.toggle("has-sheet", !!sheet);
+  for (const node of app.children)
+    node.inert = !!sheet && !node.classList.contains("modal-backdrop");
+  if (sheet) {
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute(
+      "aria-label",
+      sheet.querySelector("h2")?.textContent || "Order options",
+    );
+    sheet.querySelector(".dialog-close")?.setAttribute("aria-label", "Close");
+    if (same) {
+      sheet.style.animation = "none";
+      sheet.scrollTop = offset || 0;
+    } else {
+      sheet.tabIndex = -1;
+      sheet.focus({ preventScroll: true });
+    }
+  }
+  if ($(".cat-line")) $(".cat-line").scrollLeft = left;
+  if (target?.action)
+    $$("[data-action]", sheet || app)
+      .find((x) => Object.keys(target).every((k) => target[k] === x.dataset[k]))
+      ?.focus({ preventScroll: true });
+  previousModal = state.modal;
+}
+document.addEventListener("keydown", (e) => {
+  const sheet = $(".modal-backdrop .dialog");
+  if (!sheet || e.key !== "Tab") return;
+  const controls = $$("button:enabled,input,select,textarea,a[href]", sheet);
+  if (!controls.length) return;
+  if (
+    e.shiftKey &&
+    (document.activeElement === controls[0] || document.activeElement === sheet)
+  ) {
+    e.preventDefault();
+    controls.at(-1).focus();
+  } else if (!e.shiftKey && document.activeElement === controls.at(-1)) {
+    e.preventDefault();
+    controls[0].focus();
+  }
+});
+let catalogRequest;
+async function refreshCatalog(force = false) {
+  if (catalogRequest) return catalogRequest;
+  catalogRequest = kitchenRequest("catalog")
+    .then(({ settings: next }) => {
+      const changed = Object.keys(settings).some(
+        (id) => settings[id].revision !== next[id].revision,
+      );
+      if (submitting && !force) return;
+      if (!changed) {
+        const time = orderTime(
+          state.orderType === "dinein" ? "asap" : state.checkout.slot,
+        );
+        if (
+          state.page === "menu" &&
+          !state.modal &&
+          menuProducts().some((p) => p.from) &&
+          time !== state.lastMinute
+        ) {
+          state.lastMinute = time;
+          render();
+        }
+        return;
+      }
+      Object.assign(settings, next);
+      if (state.modal === "checkout") state.modal = "cart";
+      if (state.modal === "scan") {
+        adjust();
+        return;
+      }
+      if (state.page === "profile" && !state.modal) {
+        adjust();
+        return;
+      }
+      render();
+    })
+    .catch(() => {})
+    .finally(() => (catalogRequest = null));
+  return catalogRequest;
+}
+if ("BroadcastChannel" in window)
+  new BroadcastChannel("cmg-menu").onmessage = () => refreshCatalog();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshCatalog();
+});
+setInterval(() => {
+  if (!document.hidden && !submitting && state.page === "menu")
+    refreshCatalog();
+}, 30000);
+refreshCatalog();
+const initialCategory = new URLSearchParams(location.search).get("category");
+if (initialCategory && activeBrand().categories.includes(initialCategory))
+  state.category = initialCategory;
+render();
+
+const kitchenInFlight = new Set();
+function kitchenLabel(order) {
+  if (!order.kitchenId)
+    return "This older demo order was not sent to the kitchen board.";
+  if (kitchenMessages.has(order.kitchenId))
+    return esc(kitchenMessages.get(order.kitchenId));
+  return order.kitchenSync === "pending"
+    ? "Waiting for the demo kitchen connection."
+    : "Live demo kitchen updates. No payment or POS connection.";
+}
+async function refreshKitchen(manual = false, selected = null) {
+  const order = selected || currentOrder();
+  if (
+    !order?.kitchenId ||
+    kitchenInFlight.has(order.kitchenId) ||
+    (order.status === "completed" && !manual)
+  )
+    return;
+  kitchenInFlight.add(order.kitchenId);
+  const oldStatus = order.status,
+    oldSync = order.kitchenSync,
+    oldMessage = kitchenMessages.get(order.kitchenId);
+  try {
+    const result =
+      order.kitchenSync === "pending"
+        ? await publishOrder(order)
+        : await kitchenStatus(order);
+    kitchenMessages.delete(order.kitchenId);
+    order.status = result.status;
+    order.kitchenSync = "synced";
+    if (oldStatus !== order.status || oldSync !== order.kitchenSync) persist();
+  } catch (error) {
+    kitchenMessages.set(
+      order.kitchenId,
+      error.status === 404
+        ? "This demo order is no longer on the kitchen server. Its history is still on this device."
+        : order.kitchenSync === "pending"
+          ? "Not sent to the kitchen yet. Run the local server and retry."
+          : "Kitchen connection interrupted. Showing the last status.",
+    );
+  } finally {
+    kitchenInFlight.delete(order.kitchenId);
+    if (
+      ["tracking", "orders"].includes(state.page) &&
+      !state.modal &&
+      (manual ||
+        oldStatus !== order.status ||
+        oldSync !== order.kitchenSync ||
+        oldMessage !== kitchenMessages.get(order.kitchenId))
+    )
+      render();
+  }
+}
+setInterval(() => {
+  if (!document.hidden && state.page === "tracking") refreshKitchen();
+  else if (!document.hidden && state.page === "orders")
+    state.orders
+      .filter((o) => o.status !== "completed")
+      .slice(0, 6)
+      .forEach((o) => refreshKitchen(false, o));
+}, 2000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && state.page === "tracking") refreshKitchen();
+  else if (!document.hidden && state.page === "orders")
+    state.orders
+      .filter((o) => o.status !== "completed")
+      .slice(0, 6)
+      .forEach((o) => refreshKitchen(false, o));
+});
+function showVoice() {
+  if (state.page !== "menu") return;
+  const brand = activeBrand();
+  openVoice({
+    products: menuProducts(),
+    brand: brand.name,
+    price: productPrice,
+    add(rows) {
+      if (
+        rows.length + state.cart.length > 30 ||
+        state.brandId !== brand.id ||
+        state.cart.some((l) => l.brandId !== brand.id)
+      )
+        return false;
+      const resolved = rows.map((row) => ({ row, p: itemById(row.id) }));
+      if (
+        resolved.some(
+          ({ row, p }) =>
+            !p || p.available === false || validateOptions(p, row.options),
+        )
+      )
+        return false;
+      for (const { row, p } of resolved) addLine(p, row.qty, row.options);
+      render();
+      toast("Voice suggestions added to your basket");
+      return true;
+    },
+    review(row) {
+      if (state.brandId !== brand.id || !itemById(row.id)) return;
+      openItem(row.id);
+      state.itemQty = row.qty;
+      state.selectedOptions = row.options;
+      render();
+    },
+  });
+}

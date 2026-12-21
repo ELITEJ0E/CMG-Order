@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMG Order | Back office</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/office.css" />
+  </head>
+  <body>
+    <header>
+      <b><i>CMG</i> Back office</b>
+      <nav>
+        <a href="/kitchen/">Kitchen ↗</a
+        ><a href="/menu/" target="_blank" rel="noopener">Menu ↗</a
+        ><button id="end" hidden>Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <form id="login">
+        <h1>Outlet management</h1>
+        <p>Enter the staff code shown when the local server started.</p>
+        <label
+          >Staff code<input
+            required
+            type="password"
+            maxlength="128"
+            autocomplete="off"
+            id="pin" /></label
+        ><button class="primary-button">Open back office</button>
+      </form>
+      <div id="control" hidden>
+        <div class="line">
+          <h1>Outlet settings</h1>
+          <select id="outlet" aria-label="Select outlet"></select>
+        </div>
+        <div class="layout">
+          <form id="edit"></form>
+          <aside>
+            <h2>Table QR</h2>
+            <p id="target"></p>
+            <label
+              >Table number<input
+                id="table"
+                type="number"
+                min="1"
+                max="9999"
+                value="8"
+                required
+            /></label>
+            <div id="qr"></div>
+            <a id="open" target="_blank" rel="noopener">Open table menu ↗</a
+            ><a class="primary-button" id="download">Download QR</a
+            ><button id="copy">Copy link</button>
+            <p>
+              For another device, open this page on a host both devices can
+              reach before generating the QR.
+            </p>
+          </aside>
+        </div>
+      </div>
+      <output role="status" id="message"></output>
+    </main>
+    <script type="module" src="/src/office.js"></script>
+  </body>
+</html>

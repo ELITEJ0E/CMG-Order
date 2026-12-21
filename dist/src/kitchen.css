@@ -1,0 +1,193 @@
+.kitchen-body {
+  min-height: 100vh;
+}
+.kitchen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 14px max(18px, calc((100vw - 1200px) / 2));
+}
+.kitchen-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+}
+.kitchen-main {
+  max-width: 1236px;
+  margin: auto;
+  padding: 24px 18px 50px;
+}
+.kitchen-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 8px 0 22px;
+}
+.kitchen-intro h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 8px 0;
+}
+.kitchen-intro p,
+.kitchen-login p {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.kitchen-login {
+  max-width: 480px;
+  padding: 22px;
+}
+.kitchen-login h2 {
+  margin: 0 0 6px;
+}
+.kitchen-controls,
+.kitchen-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.kitchen-controls {
+  margin-top: 6px;
+}
+.kitchen-toolbar {
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.kitchen-controls input,
+.kitchen-toolbar select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px;
+  background: #fff;
+}
+.kitchen-controls input {
+  min-width: 0;
+  flex: 1;
+}
+.kitchen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.kitchen-column {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #edeae7;
+  padding: 11px;
+}
+.kitchen-column h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  margin: 1px 0 11px;
+}
+.kitchen-ticket {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.kitchen-ticket strong,
+.kitchen-ticket small {
+  display: block;
+}
+.kitchen-ticket small,
+.kitchen-empty {
+  color: var(--muted);
+}
+.kitchen-ticket ul {
+  padding-left: 17px;
+  margin: 9px 0;
+  font-size: 13px;
+}
+.kitchen-ticket li {
+  margin: 6px 0;
+}
+.kitchen-ticket .primary-button {
+  width: 100%;
+  margin-top: 8px;
+}
+.kitchen-error {
+  color: var(--red-dark);
+}
+@media (max-width: 850px) {
+  .kitchen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .kitchen-grid {
+    grid-template-columns: 1fr;
+  }
+  .kitchen-intro {
+    flex-direction: column;
+  }
+}
+@font-face {
+  font-family: Jakarta;
+  src: url(/assets/jakarta.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+.kitchen-body {
+  font-family: Jakarta, system-ui, sans-serif;
+}
+.kitchen-header {
+  flex-wrap: wrap;
+}
+.kitchen-link {
+  margin-right: auto;
+}
+.kitchen-body .primary-button,
+.kitchen-body .secondary-button {
+  font-size: 14px;
+  min-height: 42px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.kitchen-body .primary-button {
+  color: white;
+}
+.kitchen-login {
+  min-height: auto;
+}
+.kitchen-body .status-pill,
+.kitchen-body .dialog-kicker {
+  font-size: 11px;
+}
+.kitchen-intro h1 {
+  font-size: clamp(26px, 3vw, 38px);
+}
+.kitchen-ticket small {
+  font-size: 12px;
+}
+.kitchen-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+.kitchen-ticket p {
+  background: #fff3dc;
+  padding: 8px;
+  border-radius: 8px;
+}
+.kitchen-controls input,
+.kitchen-toolbar select {
+  max-width: 100%;
+}
