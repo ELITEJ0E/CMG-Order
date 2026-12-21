@@ -956,7 +956,12 @@ export const appConfig = {
     FREESHIP: { kind: "delivery", value: 0, label: "Free delivery" },
     WELCOME5: { kind: "amount", value: 5, label: "RM5 off RM25 or more" },
   },
-  rewards: { pointsPerRm: 1, redeemEvery: 100, redeemValue: 1, joinBonus: 50 },
+  rewards: {
+    pointsPerRm: 1,
+    redeemEvery: 1000,
+    redeemValue: 10,
+    joinBonus: 1034,
+  },
 };
 
 export function getBrand(id) {

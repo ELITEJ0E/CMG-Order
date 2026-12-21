@@ -313,6 +313,17 @@ export function couponDiscount() {
 export function serviceFee() {
   return Math.round(cartSubtotal() * appConfig.serviceFee * 100) / 100;
 }
+// Demo points are worth one sen each. Cap redemption at RM10 and at the eligible food subtotal.
+export function redeemablePoints() {
+  return Math.max(
+    0,
+    Math.min(
+      Math.floor(state.points),
+      appConfig.rewards.redeemEvery,
+      Math.round((cartSubtotal() - couponDiscount()) * 100),
+    ),
+  );
+}
 export function total() {
   return Math.max(
     0,
@@ -363,12 +374,7 @@ export function adjust() {
     state.coupon = null;
     changed = true;
   }
-  if (
-    !state.cart.length ||
-    state.points < state.redeemedPoints ||
-    cartSubtotal() - couponDiscount() < state.redeemedPoints / 100
-  )
-    state.redeemedPoints = 0;
+  if (state.redeemedPoints) state.redeemedPoints = redeemablePoints();
   if (changed) persist();
   return changed;
 }

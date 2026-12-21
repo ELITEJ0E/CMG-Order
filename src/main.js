@@ -31,6 +31,7 @@ import {
   parseQr,
   persist,
   productPrice,
+  redeemablePoints,
   removeLine,
   reorder,
   serviceFee,
@@ -233,6 +234,46 @@ function optionSummary(product, options) {
 function cartLine(line, index) {
   const product = getProduct(line.brandId, line.productId);
   return `<div class="cart-line"><img alt="" src="${product ? foodImage(product.image) : ""}"><div><p class="line-name">${esc(line.name)}</p><div class="line-detail">${esc(product ? optionSummary(product, line.options) : "")}${line.note ? ` · Note: ${esc(line.note)}` : ""}</div><div class="line-controls"><button data-action="line-qty" data-index="${index}" data-delta="-1" aria-label="Remove one">−</button><span style="font-size:9px;font-weight:900">${line.qty}</span><button data-action="line-qty" data-index="${index}" data-delta="1" aria-label="Add one">+</button><button class="edit-small" data-action="edit-line" data-index="${index}">Edit</button><button class="edit-small" data-action="remove-line" data-index="${index}">Remove</button></div></div><span class="line-price">${money(line.qty * line.unitPrice)}</span></div>`;
+}
+function checkoutLine(line, index) {
+  const product = getProduct(line.brandId, line.productId);
+  const details = [
+    product ? optionSummary(product, line.options) : "",
+    line.note,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return `<article class="beely-checkout-line">
+    <img alt="" src="${foodImage(product?.image)}">
+    <div class="beely-line-info">
+      <b>${esc(line.name)}</b>
+      ${details ? `<small>${esc(details)}</small>` : ""}
+      <button class="beely-link" data-action="edit-line" data-index="${index}" aria-label="Edit ${esc(line.name)}">Edit</button>
+    </div>
+    <div class="beely-line-end"><b>${money(line.qty * line.unitPrice)}</b>
+      <div class="beely-stepper" aria-label="Quantity for ${esc(line.name)}">
+        <button data-action="line-qty" data-index="${index}" data-delta="-1" aria-label="${line.qty === 1 ? "Remove" : "Decrease quantity of"} ${esc(line.name)}">−</button>
+        <span aria-live="polite">${line.qty}</span>
+        <button data-action="line-qty" data-index="${index}" data-delta="1" aria-label="Increase quantity of ${esc(line.name)}">+</button>
+      </div>
+    </div>
+  </article>`;
+}
+function checkoutRewards() {
+  const name = esc(activeBrand().pointsName || "points");
+  const value = redeemablePoints();
+  const applied = state.redeemedPoints;
+  const balance = applied ? state.points - applied : state.points;
+  return `<section aria-labelledby="checkout-rewards-title">
+    <div class="beely-checkout-heading"><h3 id="checkout-rewards-title">Rewards</h3></div>
+    <button type="button" class="beely-rewards beely-rewards-toggle" data-action="redeem-points" role="switch"
+      aria-checked="${!!applied}" aria-label="Use rewards" aria-describedby="reward-details" ${value ? "" : "disabled"}>
+      <span aria-hidden="true" class="beely-coin">✦</span>
+      <span class="beely-rewards-copy"><b>${balance.toLocaleString("en-MY")} ${name}</b>
+        <small id="reward-details">${applied ? `${money(applied / 100)} applied` : value ? `Use ${value.toLocaleString("en-MY")} points for ${money(value / 100)} off` : "No points available for this order"}</small></span>
+      <span class="beely-switch" aria-hidden="true"></span>
+    </button>
+  </section>`;
 }
 function ordersView() {
   return `${orderContext()}<section class="view-panel"><div class="page-head"><div><h1>My orders</h1><p class="view-intro">Your receipts, current orders and easy reorders.</p></div><button class="secondary-button" data-action="page" data-page="menu">Browse menu</button></div>${state.orders.length ? `<div class="history-list">${state.orders.map(historyCard).join("")}</div>` : `<div class="empty-state"><strong>Your next favourite is waiting.</strong><p>Orders you place on this device will appear here.</p><button class="primary-button" data-action="page" data-page="menu">Explore restaurants</button></div>`}</section>`;
@@ -468,12 +509,16 @@ function checkoutModal() {
     outlet = activeOutlet();
   const payment = state.checkoutStep === "payment";
   const count = state.cart.reduce((sum, line) => sum + line.qty, 0);
-  const stepTitle = payment ? "Payment method" : "Checkout";
+  const discount = state.checkoutStep === "discount";
+  const stepTitle = payment
+    ? "Payment method"
+    : discount
+      ? "Discount code"
+      : "Checkout";
   return `<div class="modal-backdrop beely-checkout">
     <div class="dialog beely-checkout-dialog"><header class="beely-nav">
-      <button data-action="${payment ? "payment-back" : "checkout-back"}" aria-label="Back">‹</button><strong>${stepTitle}</strong><span></span></header>
+      <button data-action="${payment || discount ? "payment-back" : "checkout-back"}" aria-label="${payment || discount ? "Back to checkout" : "Back to menu"}">‹</button><h2>${stepTitle}</h2><span></span></header>
       <div class="beely-checkout-content">
-        <h2>${stepTitle}</h2>
         ${
           payment
             ? `<div class="payment-list">${[
@@ -485,8 +530,16 @@ function checkoutModal() {
                     `<button class="payment-option" aria-pressed="${c.payment === id}" data-action="payment" data-payment="${id}">${label} ${c.payment === id ? "✓" : ""}</button>`,
                 )
                 .join("")}</div>
-          <p>Demo payment. No charge will be made.</p>`
-            : `
+          <p class="beely-demo-note">Demo payment · No charge will be made</p>`
+            : discount
+              ? `<form class="beely-discount beely-code-form" data-form="coupon">
+              <label for="checkout-code">Enter your discount code</label>
+              <input id="checkout-code" name="code" autocomplete="off" autocapitalize="characters" required value="${esc(state.coupon?.code || "")}">
+              <button class="beely-primary" type="submit">Apply discount</button>
+              ${state.coupon ? '<button type="button" class="beely-link" data-action="remove-coupon">Remove code</button>' : ""}
+              <p id="checkout-code-error" role="alert"></p>
+            </form>`
+              : `
           <div class="beely-store-line"><b>${esc(activeBrand().name)}</b><span>${orderMode(type)}</span></div>
           <div class="beely-review-card"><div><b>${esc(outlet.name)}</b><small>${type === "dinein" ? `Table ${state.table}` : esc(outlet.address)}</small></div>
             <button class="beely-link" data-action="checkout-settings">Edit</button></div>
@@ -509,23 +562,22 @@ function checkoutModal() {
               : ""
           }
           ${type !== "dinein" ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${picker("pickup-time", "Order time", slots, c.slot)}</div>` : ""}
-          <section><h3>Your order <small>(${count} ${count === 1 ? "item" : "items"})</small></h3>
-            ${state.cart.map(cartLine).join("")}</section>
-          <section><h3>Rewards</h3><div class="beely-rewards">
-            <span aria-hidden="true" class="beely-coin">✦</span><div><b>${state.points} ${esc(activeBrand().pointsName || "points")}</b><small>${state.redeemedPoints ? `${state.points - state.redeemedPoints} points left` : "Available in this demo"}</small></div>
-            <button data-action="redeem-points" class="beely-switch" role="switch" aria-checked="${!!state.redeemedPoints}"
-              aria-label="Use demo rewards" ${state.points < appConfig.rewards.redeemEvery ? "disabled" : ""}></button></div></section>
-          <section><h3>Payment summary</h3>
-            <form class="beely-discount" data-form="coupon"><label>Discount code<input name="code" autocomplete="off" value="${esc(state.coupon?.code || "")}"></label>
-              <button class="beely-link">${state.coupon ? "Change code" : "Apply discount"}</button>
-              ${state.coupon ? '<button type="button" class="beely-link" data-action="remove-coupon">Remove</button>' : ""}</form>
-            <div class="beely-review-card beely-totals">${summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
+          <section><div class="beely-checkout-heading"><h3>Your order</h3><small>${count} ${count === 1 ? "item" : "items"}</small></div>
+            <div class="beely-checkout-items">${state.cart.map(checkoutLine).join("")}</div></section>
+          ${checkoutRewards()}
+          <section><div class="beely-checkout-heading"><h3>Payment summary</h3></div>
+            <button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : "›"}</span></button>
+            <div class="beely-review-card beely-totals" aria-live="polite">${summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
           </section>`
         }
         ${issue() ? `<p role="status">${esc(issue())}</p>` : ""}
       </div>
-      <div class="beely-bar"><span>Total to pay<b>${money(total())}</b></span>
-        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${payment ? "Submit demo order" : "Choose payment method"} ${icon("arrow", 18)}</button></div>
+      ${
+        discount
+          ? ""
+          : `<footer class="beely-checkout-footer"><div class="beely-bar"><span aria-live="polite">Total to pay<b>${money(total())}</b></span>
+        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${payment ? "Submit demo order" : "Choose payment"} ${icon("arrow", 18)}</button></div></footer>`
+      }
     </div></div>`;
 }
 const slots = [
@@ -551,6 +603,7 @@ function handleAction(action, button, ev) {
       render();
       break;
     case "checkout-back":
+      if (closeOrderingLayer()) break;
       state.modal = null;
       state.checkoutStep = null;
       render();
@@ -562,7 +615,13 @@ function handleAction(action, button, ev) {
     case "print-summary":
       window.print();
       break;
+    case "checkout-discount":
+      state.checkoutStep = "discount";
+      render();
+      $("#checkout-code")?.focus();
+      break;
     case "payment-back":
+      if (closeOrderingLayer()) break;
       state.checkoutStep = null;
       render();
       break;
@@ -647,6 +706,7 @@ function handleAction(action, button, ev) {
       break;
     }
     case "close":
+      if (closeOrderingLayer()) break;
       if (state.returnToCheckout) {
         state.returnToCheckout = false;
         state.modal = state.cart.length ? "checkout" : null;
@@ -665,9 +725,7 @@ function handleAction(action, button, ev) {
       break;
     case "backdrop":
       if (button === ev.target) {
-        state.modal = null;
-        stopCamera();
-        render();
+        handleAction("close", button, ev);
       }
       break;
     case "order-settings":
@@ -789,6 +847,7 @@ function handleAction(action, button, ev) {
       break;
     case "remove-coupon":
       state.coupon = null;
+      if (state.checkoutStep === "discount") state.checkoutStep = null;
       persist();
       render();
       break;
@@ -820,10 +879,7 @@ function handleAction(action, button, ev) {
       reorderOrder(Number(d.index));
       break;
     case "redeem-points":
-      state.redeemedPoints =
-        state.redeemedPoints || state.points < appConfig.rewards.redeemEvery
-          ? 0
-          : appConfig.rewards.redeemEvery;
+      state.redeemedPoints = state.redeemedPoints ? 0 : redeemablePoints();
       render();
       break;
     case "copy-code":
@@ -974,7 +1030,6 @@ function saveItem() {
   }
   const note = $("#item-note")?.value.trim() || "";
   if (state.editCartIndex >= 0) {
-    const old = state.cart[state.editCartIndex];
     const price = productPrice(p);
     updateLine(state.editCartIndex, {
       name: p.name,
@@ -1068,8 +1123,22 @@ async function placeDemoOrder() {
     finish(order);
     pendingOrder = null;
     state.checkoutStep = null;
-    render();
-    window.scrollTo(0, 0);
+    const menuIndex = orderingHistory.findLastIndex(
+      (entry, index) =>
+        index <= historyIndex &&
+        entry.frame.page === "menu" &&
+        entry.frame.modal === null &&
+        entry.frame.outletId === state.outletId,
+    );
+    if (menuIndex >= 0 && menuIndex < historyIndex) {
+      // Replace the checkout branch with confirmation so Back goes to the menu.
+      pendingConfirmation = order.id;
+      restoringHistory = true;
+      history.go(menuIndex - historyIndex);
+    } else {
+      render();
+      window.scrollTo(0, 0);
+    }
   } catch (error) {
     if (error.status === 400) {
       pendingOrder = null;
@@ -1130,6 +1199,14 @@ function submitForm(form) {
   switch (form.dataset.form) {
     case "coupon": {
       const result = applyCoupon(data.code);
+      if (state.modal === "checkout" && state.checkoutStep === "discount") {
+        if (!result.ok) {
+          $("#checkout-code-error").textContent = result.error;
+          $("#checkout-code")?.focus();
+          break;
+        }
+        state.checkoutStep = null;
+      }
       if (result.ok) toast(`${result.label} applied`);
       else toast(result.error);
       render();
@@ -1327,7 +1404,7 @@ app.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && state.modal) {
     const action =
       state.modal === "checkout"
-        ? state.checkoutStep === "payment"
+        ? state.checkoutStep
           ? "payment-back"
           : "checkout-back"
         : "close";
@@ -1369,6 +1446,17 @@ const orderingHistory = [];
 const historyRun = Date.now();
 let historyIndex = -1;
 let restoringHistory = false;
+let pendingConfirmation = null;
+function closeOrderingLayer() {
+  if (!state.modal || historyIndex <= 0 || restoringHistory) return false;
+  const current = orderingHistory[historyIndex]?.frame;
+  const parent = orderingHistory[historyIndex - 1]?.frame;
+  if (current?.modal !== state.modal || parent?.outletId !== state.outletId)
+    return false;
+  restoringHistory = true;
+  history.back();
+  return true;
+}
 function recordOrderingNavigation() {
   if (restoringHistory) return;
   const frame = {
@@ -1384,6 +1472,7 @@ function recordOrderingNavigation() {
     orderId: state.page === "tracking" ? state.activeOrderId : null,
     outletId: state.outletId,
     scroll: scrollY,
+    sheetScroll: sheetScroller()?.scrollTop || 0,
   };
   const key = JSON.stringify([
     frame.page,
@@ -1399,6 +1488,8 @@ function recordOrderingNavigation() {
       entry.frame.outletId === frame.outletId,
   );
   if (existing >= 0) {
+    if (existing !== historyIndex)
+      frame.sheetScroll = orderingHistory[existing].frame.sheetScroll;
     orderingHistory[existing].frame = frame;
     if (existing !== historyIndex) {
       restoringHistory = true;
@@ -1418,6 +1509,14 @@ window.addEventListener("popstate", (event) => {
   const entry = orderingHistory[event.state.orderingIndex];
   if (!entry) return;
   historyIndex = event.state.orderingIndex;
+  if (pendingConfirmation) {
+    state.activeOrderId = pendingConfirmation;
+    pendingConfirmation = null;
+    restoringHistory = false;
+    render();
+    scrollTo(0, 0);
+    return;
+  }
   const { frame } = entry;
   const sameOutlet = frame.outletId === state.outletId;
   const mayRestore = sameOutlet && !submitting;
@@ -1449,11 +1548,17 @@ window.addEventListener("popstate", (event) => {
     restoringHistory = true;
     render();
     scrollTo({ top: frame.scroll, behavior: "instant" });
+    const sheet = sheetScroller();
+    if (sheet) sheet.scrollTop = frame.sheetScroll;
   } finally {
     restoringHistory = false;
   }
 });
+function sheetScroller() {
+  return $(".beely-checkout-content") || $(".modal-backdrop .dialog");
+}
 let previousModal = null,
+  previousCheckoutStep = null,
   focusBack = null;
 function render() {
   if (state.preferences && state.modal !== "order-settings") {
@@ -1462,8 +1567,15 @@ function render() {
     state.checkout.slot = slot;
     state.preferences = null;
   }
-  const old = $(".modal-backdrop .dialog");
-  const same = state.modal && state.modal === previousModal;
+  const old = sheetScroller();
+  const checkoutStep = state.modal === "checkout" ? state.checkoutStep : null;
+  const same =
+    state.modal &&
+    state.modal === previousModal &&
+    checkoutStep === previousCheckoutStep;
+  const activeFrame = orderingHistory[historyIndex]?.frame;
+  if (!restoringHistory && activeFrame && old)
+    activeFrame.sheetScroll = old.scrollTop;
   const offset = same ? old?.scrollTop : 0;
   const left = $(".cat-line")?.scrollLeft || 0;
   const focused = document.activeElement;
@@ -1492,7 +1604,8 @@ function render() {
     sheet.querySelector(".dialog-close")?.setAttribute("aria-label", "Close");
     if (same) {
       sheet.style.animation = "none";
-      sheet.scrollTop = offset || 0;
+      const scroller = sheetScroller();
+      if (scroller) scroller.scrollTop = offset || 0;
     } else {
       sheet.tabIndex = -1;
       sheet.focus({ preventScroll: true });
@@ -1504,6 +1617,7 @@ function render() {
       .find((x) => Object.keys(target).every((k) => target[k] === x.dataset[k]))
       ?.focus({ preventScroll: true });
   previousModal = state.modal;
+  previousCheckoutStep = checkoutStep;
   recordOrderingNavigation();
 }
 document.addEventListener("keydown", (e) => {
