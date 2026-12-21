@@ -457,12 +457,12 @@ function trackingView() {
       <ol class="beely-progress" style="--progress: ${step * 50}%" aria-label="Kitchen status">
         ${stages.map((label, index) => `<li class="${index <= step ? "reached" : ""}" ${index === step ? 'aria-current="step"' : ""}><span>${label}</span></li>`).join("")}
       </ol><p role="status">${stage === 4 ? "Order completed" : stages[step]}</p>
-      <button class="beely-link" data-action="refresh-kitchen">Refresh status</button>
+      ${order.demoPayment ? `<small>Simulated order progress</small>` : `<button class="beely-link" data-action="refresh-kitchen">Refresh status</button>`}
     </section>
     <section><small>${pickup ? "Collect from" : "Outlet"}</small><h2>${esc(order.brandName)}</h2><p>${esc(order.outletName)}</p><small>${esc(fulfilment)}</small></section>
-    <section class="beely-order-summary"><h2>Order #${esc(order.id)}</h2>
-      ${order.items.map((line) => `<div class="beely-summary-row"><span>${line.qty} × ${esc(line.name)}<small>${esc(optionSummary(getProduct(line.brandId, line.productId) || { options: [] }, line.options || {}))}</small></span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
-      ${summaryRows(order.subtotal, order.discount, order.pointsUsed, order.fee, order.total, "Order total")}
+    <section class="beely-order-summary"><div class="beely-receipt-heading"><h2>Order #${esc(order.id)}</h2><small>(${order.items.reduce((n,l)=>n+l.qty,0)} items)</small></div>
+      ${order.items.map((line) => `<div class="beely-summary-row"><span><span class="beely-receipt-qty">${line.qty}×</span><span class="beely-receipt-name">${esc(line.name)}<small>${esc(optionSummary(getProduct(line.brandId, line.productId) || { options: [] }, line.options || {}))}</small></span></span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
+      <div class="beely-receipt-payment"><div class="beely-summary-row"><span><strong>${esc(order.payment === "ewallet" ? "E-wallet" : order.payment === "card" ? "Credit or debit card" : order.payment || "Demo payment")}</strong><small>Simulated payment successful</small></span><b>Demo paid</b></div>${summaryRows(order.subtotal, order.discount, order.demoPayment ? Math.round(order.pointsDiscount * 100) : order.pointsUsed, order.deliveryCharge ?? order.fee, order.total, "Total paid", order.tax || 0, order.serviceCharge || 0, order.items.reduce((n,l)=>n+l.qty,0))}</div>
       <small>Demo order summary · No payment charged</small>
       <button class="beely-link" data-action="print-summary">Print order summary</button>
     </section>
@@ -713,11 +713,11 @@ function orderSettingsModal() {
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
 }
-function summaryRows(subtotal, discount, points, fee, amount, totalLabel, tax = 0, service = 0) {
+function summaryRows(subtotal, discount, points, fee, amount, totalLabel, tax = 0, service = 0, count = state.cart.reduce((n, l) => n + l.qty, 0)) {
   const row = (label, value, style = "") =>
     `<div class="beely-summary-row ${style}"><span>${label}</span><b>${value}</b></div>`;
   return (
-    row(`Subtotal (${state.cart.reduce((n, l) => n + l.qty, 0)} items)`, money(subtotal)) +
+    row(`Subtotal (${count} items)`, money(subtotal)) +
     (fee ? row("Delivery fee", money(fee)) : "") +
     (tax ? row("SST / Tax", money(tax)) : "") +
     (service ? row("Service charge", money(service)) : "") +
@@ -1485,10 +1485,14 @@ async function placeDemoOrder() {
       });
       quoteKey = null;
     } else {
-      const receipt = await publishOrder(order);
-      order.status = receipt.status;
-      order.kitchenSync = "synced";
-      order.createdAt = receipt.updatedAt;
+      // Standalone customer preview: never submit a real payment or require a kitchen.
+      Object.assign(order, {
+        demoPayment: true, kitchenId: null, kitchenToken: null,
+        kitchenSync: "local", status: "confirmed",
+        serviceCharge: serviceFee(), deliveryCharge: deliveryFee(),
+        tax: 0, pointsDiscount: Math.max(0, order.subtotal - order.discount + order.fee - order.total),
+        earnedPoints: Math.floor(order.total * appConfig.rewards.pointsPerRm),
+      });
     }
     finish(order);
     pendingOrder = null;
@@ -2155,6 +2159,12 @@ function kitchenLabel(order) {
 }
 async function refreshKitchen(manual = false, selected = null) {
   const order = selected || currentOrder();
+  if (order?.demoPayment) {
+    const elapsed = Date.now() - Date.parse(order.createdAt);
+    const status = elapsed >= 60000 ? "ready" : elapsed >= 15000 ? "preparing" : "confirmed";
+    if (order.status !== status) { order.status = status; persist(); if (["tracking","orders"].includes(state.page) && !state.modal) render(); }
+    return;
+  }
   if (
     !order?.kitchenId || order.genie ||
     kitchenInFlight.has(order.kitchenId) ||

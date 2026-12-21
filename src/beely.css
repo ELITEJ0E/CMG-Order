@@ -1251,3 +1251,13 @@
 #app > .outlet-confirm-popup { z-index:65; position:fixed; inset:0; display:grid; place-items:center; padding:24px; background:rgb(0 0 0 / .32); }
 #app > .outlet-confirm-popup .dialog { width:min(100%,380px); border-radius:20px; background:var(--m-card); color:var(--m-ink); }
 #app > .outlet-confirm-popup .menu-tools { display:grid; gap:8px; }
+
+.beely-receipt-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.beely-receipt-heading h2 { font-size:1rem; }
+.beely-receipt-payment { background:var(--m-card); border-radius:12px; padding:12px 16px; margin:16px 0 8px; }
+.beely-receipt-payment .beely-summary-row { border-bottom:1px solid var(--m-line); padding:10px 0; }
+.beely-receipt-payment .beely-summary-row:last-child { border-bottom:0; }
+.beely-receipt-qty { display:inline-grid; place-items:center; background:var(--m-line); min-width:30px; height:30px; border-radius:4px; font-weight:700; margin-right:10px; }
+.beely-order-summary > .beely-summary-row > span { display:flex; align-items:flex-start; }
+.beely-receipt-name { flex:1; min-width:0; }
+.beely-receipt-name small,.beely-receipt-payment small { display:block; }
