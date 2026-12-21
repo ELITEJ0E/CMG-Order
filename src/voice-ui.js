@@ -1,3 +1,4 @@
+import { closeControl } from "./controls.ts";
 import { voiceSuggestions } from "./voice-parser.js";
 const e = (s) =>
   String(s ?? "").replace(
@@ -20,7 +21,9 @@ export function openVoice({ products, brand, add, review, price }) {
   dialog.className = "dialog voice-dialog";
   dialog.setAttribute("aria-labelledby", "voice-title");
   dialog.innerHTML =
-    '<div class="dialog-content"><button class="dialog-close" type="button" aria-label="Close voice ordering">×</button><div class="dialog-kicker">' +
+    '<div class="dialog-content">' +
+    closeControl("Close voice ordering") +
+    '<div class="dialog-kicker">' +
     e(brand) +
     ' · MENU ASSISTANT</div><h2 id="voice-title" class="dialog-title">Say what you’d like.</h2><p class="dialog-desc">Describe your order, then check the items and options before adding them to your basket.</p><div class="voice-controls"><button type="button" id="voice-mic" class="primary-button">' +
     mic +

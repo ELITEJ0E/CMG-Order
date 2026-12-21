@@ -1,3 +1,4 @@
+import { controlIcon } from "./controls";
 import { picker } from "./picker";
 import {
   activeBrand,
@@ -117,8 +118,8 @@ export function menu(
       ${cfg.methods.includes(id) ? "" : "disabled"}>${label}</button>`;
   return `<header class="beely-store">
     <div class="beely-logo">${logo ? `<img src="${escape(logo)}" alt="">` : escape(brand.initial)}</div>
-    <div class="beely-identity"><h1>${escape(brand.name)}</h1><button data-action="outlets">${escape(outlet.name)} ⌄</button>
-    <button data-action="order-settings">${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""} ⌄</button></div>
+    <div class="beely-identity"><h1>${escape(brand.name)}</h1><button data-action="outlets"><span>${escape(outlet.name)}</span>${controlIcon("down", 16)}</button>
+    <button data-action="order-settings"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button></div>
     <div class="beely-modes" aria-label="Order type">${mode("dinein", "Dine in")}${mode("pickup", "Takeaway")}</div>
   </header>
   ${state.badLink || !cfg.open || !cfg.methods.includes(state.orderType) ? `<p class="beely-notice">${state.badLink ? "Invalid QR details. Select an outlet." : !cfg.open ? "This outlet has paused orders." : "Choose another order type."}</p>` : ""}

@@ -1,3 +1,5 @@
+import { arrowLabel, closeControl, controlIcon } from "./controls.ts";
+import { animateSheet, bottomSheet } from "./bottom-sheet.ts";
 import { bindPickers, picker } from "./picker.ts";
 import {
   applyBrandTheme,
@@ -309,7 +311,7 @@ function trackingView() {
         ? "Collect at the counter"
         : "Deliver to your address";
   return `<article class="beely-confirm">
-    <header class="beely-nav"><button data-action="page" data-page="menu" aria-label="Back to menu">‹</button>
+    <header class="beely-nav"><button data-action="page" data-page="menu" aria-label="Back to menu">${controlIcon("back")}</button>
       <strong>Order confirmed</strong><button data-action="help" aria-label="Help">?</button></header>
     <div class="beely-confirm-hero"><h1>${stage === 0 ? "Your order was received" : "Your order is confirmed"}</h1><span aria-hidden="true">✓</span></div>
     <section><small>${orderMode(order.orderType)} · Estimated time</small><h2>${collectionTime(order)}</h2>
@@ -385,7 +387,7 @@ function renderContent() {
       ? `<main class="beely-app">${mainView()}</main>${
           state.page === "menu" && quantity
             ? `<div class="beely-bar"><span class="beely-count">${quantity}</span><span>${quantity} ${quantity === 1 ? "item" : "items"} in cart<b>${money(total())}</b></span>
-          <button class="beely-primary" data-action="checkout" ${issue() ? "disabled" : ""}>Checkout ${icon("arrow", 18)}</button></div>`
+          <button class="beely-primary" data-action="checkout" ${issue() ? "disabled" : ""}>${arrowLabel("Checkout")}</button></div>`
             : ""
         }
         ${state.page === "menu" && issue() && quantity ? `<p class="beely-cart-error" role="status">${esc(issue())}</p>` : ""}${renderModal()}`
@@ -424,7 +426,7 @@ function renderModal() {
     case "checkout":
       return checkoutModal();
     case "cart":
-      return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button>${cartPanel({ embedded: true })}</div></div>`;
+      return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}${cartPanel({ embedded: true })}</div></div>`;
     case "account":
       return accountModal();
     case "help":
@@ -456,9 +458,32 @@ function openItem(productId, index = -1) {
 function itemModal() {
   const p = state.selectedProduct;
   if (!p) return "";
+  const editing = state.editCartIndex >= 0;
   const price = productPrice(p);
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog" role="dialog" aria-modal="true" aria-label="Customise ${esc(p.name)}"><button class="dialog-close" data-action="close" aria-label="Close">×</button><div class="dialog-image" style="background-image:url('${foodImage(p.image, 1050)}')"></div><div class="dialog-content"><div class="dialog-kicker">${esc(p.code)} · ${esc(p.local)}</div><h2 class="dialog-title">${esc(p.name)}</h2><p class="dialog-desc">${esc(p.description)}</p><div class="tag-row" style="position:static;margin-bottom:10px">${p.labels.map((label) => `<span class="food-tag ${/vegan|vegetarian/i.test(label) ? "green" : ""}">${icon(/vegan|vegetarian/i.test(label) ? "leaf" : "sparkle", 10)} ${esc(label)}</span>`).join("")}</div>${(p.options || []).map((group) => optionGroup(p, group)).join("")}<div class="option-group"><div class="option-head"><strong>Special request</strong><span class="option-hint">Optional · We’ll pass it to the kitchen</span></div><textarea id="item-note" placeholder="Allergies or preparation notes" maxlength="180">${esc(state.itemNote)}</textarea></div>${validateOptions(p) ? `<p class="inline-error">${esc(validateOptions(p))}</p>` : ""}<div class="dialog-bottom"><div><div class="dialog-kicker">${state.editCartIndex >= 0 ? "UPDATED ITEM TOTAL" : "ITEM TOTAL"}</div><strong style="font-size:12px">${money(price * state.itemQty)}</strong></div><div style="display:flex;gap:10px;align-items:center"><div class="qty-picker"><button data-action="item-qty" data-delta="-1" aria-label="Decrease quantity">−</button><b>${state.itemQty}</b><button data-action="item-qty" data-delta="1" aria-label="Increase quantity">+</button></div><button class="primary-button" data-action="add-item">${state.editCartIndex >= 0 ? "Save changes" : "Add to basket"} · ${money(price * state.itemQty)}</button></div></div></div></div></div>`;
+  const validation = validateOptions(p);
+  return bottomSheet(
+    `
+    ${p.image ? `<img class="beely-item-photo" src="${foodImage(p.image)}" alt="">` : ""}
+    <div class="beely-item-content">
+      <header class="beely-item-heading"><h2 id="item-title">${esc(p.name)}</h2><b>${money(price)}</b></header>
+      <p class="beely-item-description">${esc(p.description)}</p>
+      ${(p.options || []).map((group) => optionGroup(p, group)).join("")}
+      <label class="beely-item-note" for="item-note"><b>Special request</b><small>Optional</small></label>
+      <textarea id="item-note" rows="2" placeholder="Any preparation notes?" maxlength="180">${esc(state.itemNote)}</textarea>
+      ${validation ? `<p class="beely-item-validation" role="status">${esc(validation)}</p>` : ""}
+    </div>`,
+    `
+    <div class="beely-stepper" aria-label="Quantity">
+      <button type="button" data-action="item-qty" data-delta="-1" aria-label="Decrease quantity">−</button>
+      <span aria-live="polite">${state.itemQty}</span>
+      <button type="button" data-action="item-qty" data-delta="1" aria-label="Increase quantity">+</button>
+    </div>
+    <button type="button" class="beely-primary" data-action="add-item">
+      <span>${editing ? "Save changes" : "Add to cart"}</span><b>${money(price * state.itemQty)}</b>
+    </button>`,
+  );
 }
+
 function optionGroup(product, group) {
   const selected = state.selectedOptions[group.id] || [];
   return `<section class="option-group"><div class="option-head"><strong>${esc(group.title)}</strong>${group.required || group.min ? `<span class="required-badge">REQUIRED · CHOOSE ${group.min || 1}${group.max && group.max > 1 ? `–${group.max}` : ""}</span>` : `<span class="option-hint">${group.min ? `Choose ${group.min}` : "Optional"}${group.max ? ` · Up to ${group.max}` : ""}</span>`}</div><div class="option-grid">${group.choices
@@ -469,14 +494,14 @@ function optionGroup(product, group) {
     .join("")}</div></section>`;
 }
 function brandsModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG RESTAURANT NETWORK</div><h2 class="dialog-title">Choose where to order</h2><p class="dialog-desc">One familiar checkout across every brand.</p><div class="brand-grid">${brands.map((brand) => `<button class="restaurant-card" data-action="choose-brand" data-brand="${brand.id}"><span class="restaurant-photo" style="display:block;background-image:url('${brand.heroImage}')"><span class="restaurant-logo">${esc(brand.initial)}</span></span><span class="restaurant-info" style="display:block;text-align:left"><strong>${esc(brand.name)}</strong><small>${esc(brand.cuisine)}</small></span></button>`).join("")}</div></div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">CMG RESTAURANT NETWORK</div><h2 class="dialog-title">Choose where to order</h2><p class="dialog-desc">One familiar checkout across every brand.</p><div class="brand-grid">${brands.map((brand) => `<button class="restaurant-card" data-action="choose-brand" data-brand="${brand.id}"><span class="restaurant-photo" style="display:block;background-image:url('${brand.heroImage}')"><span class="restaurant-logo">${esc(brand.initial)}</span></span><span class="restaurant-info" style="display:block;text-align:left"><strong>${esc(brand.name)}</strong><small>${esc(brand.cuisine)}</small></span></button>`).join("")}</div></div></div></div>`;
 }
 function outletsModal() {
   const brand = activeBrand();
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
 }
 function orderSettingsModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">ORDER PREFERENCES</div><h2 class="dialog-title">Set up your order</h2><p class="dialog-desc">Choose a fulfilment method. A table number from a QR link stays attached to dine-in orders.</p><div class="option-grid">${[
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">ORDER PREFERENCES</div><h2 class="dialog-title">Set up your order</h2><p class="dialog-desc">Choose a fulfilment method. A table number from a QR link stays attached to dine-in orders.</p><div class="option-grid">${[
     ["dinein", "Dine in"],
     ["pickup", "Pick-up"],
     ["delivery", "Delivery"],
@@ -490,7 +515,7 @@ function orderSettingsModal() {
     )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><span>Order time</span>${picker("service-time", "Order time", slots, state.checkout.slot)}</div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
 }
 function scannerModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
 }
 function summaryRows(subtotal, discount, points, fee, amount, totalLabel) {
   const row = (label, value, style = "") =>
@@ -517,7 +542,7 @@ function checkoutModal() {
       : "Checkout";
   return `<div class="modal-backdrop beely-checkout">
     <div class="dialog beely-checkout-dialog"><header class="beely-nav">
-      <button data-action="${payment || discount ? "payment-back" : "checkout-back"}" aria-label="${payment || discount ? "Back to checkout" : "Back to menu"}">‹</button><h2>${stepTitle}</h2><span></span></header>
+      <button data-action="${payment || discount ? "payment-back" : "checkout-back"}" aria-label="${payment || discount ? "Back to checkout" : "Back to menu"}">${controlIcon("back")}</button><h2>${stepTitle}</h2><span></span></header>
       <div class="beely-checkout-content">
         ${
           payment
@@ -566,7 +591,7 @@ function checkoutModal() {
             <div class="beely-checkout-items">${state.cart.map(checkoutLine).join("")}</div></section>
           ${checkoutRewards()}
           <section><div class="beely-checkout-heading"><h3>Payment summary</h3></div>
-            <button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : "›"}</span></button>
+            <button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : controlIcon("next", 16)}</span></button>
             <div class="beely-review-card beely-totals" aria-live="polite">${summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
           </section>`
         }
@@ -576,7 +601,7 @@ function checkoutModal() {
         discount
           ? ""
           : `<footer class="beely-checkout-footer"><div class="beely-bar"><span aria-live="polite">Total to pay<b>${money(total())}</b></span>
-        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${payment ? "Submit demo order" : "Choose payment"} ${icon("arrow", 18)}</button></div></footer>`
+        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${arrowLabel(payment ? "Submit demo order" : "Choose payment method")}</button></div></footer>`
       }
     </div></div>`;
 }
@@ -588,10 +613,10 @@ const slots = [
   ["120", "In 2 hours"],
 ];
 function accountModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
 }
 function helpModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">HELP CENTRE</div><h2 class="dialog-title">How can we help?</h2><p class="dialog-desc">For this demo, your basket and order history are saved only in this browser.</p><div class="notice"><strong>Common questions</strong><br>• Need to change a dish? Edit it in your basket before checkout.<br>• Where is my order? Open My orders and tap the order status.<br>• Can I change outlets? Use the outlet selector before starting a new order.<br>• Is payment real? No, all checkout actions are simulated.</div><button class="secondary-button" style="margin-top:12px" data-action="close">Got it</button></div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">HELP CENTRE</div><h2 class="dialog-title">How can we help?</h2><p class="dialog-desc">For this demo, your basket and order history are saved only in this browser.</p><div class="notice"><strong>Common questions</strong><br>• Need to change a dish? Edit it in your basket before checkout.<br>• Where is my order? Open My orders and tap the order status.<br>• Can I change outlets? Use the outlet selector before starting a new order.<br>• Is payment real? No, all checkout actions are simulated.</div><button class="secondary-button" style="margin-top:12px" data-action="close">Got it</button></div></div></div>`;
 }
 function handleAction(action, button, ev) {
   const d = button.dataset;
@@ -1555,7 +1580,11 @@ window.addEventListener("popstate", (event) => {
   }
 });
 function sheetScroller() {
-  return $(".beely-checkout-content") || $(".modal-backdrop .dialog");
+  return (
+    $(".beely-sheet-scroll") ||
+    $(".beely-checkout-content") ||
+    $(".modal-backdrop .dialog")
+  );
 }
 let previousModal = null,
   previousCheckoutStep = null,
@@ -1568,6 +1597,7 @@ function render() {
     state.preferences = null;
   }
   const old = sheetScroller();
+  const previousItemSheet = $(".modal-backdrop.beely-item-backdrop");
   const checkoutStep = state.modal === "checkout" ? state.checkoutStep : null;
   const same =
     state.modal &&
@@ -1591,9 +1621,17 @@ function render() {
   const confirmation = renderConfirm();
   if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
   const sheet = $(".modal-backdrop .dialog");
+  animateSheet(
+    previousItemSheet,
+    $(".modal-backdrop.beely-item-backdrop"),
+    app,
+    () => handleAction("close", { dataset: {} }),
+  );
   document.body.classList.toggle("has-sheet", !!sheet);
   for (const node of app.children)
-    node.inert = !!sheet && !node.classList.contains("modal-backdrop");
+    node.inert =
+      node.classList.contains("beely-sheet-exit") ||
+      (!!sheet && !node.classList.contains("modal-backdrop"));
   if (sheet) {
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-modal", "true");
@@ -1601,7 +1639,7 @@ function render() {
       "aria-label",
       sheet.querySelector("h2")?.textContent || "Order options",
     );
-    sheet.querySelector(".dialog-close")?.setAttribute("aria-label", "Close");
+
     if (same) {
       sheet.style.animation = "none";
       const scroller = sheetScroller();

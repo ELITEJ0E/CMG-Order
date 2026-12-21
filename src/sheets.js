@@ -1,3 +1,4 @@
+import { closeControl } from "./controls.ts";
 import {
   state,
   t,
@@ -9,7 +10,7 @@ import {
 import { appConfig, getProduct, findOutlet } from "./data.js";
 import { settings, availableAt, orderTime } from "./catalog.js";
 const shell = (heading, html) =>
-  `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close" aria-label="Close">×</button><div class="dialog-content"><h2 class="dialog-title">${heading}</h2>${html}</div></div></div>`;
+  `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><h2 class="dialog-title">${heading}</h2>${html}</div></div></div>`;
 export function offers() {
   return shell(
     "Available vouchers",

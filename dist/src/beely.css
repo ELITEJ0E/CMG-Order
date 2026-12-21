@@ -800,3 +800,229 @@
     padding-inline: 8px;
   }
 }
+
+/* Align the artwork to the centre of its tap target, independent of font metrics. */
+.beely-control-icon {
+  display: block;
+  flex: none;
+}
+.dialog .dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  inset: 12px 12px auto auto;
+}
+.beely .dialog .dialog-close {
+  color: var(--m-ink);
+  background: var(--m-card);
+}
+.beely .beely-identity button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.beely-identity button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.beely .beely-picker-trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+}
+.beely .beely-picker-trigger .beely-control-icon {
+  justify-self: center;
+}
+.beely-nav button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.beely-arrow-label {
+  min-width: 0;
+  line-height: 1.3;
+}
+.beely-label-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.beely-bar .beely-primary {
+  min-width: 0;
+  text-align: center;
+}
+.beely-checkout-content,
+.beely-sheet-scroll {
+  scrollbar-width: none;
+}
+.beely-checkout-content::-webkit-scrollbar,
+.beely-sheet-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.beely .beely-item-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  display: grid;
+  place-items: end center;
+  padding: 0;
+  background: rgb(22 20 25 / 0.44);
+  backdrop-filter: blur(2px);
+}
+.beely .beely-sheet-exit {
+  pointer-events: none;
+}
+.beely .beely-item-backdrop .dialog.beely-item-sheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  width: min(100%, 520px);
+  max-height: min(86dvh, 780px);
+  max-height: min(86dvh, 780px, calc(100dvh - env(safe-area-inset-top)));
+  background: var(--m-card);
+  color: var(--m-ink);
+  border: 0;
+  border-radius: calc(var(--beely-radius) + 8px) calc(var(--beely-radius) + 8px)
+    0 0;
+  animation: none;
+}
+.beely-sheet-top {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  touch-action: none;
+}
+.beely-sheet-top > span {
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--m-field-line);
+}
+.beely .beely-sheet-top .dialog-close {
+  top: 6px;
+  box-shadow: none;
+  border: 1px solid var(--m-line);
+}
+.beely-sheet-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+}
+.beely-item-photo {
+  display: block;
+  width: calc(100% - 40px);
+  aspect-ratio: 2 / 1;
+  max-height: 200px;
+  margin: 0 20px;
+  border-radius: var(--beely-radius);
+  object-fit: cover;
+  background: var(--m-ph);
+}
+.beely-item-content {
+  padding: 16px 20px 20px;
+}
+.beely-item-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.beely-item-heading h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.beely-item-heading > b {
+  white-space: nowrap;
+}
+.beely-item-description {
+  margin: 8px 0 16px;
+  color: var(--m-muted);
+}
+.beely-item-content .option-group {
+  margin: 12px 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--m-line);
+}
+.beely-item-content .option-head {
+  align-items: baseline;
+  gap: 8px;
+}
+.beely-item-content .option-head strong {
+  font-size: 1rem;
+}
+.beely-item-content .required-badge,
+.beely-item-content .option-hint {
+  color: var(--m-muted);
+  background: transparent;
+  padding: 0;
+}
+.beely-item-content .option-choice {
+  margin: 0;
+  padding: 8px 12px;
+  gap: 8px;
+  color: var(--m-ink);
+  background: var(--m-card);
+  border: 1px solid var(--m-line);
+  border-radius: var(--beely-radius);
+}
+.beely-item-content .option-choice.selected {
+  border-color: var(--m-link);
+  background: var(--m-surface);
+}
+.beely-item-content .option-choice .radio {
+  color: var(--m-link);
+}
+.beely-item-note {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin: 12px 0 8px;
+}
+.beely-item-content textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  resize: vertical;
+}
+.beely-item-validation {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--m-muted);
+}
+.beely-sheet-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-top: 1px solid var(--m-line);
+  background: var(--m-card);
+  padding: 8px 20px max(12px, env(safe-area-inset-bottom));
+}
+.beely-sheet-footer .beely-primary {
+  min-height: 48px;
+  flex: 1 1 160px;
+  justify-content: space-between;
+}
+.beely-sheet-footer .beely-primary b {
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  .beely-checkout-footer .beely-bar {
+    flex-wrap: wrap;
+  }
+  .beely-checkout-footer .beely-primary {
+    flex: 1 1 156px;
+  }
+}

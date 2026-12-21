@@ -1,3 +1,5 @@
+import { controlIcon } from "./controls";
+
 type Choice = readonly [value: string, label: string];
 
 const escape = (value: string) =>
@@ -18,7 +20,7 @@ export function picker(
   const selected = choices.find(([key]) => key === value) ?? choices[0];
   return `<div class="beely-picker">
     <button type="button" class="beely-picker-trigger" aria-label="${escape(label)}: ${escape(selected[1])}"
-      popovertarget="${id}-options" aria-haspopup="listbox">${escape(selected[1])}<span aria-hidden="true">⌄</span></button>
+      popovertarget="${id}-options" aria-haspopup="listbox">${escape(selected[1])}${controlIcon("down", 16)}</button>
     <div class="beely-picker-options" id="${id}-options" popover role="listbox" aria-label="${escape(label)}" data-picker="${id}">
       ${choices
         .map(
