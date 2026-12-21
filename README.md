@@ -38,7 +38,18 @@ Run **npm ci** followed by **npm start** for development. **npm run build** chec
 - scripts/kitchen-api.mjs handles catalogue, staff access, order submission and status. src/kitchen.js renders the board.
 - EMP-REFERENCE.md separates recovered client details from the new demo API. REVERSE-ENGINEERING.md preserves the earlier reference review.
 
-The customer storefront consumes the published brand snapshot in `assets/ordering-themes.json`, keyed by brand ID. Entries can provide a Beely preset or a main and points colour, a logo URL, and a light, dark, or automatic scheme. Rebuild after publishing a new snapshot. The local checkout submits demo orders to the included Node server and provides a printable order summary. Production payment, POS table sessions, OTP, receipts, messaging, and delivery are separate integrations.
+The default customer menu uses Nasi Kandar Express, Bukit Bintang, from the Beely reference. The same reference menu is available under its Kopi Hana and Kari House personas.
+
+The included Node server can read the public, published mini theme from Back Office. Configure the API base with its version prefix and the Portal base for uploaded logos. Use a JSON mapping when a demo brand ID differs from the business slug in Back Office.
+
+```powershell
+$env:CMG_BACKOFFICE_API_URL = 'http://127.0.0.1:8001/api/v1'
+$env:CMG_BACKOFFICE_PORTAL_URL = 'http://127.0.0.1:8002'
+$env:CMG_BACKOFFICE_BUSINESSES = '{"nasi-kandar-express":"your-business-slug"}'
+npm start
+```
+
+The browser requests `/api/storefront/themes/<brand-id>`. The server reads `data.mini_theme` from `GET /businesses/<slug>`. It applies the published palette and logo, with Beely contrast rules and local defaults for settings the current API does not publish. A static deployment or an unavailable Back Office uses the reference snapshots from `assets/ordering-themes.json`. The local checkout sends demo orders to the included Node server and displays a printable order summary.
 
 The browser retains guest details, favourites, rewards and receipts. The local server stores settings under .cmg/settings.json. The kitchen queue is in memory and resets on restart. There is one demo staff code across all outlets. The sample QR is an outlet selector and does not prove physical presence. Payments, real EMP authentication, POS and delivery dispatch are disconnected. The photos are generated illustrations. Use brand-approved menus and photography before commercial use.
 

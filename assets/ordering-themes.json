@@ -1,5 +1,29 @@
 {
-  "yitcha": { "preset": "Beely", "scheme": "auto" },
-  "firebird": { "preset": "Beely", "scheme": "auto" },
-  "green-table": { "preset": "Beely", "scheme": "auto" }
+  "yitcha": {
+    "preset": "Beely",
+    "scheme": "auto"
+  },
+  "firebird": {
+    "preset": "Beely",
+    "scheme": "auto"
+  },
+  "green-table": {
+    "preset": "Beely",
+    "scheme": "auto"
+  },
+  "nasi-kandar-express": {
+    "preset": "Beely",
+    "scheme": "auto"
+  },
+  "kopi-hana": {
+    "preset": "Beely",
+    "scheme": "auto"
+  },
+  "kari-house": {
+    "preset": "Beely",
+    "main": "#F2A7B8",
+    "temp": 0.5,
+    "tint": 0,
+    "scheme": "auto"
+  }
 }

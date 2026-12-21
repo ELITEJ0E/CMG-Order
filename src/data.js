@@ -1,4 +1,5 @@
-const img = (id) => "/assets/" + id + ".webp";
+const img = (id) =>
+  id ? "/assets/" + id + ".webp" : "/assets/beely-food-placeholder.svg";
 
 const noodles = [
   {
@@ -571,7 +572,275 @@ const green = [
   },
 ];
 
+const beelyMenu = [
+  {
+    id: "nasi-kandar",
+    code: "M01",
+    name: "Nasi Kandar Set",
+    local: "Nasi Kandar Set",
+    description: "Rice, curry, choice of 1 protein",
+    price: 12.9,
+    category: "Mains",
+    image: "beely-dish-1",
+    labels: [],
+    popular: true,
+    options: [
+      {
+        id: "rice",
+        title: "Rice",
+        required: true,
+        min: 1,
+        max: 1,
+        choices: [
+          {
+            id: "white",
+            name: "White rice",
+          },
+          {
+            id: "biryani",
+            name: "Biryani rice",
+          },
+        ],
+      },
+      {
+        id: "protein",
+        title: "Protein",
+        required: true,
+        min: 1,
+        max: 1,
+        choices: [
+          {
+            id: "chicken",
+            name: "Chicken",
+          },
+          {
+            id: "fish",
+            name: "Fish",
+          },
+        ],
+      },
+      {
+        id: "spice",
+        title: "Spice",
+        required: false,
+        min: 0,
+        max: 1,
+        choices: [
+          {
+            id: "mild",
+            name: "Mild spice",
+          },
+          {
+            id: "medium",
+            name: "Medium spice",
+          },
+          {
+            id: "hot",
+            name: "Hot spice",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ayam-goreng",
+    code: "M02",
+    name: "Ayam Goreng Berempah",
+    local: "Ayam Goreng Berempah",
+    description: "Deep-fried spiced chicken",
+    price: 8.2,
+    category: "Mains",
+    image: "beely-dish-2",
+    labels: [],
+    popular: true,
+    options: [
+      {
+        id: "cut",
+        title: "Chicken cut",
+        required: false,
+        min: 0,
+        max: 1,
+        choices: [
+          {
+            id: "thigh",
+            name: "Thigh",
+          },
+          {
+            id: "drumstick",
+            name: "Drumstick",
+          },
+        ],
+      },
+      {
+        id: "seasoning",
+        title: "Seasoning",
+        required: false,
+        min: 0,
+        max: 1,
+        choices: [
+          {
+            id: "original",
+            name: "Original seasoning",
+          },
+          {
+            id: "spicy",
+            name: "Spicy seasoning",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "mee-goreng",
+    code: "M03",
+    name: "Mee Goreng Mamak",
+    local: "Mee Goreng Mamak",
+    description: "Stir-fried noodles, egg, veg",
+    price: 8.9,
+    category: "Mains",
+    image: "beely-dish-3",
+    labels: [],
+    popular: true,
+    options: [
+      {
+        id: "egg",
+        title: "Add egg",
+        required: false,
+        min: 0,
+        max: 1,
+        choices: [
+          {
+            id: "egg",
+            name: "Egg",
+          },
+          {
+            id: "no-egg",
+            name: "No egg",
+          },
+        ],
+      },
+      {
+        id: "spice",
+        title: "Spice",
+        required: false,
+        min: 0,
+        max: 1,
+        choices: [
+          {
+            id: "mild",
+            name: "Mild spice",
+          },
+          {
+            id: "medium",
+            name: "Medium spice",
+          },
+          {
+            id: "hot",
+            name: "Hot spice",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "roti-canai",
+    code: "M04",
+    name: "Roti Canai + Dhal",
+    local: "Roti Canai + Dhal",
+    description: "Flaky flatbread, lentil curry",
+    price: 4.5,
+    category: "Mains",
+    image: "beely-dish-4",
+    labels: ["Vegetarian"],
+    popular: true,
+    options: [],
+  },
+  {
+    id: "nasi-lemak",
+    code: "M05",
+    name: "Nasi Lemak Special",
+    local: "Nasi Lemak Special",
+    description: "Coconut rice, sambal, egg, ikan bilis",
+    price: 11.9,
+    category: "Mains",
+    image: "beely-dish-5",
+    labels: [],
+    popular: true,
+    options: [],
+  },
+  {
+    id: "char-kuey-teow",
+    code: "M06",
+    name: "Char Kuey Teow",
+    local: "Char Kuey Teow",
+    description: "Wok-fried flat noodles, prawns",
+    price: 11.5,
+    category: "Mains",
+    image: "",
+    labels: [],
+    popular: true,
+    options: [],
+  },
+  {
+    id: "laksa",
+    code: "M07",
+    name: "Laksa Penang",
+    local: "Laksa Penang",
+    description: "Sour fish broth, rice noodles",
+    price: 10.9,
+    category: "Mains",
+    image: "",
+    labels: [],
+    popular: true,
+    options: [],
+  },
+  {
+    id: "satay-ayam",
+    code: "M08",
+    name: "Satay Ayam",
+    local: "Satay Ayam",
+    description: "Six sticks, peanut sauce",
+    price: 12.0,
+    category: "Mains",
+    image: "",
+    labels: [],
+    popular: true,
+    options: [],
+  },
+];
+
+const referenceStores = [
+  ["nasi-kandar-express", "Nasi Kandar Express", "Kari points", "#2F6B3A"],
+  ["kopi-hana", "Kopi Hana", "Bean points", "#2F6B3A"],
+  ["kari-house", "Kari House", "Kari points", "#B5445A"],
+].map(([id, name, pointsName, logoColor]) => ({
+  id,
+  name,
+  short: name,
+  pointsName,
+  logoColor,
+  initial: id === "kopi-hana" ? "H" : name[0],
+  cuisine: "Malaysian favourites",
+  location: "Kuala Lumpur",
+  heroImage: img("beely-dish-1"),
+  heroTitle: name,
+  heroText: "Menu",
+  categories: ["Popular", "Mains"],
+  defaultCategory: "Mains",
+  outlets: [
+    {
+      id: id + "-bukit-bintang",
+      name: "Bukit Bintang",
+      address: "Bukit Bintang, Kuala Lumpur",
+      hours: "11:00 am – 10:00 pm",
+      prep: 20,
+    },
+  ],
+  products: structuredClone(beelyMenu),
+}));
+
 export const brands = [
+  ...referenceStores,
   {
     id: "yitcha",
     name: "Yitcha Kaw Kaw Kopitiam",

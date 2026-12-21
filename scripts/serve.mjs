@@ -1,3 +1,4 @@
+import { publishedTheme } from "./published-theme.mjs";
 import { kitchenApi, kitchenPin } from "./kitchen-api.mjs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
@@ -21,6 +22,18 @@ const server = createServer(async (req, res) => {
       req.url || "/",
       `http://${req.headers.host || "localhost"}`,
     );
+    const themePath = url.pathname.match(
+      /^\/api\/storefront\/themes\/([a-z0-9-]+)$/i,
+    );
+    if (themePath && req.method === "GET") {
+      const theme = await publishedTheme(themePath[1]).catch(() => null);
+      res.writeHead(theme ? 200 : 204, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": theme ? "public, max-age=30" : "no-store",
+      });
+      res.end(theme ? JSON.stringify(theme) : undefined);
+      return;
+    }
     if (url.pathname.startsWith("/api/"))
       return await kitchenApi(req, res, url);
     let pathname = decodeURIComponent(url.pathname);
@@ -53,8 +66,12 @@ server.listen(port, host, () => {
   console.log(`CMG Order ready at http://${host}:${port}/demo/`);
   console.log(`Kitchen and back office staff code: ${kitchenPin}`);
   if (process.platform === "win32" && process.env.CMG_LAUNCH_DEMO === "1") {
-    const browser = spawn("explorer.exe", [`http://127.0.0.1:${port}/demo/`], {stdio:"ignore"});
-    browser.on("error", () => console.log("Open the link above in your browser."));
+    const browser = spawn("explorer.exe", [`http://127.0.0.1:${port}/demo/`], {
+      stdio: "ignore",
+    });
+    browser.on("error", () =>
+      console.log("Open the link above in your browser."),
+    );
     browser.unref();
   }
 });

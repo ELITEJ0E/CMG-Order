@@ -1,7 +1,9 @@
+import { bindPickers, picker } from "./picker.ts";
 import {
   applyBrandTheme,
   collectionTime,
   loadPublishedThemes,
+  refreshPublishedTheme,
   orderMode,
 } from "./beely.js";
 const scrollMemory = new Map();
@@ -118,7 +120,7 @@ function syncQrUrl() {
     storeName: activeOutlet().name,
   });
   if (state.orderType === "dinein") params.set("tableNo", String(state.table));
-  history.replaceState({}, "", "/menu/?" + params);
+  history.replaceState(history.state, "", "/menu/?" + params);
 }
 function toast(message) {
   const node = $("#toast");
@@ -313,9 +315,28 @@ function mainView() {
   }
 }
 let currentLogo = "";
+let lastThemeBrand;
+function syncPublishedTheme() {
+  const brand = state.brandId;
+  refreshPublishedTheme(brand).then((changed) => {
+    if (!changed || state.brandId !== brand) return;
+    currentLogo = applyBrandTheme(config()?.theme);
+    const logo = $(".beely-logo");
+    if (logo) {
+      const image = new Image();
+      image.alt = "";
+      image.src = currentLogo;
+      if (currentLogo) logo.replaceChildren(image);
+    }
+  });
+}
 function renderContent() {
   try {
     currentLogo = applyBrandTheme(config()?.theme);
+    if (lastThemeBrand !== state.brandId) {
+      lastThemeBrand = state.brandId;
+      syncPublishedTheme();
+    }
     const beely = ["menu", "tracking"].includes(state.page);
     const quantity = state.cart.reduce((sum, line) => sum + line.qty, 0);
     app.classList.toggle("beely", beely);
@@ -411,7 +432,7 @@ function brandsModal() {
 }
 function outletsModal() {
   const brand = activeBrand();
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><p class="dialog-desc">Prices, menu availability and preparation times may vary by location.</p>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
 }
 function orderSettingsModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">ORDER PREFERENCES</div><h2 class="dialog-title">Set up your order</h2><p class="dialog-desc">Choose a fulfilment method. A table number from a QR link stays attached to dine-in orders.</p><div class="option-grid">${[
@@ -425,7 +446,7 @@ function orderSettingsModal() {
     )
     .join(
       "",
-    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><label for="service-time">Order time</label><select data-checkout-field="slot" id="service-time">${slotOptions(state.checkout.slot, state.orderType)}</select></div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
+    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><span>Order time</span>${picker("service-time", "Order time", slots, state.checkout.slot)}</div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
 }
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
@@ -487,11 +508,11 @@ function checkoutModal() {
           </form>`
               : ""
           }
-          ${type !== "dinein" ? `<label class="beely-time">${type === "pickup" ? "Collection time" : "Delivery time"}<select id="pickup-time" data-checkout-field="slot">${slotOptions(c.slot, type)}</select></label>` : ""}
+          ${type !== "dinein" ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${picker("pickup-time", "Order time", slots, c.slot)}</div>` : ""}
           <section><h3>Your order <small>(${count} ${count === 1 ? "item" : "items"})</small></h3>
             ${state.cart.map(cartLine).join("")}</section>
           <section><h3>Rewards</h3><div class="beely-rewards">
-            <span aria-hidden="true" class="beely-coin">✦</span><div><b>${state.points} points</b><small>${state.redeemedPoints ? `${state.points - state.redeemedPoints} points left` : "Available in this demo"}</small></div>
+            <span aria-hidden="true" class="beely-coin">✦</span><div><b>${state.points} ${esc(activeBrand().pointsName || "points")}</b><small>${state.redeemedPoints ? `${state.points - state.redeemedPoints} points left` : "Available in this demo"}</small></div>
             <button data-action="redeem-points" class="beely-switch" role="switch" aria-checked="${!!state.redeemedPoints}"
               aria-label="Use demo rewards" ${state.points < appConfig.rewards.redeemEvery ? "disabled" : ""}></button></div></section>
           <section><h3>Payment summary</h3>
@@ -507,21 +528,13 @@ function checkoutModal() {
         <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${payment ? "Submit demo order" : "Choose payment method"} ${icon("arrow", 18)}</button></div>
     </div></div>`;
 }
-function slotOptions(selected, type) {
-  const options = [
-    ["asap", type === "pickup" ? "As soon as possible" : "As soon as possible"],
-    ["30", "In about 30 minutes"],
-    ["60", "In about 1 hour"],
-    ["90", "In 90 minutes"],
-    ["120", "In 2 hours"],
-  ];
-  return options
-    .map(
-      ([v, label]) =>
-        `<option value="${v}" ${selected === v ? "selected" : ""}>${label}</option>`,
-    )
-    .join("");
-}
+const slots = [
+  ["asap", "As soon as possible"],
+  ["30", "In about 30 minutes"],
+  ["60", "In about 1 hour"],
+  ["90", "In 90 minutes"],
+  ["120", "In 2 hours"],
+];
 function accountModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small"><button class="dialog-close" data-action="close">×</button><div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
 }
@@ -543,8 +556,8 @@ function handleAction(action, button, ev) {
       render();
       break;
     case "checkout-settings":
-      handleAction("order-settings", button, ev);
       state.returnToCheckout = true;
+      handleAction("order-settings", button, ev);
       break;
     case "print-summary":
       window.print();
@@ -737,7 +750,7 @@ function handleAction(action, button, ev) {
       state.query = "";
       state.dietFilter = "";
       state.menuView = "all";
-      state.category = "Popular";
+      state.category = activeBrand().defaultCategory || "Popular";
       render();
       break;
     case "item":
@@ -863,7 +876,7 @@ function chooseBrand(brandId) {
   state.brandId = brandId;
   state.outletId = getBrand(brandId).outlets[0].id;
   state.page = "menu";
-  state.category = "Popular";
+  state.category = activeBrand().defaultCategory || "Popular";
   state.query = "";
   state.dietFilter = "";
   state.menuView = "all";
@@ -906,7 +919,7 @@ function confirmSwitch() {
   state.badLink = false;
   state.pendingBrand = null;
   state.pendingOutlet = null;
-  state.category = "Popular";
+  state.category = activeBrand().defaultCategory || "Popular";
   state.query = "";
   state.dietFilter = "";
   state.menuView = "all";
@@ -1034,7 +1047,6 @@ async function placeDemoOrder() {
     if (phone) state.checkout.phone = phone;
     const note = $("#co-order-note")?.value;
     if (note) state.checkout.orderNote = note;
-    if ($("#pickup-time")) state.checkout.slot = $("#pickup-time").value;
   }
   const draft = makeOrder(false);
   const key = JSON.stringify({ ...draft, id: null, createdAt: null });
@@ -1095,7 +1107,7 @@ function commitRepeat() {
     state.orderType = config().methods.includes("pickup")
       ? "pickup"
       : config().methods[0];
-  state.category = "Popular";
+  state.category = activeBrand().defaultCategory || "Popular";
   state.query = "";
   state.dietFilter = "";
   state.menuView = "all";
@@ -1182,10 +1194,6 @@ function handleInput(event) {
   }
 }
 function handleChange(event) {
-  if (event.target.matches("[data-menu-category]")) {
-    handleAction("category", { dataset: { category: event.target.value } });
-    return;
-  }
   const key = event.target.dataset.checkoutField;
   if (key) state.checkout[key] = event.target.value;
   if (key === "slot" && state.modal === "checkout") {
@@ -1290,6 +1298,16 @@ function handleClick(event) {
   if (!button) return;
   handleAction(button.dataset.action, button, event);
 }
+bindPickers(app, (name, value) => {
+  if (name === "menu-category") {
+    handleAction("category", { dataset: { category: value } });
+    render();
+    return;
+  }
+  state.checkout.slot = value;
+  if (state.modal === "checkout" && issue()) toast(issue());
+  render();
+});
 app.addEventListener("click", handleClick);
 app.addEventListener("submit", (event) => {
   const form = event.target.closest("[data-form]");
@@ -1346,6 +1364,95 @@ app.addEventListener(
   },
   true,
 );
+// Keep one browser entry per screen or sheet. Renders within an entry keep its draft.
+const orderingHistory = [];
+const historyRun = Date.now();
+let historyIndex = -1;
+let restoringHistory = false;
+function recordOrderingNavigation() {
+  if (restoringHistory) return;
+  const frame = {
+    page: state.page,
+    modal: state.modal,
+    checkoutStep: state.modal === "checkout" ? state.checkoutStep : null,
+    editCartIndex: state.editCartIndex,
+    productId: state.modal === "item" ? state.selectedProduct?.id : null,
+    selectedOptions: state.selectedOptions,
+    itemNote: state.itemNote,
+    itemQty: state.itemQty,
+    returnToCheckout: state.returnToCheckout,
+    orderId: state.page === "tracking" ? state.activeOrderId : null,
+    outletId: state.outletId,
+    scroll: scrollY,
+  };
+  const key = JSON.stringify([
+    frame.page,
+    frame.modal,
+    frame.checkoutStep,
+    frame.productId,
+    frame.orderId,
+  ]);
+  const existing = orderingHistory.findLastIndex(
+    (entry, index) =>
+      index <= historyIndex &&
+      entry.key === key &&
+      entry.frame.outletId === frame.outletId,
+  );
+  if (existing >= 0) {
+    orderingHistory[existing].frame = frame;
+    if (existing !== historyIndex) {
+      restoringHistory = true;
+      history.go(existing - historyIndex);
+    }
+    return;
+  }
+  const next = historyIndex + 1;
+  orderingHistory.splice(next, orderingHistory.length, { key, frame });
+  const data = { orderingRun: historyRun, orderingIndex: next };
+  if (historyIndex < 0) history.replaceState(data, "");
+  else history.pushState(data, "");
+  historyIndex = next;
+}
+window.addEventListener("popstate", (event) => {
+  if (event.state?.orderingRun !== historyRun) return;
+  const entry = orderingHistory[event.state.orderingIndex];
+  if (!entry) return;
+  historyIndex = event.state.orderingIndex;
+  const { frame } = entry;
+  const sameOutlet = frame.outletId === state.outletId;
+  const mayRestore = sameOutlet && !submitting;
+  const product =
+    mayRestore && frame.productId ? itemById(frame.productId) : null;
+  const usableItem =
+    frame.modal !== "item" ||
+    (product &&
+      (frame.editCartIndex < 0 ||
+        state.cart[frame.editCartIndex]?.productId === frame.productId));
+  state.page = mayRestore ? frame.page : "menu";
+  state.modal =
+    mayRestore &&
+    usableItem &&
+    (frame.modal !== "checkout" || state.cart.length)
+      ? frame.modal
+      : null;
+  state.checkoutStep = state.modal === "checkout" ? frame.checkoutStep : null;
+  state.selectedProduct = state.modal === "item" ? product : null;
+  state.selectedOptions = frame.selectedOptions;
+  state.itemNote = frame.itemNote;
+  state.itemQty = frame.itemQty;
+  state.editCartIndex = state.modal === "item" ? frame.editCartIndex : -1;
+  state.returnToCheckout = !!state.modal && frame.returnToCheckout;
+  if (frame.orderId && state.page === "tracking")
+    state.activeOrderId = frame.orderId;
+  if (state.modal !== "scan") stopCamera();
+  try {
+    restoringHistory = true;
+    render();
+    scrollTo({ top: frame.scroll, behavior: "instant" });
+  } finally {
+    restoringHistory = false;
+  }
+});
 let previousModal = null,
   focusBack = null;
 function render() {
@@ -1397,11 +1504,15 @@ function render() {
       .find((x) => Object.keys(target).every((k) => target[k] === x.dataset[k]))
       ?.focus({ preventScroll: true });
   previousModal = state.modal;
+  recordOrderingNavigation();
 }
 document.addEventListener("keydown", (e) => {
   const sheet = $(".modal-backdrop .dialog");
   if (!sheet || e.key !== "Tab") return;
-  const controls = $$("button:enabled,input,select,textarea,a[href]", sheet);
+  const controls = $$(
+    "button:enabled,input,select,textarea,a[href]",
+    sheet,
+  ).filter((node) => node.getClientRects().length);
   if (!controls.length) return;
   if (
     e.shiftKey &&
@@ -1457,11 +1568,16 @@ async function refreshCatalog(force = false) {
 if ("BroadcastChannel" in window)
   new BroadcastChannel("cmg-menu").onmessage = () => refreshCatalog();
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refreshCatalog();
+  if (!document.hidden) {
+    refreshCatalog();
+    syncPublishedTheme();
+  }
 });
 setInterval(() => {
-  if (!document.hidden && !submitting && state.page === "menu")
+  if (!document.hidden && !submitting && state.page === "menu") {
     refreshCatalog();
+    syncPublishedTheme();
+  }
 }, 30000);
 loadPublishedThemes()
   .then(() => {

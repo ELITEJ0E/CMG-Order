@@ -554,3 +554,77 @@
 [data-beely-finish="paper"] .beely::before {
   background-size: 48px;
 }
+
+.beely-picker {
+  min-width: 0;
+}
+.beely button.beely-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--m-line);
+  border-radius: var(--beely-pill);
+  background: var(--m-card);
+  color: var(--m-ink);
+  text-align: start;
+  font: inherit;
+  font-weight: 700;
+}
+.beely-picker-options:popover-open {
+  display: grid;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  top: var(--picker-top);
+  left: min(var(--picker-left), calc(100vw - 216px));
+  min-width: max(var(--picker-width), 200px);
+  max-width: calc(100vw - 24px);
+  max-height: min(280px, 50dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--m-line);
+  border-radius: var(--beely-radius);
+  background: var(--m-card);
+  color: var(--m-ink);
+  box-shadow: 0 8px 24px #0003;
+}
+.beely-picker-options.above:popover-open {
+  top: auto;
+  bottom: var(--picker-bottom);
+}
+.beely .beely-picker-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--beely-radius);
+  color: var(--m-ink);
+  padding: 8px 12px;
+  text-align: start;
+  font: inherit;
+}
+.beely .beely-picker-options button:is(:hover, [aria-selected="true"]) {
+  color: var(--m-link);
+  background: var(--m-surface);
+}
+.beely-logo {
+  background: var(--store-logo, var(--m-p));
+  color: white;
+}
+.beely-dish img[src$=".svg"] {
+  background: var(--m-ph);
+}
+@media (prefers-reduced-motion: reduce) {
+  .beely *,
+  .beely *::before,
+  .beely *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

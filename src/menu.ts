@@ -1,3 +1,4 @@
+import { picker } from "./picker";
 import {
   activeBrand,
   activeOutlet,
@@ -122,14 +123,15 @@ export function menu(
   </header>
   ${state.badLink || !cfg.open || !cfg.methods.includes(state.orderType) ? `<p class="beely-notice">${state.badLink ? "Invalid QR details. Select an outlet." : !cfg.open ? "This outlet has paused orders." : "Choose another order type."}</p>` : ""}
   <div class="beely-controls">
-    <select class="beely-category" aria-label="Menu category" data-menu-category>
-      ${["Popular", "All", ...brand.categories.slice(1)]
-        .map(
-          (label) =>
-            `<option ${state.category === label ? "selected" : ""}>${escape(label)}</option>`,
-        )
-        .join("")}
-    </select>
+    ${picker(
+      "menu-category",
+      "Menu category",
+      ["Popular", "All", ...brand.categories.slice(1)].map((label) => [
+        label,
+        label,
+      ]),
+      state.category,
+    )}
     <button data-action="filters" aria-pressed="${!!state.dietFilter}">${icon("sliders", 18)} Filters</button>
     <button class="beely-search" data-action="beely-search" aria-label="Search menu" aria-expanded="${state.searchOpen}">${icon("search", 20)}</button>
     <input type="search" id="menu-search" aria-label="Search dishes" placeholder="Search dishes" value="${escape(state.query)}" ${state.searchOpen ? "" : "hidden"}>

@@ -28,7 +28,7 @@ const invalidRoute =
 const saved = readSaved();
 const urlBrand =
   outletMatch?.brand ||
-  getBrand(query.get("brand") || saved.brandId || "yitcha");
+  getBrand(query.get("brand") || saved.brandId || "nasi-kandar-express");
 const selectedOutlet =
   outletMatch?.outlet.id ||
   urlBrand.outlets.find((x) => x.id === saved.outletId)?.id ||
@@ -52,7 +52,7 @@ export const state = {
       : saved.orderType || "pickup",
   table: guestTable || saved.table || 8,
   partySize: saved.partySize || 1,
-  category: "Popular",
+  category: urlBrand.defaultCategory || "Popular",
   query: "",
   dietFilter: "",
   sort: "recommended",
@@ -138,7 +138,7 @@ export function switchBrand(brandId, outletId) {
   state.brandId = brandId;
   const brand = getBrand(brandId);
   state.outletId = outletId || brand.outlets[0].id;
-  state.category = "Popular";
+  state.category = activeBrand().defaultCategory || "Popular";
   state.query = "";
   state.dietFilter = "";
   state.cart = [];
@@ -152,7 +152,7 @@ export function setOutlet(outletId) {
   if (!match) return false;
   state.brandId = match.brand.id;
   state.outletId = outletId;
-  state.category = "Popular";
+  state.category = activeBrand().defaultCategory || "Popular";
   state.cart = [];
   state.coupon = null;
   persist();
@@ -197,7 +197,7 @@ export function parseQr(value) {
     state.table = table;
     state.orderType = "dinein";
     state.page = "menu";
-    state.category = "Popular";
+    state.category = activeBrand().defaultCategory || "Popular";
     state.query = "";
     state.dietFilter = "";
     state.menuView = "all";
