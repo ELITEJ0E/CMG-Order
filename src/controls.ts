@@ -1,4 +1,5 @@
 const paths = {
+  check: "m5 12 4 4L19 6",
   down: "m6 9 6 6 6-6",
   back: "m15 6-6 6 6 6",
   next: "m9 6 6 6-6 6",

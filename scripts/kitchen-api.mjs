@@ -1,3 +1,4 @@
+import { canSchedule } from "../src/schedule.js";
 import { mkdirSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import {
   settings,
@@ -86,6 +87,11 @@ function sanitize(o) {
     throw Error(
       "The menu changed. Review the current prices and availability.",
     );
+  if (
+    o.orderType !== "dinein" &&
+    !canSchedule({ ...outlet, prep: cfg.prep }, o.orderType, o.slot)
+  )
+    throw Error("That order time is no longer available.");
   const requested = orderTime(o.orderType === "dinein" ? "asap" : o.slot);
   let subtotal = 0;
   const items = o.items.map((line) => {
@@ -147,9 +153,7 @@ function sanitize(o) {
     orderType: o.orderType,
     orderNote: String(o.orderNote || "").slice(0, 180),
     slot:
-      o.orderType !== "dinein" && ["30", "60", "90", "120"].includes(o.slot)
-        ? o.slot
-        : "asap",
+      o.orderType !== "dinein" && typeof o.slot === "string" ? o.slot : "asap",
     table: o.orderType === "dinein" ? o.table : null,
     items,
     createdAt: now,

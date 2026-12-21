@@ -1,6 +1,8 @@
+import { bindDateTimeSheet, dateTimeSheet } from "./date-time.ts";
+import { canSchedule, scheduleLabel, scheduleOptions } from "./schedule.js";
 import { arrowLabel, closeControl, controlIcon } from "./controls.ts";
 import { animateSheet, bottomSheet } from "./bottom-sheet.ts";
-import { bindPickers, picker } from "./picker.ts";
+import { bindPickers } from "./picker.ts";
 import {
   applyBrandTheme,
   collectionTime,
@@ -303,35 +305,37 @@ function trackingView() {
     "ready",
     "completed",
   ].indexOf(order.status);
-  const done = stage >= 3;
+  const step = stage >= 3 ? 2 : stage >= 2 ? 1 : 0;
+  const pickup = order.orderType === "pickup";
   const fulfilment =
     order.orderType === "dinein"
       ? `Serve at table ${order.table}`
-      : order.orderType === "pickup"
-        ? "Collect at the counter"
+      : pickup
+        ? "Collect your order at the counter."
         : "Deliver to your address";
+  const stages = [
+    "Confirmed",
+    "Preparing",
+    pickup
+      ? "Ready to pick up"
+      : order.orderType === "delivery"
+        ? "Ready for dispatch"
+        : "Food ready",
+  ];
   return `<article class="beely-confirm">
     <header class="beely-nav"><button data-action="page" data-page="menu" aria-label="Back to menu">${controlIcon("back")}</button>
       <strong>Order confirmed</strong><button data-action="help" aria-label="Help">?</button></header>
-    <div class="beely-confirm-hero"><h1>${stage === 0 ? "Your order was received" : "Your order is confirmed"}</h1><span aria-hidden="true">✓</span></div>
-    <section><small>${orderMode(order.orderType)} · Estimated time</small><h2>${collectionTime(order)}</h2>
-      <ol class="beely-progress" aria-label="Order status">
-        ${[
-          "Received",
-          "Preparing",
-          order.orderType === "delivery" ? "Ready for dispatch" : "Food ready",
-        ]
-          .map(
-            (label, i) =>
-              `<li class="${i === 0 || (i === 1 && stage >= 2) || (i === 2 && done) ? "reached" : ""}">${label}</li>`,
-          )
-          .join("")}
-      </ol><p role="status">${stage === 4 ? "Order completed" : kitchenLabel(order)}</p>
+    <div class="beely-confirm-hero"><h1>Your order is confirmed</h1><span aria-hidden="true">✓</span></div>
+    <p class="beely-confirm-lede">${pickup ? "Follow your order here until it’s ready to pick up." : "Follow your order here as the kitchen prepares it."}</p>
+    <section><small>${pickup ? "Takeaway time" : orderMode(order.orderType) + " time"}</small><h2>${collectionTime(order)}</h2>
+      <ol class="beely-progress" style="--progress: ${step * 50}%" aria-label="Kitchen status">
+        ${stages.map((label, index) => `<li class="${index <= step ? "reached" : ""}" ${index === step ? 'aria-current="step"' : ""}><span>${label}</span></li>`).join("")}
+      </ol><p role="status">${stage === 4 ? "Order completed" : stages[step]}</p>
       <button class="beely-link" data-action="refresh-kitchen">Refresh status</button>
     </section>
-    <section><small>${fulfilment}</small><h2>${esc(order.brandName)}</h2><p>${esc(order.outletName)}</p></section>
+    <section><small>${pickup ? "Collect from" : "Outlet"}</small><h2>${esc(order.brandName)}</h2><p>${esc(order.outletName)}</p><small>${esc(fulfilment)}</small></section>
     <section class="beely-order-summary"><h2>Order #${esc(order.id)}</h2>
-      ${order.items.map((line) => `<div class="beely-summary-row"><span>${line.qty} × ${esc(line.name)}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
+      ${order.items.map((line) => `<div class="beely-summary-row"><span>${line.qty} × ${esc(line.name)}<small>${esc(optionSummary(getProduct(line.brandId, line.productId) || { options: [] }, line.options || {}))}</small></span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
       ${summaryRows(order.subtotal, order.discount, order.pointsUsed, order.fee, order.total, "Order total")}
       <small>Demo order summary · No payment charged</small>
       <button class="beely-link" data-action="print-summary">Print order summary</button>
@@ -383,7 +387,7 @@ function renderContent() {
     const beely = ["menu", "tracking"].includes(state.page);
     const quantity = state.cart.reduce((sum, line) => sum + line.qty, 0);
     app.classList.toggle("beely", beely);
-    app.innerHTML = beely
+    const markup = beely
       ? `<main class="beely-app">${mainView()}</main>${
           state.page === "menu" && quantity
             ? `<div class="beely-bar"><span class="beely-count">${quantity}</span><span>${quantity} ${quantity === 1 ? "item" : "items"} in cart<b>${money(total())}</b></span>
@@ -392,6 +396,34 @@ function renderContent() {
         }
         ${state.page === "menu" && issue() && quantity ? `<p class="beely-cart-error" role="status">${esc(issue())}</p>` : ""}${renderModal()}`
       : `${topbar()}<div class="page-shell" data-view="${state.page}"><main class="main">${mainView()}</main><aside class="desktop-cart">${cartPanel()}</aside></div>${mobileNav()}${renderModal()}`;
+    const currentSheet = $(".modal-backdrop.beely-item-backdrop");
+    const template = document.createElement("template");
+    template.innerHTML = markup;
+    const nextSheet = template.content.querySelector(
+      ".modal-backdrop.beely-item-backdrop",
+    );
+    if (currentSheet && nextSheet && previousModal === state.modal) {
+      // Keep the mounted panel and backdrop alive during catalogue refreshes and item edits.
+      const currentBody = $(".beely-sheet-scroll", currentSheet);
+      const nextBody = $(".beely-sheet-scroll", nextSheet);
+      currentBody.replaceChildren(...nextBody.childNodes);
+      $(".beely-sheet-footer", currentSheet).replaceChildren(
+        ...$(".beely-sheet-footer", nextSheet).childNodes,
+      );
+      nextSheet.remove();
+      for (const child of [...app.childNodes]) {
+        if (
+          child !== currentSheet &&
+          !child.classList?.contains("beely-sheet-exit")
+        )
+          child.remove();
+      }
+      app.insertBefore(template.content, currentSheet);
+    } else {
+      const exits = $$(".beely-sheet-exit");
+      app.replaceChildren(template.content);
+      app.append(...exits);
+    }
     document.documentElement.lang = state.language === "zh" ? "zh" : "en";
     document.title = `CMG Order · ${activeBrand().name}`;
     if (state.searchOpen && state.page === "menu" && !state.modal) {
@@ -415,12 +447,40 @@ function renderModal() {
       return repeat(state.orders[state.repeatIndex], esc, money);
     case "item":
       return itemModal();
+    case "schedule":
+      return dateTimeSheet(
+        scheduleDays,
+        selectedSchedule,
+        state.orderType === "delivery",
+      );
     case "brands":
       return brandsModal();
     case "outlets":
       return outletsModal();
     case "scan":
       return scannerModal();
+    case "open-schedule":
+      scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+      selectedSchedule = state.checkout.slot;
+      state.modal = "schedule";
+      render();
+      break;
+    case "confirm-schedule":
+      if (
+        !selectedSchedule ||
+        !canSchedule(activeOutlet(), state.orderType, selectedSchedule)
+      ) {
+        toast("That time is no longer available. Choose another time.");
+        scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+        render();
+        break;
+      }
+      state.checkout.slot = selectedSchedule;
+      if (!closeOrderingLayer()) {
+        state.modal = "checkout";
+        render();
+      }
+      break;
     case "order-settings":
       return orderSettingsModal();
     case "checkout":
@@ -489,7 +549,7 @@ function optionGroup(product, group) {
   return `<section class="option-group"><div class="option-head"><strong>${esc(group.title)}</strong>${group.required || group.min ? `<span class="required-badge">REQUIRED · CHOOSE ${group.min || 1}${group.max && group.max > 1 ? `–${group.max}` : ""}</span>` : `<span class="option-hint">${group.min ? `Choose ${group.min}` : "Optional"}${group.max ? ` · Up to ${group.max}` : ""}</span>`}</div><div class="option-grid">${group.choices
     .map((choice) => {
       const chosen = selected.includes(choice.id);
-      return `<button class="option-choice ${chosen ? "selected" : ""}" aria-pressed="${chosen}" data-action="option" data-group="${group.id}" data-choice="${choice.id}"><span>${esc(choice.name)}</span>${choice.price ? `<span class="choice-extra">+ ${money(choice.price)}</span>` : ""}<i class="radio">${chosen ? "✓" : ""}</i></button>`;
+      return `<button class="option-choice ${chosen ? "selected" : ""}" aria-pressed="${chosen}" data-selection="${group.max === 1 ? "radio" : "multiple"}" data-action="option" data-group="${group.id}" data-choice="${choice.id}"><span>${esc(choice.name)}</span>${choice.price ? `<span class="choice-extra">+ ${money(choice.price)}</span>` : ""}<span class="beely-choice-indicator" aria-hidden="true">${group.max !== 1 && chosen ? controlIcon("check", 16) : ""}</span></button>`;
     })
     .join("")}</div></section>`;
 }
@@ -508,11 +568,11 @@ function orderSettingsModal() {
   ]
     .map(
       ([value, label]) =>
-        `<button class="option-choice ${state.orderType === value ? "selected" : ""}" data-action="order-type" data-type="${value}" ${config().methods.includes(value) ? "" : "disabled"}>${label}<i class="radio">${state.orderType === value ? "✓" : ""}</i></button>`,
+        `<button class="option-choice ${state.orderType === value ? "selected" : ""}" aria-pressed="${state.orderType === value}" data-selection="radio" data-action="order-type" data-type="${value}" ${config().methods.includes(value) ? "" : "disabled"}>${label}<span class="beely-choice-indicator" aria-hidden="true"></span></button>`,
     )
     .join(
       "",
-    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><span>Order time</span>${picker("service-time", "Order time", slots, state.checkout.slot)}</div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
+    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><span>Order time</span>${scheduleTrigger()}</div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
 }
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
@@ -586,7 +646,7 @@ function checkoutModal() {
           </form>`
               : ""
           }
-          ${type !== "dinein" ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${picker("pickup-time", "Order time", slots, c.slot)}</div>` : ""}
+          ${type !== "dinein" ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${scheduleTrigger()}</div>` : ""}
           <section><div class="beely-checkout-heading"><h3>Your order</h3><small>${count} ${count === 1 ? "item" : "items"}</small></div>
             <div class="beely-checkout-items">${state.cart.map(checkoutLine).join("")}</div></section>
           ${checkoutRewards()}
@@ -601,17 +661,15 @@ function checkoutModal() {
         discount
           ? ""
           : `<footer class="beely-checkout-footer"><div class="beely-bar"><span aria-live="polite">Total to pay<b>${money(total())}</b></span>
-        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${arrowLabel(payment ? "Submit demo order" : "Choose payment method")}</button></div></footer>`
+        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${arrowLabel(payment ? "Pay with demo payment" : "Choose payment method")}</button></div></footer>`
       }
     </div></div>`;
 }
-const slots = [
-  ["asap", "As soon as possible"],
-  ["30", "In about 30 minutes"],
-  ["60", "In about 1 hour"],
-  ["90", "In 90 minutes"],
-  ["120", "In 2 hours"],
-];
+let scheduleDays = [];
+let selectedSchedule = "";
+function scheduleTrigger() {
+  return `<button type="button" class="beely-picker-trigger" data-action="open-schedule" aria-haspopup="dialog"><span>${esc(scheduleLabel(state.checkout.slot))}</span>${controlIcon("down", 16)}</button>`;
+}
 function accountModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
 }
@@ -751,6 +809,28 @@ function handleAction(action, button, ev) {
     case "backdrop":
       if (button === ev.target) {
         handleAction("close", button, ev);
+      }
+      break;
+    case "open-schedule":
+      scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+      selectedSchedule = state.checkout.slot;
+      state.modal = "schedule";
+      render();
+      break;
+    case "confirm-schedule":
+      if (
+        !selectedSchedule ||
+        !canSchedule(activeOutlet(), state.orderType, selectedSchedule)
+      ) {
+        toast("That time is no longer available. Choose another time.");
+        scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+        render();
+        break;
+      }
+      state.checkout.slot = selectedSchedule;
+      if (!closeOrderingLayer()) {
+        state.modal = "checkout";
+        render();
       }
       break;
     case "order-settings":
@@ -1525,8 +1605,12 @@ function recordOrderingNavigation() {
   const next = historyIndex + 1;
   orderingHistory.splice(next, orderingHistory.length, { key, frame });
   const data = { orderingRun: historyRun, orderingIndex: next };
-  if (historyIndex < 0) history.replaceState(data, "");
-  else history.pushState(data, "");
+  const url = new URL(location.href);
+  if (frame.page === "tracking" && currentOrder()?.kitchenId)
+    url.searchParams.set("order", currentOrder().kitchenId);
+  else url.searchParams.delete("order");
+  if (historyIndex < 0) history.replaceState(data, "", url);
+  else history.pushState(data, "", url);
   historyIndex = next;
 }
 window.addEventListener("popstate", (event) => {
@@ -1560,6 +1644,10 @@ window.addEventListener("popstate", (event) => {
       ? frame.modal
       : null;
   state.checkoutStep = state.modal === "checkout" ? frame.checkoutStep : null;
+  if (state.modal === "schedule") {
+    scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+    selectedSchedule = state.checkout.slot;
+  }
   state.selectedProduct = state.modal === "item" ? product : null;
   state.selectedOptions = frame.selectedOptions;
   state.itemNote = frame.itemNote;
@@ -1590,7 +1678,10 @@ let previousModal = null,
   previousCheckoutStep = null,
   focusBack = null;
 function render() {
-  if (state.preferences && state.modal !== "order-settings") {
+  if (
+    state.preferences &&
+    !["order-settings", "schedule"].includes(state.modal)
+  ) {
     const { slot, ...rest } = state.preferences;
     Object.assign(state, rest);
     state.checkout.slot = slot;
@@ -1615,7 +1706,7 @@ function render() {
     : !state.modal && previousModal
       ? focusBack
       : null;
-  if (state.modal !== "order-settings" && adjust())
+  if (!["order-settings", "schedule"].includes(state.modal) && adjust())
     toast("Your basket was updated to match this menu.");
   renderContent();
   const confirmation = renderConfirm();
@@ -1627,6 +1718,10 @@ function render() {
     app,
     () => handleAction("close", { dataset: {} }),
   );
+  if (sheet && state.modal === "schedule")
+    bindDateTimeSheet(sheet, scheduleDays, (value) => {
+      selectedSchedule = value;
+    });
   document.body.classList.toggle("has-sheet", !!sheet);
   for (const node of app.children)
     node.inert =

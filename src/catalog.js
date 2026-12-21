@@ -1,3 +1,4 @@
+import { scheduledTimestamp } from "./schedule.js";
 import { brands, appConfig } from "./data.js";
 const originals = structuredClone(brands);
 export const methods = ["dinein", "pickup", "delivery"];
@@ -127,8 +128,7 @@ const malaysia = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 export function orderTime(slot = "asap") {
-  const offset = ["30", "60", "90", "120"].includes(slot) ? Number(slot) : 0;
-  return malaysia.format(new Date(Date.now() + 60000 * offset));
+  return malaysia.format(new Date(scheduledTimestamp(slot) ?? Date.now()));
 }
 export function availableAt(p, time) {
   if (!p?.available) return false;

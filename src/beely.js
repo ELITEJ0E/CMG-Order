@@ -1,3 +1,4 @@
+import { scheduleLabel, scheduledTimestamp } from "./schedule.js";
 import { engine } from "./beely-engine.js";
 import { activeBrand, state } from "./store.js";
 
@@ -120,7 +121,10 @@ export function applyBrandTheme(published) {
   if (typeof theme.logo === "string" && theme.logo) {
     try {
       const logo = new URL(theme.logo, location.origin);
-      if (logo.protocol === "https:" || (location.protocol === "http:" && logo.protocol === "http:"))
+      if (
+        logo.protocol === "https:" ||
+        (location.protocol === "http:" && logo.protocol === "http:")
+      )
         return logo.href;
     } catch {
       // Use the brand's fallback mark for an invalid asset URL.
@@ -134,11 +138,11 @@ export function orderMode(type = state.orderType) {
 }
 
 export function collectionTime(order) {
-  const time = new Date(Date.parse(order.createdAt) + order.eta * 60000);
-  return new Intl.DateTimeFormat("en-MY", {
-    weekday: "short",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: "Asia/Kuala_Lumpur",
-  }).format(time);
+  const placed = Date.parse(order.createdAt);
+  const at =
+    scheduledTimestamp(order.customer?.slot, placed) ??
+    placed + order.eta * 60000;
+  return scheduleLabel(
+    new Date(at).toISOString().replace(/:\d\d\.\d{3}Z$/, ":00.000Z"),
+  );
 }

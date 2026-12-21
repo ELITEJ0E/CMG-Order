@@ -1026,3 +1026,175 @@
     flex: 1 1 156px;
   }
 }
+
+/* Keep touch controls app-like while leaving form fields editable. */
+#app,
+#toast {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#app :is(input, textarea, [contenteditable="true"]) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+#app img {
+  -webkit-user-drag: none;
+}
+.beely .option-choice[data-selection] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--m-ink);
+  background: var(--m-card);
+  border-color: var(--m-line);
+}
+.beely .option-choice[data-selection][aria-pressed="true"] {
+  color: var(--m-link);
+  background: var(--m-surface);
+  border-color: var(--m-link);
+}
+.beely-choice-indicator {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--m-field-line);
+  border-radius: 50%;
+}
+[data-selection="radio"][aria-pressed="true"] .beely-choice-indicator {
+  border-color: var(--m-link);
+  background: radial-gradient(circle, var(--m-link) 0 4px, transparent 4.5px);
+}
+[data-selection="multiple"] .beely-choice-indicator {
+  border-radius: 4px;
+}
+[data-selection="multiple"][aria-pressed="true"] .beely-choice-indicator {
+  border-color: transparent;
+}
+.beely-time-sheet {
+  padding: 4px 20px 16px;
+}
+.beely-time-sheet h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.beely-time-sheet p {
+  color: var(--m-muted);
+  margin: 4px 0 16px;
+}
+.beely-wheels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+}
+.beely-wheels > div {
+  min-width: 0;
+  position: relative;
+}
+.beely-wheels > div > span {
+  color: var(--m-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+.beely-wheel {
+  display: flex;
+  flex-direction: column;
+  height: 220px;
+  padding-block: 88px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  mask-image: linear-gradient(
+    0deg,
+    transparent,
+    black 28%,
+    black 72%,
+    transparent
+  );
+}
+.beely-wheel::-webkit-scrollbar {
+  display: none;
+}
+.beely-wheel button {
+  border: 0;
+  flex: 0 0 44px;
+  min-height: 44px;
+  scroll-snap-align: center;
+  color: var(--m-muted);
+  background: transparent;
+  font: inherit;
+  padding: 4px;
+}
+.beely-wheel button[aria-selected="true"] {
+  color: var(--m-ink);
+  background: var(--m-surface);
+  border-radius: var(--beely-radius);
+  font-weight: 800;
+}
+.beely-sheet-footer .beely-schedule-confirm {
+  justify-content: center;
+}
+.beely-confirm-lede {
+  color: var(--m-muted);
+  margin-block: 0 16px;
+}
+.beely-progress {
+  position: relative;
+  align-items: start;
+  text-align: center;
+  gap: 0;
+  padding: 12px 8px;
+  border-radius: var(--beely-radius);
+  background: var(--m-card);
+}
+.beely-progress::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  height: 1px;
+  left: calc(16.667% + 5px);
+  right: calc(16.667% + 5px);
+  background: linear-gradient(
+    to right,
+    var(--m-p) 0 var(--progress),
+    var(--m-field-line) var(--progress) 100%
+  );
+}
+.beely-progress li {
+  border: 0;
+  padding: 0 4px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.beely-progress li::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--m-field-line);
+  border-radius: 50%;
+  background: var(--m-card);
+}
+.beely-progress li.reached::before {
+  border-color: var(--m-p);
+  background: var(--m-p);
+}
+.beely-order-summary .beely-summary-row small {
+  display: block;
+}
+@media (max-height: 620px) {
+  .beely-wheel {
+    height: 132px;
+    padding-block: 44px;
+  }
+}

@@ -1,9 +1,13 @@
 import { closeControl } from "./controls";
 
-export function bottomSheet(content: string, footer: string) {
+export function bottomSheet(
+  content: string,
+  footer: string,
+  closeLabel = "Close item details",
+) {
   return `<div class="modal-backdrop beely-item-backdrop" data-action="backdrop">
     <div class="dialog beely-item-sheet" role="dialog" aria-modal="true" aria-labelledby="item-title">
-      <div class="beely-sheet-top" data-sheet-handle><span aria-hidden="true"></span>${closeControl("Close item details")}</div>
+      <div class="beely-sheet-top" data-sheet-handle><span aria-hidden="true"></span>${closeControl(closeLabel)}</div>
       <div class="beely-sheet-scroll">${content}</div>
       <footer class="beely-sheet-footer">${footer}</footer>
     </div>
@@ -19,17 +23,24 @@ export function animateSheet(
   root: HTMLElement,
   close: () => void,
 ) {
-  if (previous && !next && !reducedMotion.matches) {
+  if (previous === next) return;
+  if (previous && !reducedMotion.matches) {
     previous.classList.remove("modal-backdrop");
     previous.classList.add("beely-sheet-exit");
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
     root.append(previous);
     previous
-      .animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 230,
-        fill: "forwards",
-      })
+      .animate(
+        [
+          { backgroundColor: "rgb(22 20 25 / .44)" },
+          { backgroundColor: "transparent" },
+        ],
+        {
+          duration: 230,
+          fill: "forwards",
+        },
+      )
       .finished.then(
         () => previous.remove(),
         () => previous.remove(),
@@ -45,11 +56,27 @@ export function animateSheet(
   const panel = next.querySelector<HTMLElement>(".beely-item-sheet");
   const handle = next.querySelector<HTMLElement>("[data-sheet-handle]");
   if (!panel || !handle) return;
-  if (!previous && !reducedMotion.matches) {
-    next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing });
-    panel.animate(
-      [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
-      { duration: 360, easing },
+  if (!reducedMotion.matches) {
+    panel.style.transform = "translateY(100%)";
+    next.style.backgroundColor = "transparent";
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!next.isConnected || next.classList.contains("beely-sheet-exit"))
+          return;
+        panel.style.removeProperty("transform");
+        next.style.removeProperty("background-color");
+        next.animate(
+          [
+            { backgroundColor: "transparent" },
+            { backgroundColor: "rgb(22 20 25 / .44)" },
+          ],
+          { duration: 280, easing },
+        );
+        panel.animate(
+          [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
+          { duration: 380, easing },
+        );
+      }),
     );
   }
   let start: number | undefined;
@@ -57,7 +84,6 @@ export function animateSheet(
     if (
       !event.isPrimary ||
       event.button !== 0 ||
-      event.pointerType === "mouse" ||
       !(event.target instanceof Element) ||
       event.target.closest("button")
     )

@@ -1,3 +1,4 @@
+import { canSchedule, scheduledTimestamp } from "./schedule.js";
 import {
   settings,
   orderTime,
@@ -26,6 +27,9 @@ const invalidRoute =
       (outletMatch && outletMatch.brand.id !== query.get("brand"))));
 
 const saved = readSaved();
+const resumedOrder = saved.orders?.find(
+  (order) => order.kitchenId && order.kitchenId === query.get("order"),
+);
 const urlBrand =
   outletMatch?.brand ||
   getBrand(query.get("brand") || saved.brandId || "nasi-kandar-express");
@@ -42,7 +46,7 @@ const canRestoreCart =
   (!guestTable || (saved.orderType === "dinein" && saved.table === guestTable));
 export const state = {
   badLink: !!invalidRoute,
-  page: "menu",
+  page: resumedOrder ? "tracking" : "menu",
   brandId: urlBrand.id,
   outletId: selectedOutlet,
   orderType: guestTable
@@ -98,7 +102,7 @@ export const state = {
     orderNote: "",
   },
   scanner: { stream: null, detector: null },
-  activeOrderId: null,
+  activeOrderId: resumedOrder?.id ?? null,
 };
 activate(
   state.outletId,
@@ -384,6 +388,11 @@ export function issue() {
   if (!config().open) return "Orders are paused at this outlet.";
   if (!config().methods.includes(state.orderType))
     return "Choose another order method.";
+  if (
+    state.orderType !== "dinein" &&
+    !canSchedule(activeOutlet(), state.orderType, state.checkout.slot)
+  )
+    return "That order time is no longer available. Choose a new time.";
   for (const row of state.cart) {
     const p = getProduct(state.brandId, row.productId);
     if (!p || row.brandId !== state.brandId || p.available === false)
@@ -421,7 +430,10 @@ export function makeOrder(commit = true) {
     status: "received",
     eta: Math.max(
       activeOutlet().prep + (state.orderType === "delivery" ? 20 : 0),
-      Number(state.checkout.slot) || 0,
+      Math.ceil(
+        ((scheduledTimestamp(state.checkout.slot) ?? Date.now()) - Date.now()) /
+          60000,
+      ),
     ),
     customer: clone(state.checkout),
     coupon: state.coupon?.code || null,

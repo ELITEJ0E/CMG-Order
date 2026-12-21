@@ -1,3 +1,4 @@
+import { scheduleLabel } from "./schedule.js";
 import { controlIcon } from "./controls";
 import { picker } from "./picker";
 import {
@@ -110,9 +111,7 @@ export function menu(
   const when =
     state.orderType === "dinein"
       ? `Table ${state.table}`
-      : state.checkout.slot === "asap"
-        ? "As soon as possible"
-        : `In ${state.checkout.slot} min`;
+      : scheduleLabel(state.checkout.slot);
   const mode = (id: string, label: string) =>
     `<button data-action="order-type" data-type="${id}" aria-pressed="${state.orderType === id}"
       ${cfg.methods.includes(id) ? "" : "disabled"}>${label}</button>`;

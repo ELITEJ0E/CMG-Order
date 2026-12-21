@@ -1,3 +1,4 @@
+import { scheduledTimestamp } from "./schedule.js";
 import { brands } from "./data.js";
 import { kitchenRequest } from "./kitchen-client.js";
 const $ = (id) => document.getElementById(id);
@@ -107,7 +108,8 @@ function draw() {
                 ? "<b>Scheduled · " +
                   escape(
                     new Date(
-                      Date.parse(o.createdAt) + Number(o.slot) * 60000,
+                      scheduledTimestamp(o.slot, Date.parse(o.createdAt)) ??
+                        Date.parse(o.createdAt),
                     ).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
