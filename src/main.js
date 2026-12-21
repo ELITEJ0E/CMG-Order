@@ -563,6 +563,12 @@ function renderContent() {
   }
 }
 function renderModal() {
+  const layer = renderActiveModal();
+  return state.returnToCheckout && state.modal !== "checkout" && state.cart.length
+    ? checkoutModal().replace("modal-backdrop beely-checkout", "modal-backdrop beely-checkout checkout-underlay") + layer
+    : layer;
+}
+function renderActiveModal() {
   switch (state.modal) {
     case "filters":
       return filters(icon);
@@ -585,6 +591,7 @@ function renderModal() {
     case "scan":
       return scannerModal();
     case "open-schedule":
+      state.returnToCheckout = state.modal === "checkout";
       scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
       selectedSchedule = state.checkout.slot;
       state.modal = "schedule";
@@ -866,8 +873,22 @@ function handleAction(action, button, ev) {
       break;
     case "checkout-settings":
       state.returnToCheckout = true;
-      handleAction("order-settings", button, ev);
+      state.modal = "outlets";
+      render();
       break;
+    case "order-mode": {
+      const mode = d.mode;
+      if (!["dinein", "pickup"].includes(mode) || !config().methods.includes(mode) || state.orderType === mode) break;
+      state.orderType = mode;
+      state.checkout.slot = "asap";
+      state.coupon = null;
+      state.redeemedPoints = 0;
+      quoteKey = null;
+      syncQrUrl();
+      persist();
+      render();
+      break;
+    }
     case "genie-account":
       challenge = null;
       state.modal = "genie-account";
@@ -1011,6 +1032,7 @@ function handleAction(action, button, ev) {
       }
       break;
     case "open-schedule":
+      state.returnToCheckout = state.modal === "checkout";
       scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
       selectedSchedule = state.checkout.slot;
       state.modal = "schedule";
@@ -1244,6 +1266,10 @@ function chooseBrand(brandId) {
 function chooseOutlet(outletId) {
   const current = activeBrand().outlets.some((x) => x.id === outletId);
   if (!current) return;
+  if (outletId === state.outletId && state.returnToCheckout) {
+    handleAction("close", { dataset: {} });
+    return;
+  }
   if (state.cart.length && state.outletId !== outletId) {
     state.pendingOutlet = outletId;
     state.modal = "confirm-outlet";
@@ -1274,6 +1300,7 @@ function confirmSwitch() {
   state.badLink = false;
   state.pendingBrand = null;
   state.pendingOutlet = null;
+  state.returnToCheckout = false;
   state.category = activeBrand().defaultCategory || "Popular";
   state.query = "";
   state.dietFilter = "";
@@ -1337,6 +1364,10 @@ function saveItem() {
       note,
       qty: state.itemQty,
     });
+    if (state.returnToCheckout && closeOrderingLayer()) {
+      toast("Basket item updated");
+      return;
+    }
     state.modal = state.returnToCheckout ? "checkout" : null;
     state.returnToCheckout = false;
     state.editCartIndex = -1;
@@ -1411,7 +1442,7 @@ async function placeDemoOrder() {
     };
   const order = pendingOrder.order;
   submitting = true;
-  const dialog = $(".modal-backdrop .dialog");
+  const dialog = $(".modal-backdrop:not(.checkout-underlay) .dialog");
   dialog.inert = true;
   $('[data-action="place-order"]').textContent = "Sending order…";
   try {
@@ -1908,8 +1939,8 @@ window.addEventListener("popstate", (event) => {
 function sheetScroller() {
   return (
     $(".beely-sheet-scroll") ||
-    $(".beely-checkout-content") ||
-    $(".modal-backdrop .dialog")
+    $(".modal-backdrop:not(.checkout-underlay) .beely-checkout-content") ||
+    $(".modal-backdrop:not(.checkout-underlay) .dialog")
   );
 }
 let previousModal = null,
@@ -1929,7 +1960,10 @@ function render() {
     state.preferences = null;
   }
   const old = sheetScroller();
-  const previousBackdrop = $(".modal-backdrop");
+  const previousBackdrop = $(".modal-backdrop:not(.checkout-underlay)");
+  const checkoutOffset = $(".beely-checkout-content")?.scrollTop || 0;
+  const stacking = state.returnToCheckout && state.modal !== "checkout" && state.cart.length;
+  const wasStacked = !!$(".checkout-underlay");
   const checkoutStep = state.modal === "checkout" ? state.checkoutStep : null;
   const same =
     state.modal &&
@@ -1950,17 +1984,19 @@ function render() {
   if (!["order-settings", "schedule"].includes(state.modal) && adjust())
     toast("Your basket was updated to match this menu.");
   renderContent();
+  const checkoutBody = $(".beely-checkout-content");
+  if (checkoutBody && (stacking || wasStacked)) checkoutBody.scrollTop = checkoutOffset;
   const confirmation = renderConfirm();
   if (confirmation) app.insertAdjacentHTML("beforeend", confirmation);
-  const sheet = $(".modal-backdrop .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay) .dialog");
   if (!same)
     animateSheet(
-      previousBackdrop,
-      $(".modal-backdrop"),
+      stacking && previousBackdrop?.classList.contains("beely-checkout") ? null : previousBackdrop,
+      wasStacked && state.modal === "checkout" ? null : $(".modal-backdrop:not(.checkout-underlay)"),
       app,
       () => handleAction("close", { dataset: {} }),
     );
-  else $(".modal-backdrop .dialog")?.style.setProperty("animation", "none");
+  else $(".modal-backdrop:not(.checkout-underlay) .dialog")?.style.setProperty("animation", "none");
   if (sheet && state.modal === "schedule")
     bindDateTimeSheet(sheet, scheduleDays, (value) => {
       selectedSchedule = value;
@@ -1969,6 +2005,7 @@ function render() {
   for (const node of app.children)
     node.inert =
       node.classList.contains("beely-sheet-exit") ||
+      node.classList.contains("checkout-underlay") ||
       (!!sheet && !node.classList.contains("modal-backdrop"));
   if (sheet) {
     sheet.setAttribute("role", "dialog");
@@ -1997,7 +2034,7 @@ function render() {
   recordOrderingNavigation();
 }
 document.addEventListener("keydown", (e) => {
-  const sheet = $(".modal-backdrop .dialog");
+  const sheet = $(".modal-backdrop:not(.checkout-underlay) .dialog");
   if (!sheet || e.key !== "Tab") return;
   const controls = $$(
     "button:enabled,input,select,textarea,a[href]",

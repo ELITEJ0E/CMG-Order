@@ -1199,3 +1199,8 @@
     padding-block: 44px;
   }
 }
+
+/* Checkout remains visible underneath its child sheets. */
+.beely .checkout-underlay { z-index: 49; }
+.beely .checkout-underlay .dialog { animation: none; }
+.beely-modes button:disabled { opacity: .5; cursor: not-allowed; }
