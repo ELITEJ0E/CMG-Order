@@ -1,0 +1,453 @@
+{
+  "color": {
+    "brand": {
+      "DEFAULT": {
+        "$value": "#1736F5",
+        "$type": "color",
+        "$description": "Primary CTAs, active states, focus rings"
+      },
+      "tint": {
+        "$value": "#E0E6FF",
+        "$type": "color",
+        "$description": "Subtle brand fills, secondary button hover"
+      },
+      "container": {
+        "$value": "#EFF4FF",
+        "$type": "color",
+        "$description": "Active nav, active pills, secondary button background"
+      },
+      "hover": {
+        "$value": "#1736F50F",
+        "$type": "color",
+        "$description": "Brand hover surface overlay (rgba 23,54,245,0.06)"
+      },
+      "outline": {
+        "$value": "#1736F559",
+        "$type": "color",
+        "$description": "Active / open border stroke (rgba 23,54,245,0.35)"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "#1736F559",
+        "$type": "color",
+        "$description": "Keyboard/TV focus ring — same value as color.brand.outline (rgba 23,54,245,0.35). Rendered as a 3px, 0-blur, 0-offset ring."
+      }
+    },
+    "surface": {
+      "bg": {
+        "$value": "#F8FAFF",
+        "$type": "color",
+        "$description": "Page background"
+      },
+      "DEFAULT": {
+        "$value": "#EFF1FB",
+        "$type": "color",
+        "$description": "Hover fills, toggle tracks, section background"
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Cards, panels, sidebar"
+      },
+      "whiteAlpha": {
+        "$value": "#FFFFFF99",
+        "$type": "color",
+        "$description": "Ghost toggle hover on colored/filled backgrounds — semi-transparent white (rgba 255,255,255,0.6)"
+      }
+    },
+    "outline": {
+      "visible": {
+        "$value": "#E8EAF4",
+        "$type": "color",
+        "$description": "Visible borders — cards, dividers, table headers"
+      },
+      "subtle": {
+        "$value": "#F0F1F8",
+        "$type": "color",
+        "$description": "Barely-there borders — table rows, section separators"
+      }
+    },
+    "text": {
+      "navy": {
+        "$value": "#111827",
+        "$type": "color",
+        "$description": "Page titles, values, headings"
+      },
+      "body": {
+        "$value": "#1A1C21",
+        "$type": "color",
+        "$description": "Primary body text"
+      },
+      "secondary": {
+        "$value": "#44474E",
+        "$type": "color",
+        "$description": "Secondary text, table cells"
+      },
+      "muted": {
+        "$value": "#9CA3AF",
+        "$type": "color",
+        "$description": "Labels, placeholders, captions"
+      },
+      "onBrand": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Text and icon color on brand-filled surfaces"
+      }
+    },
+    "success": {
+      "DEFAULT": {
+        "$value": "#16A34A",
+        "$type": "color",
+        "$description": "Success text and icon"
+      },
+      "bg": {
+        "$value": "#DCFCE7",
+        "$type": "color",
+        "$description": "Success surface"
+      }
+    },
+    "error": {
+      "DEFAULT": {
+        "$value": "#E11D48",
+        "$type": "color",
+        "$description": "Error text and icon"
+      },
+      "bg": {
+        "$value": "#FFE4E6",
+        "$type": "color",
+        "$description": "Error surface"
+      },
+      "hoverBg": {
+        "$value": "#FECDD3",
+        "$type": "color",
+        "$description": "Danger button hover surface — darker than error.bg, lighter than error.DEFAULT"
+      }
+    },
+    "warning": {
+      "DEFAULT": {
+        "$value": "#D97706",
+        "$type": "color",
+        "$description": "Warning icon"
+      },
+      "bg": {
+        "$value": "#FFF7ED",
+        "$type": "color",
+        "$description": "Warning surface"
+      },
+      "text": {
+        "$value": "#92400E",
+        "$type": "color",
+        "$description": "Warning body text and CTA"
+      }
+    },
+    "info": {
+      "DEFAULT": {
+        "$value": "#0284C7",
+        "$type": "color",
+        "$description": "Info text and icon"
+      },
+      "bg": {
+        "$value": "#E0F2FE",
+        "$type": "color",
+        "$description": "Info surface"
+      }
+    },
+    "dataviz": {
+      "indigo": {
+        "$value": "#3730A3",
+        "$type": "color",
+        "$description": "Chart series 1 — dataviz cycle start. Never use for UI elements."
+      },
+      "teal": {
+        "$value": "#10C8A0",
+        "$type": "color",
+        "$description": "Chart series 2"
+      },
+      "orange": {
+        "$value": "#F07830",
+        "$type": "color",
+        "$description": "Chart series 3"
+      },
+      "yellow": {
+        "$value": "#F8C020",
+        "$type": "color",
+        "$description": "Chart series 4"
+      },
+      "purple": {
+        "$value": "#7C3AED",
+        "$type": "color",
+        "$description": "Chart series 5"
+      },
+      "magenta": {
+        "$value": "#C040D8",
+        "$type": "color",
+        "$description": "Chart series 6 — cycle end. Repeats with lighter shades for series 7+."
+      }
+    },
+    "sparkle": {
+      "DEFAULT": {
+        "$value": "#F8C020",
+        "$type": "color",
+        "$description": "Genie logo mark only — never use as a generic icon color"
+      },
+      "glow": {
+        "$value": "#F8C02059",
+        "$type": "color",
+        "$description": "Hover drop-shadow glow applied to the sparkle icon (rgba 248,192,32,0.35)"
+      }
+    },
+    "overlay": {
+      "tooltip": {
+        "$value": "#1E293B",
+        "$type": "color",
+        "$description": "Tooltip/popover background — dark navy surface. Never use for UI cards or panels."
+      },
+      "tooltipText": {
+        "$value": "#F8FAFF",
+        "$type": "color",
+        "$description": "Text on tooltip dark surface"
+      }
+    }
+  },
+
+  "shadow": {
+    "card": {
+      "$value": {
+        "color": "#1736F512",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 4, "unit": "px" },
+        "blur": { "value": 12, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "KPI card / panel on hover — brand-tinted, very light lift (rgba 23,54,245,0.07)"
+    },
+    "element": {
+      "$value": {
+        "color": "#1736F51F",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 4, "unit": "px" },
+        "blur": { "value": 12, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Floating UI elements — gauge dot, icon button focus (rgba 23,54,245,0.12)"
+    },
+    "popover": {
+      "$value": {
+        "color": "#1736F51A",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 8, "unit": "px" },
+        "blur": { "value": 20, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Dropdowns, drawers, popovers — brand-tinted, lifts surface off page (rgba 23,54,245,0.10)"
+    },
+    "chartTooltip": {
+      "$value": {
+        "color": "#1736F512",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 4, "unit": "px" },
+        "blur": { "value": 8, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Chart tooltip — lightest shadow, white surface needs least lift (rgba 23,54,245,0.07)"
+    },
+    "shadcn": {
+      "sm": {
+        "$value": {
+          "color": "#00000000",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        "$type": "shadow",
+        "$description": "Buttons — no shadow. Fully transparent zero-shadow."
+      },
+      "md": {
+        "$value": [
+          {
+            "color": "#1736F512",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 2, "unit": "px" },
+            "blur": { "value": 4, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          },
+          {
+            "color": "#1736F512",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 4, "unit": "px" },
+            "blur": { "value": 6, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          }
+        ],
+        "$type": "shadow",
+        "$description": "Cards, panels — double layer brand-tinted (rgba 23,54,245,0.07)"
+      },
+      "lg": {
+        "$value": [
+          {
+            "color": "#1736F514",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 4, "unit": "px" },
+            "blur": { "value": 12, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          },
+          {
+            "color": "#1736F50D",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 8, "unit": "px" },
+            "blur": { "value": 20, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          }
+        ],
+        "$type": "shadow",
+        "$description": "Dialogs, large panels (rgba 23,54,245,0.08 / 0.05)"
+      },
+      "xl": {
+        "$value": [
+          {
+            "color": "#1736F51A",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 8, "unit": "px" },
+            "blur": { "value": 16, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          },
+          {
+            "color": "#1736F512",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 16, "unit": "px" },
+            "blur": { "value": 32, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          }
+        ],
+        "$type": "shadow",
+        "$description": "Large overlays, sheets (rgba 23,54,245,0.10 / 0.07)"
+      },
+      "2xl": {
+        "$value": {
+          "color": "#1736F51F",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 40, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        "$type": "shadow",
+        "$description": "Fullscreen modal / bottom sheet (rgba 23,54,245,0.12)"
+      }
+    }
+  },
+
+  "motion": {
+    "fast": {
+      "$value": { "value": 120, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Nav items, pills, buttons, icon hovers — snappy state changes (0.12s)"
+    },
+    "base": {
+      "$value": { "value": 150, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Cards, panels — slightly slower for larger surfaces (0.15s)"
+    },
+    "slow": {
+      "$value": { "value": 300, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Gauge fill, progress bars — deliberate animated transitions (0.30s)"
+    },
+    "easing": {
+      "$value": [0.25, 0.1, 0.25, 1],
+      "$type": "cubicBezier",
+      "$description": "Default easing for all transitions — CSS 'ease'"
+    }
+  },
+
+  "opacity": {
+    "disabled": {
+      "$value": 0.5,
+      "$type": "number",
+      "$description": "Interactive elements in disabled/syncing state — pills, checkboxes, menu items. Bind to Figma layer Opacity, not a color."
+    }
+  },
+
+  "spacing": {
+    "1":  { "$value": { "value": 4,  "unit": "px" }, "$type": "dimension", "$description": "Icon gaps, tight inline spacing" },
+    "2":  { "$value": { "value": 8,  "unit": "px" }, "$type": "dimension", "$description": "Gap between chips, small gutters" },
+    "3":  { "$value": { "value": 12, "unit": "px" }, "$type": "dimension", "$description": "Inline padding in small components" },
+    "4":  { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "Card padding, section gaps" },
+    "5":  { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "Card padding default, component internal padding" },
+    "6":  { "$value": { "value": 24, "unit": "px" }, "$type": "dimension", "$description": "Between filter bar and content, drawer padding" },
+    "7":  { "$value": { "value": 28, "unit": "px" }, "$type": "dimension", "$description": "Intermediate step" },
+    "8":  { "$value": { "value": 32, "unit": "px" }, "$type": "dimension", "$description": "Content area horizontal padding" },
+    "9":  { "$value": { "value": 36, "unit": "px" }, "$type": "dimension", "$description": "Intermediate step" },
+    "10": { "$value": { "value": 40, "unit": "px" }, "$type": "dimension", "$description": "Section gaps, empty state padding" },
+    "11": { "$value": { "value": 44, "unit": "px" }, "$type": "dimension", "$description": "Minimum touch target height on mobile" },
+    "12": { "$value": { "value": 48, "unit": "px" }, "$type": "dimension", "$description": "Page bottom padding, between major sections" }
+  },
+
+  "radius": {
+    "sm":   { "$value": { "value": 6,    "unit": "px" }, "$type": "dimension", "$description": "Buttons, inputs, small UI elements" },
+    "md":   { "$value": { "value": 8,    "unit": "px" }, "$type": "dimension", "$description": "Pills, badges, nav items, popovers" },
+    "lg":   { "$value": { "value": 12,   "unit": "px" }, "$type": "dimension", "$description": "Cards, panels, dropdown containers" },
+    "xl":   { "$value": { "value": 16,   "unit": "px" }, "$type": "dimension", "$description": "Drawers, modals, bottom sheets" },
+    "full": { "$value": { "value": 9999, "unit": "px" }, "$type": "dimension", "$description": "Status badges, count pills, avatars" }
+  },
+
+  "typography": {
+    "fontFamily": {
+      "base": {
+        "$value": ["Urbanist", "sans-serif"],
+        "$type": "fontFamily",
+        "$description": "Master font family — locked throughout all components and text roles"
+      }
+    },
+    "fontWeight": {
+      "regular":  { "$value": 400, "$type": "fontWeight", "$description": "Body text, nav items default" },
+      "medium":   { "$value": 500, "$type": "fontWeight", "$description": "Pills, labels, tabs default" },
+      "semiBold": { "$value": 600, "$type": "fontWeight", "$description": "Section titles, active nav, active pills, secondary buttons" },
+      "bold":     { "$value": 700, "$type": "fontWeight", "$description": "Page titles, KPI values, primary buttons, eyebrow labels" }
+    },
+    "letterSpacing": {
+      "normal": {
+        "$value": { "value": 0, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Strict 0 letter spacing for Urbanist font to ensure readability"
+      }
+    },
+    "fontSize": {
+      "fluid-01": { "$value": { "value": 14, "unit": "px" }, "$type": "dimension", "$description": "caption, label, eyebrow" },
+      "fluid-02": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "body text, table cells, nav items" },
+      "fluid-03": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "body-large, section title, tabs" },
+      "fluid-04": { "$value": { "value": 28, "unit": "px" }, "$type": "dimension", "$description": "heading, KPI label" },
+      "fluid-05": { "$value": { "value": 36, "unit": "px" }, "$type": "dimension", "$description": "display small, page title" },
+      "fluid-06": { "$value": { "value": 48, "unit": "px" }, "$type": "dimension", "$description": "display medium, dashboard hero title" },
+      "fluid-07": { "$value": { "value": 72, "unit": "px" }, "$type": "dimension", "$description": "mega metric, hero KPI" }
+    },
+    "lineHeight": {
+      "fluid-01": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-01 (caption, label)" },
+      "fluid-02": { "$value": { "value": 24, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-02 (body)" },
+      "fluid-03": { "$value": { "value": 28, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-03 (section title)" },
+      "fluid-04": { "$value": { "value": 36, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-04 (heading)" },
+      "fluid-05": { "$value": { "value": 44, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-05 (display small)" },
+      "fluid-06": { "$value": { "value": 56, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-06 (display medium)" },
+      "fluid-07": { "$value": { "value": 80, "unit": "px" }, "$type": "dimension", "$description": "pairs with fontSize.fluid-07 (mega metric)" }
+    }
+  },
+
+  "icon": {
+    "strokeWidth": {
+      "$value": 2,
+      "$type": "number",
+      "$description": "Global stroke width for all Tabler icons. 2 used globally for legibility, especially on large display."
+    },
+    "size": {
+      "sm": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "Small — inline text icons, badges" },
+      "md": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "Default — nav, filter bar, buttons, KPI labels" },
+      "lg": { "$value": { "value": 24, "unit": "px" }, "$type": "dimension", "$description": "Large — empty state, prominent UI moments" },
+      "xl": { "$value": { "value": 32, "unit": "px" }, "$type": "dimension", "$description": "XL — empty state hero icon container" }
+    }
+  }
+}

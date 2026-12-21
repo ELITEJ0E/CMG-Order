@@ -1,0 +1,13 @@
+{
+    "name": "genie-suite",
+    "private": true,
+    "packageManager": "pnpm@12.9.1",
+    "scripts": {
+        "setup": "bin/setup",
+        "dev": "bin/dev",
+        "test": "pnpm -r --if-present test"
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.3"
+    }
+}

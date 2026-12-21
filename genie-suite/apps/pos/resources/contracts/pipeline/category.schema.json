@@ -1,0 +1,71 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/pipeline/category.schema.json",
+    "title": "POS pipeline: category",
+    "description": "A menu category of the Tenant as the data pipeline loads it (B13). Never deleted, only deactivated.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "category_id",
+        "code",
+        "name",
+        "group",
+        "sort",
+        "active"
+    ],
+    "properties": {
+        "category_id": {
+            "$ref": "#/$defs/uuid"
+        },
+        "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "group": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 50,
+            "description": "The heading it sits under on the menu, \"Core menu\"."
+        },
+        "sort": {
+            "type": "integer",
+            "description": "Its place on the menu, lowest first."
+        },
+        "active": {
+            "type": "boolean"
+        }
+    },
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "A UUID in lowercase: the POS's own ID, the same the CDP receives. Opaque."
+        },
+        "sen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "An amount in sen (RM 12.90 is 1290)."
+        },
+        "utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+            "description": "UTC with milliseconds."
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in the outlet's own time zone."
+        }
+    }
+}

@@ -1,0 +1,66 @@
+item_code,item_name,item_class
+BUR-001,Classic Beef Burger,Food
+BUR-002,Smoky BBQ Beef Burger,Food
+BUR-003,Crispy Chicken Burger,Food
+BUR-004,Spicy Crunch Burger,Food
+BUR-005,Plant-Based Burger,Food
+PIT-001,Pepperoni Pizza,Food
+PIT-002,Hawaiian Pizza,Food
+PIT-003,Truffle Mushroom Pizza,Food
+PAS-001,Creamy Carbonara,Food
+PAS-002,Aglio Olio Chicken,Food
+PAS-003,Seafood Marinara,Food
+STK-001,Grilled Chicken Chop,Food
+STK-002,Black Pepper Beef Steak,Food
+SAL-001,Caesar Salad,Food
+APP-001,Loaded Fries,Food
+APP-002,Onion Rings,Food
+APP-003,Mozzarella Sticks,Food
+SID-001,Regular Fries,Food
+SID-002,Large Fries,Food
+SID-003,Cheesy Potato Wedges,Food
+SID-004,Chicken Nuggets,Food
+SID-005,Coleslaw,Food
+SID-006,Soup of the Day,Food
+SID-007,Garden Salad,Food
+BRK-001,Big Breakfast Set,Food
+BRK-002,Egg & Cheese Muffin,Food
+BRK-003,Chicken Sausage Muffin,Food
+BRK-004,Pancake Stack,Dessert
+BRK-005,Nasi Lemak,Food
+BRK-006,Hash Brown,Food
+DRK-001,Americano,Beverage
+DRK-002,Café Latte,Beverage
+DRK-009,Cappuccino,Beverage
+DRK-010,Hot Chocolate,Beverage
+DRK-003,Iced Lemon Tea,Beverage
+DRK-012,Iced Green Tea,Beverage
+DRK-005,Coca-Cola,Beverage
+DRK-006,Sprite,Beverage
+DRK-007,Mineral Water,Beverage
+DRK-008,Fresh Orange Juice,Beverage
+DRK-004,Chocolate Milkshake,Beverage
+DRK-011,Strawberry Milkshake,Beverage
+DRK-013,Vanilla Milkshake,Beverage
+DES-001,New York Cheesecake,Dessert
+DES-002,Chocolate Lava Cake,Dessert
+DES-003,Vanilla Ice Cream Sundae,Dessert
+COM-001,Classic Burger Combo,Food
+COM-002,Spicy Chicken Combo,Food
+COM-003,Pepperoni Pizza Combo,Food
+COM-004,Chicken Chop Combo,Food
+COM-005,Family Feast,Food
+COM-006,Big Breakfast Combo,Food
+KID-001,Kids Burger Meal,Food
+KID-002,Kids Nuggets Meal,Food
+ADD-001,Add Cheese Slice,Food
+ADD-002,Add Beef Patty,Food
+ADD-003,Upgrade to Large Fries,Food
+ADD-004,Upgrade to Large Drink,Beverage
+ADD-005,Garlic Bread,Food
+ADD-006,BBQ Sauce,Food
+ADD-007,Truffle Mayo Dip,Food
+MER-001,Reusable Tumbler,Merchandise
+MER-002,Canvas Tote Bag,Merchandise
+MER-003,Baseball Cap,Merchandise
+MER-004,Gift Card RM50,Merchandise

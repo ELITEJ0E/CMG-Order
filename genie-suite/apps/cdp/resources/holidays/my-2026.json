@@ -1,0 +1,659 @@
+[
+  {
+    "date": "2026-01-01",
+    "name": "New Year's Day",
+    "states": [
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-01-14",
+    "name": "Yang di-Pertuan Besar of Negeri Sembilan's Birthday",
+    "states": [
+      "Negeri Sembilan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-01-17",
+    "name": "Israk and Mikraj",
+    "states": [
+      "Kedah",
+      "Negeri Sembilan",
+      "Perlis",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-01-18",
+    "name": "Israk and Mikraj (replacement)",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-01",
+    "name": "Federal Territory Day",
+    "states": [
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-01",
+    "name": "Thaipusam",
+    "states": [
+      "Johor",
+      "Kedah",
+      "Negeri Sembilan",
+      "Perak",
+      "Pulau Pinang",
+      "Selangor",
+      "Kuala Lumpur",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-02",
+    "name": "Federal Territory Day (replacement)",
+    "states": [
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-02",
+    "name": "Thaipusam (replacement)",
+    "states": [
+      "Johor",
+      "Negeri Sembilan",
+      "Perak",
+      "Pulau Pinang",
+      "Selangor",
+      "Kuala Lumpur",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-17",
+    "name": "Chinese New Year",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-18",
+    "name": "Chinese New Year (second day)",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-19",
+    "name": "Awal Ramadan",
+    "states": [
+      "Johor",
+      "Kedah",
+      "Perlis"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-02-20",
+    "name": "Declaration of Independence Day",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-04",
+    "name": "Anniversary of the Installation of the Sultan of Terengganu",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-07",
+    "name": "Nuzul Al-Quran",
+    "states": [
+      "Kelantan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-08",
+    "name": "Nuzul Al-Quran (replacement)",
+    "states": [
+      "Kelantan",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-19",
+    "name": "Hari Raya Aidilfitri (additional holiday)",
+    "states": [
+      "Kelantan",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-20",
+    "name": "Hari Raya Aidilfitri (additional holiday)",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-21",
+    "name": "Hari Raya Aidilfitri",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-22",
+    "name": "Hari Raya Aidilfitri (second day)",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-23",
+    "name": "Hari Raya Aidilfitri (additional holiday)",
+    "states": [
+      "Kedah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-23",
+    "name": "Hari Raya Aidilfitri (replacement)",
+    "states": [
+      "Kelantan",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-23",
+    "name": "Hari Raya Aidilfitri (third day)",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-23",
+    "name": "Sultan of Johor's Birthday",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-24",
+    "name": "Hari Raya Aidilfitri (replacement)",
+    "states": [
+      "Johor",
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-03-30",
+    "name": "Sabah Governor's Birthday",
+    "states": [
+      "Sabah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-04-03",
+    "name": "Good Friday",
+    "states": [
+      "Sabah",
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-04-26",
+    "name": "Sultan of Terengganu's Birthday",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-01",
+    "name": "Labour Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-03",
+    "name": "Labour Day (replacement)",
+    "states": [
+      "Kedah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-17",
+    "name": "Raja of Perlis' Birthday",
+    "states": [
+      "Perlis"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-18",
+    "name": "Raja of Perlis' Birthday (replacement)",
+    "states": [
+      "Perlis"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-22",
+    "name": "Hari Hol of Almarhum Sultan Ahmad Shah",
+    "states": [
+      "Pahang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-25",
+    "name": "Johor Special Holiday (Malaysia Cup win)",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-26",
+    "name": "Arafah Day",
+    "states": [
+      "Kelantan",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-27",
+    "name": "Hari Raya Haji",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-28",
+    "name": "Hari Raya Haji (second day)",
+    "states": [
+      "Kedah",
+      "Kelantan",
+      "Perlis",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-30",
+    "name": "Pesta Kaamatan",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-31",
+    "name": "Pesta Kaamatan (second day)",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-05-31",
+    "name": "Wesak Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-01",
+    "name": "Agong's Birthday",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-01",
+    "name": "Hari Gawai",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-02",
+    "name": "Hari Gawai (second day)",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-02",
+    "name": "Wesak Day (replacement)",
+    "states": [
+      "Johor",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-03",
+    "name": "Pesta Kaamatan (replacement)",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-03",
+    "name": "Wesak Day (replacement)",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-04",
+    "name": "Hari Gawai (replacement)",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-06-17",
+    "name": "Awal Muharram",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-05",
+    "name": "Sultan of Kedah's Birthday",
+    "states": [
+      "Kedah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-07",
+    "name": "George Town World Heritage City Day",
+    "states": [
+      "Pulau Pinang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-11",
+    "name": "Penang Governor's Birthday",
+    "states": [
+      "Pulau Pinang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-13",
+    "name": "Johor Special Holiday (state election)",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-21",
+    "name": "Hari Hol of Almarhum Sultan Iskandar",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-22",
+    "name": "Sarawak Day",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-07-31",
+    "name": "Sultan of Pahang's Birthday",
+    "states": [
+      "Pahang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-08-03",
+    "name": "Negeri Sembilan Special Holiday (state election)",
+    "states": [
+      "Negeri Sembilan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-08-24",
+    "name": "Melaka Governor's Birthday",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-08-25",
+    "name": "Maulidur Rasul",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-08-31",
+    "name": "Merdeka Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-09-01",
+    "name": "Selangor Special Holiday (SUKMA 2026 win)",
+    "states": [
+      "Selangor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-09-16",
+    "name": "Malaysia Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-09-29",
+    "name": "Sultan of Kelantan's Birthday",
+    "states": [
+      "Kelantan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-09-30",
+    "name": "Sultan of Kelantan's Birthday (second day)",
+    "states": [
+      "Kelantan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-10-10",
+    "name": "Sarawak Governor's Birthday",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-10-25",
+    "name": "Sultan of Selangor's Silver Jubilee",
+    "states": [
+      "Selangor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-10-26",
+    "name": "Sultan of Selangor's Silver Jubilee (replacement)",
+    "states": [
+      "Selangor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-11-06",
+    "name": "Sultan of Perak's Birthday",
+    "states": [
+      "Perak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-11-08",
+    "name": "Deepavali",
+    "states": [
+      "Johor",
+      "Kedah",
+      "Kelantan",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-11-09",
+    "name": "Deepavali (replacement)",
+    "states": [
+      "Johor",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-11-16",
+    "name": "Melaka Special Holiday (state election)",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-12-11",
+    "name": "Sultan of Selangor's Birthday",
+    "states": [
+      "Selangor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-12-24",
+    "name": "Christmas Eve",
+    "states": [
+      "Sabah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2026-12-25",
+    "name": "Christmas Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2026-12-27",
+    "name": "Christmas Day (replacement)",
+    "states": [
+      "Kedah"
+    ],
+    "provisional": false
+  }
+]

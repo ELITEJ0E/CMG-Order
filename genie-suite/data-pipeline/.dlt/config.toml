@@ -1,0 +1,24 @@
+# put your configuration values here
+
+[runtime]
+log_level = "WARNING"  # the system log level of dlt
+# use the dlthub_telemetry setting to enable/disable anonymous usage data reporting, see https://dlthub.com/docs/reference/telemetry
+dlthub_telemetry = false
+
+[schema]
+naming = "direct"
+
+# Each Tenant's source loads as the pipeline <tenant>_<source> (hh_eios_hh, mk_eios) into the Tenant's warehouse, a
+# named destination: [destination.<warehouse>.credentials] in secrets.toml (ingestion/destination.py).
+
+[sources.eios_hh.extract]
+# Each EIOS HH database's tables share one engine (eios_hh/source.py), so read one
+# table to the end before starting the next: round-robin holds a connection per table.
+next_item_mode = "fifo"
+
+# The Genie POS's read API for the data pipeline (apps/pos, /api/pipeline/v1), for every Tenant whose [sources.genie]
+# names no demo_directory (genie/pos_api.py). Its client and secret are in secrets.toml. On staging:
+# SOURCES__GENIE__POS__BASE_URL and SOURCES__GENIE__POS__TOKEN_URL.
+[sources.genie.pos]
+base_url = "http://localhost:8004/api/pipeline/v1"
+token_url = "http://localhost:8180/realms/genie/protocol/openid-connect/token"

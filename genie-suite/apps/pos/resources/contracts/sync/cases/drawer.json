@@ -1,0 +1,2324 @@
+{
+    "description": "A counter's cash drawer: opening it with a float, floats added, pickups, opening it with no sale, cash payments filed to it, cash refunds, and the count; who may, and what is refused. A PaymentTaken here is the cash a sale put in the drawer the order filed it to, and an OrderRefunded or PaymentRefunded the cash a refund took out of it (the drawer's side of the order's command).",
+    "record": "drawer_session",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1
+        },
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "business_days": [
+            {
+                "business_date": "2026-12-10",
+                "status": "open"
+            }
+        ],
+        "drawers": []
+    },
+    "cases": [
+        {
+            "name": "a manager opens the drawer with a RM 200 float",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 1,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a cashier opens it without a manager: flagged approval_missing",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 2,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "add_float"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c200"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a float of 0 is a drawer opened empty",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 3,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 0
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 0,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 0,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 0,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a second drawer open at the counter is refused",
+            "context": {
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d000",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "open"
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 4,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "error": "drawer_already_open"
+        },
+        {
+            "name": "another counter's open drawer is no matter",
+            "context": {
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d000",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "open"
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 5,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a drawer session opened twice is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c201",
+                    "sequence": 6,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:06:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "error": "drawer_exists"
+        },
+        {
+            "name": "a float added with a manager's approval",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c202",
+                    "sequence": 7,
+                    "type": "FloatAdded",
+                    "occurred_at": "2026-12-10T11:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "permission": "add_float"
+                    },
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 5000,
+                        "reason": "Short of small notes"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 5000,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 25000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c202",
+                        "kind": "float_added",
+                        "amount": 5000,
+                        "reason": "Short of small notes",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "approved_by": "0193a000-0000-7000-8000-000000000102",
+                        "occurred_at": "2026-12-10T03:00:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T03:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a cash pickup without approval: applied, flagged approval_missing",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c203",
+                    "sequence": 8,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 10000,
+                        "reason": "To the safe"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 10000,
+                "expected": 10000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c203",
+                        "kind": "cash_pickup",
+                        "amount": 10000,
+                        "reason": "To the safe",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T07:00:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "cash_pickup"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c203"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "opened with no sale: no cash moves",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c204",
+                    "sequence": 9,
+                    "type": "DrawerOpenedWithoutSale",
+                    "occurred_at": "2026-12-10T13:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "reason": "Customer needed change"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c204",
+                        "kind": "no_sale",
+                        "amount": 0,
+                        "reason": "Customer needed change",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T05:00:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T05:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "opened with no sale by a cashier: flagged approval_missing",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c205",
+                    "sequence": 10,
+                    "type": "DrawerOpenedWithoutSale",
+                    "occurred_at": "2026-12-10T13:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "reason": "Customer needed change"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c205",
+                        "kind": "no_sale",
+                        "amount": 0,
+                        "reason": "Customer needed change",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T05:00:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "open_drawer"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c205"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T05:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "expected cash with mixed and late payments, counted exact",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c206",
+                    "sequence": 11,
+                    "type": "PaymentTaken",
+                    "occurred_at": "2026-12-10T12:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "payment_id": "0193b000-0000-7000-8000-00000000b001",
+                        "tender": "cash",
+                        "amount": 1290,
+                        "rounding": 0,
+                        "received": 2000,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "business_date": "2026-12-10",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c207",
+                    "sequence": 12,
+                    "type": "PaymentTaken",
+                    "occurred_at": "2026-12-10T12:10:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "payment_id": "0193b000-0000-7000-8000-00000000b002",
+                        "tender": "card",
+                        "amount": 4500,
+                        "rounding": 0,
+                        "received": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "business_date": "2026-12-10",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c208",
+                    "sequence": 13,
+                    "type": "PaymentTaken",
+                    "occurred_at": "2026-12-10T12:20:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "payment_id": "0193b000-0000-7000-8000-00000000b003",
+                        "tender": "cash",
+                        "amount": 2347,
+                        "rounding": -2,
+                        "received": 2500,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "business_date": "2026-12-10",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c209",
+                    "sequence": 14,
+                    "type": "FloatAdded",
+                    "occurred_at": "2026-12-10T13:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 5000,
+                        "reason": "Short of small notes"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20a",
+                    "sequence": 15,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 10000,
+                        "reason": "To the safe"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20b",
+                    "sequence": 16,
+                    "type": "PaymentTaken",
+                    "occurred_at": "2026-12-10T14:45:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "payment_id": "0193b000-0000-7000-8000-00000000b004",
+                        "tender": "cash",
+                        "amount": 3000,
+                        "rounding": 0,
+                        "received": 5000,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "business_date": "2026-12-10",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20c",
+                    "sequence": 17,
+                    "type": "DrawerCounted",
+                    "occurred_at": "2026-12-10T22:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counted": 21635,
+                        "reason": null
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "counted",
+                "opening_float": 20000,
+                "floats_added": 5000,
+                "cash_sales": 6635,
+                "cash_refunds": 0,
+                "pickups": 10000,
+                "expected": 21635,
+                "counted": 21635,
+                "variance": 0,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c209",
+                        "kind": "float_added",
+                        "amount": 5000,
+                        "reason": "Short of small notes",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T05:00:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c20a",
+                        "kind": "cash_pickup",
+                        "amount": 10000,
+                        "reason": "To the safe",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T07:00:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c20c",
+                        "kind": "count",
+                        "amount": 21635,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T14:00:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": "0193a000-0000-7000-8000-000000000102",
+                "counted_at": "2026-12-10T14:00:00.000Z",
+                "changed_at": "2026-12-10T14:00:00.000Z",
+                "revision": 7
+            }
+        },
+        {
+            "name": "a card payment leaves the drawer as it is",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20d",
+                    "sequence": 18,
+                    "type": "PaymentTaken",
+                    "occurred_at": "2026-12-10T12:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "payment_id": "0193b000-0000-7000-8000-00000000b001",
+                        "tender": "card",
+                        "amount": 4500,
+                        "rounding": 0,
+                        "received": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "business_date": "2026-12-10",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a variance with a reason",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T04:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20e",
+                    "sequence": 19,
+                    "type": "DrawerCounted",
+                    "occurred_at": "2026-12-10T22:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counted": 22950,
+                        "reason": "Gave wrong change"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "counted",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": 22950,
+                "variance": -50,
+                "variance_reason": "Gave wrong change",
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c20e",
+                        "kind": "count",
+                        "amount": 22950,
+                        "reason": "Gave wrong change",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T14:00:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": "0193a000-0000-7000-8000-000000000102",
+                "counted_at": "2026-12-10T14:00:00.000Z",
+                "changed_at": "2026-12-10T14:00:00.000Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "a variance without a reason: flagged variance_unexplained",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T04:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c20f",
+                    "sequence": 20,
+                    "type": "DrawerCounted",
+                    "occurred_at": "2026-12-10T22:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counted": 23100,
+                        "reason": null
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "counted",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": 23100,
+                "variance": 100,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c20f",
+                        "kind": "count",
+                        "amount": 23100,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T14:00:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "variance_unexplained",
+                        "detail": {
+                            "expected": 23000,
+                            "counted": 23100,
+                            "variance": 100
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c20f"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": "0193a000-0000-7000-8000-000000000102",
+                "counted_at": "2026-12-10T14:00:00.000Z",
+                "changed_at": "2026-12-10T14:00:00.000Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "counted by a cashier without a manager: flagged approval_missing",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T04:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c210",
+                    "sequence": 21,
+                    "type": "DrawerCounted",
+                    "occurred_at": "2026-12-10T22:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counted": 23000,
+                        "reason": null
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "counted",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 3000,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 23000,
+                "counted": 23000,
+                "variance": 0,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c210",
+                        "kind": "count",
+                        "amount": 23000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T14:00:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "close_drawer"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c210"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": "0193a000-0000-7000-8000-000000000101",
+                "counted_at": "2026-12-10T14:00:00.000Z",
+                "changed_at": "2026-12-10T14:00:00.000Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "a movement on a counted drawer is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "counted",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": 20000,
+                "variance": 0,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c211",
+                        "kind": "count",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T14:00:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": "0193a000-0000-7000-8000-000000000102",
+                "counted_at": "2026-12-10T14:00:00.000Z",
+                "changed_at": "2026-12-10T14:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c212",
+                    "sequence": 22,
+                    "type": "FloatAdded",
+                    "occurred_at": "2026-12-10T22:10:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 5000,
+                        "reason": "Change for the till"
+                    }
+                }
+            ],
+            "error": "drawer_closed"
+        },
+        {
+            "name": "a drawer the outlet does not have is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c213",
+                    "sequence": 23,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 1000,
+                        "reason": "Change for the till"
+                    }
+                }
+            ],
+            "error": "drawer_not_found"
+        },
+        {
+            "name": "another outlet's drawer is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000002",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c214",
+                    "sequence": 24,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 1000,
+                        "reason": "Change for the till"
+                    }
+                }
+            ],
+            "error": "drawer_not_found"
+        },
+        {
+            "name": "a pickup under a closed day: applied, flagged after_day_close",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-10",
+                        "status": "closed"
+                    }
+                ]
+            },
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c215",
+                    "sequence": 25,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T23:30:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 1000,
+                        "reason": "To the safe"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 1000,
+                "expected": 19000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    },
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c215",
+                        "kind": "cash_pickup",
+                        "amount": 1000,
+                        "reason": "To the safe",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T15:30:00.000Z"
+                    }
+                ],
+                "flags": [
+                    {
+                        "code": "after_day_close",
+                        "detail": {
+                            "business_date": "2026-12-10"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c215"
+                    }
+                ],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T15:30:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a pickup of 0 sen is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c216",
+                    "sequence": 26,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 0,
+                        "reason": "Change for the till"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "payload.amount"
+            ]
+        },
+        {
+            "name": "a pickup with no reason is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c217",
+                    "sequence": 27,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 1000,
+                        "reason": ""
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "payload.reason"
+            ]
+        },
+        {
+            "name": "a cash refund comes out of the drawer: its amount and rounding are cash refunds",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c146",
+                    "sequence": 70,
+                    "type": "OrderRefunded",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "refund_id": "0193b000-0000-7000-8000-00000000e040",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3760,
+                            "discount": 0,
+                            "net": 3760,
+                            "service_charge": 376,
+                            "tax": 248,
+                            "total": 4384
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 4384,
+                                "rounding": 1
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 4385,
+                "pickups": 0,
+                "expected": 15615,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a mixed refund takes only its cash out of the drawer",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c147",
+                    "sequence": 71,
+                    "type": "OrderRefunded",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "refund_id": "0193b000-0000-7000-8000-00000000e041",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3760,
+                            "discount": 0,
+                            "net": 3760,
+                            "service_charge": 376,
+                            "tax": 248,
+                            "total": 4384
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 2000,
+                                "rounding": 0
+                            },
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                                "tender": "card",
+                                "amount": 2384,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 2000,
+                "pickups": 0,
+                "expected": 18000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a card refund leaves the drawer as it is",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c148",
+                    "sequence": 72,
+                    "type": "OrderRefunded",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "refund_id": "0193b000-0000-7000-8000-00000000e042",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3760,
+                            "discount": 0,
+                            "net": 3760,
+                            "service_charge": 376,
+                            "tax": 248,
+                            "total": 4384
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                                "tender": "card",
+                                "amount": 4384,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a payment paid back in cash comes out of the drawer",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c149",
+                    "sequence": 73,
+                    "type": "PaymentRefunded",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "refund_id": "0193b000-0000-7000-8000-00000000e043",
+                        "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 2502,
+                        "rounding": -2,
+                        "reason": "Paid twice",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 2500,
+                "pickups": 0,
+                "expected": 17500,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a drawer is not opened in training mode (B15): training_mode",
+            "context": {
+                "terminal": {
+                    "device_id": "0193a000-0000-7000-8000-000000000021",
+                    "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                    "counter_id": "0193a000-0000-7000-8000-000000000011",
+                    "counter_number": 1,
+                    "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+                }
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c200",
+                    "sequence": 1,
+                    "type": "DrawerOpened",
+                    "occurred_at": "2026-12-10T08:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "business_date": "2026-12-10",
+                        "opening_float": 20000
+                    }
+                }
+            ],
+            "error": "training_mode"
+        },
+        {
+            "name": "no cash is picked up in training mode (B15): training_mode",
+            "context": {
+                "terminal": {
+                    "device_id": "0193a000-0000-7000-8000-000000000021",
+                    "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                    "counter_id": "0193a000-0000-7000-8000-000000000011",
+                    "counter_number": 1,
+                    "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+                }
+            },
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opening_float": 20000,
+                "floats_added": 0,
+                "cash_sales": 0,
+                "cash_refunds": 0,
+                "pickups": 0,
+                "expected": 20000,
+                "counted": null,
+                "variance": null,
+                "variance_reason": null,
+                "movements": [
+                    {
+                        "command_id": "0193b000-0000-7000-8000-00000000c200",
+                        "kind": "opening_float",
+                        "amount": 20000,
+                        "reason": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "occurred_at": "2026-12-10T00:05:00.000Z"
+                    }
+                ],
+                "flags": [],
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:05:00.000Z",
+                "counted_by": null,
+                "counted_at": null,
+                "changed_at": "2026-12-10T00:05:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c203",
+                    "sequence": 8,
+                    "type": "CashPickedUp",
+                    "occurred_at": "2026-12-10T15:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "amount": 10000,
+                        "reason": "To the safe"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        }
+    ]
+}

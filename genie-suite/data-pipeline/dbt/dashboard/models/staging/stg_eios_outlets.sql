@@ -1,0 +1,20 @@
+select
+    tenant_id,
+    data_source_id,
+    ingested_at,
+    "StoreID" as source_outlet_id,
+    "StoreName" as outlet_name,
+    "StoreAbb" as outlet_code,
+    "StoreAddress" as outlet_address,
+    cast(null as text) as outlet_city,
+    "StateId" as outlet_state,
+    "Postcode" as outlet_zip,
+    cast(null as text) as outlet_country,
+    coalesce("StorePhoneNumber", "StoreTel") as outlet_phone,
+    "StoreEmail" as outlet_email,
+    cast(null as text) as timezone,
+    "RegionID" as source_region_id,
+    "StoreActive" as outlet_status,
+    cast("StoreStartOperationDate" as date) as start_operation_date,
+    cast("StoreStopOperationDate" as date) as stop_operation_date
+from {{ source('eios_source', 'MasterStore') }}

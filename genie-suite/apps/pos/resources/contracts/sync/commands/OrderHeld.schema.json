@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderHeld.schema.json",
+    "title": "POS sync: OrderHeld payload",
+    "description": "An open order put aside, to resume on any device of the outlet.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

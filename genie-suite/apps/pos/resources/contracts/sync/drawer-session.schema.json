@@ -1,0 +1,202 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/drawer-session.schema.json",
+    "title": "POS sync: drawer session",
+    "description": "A counter's cash drawer from its opening float to its count, as the change feed carries it (record type drawer_session) and the reducer answers it. Amounts in sen.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "outlet_id",
+        "counter_id",
+        "device_id",
+        "business_date",
+        "status",
+        "opening_float",
+        "floats_added",
+        "cash_sales",
+        "cash_refunds",
+        "pickups",
+        "expected",
+        "counted",
+        "variance",
+        "variance_reason",
+        "movements",
+        "flags",
+        "opened_by",
+        "opened_at",
+        "counted_by",
+        "counted_at",
+        "changed_at",
+        "revision"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7"
+        },
+        "outlet_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "counter_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "device_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "business_date": {
+            "$ref": "definitions.schema.json#/$defs/business_date"
+        },
+        "status": {
+            "enum": [
+                "open",
+                "counted"
+            ]
+        },
+        "opening_float": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "floats_added": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "cash_sales": {
+            "type": "integer",
+            "description": "Cash payments filed to the session: amount plus rounding, each."
+        },
+        "cash_refunds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Cash refunded from it (B8); 0 until then."
+        },
+        "pickups": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "expected": {
+            "type": "integer",
+            "description": "opening_float + floats_added + cash_sales - pickups - cash_refunds."
+        },
+        "counted": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 0
+        },
+        "variance": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "description": "counted - expected, once counted."
+        },
+        "variance_reason": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/reason"
+                }
+            ]
+        },
+        "movements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "command_id",
+                    "kind",
+                    "amount",
+                    "reason",
+                    "staff_id",
+                    "approved_by",
+                    "occurred_at"
+                ],
+                "properties": {
+                    "command_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid7"
+                    },
+                    "kind": {
+                        "enum": [
+                            "opening_float",
+                            "float_added",
+                            "cash_pickup",
+                            "no_sale",
+                            "count"
+                        ]
+                    },
+                    "amount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "In sen: the float, the cash in or out, 0 for no sale, or the cash counted."
+                    },
+                    "reason": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/reason"
+                            }
+                        ]
+                    },
+                    "staff_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "approved_by": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid"
+                            }
+                        ]
+                    },
+                    "occurred_at": {
+                        "$ref": "definitions.schema.json#/$defs/utc"
+                    }
+                }
+            }
+        },
+        "flags": {
+            "$ref": "definitions.schema.json#/$defs/flags"
+        },
+        "opened_by": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "opened_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "counted_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "counted_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "changed_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

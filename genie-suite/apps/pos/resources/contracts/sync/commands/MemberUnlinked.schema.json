@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/MemberUnlinked.schema.json",
+    "title": "POS sync: MemberUnlinked payload",
+    "description": "The order's member, linked or captured, taken off it (B11). Refused member_not_linked when it has none; the same window as MemberLinked.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

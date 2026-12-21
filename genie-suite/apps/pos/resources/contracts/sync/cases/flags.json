@@ -1,0 +1,3019 @@
+{
+    "description": "What a till did that the server's catalogue disagrees with: applied, and flagged for the Back Office.",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1
+        },
+        "settings": {
+            "service_charge_bp": 1000,
+            "service_charge_on_takeaway": false,
+            "tax_bp": 600,
+            "tax_on_takeaway": true,
+            "order_number_prefix": "T",
+            "cash_rounding": true,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        "items": [
+            {
+                "id": "0193a000-0000-7000-8000-000000300001",
+                "price": 2580,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004003",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004004",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004018",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300002",
+                "price": 1720,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004002",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300003",
+                "price": 1180,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300004",
+                "price": 3010,
+                "active": true,
+                "available": false,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300005",
+                "price": 640,
+                "active": false,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            }
+        ],
+        "modifier_groups": [
+            {
+                "id": "0193a000-0000-7000-8000-000000004001",
+                "min": 0,
+                "max": 2,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400101",
+                        "price": 250,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400102",
+                        "price": 400,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400103",
+                        "price": 350,
+                        "takes_quantity": true
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004002",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400201",
+                        "price": 590,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400202",
+                        "price": 550,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004003",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400301",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400302",
+                        "price": 350,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400303",
+                        "price": 450,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004004",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400401",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400403",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400407",
+                        "price": 300,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004015",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401501",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401502",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004018",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401801",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401802",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401803",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            }
+        ],
+        "discounts": [],
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "orders": [],
+        "business_days": [
+            {
+                "business_date": "2026-12-10",
+                "status": "open"
+            }
+        ],
+        "drawers": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000031",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "status": "open"
+            }
+        ]
+    },
+    "cases": [
+        {
+            "name": "an item sold at an older price keeps it and is flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300003",
+                                "item_code": "SID-003",
+                                "category_id": "0193a000-0000-7000-8000-000000000203",
+                                "name": "Cheesy Potato Wedges",
+                                "item_price": 1100,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 1100,
+                            "discount": 0,
+                            "net": 1100,
+                            "service_charge": 0,
+                            "tax": 66,
+                            "total": 1166
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1100,
+                        "unit_price": 1100,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 1100,
+                    "discount": 0,
+                    "net": 1100,
+                    "service_charge": 0,
+                    "tax": 66,
+                    "total": 1166
+                },
+                "server_bill": {
+                    "gross": 1100,
+                    "discount": 0,
+                    "net": 1100,
+                    "service_charge": 0,
+                    "tax": 66,
+                    "total": 1166
+                },
+                "flags": [
+                    {
+                        "code": "price_differs",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300003",
+                            "option_id": null,
+                            "sold": 1100,
+                            "catalog": 1180
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a stale-priced line merged into a like one is flagged on the line it is in",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300003",
+                                "item_code": "SID-003",
+                                "category_id": "0193a000-0000-7000-8000-000000000203",
+                                "name": "Cheesy Potato Wedges",
+                                "item_price": 1100,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b002",
+                                "item_id": "0193a000-0000-7000-8000-000000300003",
+                                "item_code": "SID-003",
+                                "category_id": "0193a000-0000-7000-8000-000000000203",
+                                "name": "Cheesy Potato Wedges",
+                                "item_price": 1100,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 2200,
+                            "discount": 0,
+                            "net": 2200,
+                            "service_charge": 0,
+                            "tax": 132,
+                            "total": 2332
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1100,
+                        "unit_price": 1100,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2200,
+                    "discount": 0,
+                    "net": 2200,
+                    "service_charge": 0,
+                    "tax": 132,
+                    "total": 2332
+                },
+                "server_bill": {
+                    "gross": 2200,
+                    "discount": 0,
+                    "net": 2200,
+                    "service_charge": 0,
+                    "tax": 132,
+                    "total": 2332
+                },
+                "flags": [
+                    {
+                        "code": "price_differs",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300003",
+                            "option_id": null,
+                            "sold": 1100,
+                            "catalog": 1180
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    },
+                    {
+                        "code": "price_differs",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300003",
+                            "option_id": null,
+                            "sold": 1100,
+                            "catalog": 1180
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "an option sold at an older price keeps it and is flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300002",
+                                "item_code": "BUR-001",
+                                "category_id": "0193a000-0000-7000-8000-000000000202",
+                                "name": "Classic Beef Burger",
+                                "item_price": 1720,
+                                "quantity": 1,
+                                "options": [
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004002",
+                                        "option_id": "0193a000-0000-7000-8000-000000400201",
+                                        "name": "Add Beef Patty",
+                                        "price": 500,
+                                        "quantity": 1
+                                    }
+                                ],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 2220,
+                            "discount": 0,
+                            "net": 2220,
+                            "service_charge": 0,
+                            "tax": 133,
+                            "total": 2353
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300002",
+                        "item_code": "BUR-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000202",
+                        "name": "Classic Beef Burger",
+                        "item_price": 1720,
+                        "unit_price": 2220,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004002",
+                                "option_id": "0193a000-0000-7000-8000-000000400201",
+                                "name": "Add Beef Patty",
+                                "price": 500,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2220,
+                    "discount": 0,
+                    "net": 2220,
+                    "service_charge": 0,
+                    "tax": 133,
+                    "total": 2353
+                },
+                "server_bill": {
+                    "gross": 2220,
+                    "discount": 0,
+                    "net": 2220,
+                    "service_charge": 0,
+                    "tax": 133,
+                    "total": 2353
+                },
+                "flags": [
+                    {
+                        "code": "price_differs",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300002",
+                            "option_id": "0193a000-0000-7000-8000-000000400201",
+                            "sold": 500,
+                            "catalog": 590
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a bill that differs from the server's working is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300003",
+                                "item_code": "SID-003",
+                                "category_id": "0193a000-0000-7000-8000-000000000203",
+                                "name": "Cheesy Potato Wedges",
+                                "item_price": 1180,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 1180,
+                            "discount": 0,
+                            "net": 1180,
+                            "service_charge": 0,
+                            "tax": 72,
+                            "total": 1252
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 1180,
+                    "discount": 0,
+                    "net": 1180,
+                    "service_charge": 0,
+                    "tax": 72,
+                    "total": 1252
+                },
+                "server_bill": {
+                    "gross": 1180,
+                    "discount": 0,
+                    "net": 1180,
+                    "service_charge": 0,
+                    "tax": 71,
+                    "total": 1251
+                },
+                "flags": [
+                    {
+                        "code": "bill_differs",
+                        "detail": {
+                            "sold": {
+                                "gross": 1180,
+                                "discount": 0,
+                                "net": 1180,
+                                "service_charge": 0,
+                                "tax": 72,
+                                "total": 1252
+                            },
+                            "calculated": {
+                                "gross": 1180,
+                                "discount": 0,
+                                "net": 1180,
+                                "service_charge": 0,
+                                "tax": 71,
+                                "total": 1251
+                            }
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a required group missing is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300001",
+                                "item_code": "COM-002",
+                                "category_id": "0193a000-0000-7000-8000-000000000201",
+                                "name": "Spicy Chicken Combo",
+                                "item_price": 2580,
+                                "quantity": 1,
+                                "options": [
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004003",
+                                        "option_id": "0193a000-0000-7000-8000-000000400301",
+                                        "name": "Regular Fries",
+                                        "price": 0,
+                                        "quantity": 1
+                                    },
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004004",
+                                        "option_id": "0193a000-0000-7000-8000-000000400403",
+                                        "name": "Iced Lemon Tea",
+                                        "price": 0,
+                                        "quantity": 1
+                                    }
+                                ],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 2580,
+                            "discount": 0,
+                            "net": 2580,
+                            "service_charge": 0,
+                            "tax": 155,
+                            "total": 2735
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "options_invalid",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300001",
+                            "violations": [
+                                {
+                                    "code": "required_group_missing",
+                                    "group_id": "0193a000-0000-7000-8000-000000004018",
+                                    "option_id": null
+                                }
+                            ]
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "more choices than a group takes is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300002",
+                                "item_code": "BUR-001",
+                                "category_id": "0193a000-0000-7000-8000-000000000202",
+                                "name": "Classic Beef Burger",
+                                "item_price": 1720,
+                                "quantity": 1,
+                                "options": [
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004002",
+                                        "option_id": "0193a000-0000-7000-8000-000000400201",
+                                        "name": "Add Beef Patty",
+                                        "price": 590,
+                                        "quantity": 1
+                                    },
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004002",
+                                        "option_id": "0193a000-0000-7000-8000-000000400202",
+                                        "name": "Add Grilled Chicken",
+                                        "price": 550,
+                                        "quantity": 1
+                                    }
+                                ],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 2860,
+                            "discount": 0,
+                            "net": 2860,
+                            "service_charge": 0,
+                            "tax": 172,
+                            "total": 3032
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300002",
+                        "item_code": "BUR-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000202",
+                        "name": "Classic Beef Burger",
+                        "item_price": 1720,
+                        "unit_price": 2860,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004002",
+                                "option_id": "0193a000-0000-7000-8000-000000400201",
+                                "name": "Add Beef Patty",
+                                "price": 590,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004002",
+                                "option_id": "0193a000-0000-7000-8000-000000400202",
+                                "name": "Add Grilled Chicken",
+                                "price": 550,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2860,
+                    "discount": 0,
+                    "net": 2860,
+                    "service_charge": 0,
+                    "tax": 172,
+                    "total": 3032
+                },
+                "server_bill": {
+                    "gross": 2860,
+                    "discount": 0,
+                    "net": 2860,
+                    "service_charge": 0,
+                    "tax": 172,
+                    "total": 3032
+                },
+                "flags": [
+                    {
+                        "code": "options_invalid",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300002",
+                            "violations": [
+                                {
+                                    "code": "over_max",
+                                    "group_id": "0193a000-0000-7000-8000-000000004002",
+                                    "option_id": null
+                                }
+                            ]
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "an option the catalogue no longer has is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300002",
+                                "item_code": "BUR-001",
+                                "category_id": "0193a000-0000-7000-8000-000000000202",
+                                "name": "Classic Beef Burger",
+                                "item_price": 1720,
+                                "quantity": 1,
+                                "options": [
+                                    {
+                                        "group_id": "0193a000-0000-7000-8000-000000004002",
+                                        "option_id": "0193a000-0000-7000-8000-000000400209",
+                                        "name": "Add Fish Fillet",
+                                        "price": 600,
+                                        "quantity": 1
+                                    }
+                                ],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 2320,
+                            "discount": 0,
+                            "net": 2320,
+                            "service_charge": 0,
+                            "tax": 139,
+                            "total": 2459
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300002",
+                        "item_code": "BUR-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000202",
+                        "name": "Classic Beef Burger",
+                        "item_price": 1720,
+                        "unit_price": 2320,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004002",
+                                "option_id": "0193a000-0000-7000-8000-000000400209",
+                                "name": "Add Fish Fillet",
+                                "price": 600,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2320,
+                    "discount": 0,
+                    "net": 2320,
+                    "service_charge": 0,
+                    "tax": 139,
+                    "total": 2459
+                },
+                "server_bill": {
+                    "gross": 2320,
+                    "discount": 0,
+                    "net": 2320,
+                    "service_charge": 0,
+                    "tax": 139,
+                    "total": 2459
+                },
+                "flags": [
+                    {
+                        "code": "options_invalid",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300002",
+                            "violations": [
+                                {
+                                    "code": "unknown_option",
+                                    "group_id": "0193a000-0000-7000-8000-000000004002",
+                                    "option_id": "0193a000-0000-7000-8000-000000400209"
+                                }
+                            ]
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "an item since made unavailable at the POS is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300004",
+                                "item_code": "PAS-003",
+                                "category_id": "0193a000-0000-7000-8000-000000000204",
+                                "name": "Seafood Marinara",
+                                "item_price": 3010,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3010,
+                            "discount": 0,
+                            "net": 3010,
+                            "service_charge": 0,
+                            "tax": 181,
+                            "total": 3191
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300004",
+                        "item_code": "PAS-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Seafood Marinara",
+                        "item_price": 3010,
+                        "unit_price": 3010,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 3010,
+                    "discount": 0,
+                    "net": 3010,
+                    "service_charge": 0,
+                    "tax": 181,
+                    "total": 3191
+                },
+                "server_bill": {
+                    "gross": 3010,
+                    "discount": 0,
+                    "net": 3010,
+                    "service_charge": 0,
+                    "tax": 181,
+                    "total": 3191
+                },
+                "flags": [
+                    {
+                        "code": "item_unavailable",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300004"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "an item since taken off the menu is kept and flagged",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                },
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c002",
+                    "sequence": 2,
+                    "type": "LinesAdded",
+                    "occurred_at": "2026-12-10T14:32:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "item_id": "0193a000-0000-7000-8000-000000300005",
+                                "item_code": "BRK-006",
+                                "category_id": "0193a000-0000-7000-8000-000000000205",
+                                "name": "Hash Brown",
+                                "item_price": 640,
+                                "quantity": 1,
+                                "options": [],
+                                "note": "",
+                                "takeaway": false
+                            }
+                        ],
+                        "bill": {
+                            "gross": 640,
+                            "discount": 0,
+                            "net": 640,
+                            "service_charge": 0,
+                            "tax": 38,
+                            "total": 678
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300005",
+                        "item_code": "BRK-006",
+                        "category_id": "0193a000-0000-7000-8000-000000000205",
+                        "name": "Hash Brown",
+                        "item_price": 640,
+                        "unit_price": 640,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 640,
+                    "discount": 0,
+                    "net": 640,
+                    "service_charge": 0,
+                    "tax": 38,
+                    "total": 678
+                },
+                "server_bill": {
+                    "gross": 640,
+                    "discount": 0,
+                    "net": 640,
+                    "service_charge": 0,
+                    "tax": 38,
+                    "total": 678
+                },
+                "flags": [
+                    {
+                        "code": "item_inactive",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300005"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c002"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a changed line's options are checked too",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "LineChanged",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "bill": {
+                            "gross": 2580,
+                            "discount": 0,
+                            "net": 2580,
+                            "service_charge": 0,
+                            "tax": 155,
+                            "total": 2735
+                        }
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "options_invalid",
+                        "detail": {
+                            "line_id": "0193b000-0000-7000-8000-00000000b001",
+                            "item_id": "0193a000-0000-7000-8000-000000300001",
+                            "violations": [
+                                {
+                                    "code": "required_group_missing",
+                                    "group_id": "0193a000-0000-7000-8000-000000004018",
+                                    "option_id": null
+                                }
+                            ]
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c003"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an order's flags are kept as later commands add theirs",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "number_duplicate",
+                        "detail": {
+                            "number": 421,
+                            "order_id": "0193b000-0000-7000-8000-00000000a002"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c001"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderNoteSet",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000104",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "note": "x"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "x",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "number_duplicate",
+                        "detail": {
+                            "number": 421,
+                            "order_id": "0193b000-0000-7000-8000-00000000a002"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c001"
+                    },
+                    {
+                        "code": "staff_inactive",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000104"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c003"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an approval by a role that holds the permission raises no flag",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderNoteSet",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "permission": "void_sent_line"
+                    },
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "note": "x"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "x",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an approval by a role without the permission is applied and flagged",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderNoteSet",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000103",
+                        "permission": "void_sent_line"
+                    },
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "note": "x"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "x",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "approval_not_permitted",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000103",
+                            "permission": "void_sent_line",
+                            "reason": "role_lacks_permission"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c003"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an approval by a deactivated staff member is applied and flagged",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderNoteSet",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000104",
+                        "permission": "void_sent_line"
+                    },
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "note": "x"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "x",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "approval_not_permitted",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000104",
+                            "permission": "void_sent_line",
+                            "reason": "staff_inactive"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c003"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an approval by an unknown staff member is applied and flagged",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderNoteSet",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000199",
+                        "permission": "void_sent_line"
+                    },
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "note": "x"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "x",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "approval_not_permitted",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000199",
+                            "permission": "void_sent_line",
+                            "reason": "unknown_staff"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c003"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:33:05.120Z",
+                "revision": 3
+            }
+        }
+    ]
+}

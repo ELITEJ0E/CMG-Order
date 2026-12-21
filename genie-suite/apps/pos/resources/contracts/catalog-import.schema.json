@@ -1,0 +1,783 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "POS catalogue import",
+    "description": "A Tenant's catalogue as POST /api/admin/v1/catalog/import takes it. Every section is optional. Records are matched by code (an option within its group, a reason by kind and text, an area or a table by name within its outlet, an outlet's tender option switch by the option's code within its outlet), created or set exactly as listed (an optional field left out takes its default), and a record's place in its list is its sort order. Nothing is deleted: what a section leaves out is reported missing. References (a category, a group, an option, an item, an outlet) are codes, resolved against the document and then the Tenant's records. The server checks more than this schema: codes unique within their list, a group's max at least its min, an item's defaults among its group's active options and no more than its max, a discount either a percentage or an amount, tables on the 24 px grid and on the 1600 x 1100 board, a tender option's code lowercase snake case (unique in the Tenant across card and ewallet, the only tenders with options) and its tender as on record (fixed once made).",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "categories": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "name"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "group": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 50,
+                        "description": "The heading it sits under on the menu rail, \"Core menu\"."
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "False keeps the record, deactivated: off every device."
+                    }
+                }
+            }
+        },
+        "modifier_groups": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "name",
+                    "full_name",
+                    "min",
+                    "max",
+                    "slot",
+                    "options"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "description": "The popup's group heading."
+                    },
+                    "full_name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "min": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 20,
+                        "description": "The fewest choices, counting quantities."
+                    },
+                    "max": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20,
+                        "description": "The most choices, counting quantities; at least min."
+                    },
+                    "slot": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4,
+                        "description": "The popup's column, left to right."
+                    },
+                    "takeaway_only": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "False keeps the record, deactivated: off every device."
+                    },
+                    "options": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "code",
+                                "name",
+                                "price"
+                            ],
+                            "properties": {
+                                "code": {
+                                    "type": "string",
+                                    "maxLength": 20,
+                                    "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+                                    "description": "Unique within the group."
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "maxLength": 100
+                                },
+                                "price": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 10000000,
+                                    "description": "Sen."
+                                },
+                                "is_default": {
+                                    "type": "boolean",
+                                    "default": false,
+                                    "description": "Chosen when the popup opens, for an item that names no defaults of its own."
+                                },
+                                "takes_quantity": {
+                                    "type": "boolean",
+                                    "default": false,
+                                    "description": "Can be chosen more than once."
+                                },
+                                "active": {
+                                    "type": "boolean",
+                                    "default": true,
+                                    "description": "False keeps the record, deactivated: off every device."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "items": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "category",
+                    "name",
+                    "price"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+                    },
+                    "category": {
+                        "type": "string",
+                        "description": "A category's code."
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "subcategory": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 50
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 500
+                    },
+                    "price": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000000,
+                        "description": "Sen."
+                    },
+                    "size": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 30
+                    },
+                    "station": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 50,
+                        "description": "The kitchen station its tickets go to."
+                    },
+                    "daypart": {
+                        "description": "When it is sold, in the outlet's time, from starts until before ends; null or left out for all day.",
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "name",
+                                    "starts",
+                                    "ends"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "starts": {
+                                        "type": "string",
+                                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                                    },
+                                    "ends": {
+                                        "type": "string",
+                                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    "badge": {
+                        "enum": [
+                            "new",
+                            "limited_edition",
+                            null
+                        ],
+                        "description": "The menu tile's tag; null for a core item."
+                    },
+                    "combo_contents": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "maxItems": 20,
+                        "items": {
+                            "type": "string",
+                            "maxLength": 100
+                        }
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "False keeps the record, deactivated: off every device."
+                    },
+                    "modifier_groups": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "description": "Its modifier groups, in the popup's order; the list replaces the item's.",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "group"
+                            ],
+                            "properties": {
+                                "group": {
+                                    "type": "string",
+                                    "description": "A modifier group's code."
+                                },
+                                "required": {
+                                    "type": "boolean",
+                                    "default": false,
+                                    "description": "Required for this item even when the group's min is 0."
+                                },
+                                "defaults": {
+                                    "type": [
+                                        "array",
+                                        "null"
+                                    ],
+                                    "maxItems": 20,
+                                    "description": "The options the popup opens with; null or left out for the group's own.",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "required": [
+                                            "option"
+                                        ],
+                                        "properties": {
+                                            "option": {
+                                                "type": "string",
+                                                "description": "An option's code in the group."
+                                            },
+                                            "quantity": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 20,
+                                                "default": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "discounts": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "name",
+                    "level"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 200,
+                        "description": "What the cashier checks."
+                    },
+                    "level": {
+                        "enum": [
+                            "bill",
+                            "item"
+                        ]
+                    },
+                    "percent_bp": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "description": "A percentage in basis points; give this or amount."
+                    },
+                    "amount": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10000000,
+                        "description": "A flat amount in sen; give this or percent_bp."
+                    },
+                    "cap": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10000000,
+                        "description": "The most a percentage takes, in sen."
+                    },
+                    "category": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "An item discount's category code; none on a bill discount."
+                    },
+                    "requires_permission": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "A permission (resources/contracts/rules/permissions.json) applying it needs, or else a manager's PIN."
+                    },
+                    "days": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "minItems": 1,
+                        "maxItems": 7,
+                        "uniqueItems": true,
+                        "description": "ISO days of the week it is offered on (1 = Monday); null or left out for every day.",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 7
+                        }
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "False keeps the record, deactivated: off every device."
+                    }
+                }
+            }
+        },
+        "reasons": {
+            "type": "object",
+            "description": "Each kind's reasons, in order. A listed text is active.",
+            "additionalProperties": false,
+            "properties": {
+                "void": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "refund": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "cancel": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "open_drawer": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "add_float": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "cash_pickup": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "variance": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "offline_payment": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "online_reject": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                },
+                "close_business_day": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 100
+                    }
+                }
+            }
+        },
+        "tender_options": {
+            "type": "array",
+            "maxItems": 200,
+            "description": "The card types and e-wallets the till offers as tiles when a card or e-wallet payment is recorded, in order (by tender on the till). A payment stores an option's code as its provider and its name as sold. An option's code and tender are fixed once made: deactivate it and add another to replace it.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "tender",
+                    "name"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "pattern": "^[a-z0-9][a-z0-9_]*$",
+                        "description": "What a payment stores as its provider: lowercase snake case, unique in the Tenant across both tenders. The Back Office's payment channel code where the brand is the same (tng_ewallet, grabpay, boost, shopeepay)."
+                    },
+                    "tender": {
+                        "enum": [
+                            "card",
+                            "ewallet"
+                        ],
+                        "description": "card for a card type, ewallet for an e-wallet. DuitNow QR has no options."
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 50,
+                        "description": "The tile's label, a brand name: not translated."
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                }
+            }
+        },
+        "outlets": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "outlet"
+                ],
+                "properties": {
+                    "outlet": {
+                        "type": "string",
+                        "description": "An outlet's code."
+                    },
+                    "settings": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "Set exactly: a field left out takes its default.",
+                        "properties": {
+                            "service_charge_bp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 10000,
+                                "default": 1000
+                            },
+                            "service_charge_on_takeaway": {
+                                "type": "boolean",
+                                "default": false
+                            },
+                            "tax_bp": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 10000,
+                                "default": 600
+                            },
+                            "tax_on_takeaway": {
+                                "type": "boolean",
+                                "default": true
+                            },
+                            "cash_rounding": {
+                                "type": "boolean",
+                                "default": true
+                            },
+                            "company_name": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 100
+                            },
+                            "sst_registration_no": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 30
+                            },
+                            "receipt_header": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 500
+                            },
+                            "receipt_footer": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 500
+                            },
+                            "customer_display_theme": {
+                                "enum": [
+                                    "hungry_house",
+                                    "beely"
+                                ],
+                                "default": "beely"
+                            },
+                            "order_number_prefix": {
+                                "type": "string",
+                                "pattern": "^[A-Z]{1,4}$",
+                                "default": "T"
+                            }
+                        }
+                    },
+                    "areas": {
+                        "type": "array",
+                        "maxItems": 50,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "name"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "maxLength": 50
+                                },
+                                "active": {
+                                    "type": "boolean",
+                                    "default": true,
+                                    "description": "False keeps the record, deactivated: off every device."
+                                },
+                                "tables": {
+                                    "type": "array",
+                                    "maxItems": 500,
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "required": [
+                                            "name",
+                                            "seats",
+                                            "x",
+                                            "y"
+                                        ],
+                                        "properties": {
+                                            "name": {
+                                                "type": "string",
+                                                "maxLength": 20,
+                                                "description": "Unique within the outlet."
+                                            },
+                                            "seats": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 99
+                                            },
+                                            "shape": {
+                                                "enum": [
+                                                    "square",
+                                                    "circle",
+                                                    "long"
+                                                ],
+                                                "description": "Left out: square for 2 seats, circle for 3 or 4, long for more."
+                                            },
+                                            "x": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "multipleOf": 24,
+                                                "description": "The top left corner from the board's left, px."
+                                            },
+                                            "y": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "multipleOf": 24
+                                            },
+                                            "rotation": {
+                                                "enum": [
+                                                    0,
+                                                    90
+                                                ],
+                                                "default": 0,
+                                                "description": "90 stands a long table up."
+                                            },
+                                            "active": {
+                                                "type": "boolean",
+                                                "default": true,
+                                                "description": "False keeps the record, deactivated: off every device."
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "availability": {
+                        "type": "array",
+                        "maxItems": 10000,
+                        "description": "Set exactly: a channel left out is available.",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "item"
+                            ],
+                            "properties": {
+                                "item": {
+                                    "type": "string",
+                                    "description": "An item's code."
+                                },
+                                "pos": {
+                                    "type": "boolean",
+                                    "default": true
+                                },
+                                "kiosk": {
+                                    "type": "boolean",
+                                    "default": true
+                                },
+                                "mini_program": {
+                                    "type": "boolean",
+                                    "default": true
+                                },
+                                "mobile_app": {
+                                    "type": "boolean",
+                                    "default": true
+                                }
+                            }
+                        }
+                    },
+                    "tender_options": {
+                        "type": "array",
+                        "maxItems": 200,
+                        "description": "The Tenant's tender options the outlet switches off (or back on). An option not listed keeps its switch; one never switched is offered.",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "option",
+                                "offered"
+                            ],
+                            "properties": {
+                                "option": {
+                                    "type": "string",
+                                    "description": "A tender option's code."
+                                },
+                                "offered": {
+                                    "type": "boolean",
+                                    "description": "False: the outlet's till does not offer it."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

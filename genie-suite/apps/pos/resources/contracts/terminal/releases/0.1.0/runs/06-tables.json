@@ -1,0 +1,359 @@
+{
+  "description": "A takeaway order seated at a table, moved, and merged into another; an order held and resumed, one cancelled and one voided.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000006f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000006f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006004",
+      "sequence": 4,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00001",
+        "type": "takeaway",
+        "number": 1,
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006005",
+      "sequence": 5,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000006b00001",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 1720,
+          "discount": 0,
+          "net": 1720,
+          "service_charge": 0,
+          "tax": 103,
+          "total": 1823
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006006",
+      "sequence": 6,
+      "type": "OrderSeated",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00001",
+        "table_id": "{{table:T6}}",
+        "guests": 2,
+        "bill": {
+          "gross": 1720,
+          "discount": 0,
+          "net": 1720,
+          "service_charge": 172,
+          "tax": 114,
+          "total": 2006
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006007",
+      "sequence": 7,
+      "type": "OrderMoved",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00001",
+        "table_id": "{{table:T7}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006008",
+      "sequence": 8,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00002",
+        "type": "dine_in",
+        "number": 2,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T8}}",
+        "guests": 4
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006009",
+      "sequence": 9,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00002",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000006b00002",
+            "item_id": "{{item:SID-001}}",
+            "item_code": "SID-001",
+            "category_id": "{{category:SIDES}}",
+            "name": "Regular Fries",
+            "item_price": 750,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 750,
+          "discount": 0,
+          "net": 750,
+          "service_charge": 75,
+          "tax": 50,
+          "total": 875
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006010",
+      "sequence": 10,
+      "type": "OrdersMerged",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00002",
+        "source_order_id": "0193b000-0000-7000-8000-000006a00001",
+        "bill": {
+          "gross": 2470,
+          "discount": 0,
+          "net": 2470,
+          "service_charge": 247,
+          "tax": 163,
+          "total": 2880
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006011",
+      "sequence": 11,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00003",
+        "type": "takeaway",
+        "number": 3,
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006012",
+      "sequence": 12,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00003",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000006b00003",
+            "item_id": "{{item:DES-001}}",
+            "item_code": "DES-001",
+            "category_id": "{{category:DESSERTS}}",
+            "name": "New York Cheesecake",
+            "item_price": 1720,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 1720,
+          "discount": 0,
+          "net": 1720,
+          "service_charge": 0,
+          "tax": 103,
+          "total": 1823
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006013",
+      "sequence": 13,
+      "type": "OrderHeld",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00003"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006014",
+      "sequence": 14,
+      "type": "OrderResumed",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00003"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006015",
+      "sequence": 15,
+      "type": "OrderCancelled",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00003",
+        "reason": "Customer changed mind",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006016",
+      "sequence": 16,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00004",
+        "type": "dine_in",
+        "number": 4,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T9}}",
+        "guests": 2
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006017",
+      "sequence": 17,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00004",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000006b00004",
+            "item_id": "{{item:BUR-002}}",
+            "item_code": "BUR-002",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Smoky BBQ Beef Burger",
+            "item_price": 2040,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 2040,
+          "discount": 0,
+          "net": 2040,
+          "service_charge": 204,
+          "tax": 135,
+          "total": 2379
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006018",
+      "sequence": 18,
+      "type": "RoundSent",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00004",
+        "round_id": "0193b000-0000-7000-8000-000006c00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000006b00004"
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000006019",
+      "sequence": 19,
+      "type": "OrderVoided",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "void_unpaid_order"
+      },
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000006a00004",
+        "reason": "Customer cancelled",
+        "business_date": "{{today}}"
+      }
+    }
+  ],
+  "flags": []
+}

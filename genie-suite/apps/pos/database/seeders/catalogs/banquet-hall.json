@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../resources/contracts/catalog-import.schema.json",
+  "outlets": [
+    {
+      "outlet": "MVM",
+      "areas": [
+        {
+          "name": "Banquet Hall",
+          "tables": [
+            {
+              "name": "B1",
+              "seats": 6,
+              "shape": "long",
+              "x": 48,
+              "y": 48
+            },
+            {
+              "name": "B2",
+              "seats": 6,
+              "shape": "long",
+              "x": 240,
+              "y": 48
+            },
+            {
+              "name": "B3",
+              "seats": 6,
+              "shape": "long",
+              "x": 432,
+              "y": 48
+            },
+            {
+              "name": "B4",
+              "seats": 6,
+              "shape": "long",
+              "x": 624,
+              "y": 48
+            },
+            {
+              "name": "B5",
+              "seats": 6,
+              "shape": "long",
+              "x": 816,
+              "y": 48
+            },
+            {
+              "name": "B6",
+              "seats": 6,
+              "shape": "long",
+              "x": 1008,
+              "y": 48
+            },
+            {
+              "name": "B7",
+              "seats": 6,
+              "shape": "long",
+              "x": 1200,
+              "y": 48
+            },
+            {
+              "name": "B8",
+              "seats": 6,
+              "shape": "long",
+              "x": 1392,
+              "y": 48
+            },
+            {
+              "name": "B9",
+              "seats": 4,
+              "shape": "circle",
+              "x": 48,
+              "y": 264
+            },
+            {
+              "name": "B10",
+              "seats": 4,
+              "shape": "circle",
+              "x": 240,
+              "y": 264
+            },
+            {
+              "name": "B11",
+              "seats": 4,
+              "shape": "circle",
+              "x": 432,
+              "y": 264
+            },
+            {
+              "name": "B12",
+              "seats": 4,
+              "shape": "circle",
+              "x": 624,
+              "y": 264
+            },
+            {
+              "name": "B13",
+              "seats": 4,
+              "shape": "circle",
+              "x": 816,
+              "y": 264
+            },
+            {
+              "name": "B14",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1008,
+              "y": 264
+            },
+            {
+              "name": "B15",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1200,
+              "y": 264
+            },
+            {
+              "name": "B16",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1392,
+              "y": 264
+            },
+            {
+              "name": "B17",
+              "seats": 4,
+              "shape": "circle",
+              "x": 48,
+              "y": 480
+            },
+            {
+              "name": "B18",
+              "seats": 4,
+              "shape": "circle",
+              "x": 240,
+              "y": 480
+            },
+            {
+              "name": "B19",
+              "seats": 4,
+              "shape": "circle",
+              "x": 432,
+              "y": 480
+            },
+            {
+              "name": "B20",
+              "seats": 4,
+              "shape": "circle",
+              "x": 624,
+              "y": 480
+            },
+            {
+              "name": "B21",
+              "seats": 4,
+              "shape": "circle",
+              "x": 816,
+              "y": 480
+            },
+            {
+              "name": "B22",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1008,
+              "y": 480
+            },
+            {
+              "name": "B23",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1200,
+              "y": 480
+            },
+            {
+              "name": "B24",
+              "seats": 4,
+              "shape": "circle",
+              "x": 1392,
+              "y": 480
+            },
+            {
+              "name": "B25",
+              "seats": 2,
+              "shape": "square",
+              "x": 48,
+              "y": 696
+            },
+            {
+              "name": "B26",
+              "seats": 2,
+              "shape": "square",
+              "x": 240,
+              "y": 696
+            },
+            {
+              "name": "B27",
+              "seats": 2,
+              "shape": "square",
+              "x": 432,
+              "y": 696
+            },
+            {
+              "name": "B28",
+              "seats": 2,
+              "shape": "square",
+              "x": 624,
+              "y": 696
+            },
+            {
+              "name": "B29",
+              "seats": 2,
+              "shape": "square",
+              "x": 816,
+              "y": 696
+            },
+            {
+              "name": "B30",
+              "seats": 2,
+              "shape": "square",
+              "x": 1008,
+              "y": 696
+            },
+            {
+              "name": "B31",
+              "seats": 2,
+              "shape": "square",
+              "x": 1200,
+              "y": 696
+            },
+            {
+              "name": "B32",
+              "seats": 2,
+              "shape": "square",
+              "x": 1392,
+              "y": 696
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

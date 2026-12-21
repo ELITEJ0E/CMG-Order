@@ -1,0 +1,63 @@
+[0m00:56:00  Running with dbt=1.11.11
+[0m00:56:00  Registered adapter: postgres=1.10.2
+[0m00:56:01  Performance info: /Users/bx.chiew/dev/work/genie-suite-pos/data-pipeline/dbt/dashboard/target/perf_info.json
+[0m00:56:05  
+[0m00:56:05  [31mCompleted with 8 errors, 0 partial successes, and 0 warnings:[0m
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tier_history_collapses_quiet_days (models/intermediate/int_hh_synthetic_member_tier_history.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tier_history_demotes_when_spend_ages_out (models/intermediate/int_hh_synthetic_member_tier_history.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tier_history_promotes_on_trailing_12m_spend (models/intermediate/int_hh_synthetic_member_tier_history.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tier_history.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tiers_demotes_when_spend_ages_out (models/intermediate/int_hh_synthetic_member_tiers.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tiers_promotes_on_trailing_12m_spend (models/intermediate/int_hh_synthetic_member_tiers.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_member_tiers_skips_walk_in_orders (models/intermediate/int_hh_synthetic_member_tiers.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_member_tiers.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_points_earns_member_order_with_weekend_boost (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)
+[0m00:56:05  
+[0m00:56:05  [31mFailure in unit_test synthetic_points_skips_walk_in_orders (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)[0m
+[0m00:56:05    Compilation Error in model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)
+  Not able to get columns for unit test 'stg_eios_hh_customers' from relation "genie_analytics"."staging"."stg_eios_hh_customers" because the relation doesn't exist
+  
+  > in macro get_fixture_sql (macros/unit_test_sql/get_fixture_sql.sql)
+  > called by model stg_eios_hh_customers (models/intermediate/int_hh_synthetic_order_loyalty_points.yml)
+[0m00:56:05  
+[0m00:56:05  Done. PASS=41 WARN=0 ERROR=8 SKIP=0 NO-OP=0 TOTAL=49

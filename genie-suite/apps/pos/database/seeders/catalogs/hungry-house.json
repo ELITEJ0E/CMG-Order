@@ -1,0 +1,2482 @@
+{
+  "$schema": "../../../resources/contracts/catalog-import.schema.json",
+  "categories": [
+    {
+      "code": "COMBOS",
+      "name": "Combo Meals",
+      "group": "Core menu"
+    },
+    {
+      "code": "BURGERS",
+      "name": "Burgers",
+      "group": "Core menu"
+    },
+    {
+      "code": "PIZZA",
+      "name": "Pizza & Pasta",
+      "group": "Core menu"
+    },
+    {
+      "code": "GRILL",
+      "name": "Grill & Salads",
+      "group": "Core menu"
+    },
+    {
+      "code": "BREAKFAST",
+      "name": "Breakfast",
+      "group": "Core menu"
+    },
+    {
+      "code": "SIDES",
+      "name": "Sides & Snacks",
+      "group": "Drinks & extras"
+    },
+    {
+      "code": "COFFEE",
+      "name": "Coffee & Hot",
+      "group": "Drinks & extras"
+    },
+    {
+      "code": "COLD",
+      "name": "Cold Drinks",
+      "group": "Drinks & extras"
+    },
+    {
+      "code": "DESSERTS",
+      "name": "Desserts",
+      "group": "Drinks & extras"
+    },
+    {
+      "code": "ADDONS",
+      "name": "Add-ons",
+      "group": "Drinks & extras"
+    },
+    {
+      "code": "MERCH",
+      "name": "Merchandise",
+      "group": "Drinks & extras"
+    }
+  ],
+  "modifier_groups": [
+    {
+      "code": "MOD-001",
+      "name": "Cheese",
+      "full_name": "Cheese Options",
+      "min": 0,
+      "max": 2,
+      "slot": 4,
+      "options": [
+        {
+          "code": "MOD-001-01",
+          "name": "Add Cheese Slice",
+          "price": 250,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-001-02",
+          "name": "Double Cheese",
+          "price": 400,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-001-03",
+          "name": "Vegan Cheese",
+          "price": 350,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-002",
+      "name": "Extra Protein",
+      "full_name": "Extra Protein",
+      "min": 0,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-002-01",
+          "name": "Add Beef Patty",
+          "price": 590
+        },
+        {
+          "code": "MOD-002-02",
+          "name": "Add Grilled Chicken",
+          "price": 550
+        },
+        {
+          "code": "MOD-002-03",
+          "name": "Add Plant-Based Patty",
+          "price": 650
+        }
+      ]
+    },
+    {
+      "code": "MOD-003",
+      "name": "Side",
+      "full_name": "Side Upgrade",
+      "min": 1,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-003-01",
+          "name": "Regular Fries",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-003-02",
+          "name": "Upgrade to Large Fries",
+          "price": 350
+        },
+        {
+          "code": "MOD-003-03",
+          "name": "Onion Rings",
+          "price": 450
+        },
+        {
+          "code": "MOD-003-04",
+          "name": "Loaded Fries",
+          "price": 590
+        },
+        {
+          "code": "MOD-003-05",
+          "name": "Cheesy Potato Wedges",
+          "price": 490
+        },
+        {
+          "code": "MOD-003-06",
+          "name": "Garden Salad",
+          "price": 390
+        }
+      ]
+    },
+    {
+      "code": "MOD-004",
+      "name": "Drink",
+      "full_name": "Drink Selection",
+      "min": 1,
+      "max": 1,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-004-01",
+          "name": "Coca-Cola",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-004-02",
+          "name": "Sprite",
+          "price": 0
+        },
+        {
+          "code": "MOD-004-03",
+          "name": "Iced Lemon Tea",
+          "price": 0
+        },
+        {
+          "code": "MOD-004-04",
+          "name": "Iced Green Tea",
+          "price": 0
+        },
+        {
+          "code": "MOD-004-05",
+          "name": "Mineral Water",
+          "price": 0
+        },
+        {
+          "code": "MOD-004-06",
+          "name": "Americano",
+          "price": 200
+        },
+        {
+          "code": "MOD-004-07",
+          "name": "Café Latte",
+          "price": 300
+        }
+      ]
+    },
+    {
+      "code": "MOD-005",
+      "name": "Size",
+      "full_name": "Drink Size",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-005-01",
+          "name": "Regular",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-005-02",
+          "name": "Large",
+          "price": 200
+        }
+      ]
+    },
+    {
+      "code": "MOD-006",
+      "name": "Ice",
+      "full_name": "Ice Level",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-006-01",
+          "name": "No Ice",
+          "price": 0
+        },
+        {
+          "code": "MOD-006-02",
+          "name": "Less Ice",
+          "price": 0
+        },
+        {
+          "code": "MOD-006-03",
+          "name": "Regular Ice",
+          "price": 0,
+          "is_default": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-007",
+      "name": "Sugar",
+      "full_name": "Sugar Level",
+      "min": 1,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-007-01",
+          "name": "No Sugar",
+          "price": 0
+        },
+        {
+          "code": "MOD-007-02",
+          "name": "Less Sugar",
+          "price": 0
+        },
+        {
+          "code": "MOD-007-03",
+          "name": "Regular Sugar",
+          "price": 0,
+          "is_default": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-008",
+      "name": "Sauces",
+      "full_name": "Sauce Selection",
+      "min": 0,
+      "max": 3,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-008-01",
+          "name": "BBQ Sauce",
+          "price": 150,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-008-02",
+          "name": "Truffle Mayo",
+          "price": 290,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-008-03",
+          "name": "Garlic Aioli",
+          "price": 150,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-008-04",
+          "name": "Spicy Mayo",
+          "price": 150,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-008-05",
+          "name": "Chilli Sauce",
+          "price": 0,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-009",
+      "name": "Crust",
+      "full_name": "Pizza Crust",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-009-01",
+          "name": "Classic Crust",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-009-02",
+          "name": "Thin Crust",
+          "price": 200
+        },
+        {
+          "code": "MOD-009-03",
+          "name": "Cheese Burst Crust",
+          "price": 500
+        }
+      ]
+    },
+    {
+      "code": "MOD-010",
+      "name": "Toppings",
+      "full_name": "Pizza Toppings",
+      "min": 0,
+      "max": 5,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-010-01",
+          "name": "Extra Pepperoni",
+          "price": 490,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-010-02",
+          "name": "Extra Cheese",
+          "price": 390,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-010-03",
+          "name": "Mushrooms",
+          "price": 290,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-010-04",
+          "name": "Jalapeños",
+          "price": 250,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-010-05",
+          "name": "Pineapple",
+          "price": 250,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-011",
+      "name": "Add-ons",
+      "full_name": "Pasta Add-ons",
+      "min": 0,
+      "max": 3,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-011-01",
+          "name": "Add Grilled Chicken",
+          "price": 550,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-011-02",
+          "name": "Add Mushrooms",
+          "price": 290,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-011-03",
+          "name": "Add Parmesan Cheese",
+          "price": 250,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-012",
+      "name": "Doneness",
+      "full_name": "Steak Doneness",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-012-01",
+          "name": "Rare",
+          "price": 0
+        },
+        {
+          "code": "MOD-012-02",
+          "name": "Medium Rare",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-012-03",
+          "name": "Medium",
+          "price": 0
+        },
+        {
+          "code": "MOD-012-04",
+          "name": "Medium Well",
+          "price": 0
+        },
+        {
+          "code": "MOD-012-05",
+          "name": "Well Done",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-013",
+      "name": "Dressing",
+      "full_name": "Salad Dressing",
+      "min": 1,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-013-01",
+          "name": "Caesar Dressing",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-013-02",
+          "name": "Balsamic Vinaigrette",
+          "price": 0
+        },
+        {
+          "code": "MOD-013-03",
+          "name": "Thousand Island",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-014",
+      "name": "Extras",
+      "full_name": "Dessert Extras",
+      "min": 0,
+      "max": 3,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-014-01",
+          "name": "Vanilla Ice Cream Scoop",
+          "price": 490,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-014-02",
+          "name": "Chocolate Sauce",
+          "price": 250,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-014-03",
+          "name": "Whipped Cream",
+          "price": 200,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-015",
+      "name": "Packaging",
+      "full_name": "Packaging",
+      "min": 0,
+      "max": 1,
+      "slot": 4,
+      "takeaway_only": true,
+      "options": [
+        {
+          "code": "MOD-015-01",
+          "name": "No Cutlery",
+          "price": 0
+        },
+        {
+          "code": "MOD-015-02",
+          "name": "Include Cutlery",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-016",
+      "name": "Egg",
+      "full_name": "Egg Style",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-016-01",
+          "name": "Sunny Side Up",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-016-02",
+          "name": "Scrambled",
+          "price": 0
+        },
+        {
+          "code": "MOD-016-03",
+          "name": "Omelette",
+          "price": 100
+        },
+        {
+          "code": "MOD-016-04",
+          "name": "No Egg",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-017",
+      "name": "Kids Drink",
+      "full_name": "Kids Drink",
+      "min": 1,
+      "max": 1,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-017-01",
+          "name": "Hot Chocolate",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-017-02",
+          "name": "Mineral Water",
+          "price": 0
+        },
+        {
+          "code": "MOD-017-03",
+          "name": "Iced Lemon Tea",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-018",
+      "name": "Spice Level",
+      "full_name": "Spice Level",
+      "min": 1,
+      "max": 1,
+      "slot": 1,
+      "options": [
+        {
+          "code": "MOD-018-01",
+          "name": "Mild",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-018-02",
+          "name": "Medium Spicy",
+          "price": 0
+        },
+        {
+          "code": "MOD-018-03",
+          "name": "Extra Spicy",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-019",
+      "name": "Topping",
+      "full_name": "Milkshake Topping",
+      "min": 0,
+      "max": 2,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-019-01",
+          "name": "Oreo Crumble",
+          "price": 290,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-019-02",
+          "name": "Chocolate Chips",
+          "price": 250,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-019-03",
+          "name": "Whipped Cream",
+          "price": 200,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-020",
+      "name": "Straw",
+      "full_name": "Cutlery & Straw",
+      "min": 0,
+      "max": 1,
+      "slot": 4,
+      "options": [
+        {
+          "code": "MOD-020-01",
+          "name": "Include Straw",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-020-02",
+          "name": "No Straw",
+          "price": 0
+        }
+      ]
+    },
+    {
+      "code": "MOD-021",
+      "name": "4 drinks included",
+      "full_name": "Family Feast drinks (choose 4)",
+      "min": 4,
+      "max": 4,
+      "slot": 3,
+      "options": [
+        {
+          "code": "MOD-021-01",
+          "name": "Coca-Cola",
+          "price": 0,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-02",
+          "name": "Sprite",
+          "price": 0,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-03",
+          "name": "Iced Lemon Tea",
+          "price": 0,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-04",
+          "name": "Iced Green Tea",
+          "price": 0,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-05",
+          "name": "Mineral Water",
+          "price": 0,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-06",
+          "name": "Americano",
+          "price": 200,
+          "takes_quantity": true
+        },
+        {
+          "code": "MOD-021-07",
+          "name": "Café Latte",
+          "price": 300,
+          "takes_quantity": true
+        }
+      ]
+    },
+    {
+      "code": "MOD-022",
+      "name": "Side",
+      "full_name": "Chicken Chop Combo side",
+      "min": 1,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-022-01",
+          "name": "Soup of the Day",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-022-02",
+          "name": "Regular Fries",
+          "price": 0
+        },
+        {
+          "code": "MOD-022-03",
+          "name": "Upgrade to Large Fries",
+          "price": 350
+        },
+        {
+          "code": "MOD-022-04",
+          "name": "Onion Rings",
+          "price": 450
+        },
+        {
+          "code": "MOD-022-05",
+          "name": "Loaded Fries",
+          "price": 590
+        },
+        {
+          "code": "MOD-022-06",
+          "name": "Cheesy Potato Wedges",
+          "price": 490
+        },
+        {
+          "code": "MOD-022-07",
+          "name": "Garden Salad",
+          "price": 390
+        }
+      ]
+    },
+    {
+      "code": "MOD-023",
+      "name": "Side",
+      "full_name": "Big Breakfast Combo side",
+      "min": 1,
+      "max": 1,
+      "slot": 2,
+      "options": [
+        {
+          "code": "MOD-023-01",
+          "name": "Hash Brown",
+          "price": 0,
+          "is_default": true
+        },
+        {
+          "code": "MOD-023-02",
+          "name": "Regular Fries",
+          "price": 0
+        },
+        {
+          "code": "MOD-023-03",
+          "name": "Upgrade to Large Fries",
+          "price": 350
+        },
+        {
+          "code": "MOD-023-04",
+          "name": "Onion Rings",
+          "price": 450
+        },
+        {
+          "code": "MOD-023-05",
+          "name": "Loaded Fries",
+          "price": 590
+        },
+        {
+          "code": "MOD-023-06",
+          "name": "Cheesy Potato Wedges",
+          "price": 490
+        },
+        {
+          "code": "MOD-023-07",
+          "name": "Garden Salad",
+          "price": 390
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "code": "BUR-001",
+      "category": "BURGERS",
+      "name": "Classic Beef Burger",
+      "subcategory": "Burgers",
+      "description": "Flame-grilled beef patty, cheese, sesame bun",
+      "price": 1720,
+      "size": "Regular",
+      "station": "Grill",
+      "modifier_groups": [
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-002"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BUR-002",
+      "category": "BURGERS",
+      "name": "Smoky BBQ Beef Burger",
+      "subcategory": "Burgers",
+      "description": "Char-grilled beef with smoky BBQ glaze",
+      "price": 2040,
+      "size": "Regular",
+      "station": "Grill",
+      "modifier_groups": [
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-002"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BUR-003",
+      "category": "BURGERS",
+      "name": "Crispy Chicken Burger",
+      "subcategory": "Burgers",
+      "description": "Crisp fried chicken fillet, soft bun",
+      "price": 1610,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BUR-004",
+      "category": "BURGERS",
+      "name": "Spicy Crunch Burger",
+      "subcategory": "Burgers",
+      "description": "Crunchy chicken with a chilli kick — pick your heat",
+      "price": 1830,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-018",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BUR-005",
+      "category": "BURGERS",
+      "name": "Plant-Based Burger",
+      "subcategory": "Burgers",
+      "description": "Plant-based patty, sesame bun",
+      "price": 2150,
+      "size": "Regular",
+      "station": "Grill",
+      "badge": "new",
+      "modifier_groups": [
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PIT-001",
+      "category": "PIZZA",
+      "name": "Pepperoni Pizza",
+      "subcategory": "Pizza",
+      "description": "Pepperoni and mozzarella, classic crust",
+      "price": 3230,
+      "size": "10\"",
+      "station": "Pizza Oven",
+      "modifier_groups": [
+        {
+          "group": "MOD-009",
+          "required": true
+        },
+        {
+          "group": "MOD-010"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PIT-002",
+      "category": "PIZZA",
+      "name": "Hawaiian Pizza",
+      "subcategory": "Pizza",
+      "description": "Chicken ham, pineapple and mozzarella",
+      "price": 3120,
+      "size": "10\"",
+      "station": "Pizza Oven",
+      "modifier_groups": [
+        {
+          "group": "MOD-009",
+          "required": true
+        },
+        {
+          "group": "MOD-010"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PIT-003",
+      "category": "PIZZA",
+      "name": "Truffle Mushroom Pizza",
+      "subcategory": "Pizza",
+      "description": "Mushrooms and truffle cream, mozzarella",
+      "price": 3770,
+      "size": "10\"",
+      "station": "Pizza Oven",
+      "modifier_groups": [
+        {
+          "group": "MOD-009",
+          "required": true
+        },
+        {
+          "group": "MOD-010"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PAS-001",
+      "category": "PIZZA",
+      "name": "Creamy Carbonara",
+      "subcategory": "Pasta",
+      "description": "Cream sauce, egg and parmesan",
+      "price": 2470,
+      "size": "Regular",
+      "station": "Pasta",
+      "modifier_groups": [
+        {
+          "group": "MOD-011"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PAS-002",
+      "category": "PIZZA",
+      "name": "Aglio Olio Chicken",
+      "subcategory": "Pasta",
+      "description": "Olive oil, garlic and chilli with grilled chicken",
+      "price": 2370,
+      "size": "Regular",
+      "station": "Pasta",
+      "modifier_groups": [
+        {
+          "group": "MOD-011"
+        },
+        {
+          "group": "MOD-018",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "PAS-003",
+      "category": "PIZZA",
+      "name": "Seafood Marinara",
+      "subcategory": "Pasta",
+      "description": "Tomato marinara with prawns and mussels",
+      "price": 3010,
+      "size": "Regular",
+      "station": "Pasta",
+      "modifier_groups": [
+        {
+          "group": "MOD-011"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "STK-001",
+      "category": "GRILL",
+      "name": "Grilled Chicken Chop",
+      "subcategory": "Grill",
+      "description": "Marinated chicken chop, house brown sauce",
+      "price": 2690,
+      "size": "Regular",
+      "station": "Grill",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "STK-002",
+      "category": "GRILL",
+      "name": "Black Pepper Beef Steak",
+      "subcategory": "Grill",
+      "description": "200g beef with black pepper sauce, cooked to order",
+      "price": 5390,
+      "size": "200g",
+      "station": "Grill",
+      "modifier_groups": [
+        {
+          "group": "MOD-012",
+          "required": true
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SAL-001",
+      "category": "GRILL",
+      "name": "Caesar Salad",
+      "subcategory": "Salad",
+      "description": "Romaine, parmesan and grilled chicken",
+      "price": 1930,
+      "size": "Regular",
+      "station": "Cold Kitchen",
+      "modifier_groups": [
+        {
+          "group": "MOD-013",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "APP-001",
+      "category": "SIDES",
+      "name": "Loaded Fries",
+      "subcategory": "Appetizer",
+      "description": "Fries under melted cheese sauce",
+      "price": 1390,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "APP-002",
+      "category": "SIDES",
+      "name": "Onion Rings",
+      "subcategory": "Appetizer",
+      "description": "Golden battered onion rings",
+      "price": 1070,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "APP-003",
+      "category": "SIDES",
+      "name": "Mozzarella Sticks",
+      "subcategory": "Appetizer",
+      "description": "Crumbed mozzarella, six to a basket",
+      "price": 1610,
+      "size": "6 pcs",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-001",
+      "category": "SIDES",
+      "name": "Regular Fries",
+      "subcategory": "Sides",
+      "description": "Salted, straight from the fryer",
+      "price": 750,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-002",
+      "category": "SIDES",
+      "name": "Large Fries",
+      "subcategory": "Sides",
+      "description": "The same fries, more of them",
+      "price": 1070,
+      "size": "Large",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-003",
+      "category": "SIDES",
+      "name": "Cheesy Potato Wedges",
+      "subcategory": "Sides",
+      "description": "Potato wedges under cheese sauce",
+      "price": 1180,
+      "size": "Regular",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-004",
+      "category": "SIDES",
+      "name": "Chicken Nuggets",
+      "subcategory": "Sides",
+      "description": "Six nuggets, sauce on the side",
+      "price": 1290,
+      "size": "6 pcs",
+      "station": "Fryer",
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-005",
+      "category": "SIDES",
+      "name": "Coleslaw",
+      "subcategory": "Sides",
+      "description": "Cool, crunchy, creamy",
+      "price": 640,
+      "size": "Regular",
+      "station": "Cold Kitchen"
+    },
+    {
+      "code": "SID-006",
+      "category": "SIDES",
+      "name": "Soup of the Day",
+      "subcategory": "Sides",
+      "description": "Ask the crew what's in the pot today",
+      "price": 960,
+      "size": "Bowl",
+      "station": "Prep",
+      "modifier_groups": [
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "SID-007",
+      "category": "GRILL",
+      "name": "Garden Salad",
+      "subcategory": "Salad",
+      "description": "Mixed leaves and garden vegetables",
+      "price": 1070,
+      "size": "Regular",
+      "station": "Cold Kitchen",
+      "modifier_groups": [
+        {
+          "group": "MOD-013",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-001",
+      "category": "BREAKFAST",
+      "name": "Big Breakfast Set",
+      "subcategory": "Breakfast",
+      "description": "Eggs your way, sausage, hash brown and toast",
+      "price": 2040,
+      "size": "Standard",
+      "station": "Grill",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-016",
+          "required": true
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-002",
+      "category": "BREAKFAST",
+      "name": "Egg & Cheese Muffin",
+      "subcategory": "Breakfast",
+      "description": "Egg and melting cheese in a toasted muffin",
+      "price": 960,
+      "size": "Single",
+      "station": "Grill",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-016",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-003",
+      "category": "BREAKFAST",
+      "name": "Chicken Sausage Muffin",
+      "subcategory": "Breakfast",
+      "description": "Chicken sausage in a toasted muffin",
+      "price": 1070,
+      "size": "Single",
+      "station": "Grill",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-016",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-004",
+      "category": "BREAKFAST",
+      "name": "Pancake Stack",
+      "subcategory": "Breakfast",
+      "description": "Three pancakes, butter and syrup",
+      "price": 1390,
+      "size": "3 pcs",
+      "station": "Griddle",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-014"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-005",
+      "category": "BREAKFAST",
+      "name": "Nasi Lemak",
+      "subcategory": "Breakfast",
+      "description": "Coconut rice, sambal, egg, peanuts and anchovies",
+      "price": 1610,
+      "size": "Regular",
+      "station": "Prep",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-016",
+          "required": true
+        },
+        {
+          "group": "MOD-018",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "BRK-006",
+      "category": "BREAKFAST",
+      "name": "Hash Brown",
+      "subcategory": "Breakfast",
+      "description": "Two golden hash browns",
+      "price": 640,
+      "size": "2 pcs",
+      "station": "Fryer",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "modifier_groups": [
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "DRK-001",
+      "category": "COFFEE",
+      "name": "Americano",
+      "subcategory": "Coffee",
+      "description": "Double shot, hot or iced",
+      "price": 960,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-002",
+      "category": "COFFEE",
+      "name": "Café Latte",
+      "subcategory": "Coffee",
+      "description": "Espresso and steamed milk",
+      "price": 1290,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-009",
+      "category": "COFFEE",
+      "name": "Cappuccino",
+      "subcategory": "Coffee",
+      "description": "Espresso under a thick milk foam",
+      "price": 1390,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-010",
+      "category": "COFFEE",
+      "name": "Hot Chocolate",
+      "subcategory": "Hot Beverage",
+      "description": "Rich chocolate, steamed milk",
+      "price": 1290,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-003",
+      "category": "COLD",
+      "name": "Iced Lemon Tea",
+      "subcategory": "Tea",
+      "description": "Freshly brewed, over ice",
+      "price": 850,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-012",
+      "category": "COLD",
+      "name": "Iced Green Tea",
+      "subcategory": "Tea",
+      "description": "Light and refreshing, over ice",
+      "price": 850,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-007",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-005",
+      "category": "COLD",
+      "name": "Coca-Cola",
+      "subcategory": "Soft Drinks",
+      "description": "Ice cold",
+      "price": 750,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-006",
+      "category": "COLD",
+      "name": "Sprite",
+      "subcategory": "Soft Drinks",
+      "description": "Ice cold",
+      "price": 750,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-007",
+      "category": "COLD",
+      "name": "Mineral Water",
+      "subcategory": "Soft Drinks",
+      "description": "500ml still water",
+      "price": 490,
+      "size": "500ml",
+      "station": "Beverage"
+    },
+    {
+      "code": "DRK-008",
+      "category": "COLD",
+      "name": "Fresh Orange Juice",
+      "subcategory": "Juice",
+      "description": "Squeezed to order",
+      "price": 1390,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-004",
+      "category": "COLD",
+      "name": "Chocolate Milkshake",
+      "subcategory": "Milkshake",
+      "description": "Thick chocolate shake",
+      "price": 1500,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-019"
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-011",
+      "category": "COLD",
+      "name": "Strawberry Milkshake",
+      "subcategory": "Milkshake",
+      "description": "Thick strawberry shake",
+      "price": 1500,
+      "size": "Regular",
+      "station": "Beverage",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-006",
+          "required": true
+        },
+        {
+          "group": "MOD-019"
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DRK-013",
+      "category": "COLD",
+      "name": "Vanilla Milkshake",
+      "subcategory": "Milkshake",
+      "description": "Limited run — while stocks last",
+      "price": 1720,
+      "size": "Regular",
+      "station": "Beverage",
+      "badge": "limited_edition",
+      "modifier_groups": [
+        {
+          "group": "MOD-005",
+          "required": true
+        },
+        {
+          "group": "MOD-019"
+        },
+        {
+          "group": "MOD-020"
+        }
+      ]
+    },
+    {
+      "code": "DES-001",
+      "category": "DESSERTS",
+      "name": "New York Cheesecake",
+      "subcategory": "Cake",
+      "description": "Baked cheesecake, graham base",
+      "price": 1720,
+      "size": "Slice",
+      "station": "Dessert",
+      "modifier_groups": [
+        {
+          "group": "MOD-014"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "DES-002",
+      "category": "DESSERTS",
+      "name": "Chocolate Lava Cake",
+      "subcategory": "Cake",
+      "description": "Warm cake with a molten centre",
+      "price": 1830,
+      "size": "Single",
+      "station": "Dessert",
+      "modifier_groups": [
+        {
+          "group": "MOD-014"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "DES-003",
+      "category": "DESSERTS",
+      "name": "Vanilla Ice Cream Sundae",
+      "subcategory": "Ice Cream",
+      "description": "Vanilla soft serve with your choice of sauce",
+      "price": 1180,
+      "size": "Regular",
+      "station": "Dessert",
+      "modifier_groups": [
+        {
+          "group": "MOD-014"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-001",
+      "category": "COMBOS",
+      "name": "Classic Burger Combo",
+      "subcategory": "Combo Meals",
+      "price": 2470,
+      "size": "Regular",
+      "station": "Grill",
+      "combo_contents": [
+        "Classic Beef Burger",
+        "Regular Fries",
+        "Coca-Cola"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-003",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-003-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-004",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-004-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-002",
+      "category": "COMBOS",
+      "name": "Spicy Chicken Combo",
+      "subcategory": "Combo Meals",
+      "price": 2580,
+      "size": "Regular",
+      "station": "Fryer",
+      "combo_contents": [
+        "Crispy Chicken Burger",
+        "Regular Fries",
+        "Iced Lemon Tea"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-003",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-003-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-004",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-004-03"
+            }
+          ]
+        },
+        {
+          "group": "MOD-018",
+          "required": true
+        },
+        {
+          "group": "MOD-001"
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-003",
+      "category": "COMBOS",
+      "name": "Pepperoni Pizza Combo",
+      "subcategory": "Combo Meals",
+      "price": 4850,
+      "size": "Regular",
+      "station": "Pizza Oven",
+      "combo_contents": [
+        "Pepperoni Pizza",
+        "Garlic Bread",
+        "Iced Lemon Tea"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-004",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-004-03"
+            }
+          ]
+        },
+        {
+          "group": "MOD-009",
+          "required": true
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-004",
+      "category": "COMBOS",
+      "name": "Chicken Chop Combo",
+      "subcategory": "Combo Meals",
+      "price": 3550,
+      "size": "Regular",
+      "station": "Grill",
+      "combo_contents": [
+        "Grilled Chicken Chop",
+        "Soup of the Day",
+        "Iced Lemon Tea"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-022",
+          "required": true
+        },
+        {
+          "group": "MOD-004",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-004-03"
+            }
+          ]
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-005",
+      "category": "COMBOS",
+      "name": "Family Feast",
+      "subcategory": "Combo Meals",
+      "price": 9710,
+      "size": "4 Pax",
+      "station": "Multi Station",
+      "combo_contents": [
+        "Pepperoni Pizza",
+        "Classic Beef Burger",
+        "Large Fries",
+        "Iced Lemon Tea"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-021",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-021-01",
+              "quantity": 2
+            },
+            {
+              "option": "MOD-021-03",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "group": "MOD-008"
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "COM-006",
+      "category": "COMBOS",
+      "name": "Big Breakfast Combo",
+      "subcategory": "Combo Meals",
+      "price": 2370,
+      "size": "Regular",
+      "station": "Grill",
+      "daypart": {
+        "name": "Breakfast",
+        "starts": "07:00",
+        "ends": "11:00"
+      },
+      "combo_contents": [
+        "Big Breakfast Set",
+        "Hash Brown",
+        "Americano"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-016",
+          "required": true
+        },
+        {
+          "group": "MOD-023",
+          "required": true
+        },
+        {
+          "group": "MOD-004",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-004-06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KID-001",
+      "category": "COMBOS",
+      "name": "Kids Burger Meal",
+      "subcategory": "Combo Meals",
+      "price": 1610,
+      "size": "Kids",
+      "station": "Grill",
+      "combo_contents": [
+        "Crispy Chicken Burger",
+        "Regular Fries",
+        "Hot Chocolate"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-003",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-003-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-017",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-017-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "KID-002",
+      "category": "COMBOS",
+      "name": "Kids Nuggets Meal",
+      "subcategory": "Combo Meals",
+      "price": 1610,
+      "size": "Kids",
+      "station": "Fryer",
+      "combo_contents": [
+        "Chicken Nuggets",
+        "Regular Fries",
+        "Hot Chocolate"
+      ],
+      "modifier_groups": [
+        {
+          "group": "MOD-003",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-003-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-017",
+          "required": true,
+          "defaults": [
+            {
+              "option": "MOD-017-01"
+            }
+          ]
+        },
+        {
+          "group": "MOD-015"
+        }
+      ]
+    },
+    {
+      "code": "ADD-001",
+      "category": "ADDONS",
+      "name": "Add Cheese Slice",
+      "subcategory": "Add-ons",
+      "price": 270,
+      "size": "Standard",
+      "station": "Grill"
+    },
+    {
+      "code": "ADD-002",
+      "category": "ADDONS",
+      "name": "Add Beef Patty",
+      "subcategory": "Add-ons",
+      "price": 640,
+      "size": "Standard",
+      "station": "Grill"
+    },
+    {
+      "code": "ADD-003",
+      "category": "ADDONS",
+      "name": "Upgrade to Large Fries",
+      "subcategory": "Add-ons",
+      "price": 380,
+      "size": "Large",
+      "station": "Fryer"
+    },
+    {
+      "code": "ADD-004",
+      "category": "ADDONS",
+      "name": "Upgrade to Large Drink",
+      "subcategory": "Add-ons",
+      "price": 220,
+      "size": "Large",
+      "station": "Beverage"
+    },
+    {
+      "code": "ADD-005",
+      "category": "ADDONS",
+      "name": "Garlic Bread",
+      "subcategory": "Add-ons",
+      "description": "Two pieces, warm from the oven",
+      "price": 640,
+      "size": "2 pcs",
+      "station": "Oven"
+    },
+    {
+      "code": "ADD-006",
+      "category": "ADDONS",
+      "name": "BBQ Sauce",
+      "subcategory": "Add-ons",
+      "price": 160,
+      "size": "Cup",
+      "station": "Prep"
+    },
+    {
+      "code": "ADD-007",
+      "category": "ADDONS",
+      "name": "Truffle Mayo Dip",
+      "subcategory": "Add-ons",
+      "price": 310,
+      "size": "Cup",
+      "station": "Prep"
+    },
+    {
+      "code": "MER-001",
+      "category": "MERCH",
+      "name": "Reusable Tumbler",
+      "subcategory": "Merchandise",
+      "description": "500ml, keeps drinks cold",
+      "price": 3230,
+      "size": "500ml",
+      "station": "Retail"
+    },
+    {
+      "code": "MER-002",
+      "category": "MERCH",
+      "name": "Canvas Tote Bag",
+      "subcategory": "Merchandise",
+      "description": "Sturdy cotton canvas",
+      "price": 2690,
+      "size": "Standard",
+      "station": "Retail"
+    },
+    {
+      "code": "MER-003",
+      "category": "MERCH",
+      "name": "Baseball Cap",
+      "subcategory": "Merchandise",
+      "description": "One size, adjustable",
+      "price": 4310,
+      "size": "One size",
+      "station": "Retail",
+      "badge": "new"
+    },
+    {
+      "code": "MER-004",
+      "category": "MERCH",
+      "name": "Gift Card RM50",
+      "subcategory": "Merchandise",
+      "description": "Spend it any way you like",
+      "price": 5000,
+      "size": "RM50",
+      "station": "Retail"
+    }
+  ],
+  "discounts": [
+    {
+      "code": "SENIOR-10",
+      "name": "Senior Citizen 10%",
+      "description": "For guests aged 60+, check ID at counter",
+      "level": "bill",
+      "percent_bp": 1000,
+      "cap": 2000
+    },
+    {
+      "code": "MALL-TENANT-15",
+      "name": "Mall Tenant 15%",
+      "description": "Mid Valley tenant pass required",
+      "level": "bill",
+      "percent_bp": 1500,
+      "cap": 3000
+    },
+    {
+      "code": "STUDENT-COMBO-5",
+      "name": "Student Combo RM 5",
+      "description": "RM 5 off one combo, check student ID",
+      "level": "item",
+      "amount": 500,
+      "category": "COMBOS"
+    },
+    {
+      "code": "BURGER-TUESDAY-20",
+      "name": "Burger Tuesday 20%",
+      "description": "Burgers only, Tuesdays",
+      "level": "item",
+      "percent_bp": 2000,
+      "category": "BURGERS",
+      "days": [
+        2
+      ]
+    },
+    {
+      "code": "SERVICE-RECOVERY-5",
+      "name": "Service Recovery RM 5",
+      "description": "Manager approval needed",
+      "level": "bill",
+      "amount": 500,
+      "requires_permission": "apply_manager_discount"
+    }
+  ],
+  "reasons": {
+    "void": [
+      "Wrong item entered",
+      "Customer cancelled",
+      "Item out of stock",
+      "Order prepared wrongly",
+      "Payment issue",
+      "Other"
+    ],
+    "refund": [
+      "Wrong item entered",
+      "Customer cancelled",
+      "Item out of stock",
+      "Order prepared wrongly",
+      "Payment issue",
+      "Other"
+    ],
+    "cancel": [
+      "Customer changed mind",
+      "Duplicate order",
+      "Wrong order type",
+      "Other"
+    ],
+    "open_drawer": [
+      "Change money",
+      "Cash count check",
+      "Random check",
+      "Wrong change given"
+    ],
+    "add_float": [
+      "Opening float",
+      "Top up change"
+    ],
+    "cash_pickup": [
+      "Scheduled pickup",
+      "Drawer over limit"
+    ],
+    "variance": [
+      "Change given wrongly",
+      "Cash taken out",
+      "Other"
+    ],
+    "offline_payment": [
+      "Card terminal offline",
+      "Terminal not responding",
+      "Network outage"
+    ],
+    "online_reject": [
+      "Item sold out",
+      "Too busy to prepare",
+      "Closing soon",
+      "Other"
+    ],
+    "close_business_day": [
+      "Staff will clock out after cleaning",
+      "Unpaid order written off",
+      "Other"
+    ]
+  },
+  "tender_options": [
+    {
+      "code": "visa",
+      "tender": "card",
+      "name": "Visa"
+    },
+    {
+      "code": "mastercard",
+      "tender": "card",
+      "name": "Mastercard"
+    },
+    {
+      "code": "mydebit",
+      "tender": "card",
+      "name": "MyDebit"
+    },
+    {
+      "code": "amex",
+      "tender": "card",
+      "name": "Amex"
+    },
+    {
+      "code": "tng_ewallet",
+      "tender": "ewallet",
+      "name": "Touch 'n Go eWallet"
+    },
+    {
+      "code": "grabpay",
+      "tender": "ewallet",
+      "name": "GrabPay"
+    },
+    {
+      "code": "boost",
+      "tender": "ewallet",
+      "name": "Boost"
+    },
+    {
+      "code": "shopeepay",
+      "tender": "ewallet",
+      "name": "ShopeePay"
+    },
+    {
+      "code": "maybank_qr",
+      "tender": "ewallet",
+      "name": "Maybank QR"
+    }
+  ],
+  "outlets": [
+    {
+      "outlet": "MVM",
+      "settings": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true,
+        "cash_rounding": true,
+        "company_name": "Hungry House",
+        "customer_display_theme": "hungry_house",
+        "order_number_prefix": "T"
+      },
+      "areas": [
+        {
+          "name": "Main Hall",
+          "tables": [
+            {
+              "name": "T1",
+              "seats": 2,
+              "x": 48,
+              "y": 48
+            },
+            {
+              "name": "T2",
+              "seats": 2,
+              "x": 192,
+              "y": 48
+            },
+            {
+              "name": "T3",
+              "seats": 4,
+              "x": 336,
+              "y": 48
+            },
+            {
+              "name": "T4",
+              "seats": 4,
+              "x": 504,
+              "y": 48
+            },
+            {
+              "name": "T5",
+              "seats": 4,
+              "x": 672,
+              "y": 48
+            },
+            {
+              "name": "T6",
+              "seats": 2,
+              "x": 192,
+              "y": 216
+            },
+            {
+              "name": "T7",
+              "seats": 2,
+              "x": 48,
+              "y": 216
+            },
+            {
+              "name": "T8",
+              "seats": 4,
+              "x": 336,
+              "y": 216
+            },
+            {
+              "name": "T9",
+              "seats": 2,
+              "x": 504,
+              "y": 216
+            },
+            {
+              "name": "T10",
+              "seats": 6,
+              "x": 840,
+              "y": 48
+            },
+            {
+              "name": "T11",
+              "seats": 4,
+              "x": 672,
+              "y": 216
+            },
+            {
+              "name": "T12",
+              "seats": 6,
+              "x": 840,
+              "y": 216
+            }
+          ]
+        },
+        {
+          "name": "Outdoor",
+          "tables": [
+            {
+              "name": "O1",
+              "seats": 2,
+              "x": 96,
+              "y": 72
+            },
+            {
+              "name": "O2",
+              "seats": 2,
+              "x": 264,
+              "y": 72
+            },
+            {
+              "name": "O3",
+              "seats": 4,
+              "x": 432,
+              "y": 72
+            },
+            {
+              "name": "O4",
+              "seats": 4,
+              "x": 624,
+              "y": 72
+            }
+          ]
+        },
+        {
+          "name": "Private Room",
+          "tables": [
+            {
+              "name": "P1",
+              "seats": 6,
+              "x": 96,
+              "y": 96
+            },
+            {
+              "name": "P2",
+              "seats": 6,
+              "x": 360,
+              "y": 96
+            }
+          ]
+        }
+      ],
+      "availability": [
+        {
+          "item": "PAS-003",
+          "pos": false,
+          "kiosk": false,
+          "mini_program": false,
+          "mobile_app": false
+        },
+        {
+          "item": "DRK-013",
+          "kiosk": false
+        }
+      ]
+    }
+  ]
+}

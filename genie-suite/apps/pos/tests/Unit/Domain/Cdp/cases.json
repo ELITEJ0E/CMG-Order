@@ -1,0 +1,3551 @@
+{
+    "description": "Orders as the CDP's v1 events tell them (B11, App\\Domain\\Cdp\\PosEvents): each case's order document and the OrderCompleted data, and for each refund named the OrderRefunded data. The documents come from the shared sync cases, some changed; the figures are worked out by hand (a scratchpad generator), not by the POS. `charges` are the outlet's.",
+    "charges": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true
+    },
+    "cases": [
+        {
+            "name": "a dine-in paid in cash: collected is what changed hands, its rounding in",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:35:05.120Z",
+                "revision": 6
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 6,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 15160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 15160
+                    }
+                ]
+            }
+        },
+        {
+            "name": "two tenders, the cash rounded down; a capture is named by its command, the CDP's member made from it",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "card",
+                        "amount": 2000,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "482913",
+                        "trace_number": "000317",
+                        "reference": "634512000317",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "cash",
+                        "amount": 1986,
+                        "rounding": -1,
+                        "received": 2000,
+                        "change": 15,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:35:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 3760,
+                    "discount": 0,
+                    "net": 3760,
+                    "service_charge": 0,
+                    "tax": 226,
+                    "total": 3986
+                },
+                "server_bill": {
+                    "gross": 3760,
+                    "discount": 0,
+                    "net": 3760,
+                    "service_charge": 0,
+                    "tax": 226,
+                    "total": 3986
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": {
+                    "member_id": null,
+                    "captured": true,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:36:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:36:05.120Z",
+                "revision": 5
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 5,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:36:05.120Z",
+                "captured_offline": true,
+                "channel": "pos",
+                "order_type": "takeaway",
+                "member": {
+                    "capture": "0193b000-0000-7000-8000-00000000f001"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 2580
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    }
+                ],
+                "totals": {
+                    "gross": 3760,
+                    "promotion_discount": 0,
+                    "service_charge": 0,
+                    "tax": 226,
+                    "collected": 3985,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "card",
+                        "provider": "Visa",
+                        "amount": 2000
+                    },
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 1985
+                    }
+                ]
+            }
+        },
+        {
+            "name": "paid over the total: the payment holds what it took, collected stops at the bill",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "card",
+                        "amount": 3000,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "482913",
+                        "trace_number": "000317",
+                        "reference": "634512000317",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "overpaid",
+                        "detail": {
+                            "total": 2735,
+                            "settled": 3000,
+                            "over": 265
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c070"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:35:05.120Z",
+                "revision": 4
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 4,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "takeaway",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 2580
+                    }
+                ],
+                "totals": {
+                    "gross": 2580,
+                    "promotion_discount": 0,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "collected": 2735,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "card",
+                        "provider": "Visa",
+                        "amount": 3000
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a payment taken after another device completed the order is not the sale's",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 2735,
+                        "rounding": 0,
+                        "received": 2735,
+                        "change": 0,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "taken_at": "2026-12-10T06:33:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "card",
+                        "amount": 2735,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "482913",
+                        "trace_number": "000317",
+                        "reference": "634512000317",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [
+                    {
+                        "code": "payment_after_completion",
+                        "detail": {
+                            "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                            "status": "completed",
+                            "total": 2735,
+                            "settled": 5470
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c056"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:33:35.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000102",
+                "changed_at": "2026-12-10T06:34:05.120Z",
+                "revision": 5
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 5,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:33:35.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "takeaway",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 2580
+                    }
+                ],
+                "totals": {
+                    "gross": 2580,
+                    "promotion_discount": 0,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "collected": 2735,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 2735
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a late payment paid back on its own changes nothing of the sale",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "card",
+                        "amount": 10000,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "A81F2C",
+                        "trace_number": "000417",
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:40:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [
+                    {
+                        "code": "payment_after_completion",
+                        "detail": {
+                            "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                            "status": "completed",
+                            "total": 15158,
+                            "settled": 25158
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c0ff"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e030",
+                        "kind": "payment",
+                        "lines": [],
+                        "bill": null,
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                                "tender": "card",
+                                "amount": 10000,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Paid twice",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "command_id": "0193b000-0000-7000-8000-00000000c11e"
+                    }
+                ],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 8
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 8,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 15160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 15160
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a payment paid back after the sale: the payment holds less, and collected with it",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [
+                    {
+                        "code": "refund_beyond_excess",
+                        "detail": {
+                            "refund_id": "0193b000-0000-7000-8000-00000000e032",
+                            "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                            "amount": 1000,
+                            "excess": 0
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c120"
+                    }
+                ],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e032",
+                        "kind": "payment",
+                        "lines": [],
+                        "bill": null,
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 1000,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Paid twice",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "command_id": "0193b000-0000-7000-8000-00000000c120"
+                    }
+                ],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 7
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 7,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 14160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 14160
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a split part paid back at the checkout and paid again: three payments, the one paid back holds nothing",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a003",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 7,
+                "display_number": "T1-0007",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": "0193b000-0000-7000-8000-00000000e001",
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": "0193b000-0000-7000-8000-00000000e001",
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": "0193b000-0000-7000-8000-00000000e001",
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": "0193b000-0000-7000-8000-00000000e002",
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300009",
+                        "item_code": "COM-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Fish & Chips Combo",
+                        "item_price": 3160,
+                        "unit_price": 3160,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b006",
+                        "item_id": "0193a000-0000-7000-8000-000000300002",
+                        "item_code": "BUR-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000202",
+                        "name": "Classic Beef Burger",
+                        "item_price": 1970,
+                        "unit_price": 1970,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "card",
+                        "amount": 9567,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T11:35:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": "0193b000-0000-7000-8000-00000001f001",
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "card",
+                        "amount": 9567,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T11:36:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": "0193b000-0000-7000-8000-00000001f002",
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d0aa",
+                        "tender": "card",
+                        "amount": 9567,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T11:36:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": "0193b000-0000-7000-8000-00000001f002",
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 16410,
+                    "discount": 0,
+                    "net": 16410,
+                    "service_charge": 1641,
+                    "tax": 1083,
+                    "total": 19134
+                },
+                "server_bill": {
+                    "gross": 16410,
+                    "discount": 0,
+                    "net": 16410,
+                    "service_charge": 1641,
+                    "tax": 1083,
+                    "total": 19134
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000002e001",
+                        "kind": "payment",
+                        "lines": [],
+                        "bill": null,
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "card",
+                                "amount": 9567,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Paid by the wrong card",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T11:40:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "command_id": "0193b000-0000-7000-8000-00000000c077"
+                    }
+                ],
+                "split": {
+                    "id": "0193b000-0000-7000-8000-00000000f001",
+                    "mode": "equal",
+                    "parts": [
+                        {
+                            "id": "0193b000-0000-7000-8000-00000001f001",
+                            "amount": 9567,
+                            "lines": [],
+                            "bill": null
+                        },
+                        {
+                            "id": "0193b000-0000-7000-8000-00000001f002",
+                            "amount": 9567,
+                            "lines": [],
+                            "bill": null
+                        }
+                    ],
+                    "set_at": "2026-12-10T11:25:00.000Z",
+                    "set_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": "0193a000-0000-7000-8000-000000000703",
+                "guests": 4,
+                "seated_at": "2026-12-10T10:30:00.000Z",
+                "rounds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e001",
+                        "sent_at": "2026-12-10T10:40:00.000Z",
+                        "sent_by": "0193a000-0000-7000-8000-000000000101",
+                        "device_id": "0193a000-0000-7000-8000-000000000021",
+                        "status": "new",
+                        "status_at": "2026-12-10T10:40:00.000Z"
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e002",
+                        "sent_at": "2026-12-10T11:05:00.000Z",
+                        "sent_by": "0193a000-0000-7000-8000-000000000101",
+                        "device_id": "0193a000-0000-7000-8000-000000000021",
+                        "status": "new",
+                        "status_at": "2026-12-10T11:05:00.000Z"
+                    }
+                ],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T10:30:00.000Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T11:41:00.000Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T11:41:00.000Z",
+                "revision": 11
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a003",
+                "order_version": 11,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T11:41:00.000Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300009",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 3160,
+                        "promotion_discount": 0,
+                        "net": 3160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b006",
+                        "item_id": "0193a000-0000-7000-8000-000000300002",
+                        "category_id": "0193a000-0000-7000-8000-000000000202",
+                        "qty": 1,
+                        "unit_price": 1970,
+                        "promotion_discount": 0,
+                        "net": 1970
+                    }
+                ],
+                "totals": {
+                    "gross": 16410,
+                    "promotion_discount": 0,
+                    "service_charge": 1641,
+                    "tax": 1083,
+                    "collected": 19134,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "card",
+                        "provider": null,
+                        "amount": 9567
+                    },
+                    {
+                        "method": "card",
+                        "provider": null,
+                        "amount": 9567
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a voided line is not among the lines",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "voided",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": "Customer changed mind"
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 13152,
+                        "rounding": -2,
+                        "received": 20000,
+                        "change": 6850,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 11280,
+                    "discount": 0,
+                    "net": 11280,
+                    "service_charge": 1128,
+                    "tax": 744,
+                    "total": 13152
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:35:05.120Z",
+                "revision": 6
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 6,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    }
+                ],
+                "totals": {
+                    "gross": 11280,
+                    "promotion_discount": 0,
+                    "service_charge": 1128,
+                    "tax": 744,
+                    "collected": 13150,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 13150
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount on one line: its promotion_discount and net",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": "0193a000-0000-7000-8000-000000500009",
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [
+                    {
+                        "discount_id": "0193a000-0000-7000-8000-000000500009",
+                        "code": "COMBO5",
+                        "name": "RM5 off a combo",
+                        "level": "item",
+                        "percent_bp": null,
+                        "amount": 500,
+                        "cap": null,
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "taken": 500,
+                        "line_id": "0193b000-0000-7000-8000-00000000b002"
+                    }
+                ],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 14575,
+                        "rounding": 0,
+                        "received": 20000,
+                        "change": 5425,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 500,
+                    "net": 12500,
+                    "service_charge": 1250,
+                    "tax": 825,
+                    "total": 14575
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:35:05.120Z",
+                "revision": 6
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 6,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 500,
+                        "net": 1970
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 500,
+                    "service_charge": 1250,
+                    "tax": 825,
+                    "collected": 14575,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 14575
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a bill discount shared over the lines; a refund of one unit",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 28,
+                "display_number": "T1-0028",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "partially_refunded",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b011",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b012",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [
+                    {
+                        "discount_id": "0193a000-0000-7000-8000-000000500001",
+                        "code": "STAFF10",
+                        "name": "Staff 10%",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "amount": null,
+                        "cap": null,
+                        "category_id": null,
+                        "taken": 494,
+                        "line_id": null
+                    }
+                ],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "card",
+                        "amount": 4713,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "A81F2C",
+                        "trace_number": "000417",
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 4940,
+                    "discount": 494,
+                    "net": 4446,
+                    "service_charge": 0,
+                    "tax": 267,
+                    "total": 4713
+                },
+                "server_bill": {
+                    "gross": 4940,
+                    "discount": 494,
+                    "net": 4446,
+                    "service_charge": 0,
+                    "tax": 267,
+                    "total": 4713
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e010",
+                        "kind": "sale",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b011",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 1180,
+                            "discount": 118,
+                            "net": 1062,
+                            "service_charge": 0,
+                            "tax": 64,
+                            "total": 1126
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                                "tender": "card",
+                                "amount": 1126,
+                                "rounding": 0
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "command_id": "0193b000-0000-7000-8000-00000000c110"
+                    }
+                ],
+                "split": null,
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 7
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 7,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "takeaway",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b011",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 2,
+                        "unit_price": 1180,
+                        "promotion_discount": 236,
+                        "net": 2124
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b012",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2580,
+                        "promotion_discount": 258,
+                        "net": 2322
+                    }
+                ],
+                "totals": {
+                    "gross": 4940,
+                    "promotion_discount": 494,
+                    "service_charge": 0,
+                    "tax": 267,
+                    "collected": 4713,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "card",
+                        "provider": "Visa",
+                        "amount": 4713
+                    }
+                ]
+            },
+            "refunded": [
+                {
+                    "refund_id": "0193b000-0000-7000-8000-00000000e010",
+                    "data": {
+                        "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "order_version": 7,
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b011",
+                                "qty": 1,
+                                "amount": 1126
+                            }
+                        ],
+                        "refund_total": 1126
+                    }
+                }
+            ]
+        },
+        {
+            "name": "a line refund with cash rounding: what was paid back shared over its lines by price",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "partially_refunded",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e004",
+                        "kind": "sale",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3760,
+                            "discount": 0,
+                            "net": 3760,
+                            "service_charge": 376,
+                            "tax": 248,
+                            "total": 4384
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 4384,
+                                "rounding": 1
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "command_id": "0193b000-0000-7000-8000-00000000c104"
+                    }
+                ],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 7
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 7,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 15160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 15160
+                    }
+                ]
+            },
+            "refunded": [
+                {
+                    "refund_id": "0193b000-0000-7000-8000-00000000e004",
+                    "data": {
+                        "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "order_version": 7,
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "qty": 1,
+                                "amount": 3009
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "qty": 1,
+                                "amount": 1376
+                            }
+                        ],
+                        "refund_total": 4385
+                    }
+                }
+            ]
+        },
+        {
+            "name": "a second refund takes the rest: one OrderRefunded each",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "refunded",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e004",
+                        "kind": "sale",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 3760,
+                            "discount": 0,
+                            "net": 3760,
+                            "service_charge": 376,
+                            "tax": 248,
+                            "total": 4384
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 4384,
+                                "rounding": 1
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "command_id": "0193b000-0000-7000-8000-00000000c104"
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e005",
+                        "kind": "sale",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b002",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b003",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b005",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 9240,
+                            "discount": 0,
+                            "net": 9240,
+                            "service_charge": 924,
+                            "tax": 610,
+                            "total": 10774
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 10774,
+                                "rounding": 1
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T08:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "command_id": "0193b000-0000-7000-8000-00000000c105"
+                    }
+                ],
+                "split": null,
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b",
+                    "captured": false,
+                    "command_id": "0193b000-0000-7000-8000-00000000f001",
+                    "linked_at": "2026-12-10T05:00:00.000Z",
+                    "linked_by": "0193a000-0000-7000-8000-000000000101"
+                },
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T08:00:00.000Z",
+                "revision": 8
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 8,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": {
+                    "member_id": "0193a6f2-3c4d-7e8f-9a0b-1c2d3e4f5a6b"
+                },
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 15160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 15160
+                    }
+                ]
+            },
+            "refunded": [
+                {
+                    "refund_id": "0193b000-0000-7000-8000-00000000e004",
+                    "data": {
+                        "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "order_version": 8,
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "qty": 1,
+                                "amount": 3009
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "qty": 1,
+                                "amount": 1376
+                            }
+                        ],
+                        "refund_total": 4385
+                    }
+                },
+                {
+                    "refund_id": "0193b000-0000-7000-8000-00000000e005",
+                    "data": {
+                        "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "order_version": 8,
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "qty": 1,
+                                "amount": 3009
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b002",
+                                "qty": 1,
+                                "amount": 2880
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b003",
+                                "qty": 1,
+                                "amount": 2880
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b005",
+                                "qty": 1,
+                                "amount": 2006
+                            }
+                        ],
+                        "refund_total": 10775
+                    }
+                }
+            ]
+        },
+        {
+            "name": "a whole refund: every line, refund_total what was paid back",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "dine_in",
+                "number": 27,
+                "display_number": "T1-0027",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "refunded",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 2,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "item_code": "COM-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Classic Chicken Combo",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "item_code": "PAS-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "name": "Aglio Olio",
+                        "item_price": 2470,
+                        "unit_price": 2470,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "item_code": "DES-001",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "name": "Chocolate Lava Cake",
+                        "item_price": 1720,
+                        "unit_price": 1720,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "sent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "cash",
+                        "amount": 15158,
+                        "rounding": 2,
+                        "received": 20000,
+                        "change": 4840,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "server_bill": {
+                    "gross": 13000,
+                    "discount": 0,
+                    "net": 13000,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "total": 15158
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e001",
+                        "kind": "sale",
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "quantity": 2
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b002",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b003",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "quantity": 1
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b005",
+                                "quantity": 1
+                            }
+                        ],
+                        "bill": {
+                            "gross": 13000,
+                            "discount": 0,
+                            "net": 13000,
+                            "service_charge": 1300,
+                            "tax": 858,
+                            "total": 15158
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 15158,
+                                "rounding": 2
+                            }
+                        ],
+                        "reason": "Order prepared wrongly",
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "approved_by": null,
+                        "refunded_at": "2026-12-10T07:00:00.000Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": "0193a000-0000-7000-8000-000000000031",
+                        "command_id": "0193b000-0000-7000-8000-00000000c101"
+                    }
+                ],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:35:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T07:00:00.000Z",
+                "revision": 7
+            },
+            "completed": {
+                "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_version": 7,
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "completed_at": "2026-12-10T06:35:05.120Z",
+                "captured_offline": false,
+                "channel": "pos",
+                "order_type": "dine_in",
+                "member": null,
+                "lines": [
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 2,
+                        "unit_price": 2580,
+                        "promotion_discount": 0,
+                        "net": 5160
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300006",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b003",
+                        "item_id": "0193a000-0000-7000-8000-000000300007",
+                        "category_id": "0193a000-0000-7000-8000-000000000204",
+                        "qty": 1,
+                        "unit_price": 2470,
+                        "promotion_discount": 0,
+                        "net": 2470
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b004",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "qty": 1,
+                        "unit_price": 1180,
+                        "promotion_discount": 0,
+                        "net": 1180
+                    },
+                    {
+                        "line_id": "0193b000-0000-7000-8000-00000000b005",
+                        "item_id": "0193a000-0000-7000-8000-000000300008",
+                        "category_id": "0193a000-0000-7000-8000-000000000206",
+                        "qty": 1,
+                        "unit_price": 1720,
+                        "promotion_discount": 0,
+                        "net": 1720
+                    }
+                ],
+                "totals": {
+                    "gross": 13000,
+                    "promotion_discount": 0,
+                    "service_charge": 1300,
+                    "tax": 858,
+                    "collected": 15160,
+                    "currency": "MYR"
+                },
+                "payments": [
+                    {
+                        "method": "cash",
+                        "provider": null,
+                        "amount": 15160
+                    }
+                ]
+            },
+            "refunded": [
+                {
+                    "refund_id": "0193b000-0000-7000-8000-00000000e001",
+                    "data": {
+                        "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "order_version": 7,
+                        "lines": [
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b001",
+                                "qty": 2,
+                                "amount": 6017
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b002",
+                                "qty": 1,
+                                "amount": 2881
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b003",
+                                "qty": 1,
+                                "amount": 2880
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b004",
+                                "qty": 1,
+                                "amount": 1376
+                            },
+                            {
+                                "line_id": "0193b000-0000-7000-8000-00000000b005",
+                                "qty": 1,
+                                "amount": 2006
+                            }
+                        ],
+                        "refund_total": 15160
+                    }
+                }
+            ]
+        }
+    ]
+}

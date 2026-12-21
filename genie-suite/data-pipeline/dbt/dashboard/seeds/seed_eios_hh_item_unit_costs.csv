@@ -1,0 +1,66 @@
+item_code,item_name,effective_from,effective_to,ideal_unit_cost
+BUR-001,Classic Beef Burger,2025-01-01,,7
+BUR-002,Smoky BBQ Beef Burger,2025-01-01,,6
+BUR-003,Crispy Chicken Burger,2025-01-01,,6
+BUR-004,Spicy Crunch Burger,2025-01-01,,7
+BUR-005,Plant-Based Burger,2025-01-01,,6
+PIT-001,Pepperoni Pizza,2025-01-01,,14
+PIT-002,Hawaiian Pizza,2025-01-01,,10
+PIT-003,Truffle Mushroom Pizza,2025-01-01,,13
+PAS-001,Creamy Carbonara,2025-01-01,,8
+PAS-002,Aglio Olio Chicken,2025-01-01,,9
+PAS-003,Seafood Marinara,2025-01-01,,11
+STK-001,Grilled Chicken Chop,2025-01-01,,9
+STK-002,Black Pepper Beef Steak,2025-01-01,,21
+SAL-001,Caesar Salad,2025-01-01,,8
+APP-001,Loaded Fries,2025-01-01,,6
+APP-002,Onion Rings,2025-01-01,,3
+APP-003,Mozzarella Sticks,2025-01-01,,6
+SID-001,Regular Fries,2025-01-01,,2
+SID-002,Large Fries,2025-01-01,,3
+SID-003,Cheesy Potato Wedges,2025-01-01,,5
+SID-004,Chicken Nuggets,2025-01-01,,4
+SID-005,Coleslaw,2025-01-01,,2
+SID-006,Soup of the Day,2025-01-01,,4
+SID-007,Garden Salad,2025-01-01,,4
+BRK-001,Big Breakfast Set,2025-01-01,,7
+BRK-002,Egg & Cheese Muffin,2025-01-01,,3
+BRK-003,Chicken Sausage Muffin,2025-01-01,,5
+BRK-004,Pancake Stack,2025-01-01,,6
+BRK-005,Nasi Lemak,2025-01-01,,5
+BRK-006,Hash Brown,2025-01-01,,2
+DRK-001,Americano,2025-01-01,,3
+DRK-002,Café Latte,2025-01-01,,5
+DRK-009,Cappuccino,2025-01-01,,6
+DRK-010,Hot Chocolate,2025-01-01,,4
+DRK-003,Iced Lemon Tea,2025-01-01,,3
+DRK-012,Iced Green Tea,2025-01-01,,3
+DRK-005,Coca-Cola,2025-01-01,,3
+DRK-006,Sprite,2025-01-01,,2
+DRK-007,Mineral Water,2025-01-01,,1
+DRK-008,Fresh Orange Juice,2025-01-01,,5
+DRK-004,Chocolate Milkshake,2025-01-01,,6
+DRK-011,Strawberry Milkshake,2025-01-01,,5
+DRK-013,Vanilla Milkshake,2025-01-01,,6
+DES-001,New York Cheesecake,2025-01-01,,5
+DES-002,Chocolate Lava Cake,2025-01-01,,6
+DES-003,Vanilla Ice Cream Sundae,2025-01-01,,5
+COM-001,Classic Burger Combo,2025-01-01,,10
+COM-002,Spicy Chicken Combo,2025-01-01,,11
+COM-003,Pepperoni Pizza Combo,2025-01-01,,14
+COM-004,Chicken Chop Combo,2025-01-01,,13
+COM-005,Family Feast,2025-01-01,,38
+COM-006,Big Breakfast Combo,2025-01-01,,8
+KID-001,Kids Burger Meal,2025-01-01,,6
+KID-002,Kids Nuggets Meal,2025-01-01,,5
+ADD-001,Add Cheese Slice,2025-01-01,,1
+ADD-002,Add Beef Patty,2025-01-01,,3
+ADD-003,Upgrade to Large Fries,2025-01-01,,1
+ADD-004,Upgrade to Large Drink,2025-01-01,,1
+ADD-005,Garlic Bread,2025-01-01,,2
+ADD-006,BBQ Sauce,2025-01-01,,1
+ADD-007,Truffle Mayo Dip,2025-01-01,,1
+MER-001,Reusable Tumbler,2025-01-01,,11
+MER-002,Canvas Tote Bag,2025-01-01,,9
+MER-003,Baseball Cap,2025-01-01,,17
+MER-004,Gift Card RM50,2025-01-01,,14

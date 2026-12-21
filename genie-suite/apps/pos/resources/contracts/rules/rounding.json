@@ -1,0 +1,195 @@
+{
+    "description": "Cash rounding to 5 sen (Bank Negara Malaysia: 1-2 sen down, 3-4 up to 5, 6-7 down to 5, 8-9 up). input.total is the exact total in sen; expected.amount is what cash pays and expected.adjustment the rounding line (amount less total). Only cash is rounded.",
+    "cases": [
+        {
+            "name": "remainder 0: RM 151.50",
+            "input": {
+                "total": 15150
+            },
+            "expected": {
+                "amount": 15150,
+                "adjustment": 0
+            }
+        },
+        {
+            "name": "remainder 1: RM 151.51",
+            "input": {
+                "total": 15151
+            },
+            "expected": {
+                "amount": 15150,
+                "adjustment": -1
+            }
+        },
+        {
+            "name": "remainder 2: RM 151.52",
+            "input": {
+                "total": 15152
+            },
+            "expected": {
+                "amount": 15150,
+                "adjustment": -2
+            }
+        },
+        {
+            "name": "remainder 3: RM 151.53",
+            "input": {
+                "total": 15153
+            },
+            "expected": {
+                "amount": 15155,
+                "adjustment": 2
+            }
+        },
+        {
+            "name": "remainder 4: RM 151.54",
+            "input": {
+                "total": 15154
+            },
+            "expected": {
+                "amount": 15155,
+                "adjustment": 1
+            }
+        },
+        {
+            "name": "remainder 5: RM 151.55",
+            "input": {
+                "total": 15155
+            },
+            "expected": {
+                "amount": 15155,
+                "adjustment": 0
+            }
+        },
+        {
+            "name": "remainder 6: RM 151.56",
+            "input": {
+                "total": 15156
+            },
+            "expected": {
+                "amount": 15155,
+                "adjustment": -1
+            }
+        },
+        {
+            "name": "remainder 7: RM 151.57",
+            "input": {
+                "total": 15157
+            },
+            "expected": {
+                "amount": 15155,
+                "adjustment": -2
+            }
+        },
+        {
+            "name": "remainder 8: RM 151.58",
+            "input": {
+                "total": 15158
+            },
+            "expected": {
+                "amount": 15160,
+                "adjustment": 2
+            }
+        },
+        {
+            "name": "remainder 9: RM 151.59",
+            "input": {
+                "total": 15159
+            },
+            "expected": {
+                "amount": 15160,
+                "adjustment": 1
+            }
+        },
+        {
+            "name": "T3 at checkout: RM 151.58 is RM 151.60 in cash, +0.02 (e34)",
+            "input": {
+                "total": 15158
+            },
+            "expected": {
+                "amount": 15160,
+                "adjustment": 2
+            }
+        },
+        {
+            "name": "T3 with one item takeaway: RM 188.72 is RM 188.70, -0.02 (e21)",
+            "input": {
+                "total": 18872
+            },
+            "expected": {
+                "amount": 18870,
+                "adjustment": -2
+            }
+        },
+        {
+            "name": "takeaway with Senior Citizen 10%: RM 96.54 is RM 96.55, +0.01 (e01)",
+            "input": {
+                "total": 9654
+            },
+            "expected": {
+                "amount": 9655,
+                "adjustment": 1
+            }
+        },
+        {
+            "name": "a split check: RM 95.61 is RM 95.60, -0.01 (e30)",
+            "input": {
+                "total": 9561
+            },
+            "expected": {
+                "amount": 9560,
+                "adjustment": -1
+            }
+        },
+        {
+            "name": "zero stays zero",
+            "input": {
+                "total": 0
+            },
+            "expected": {
+                "amount": 0,
+                "adjustment": 0
+            }
+        },
+        {
+            "name": "under 5 sen: 2 sen rounds to nothing",
+            "input": {
+                "total": 2
+            },
+            "expected": {
+                "amount": 0,
+                "adjustment": -2
+            }
+        },
+        {
+            "name": "under 5 sen: 3 sen rounds to 5",
+            "input": {
+                "total": 3
+            },
+            "expected": {
+                "amount": 5,
+                "adjustment": 2
+            }
+        },
+        {
+            "name": "a cash refund rounds as the mirror of a sale: -RM 151.58 is -RM 151.60",
+            "input": {
+                "total": -15158
+            },
+            "expected": {
+                "amount": -15160,
+                "adjustment": -2
+            }
+        },
+        {
+            "name": "a cash refund: -RM 151.56 is -RM 151.55",
+            "input": {
+                "total": -15156
+            },
+            "expected": {
+                "amount": -15155,
+                "adjustment": 1
+            }
+        }
+    ]
+}

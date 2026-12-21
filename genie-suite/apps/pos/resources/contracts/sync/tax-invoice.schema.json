@@ -1,0 +1,171 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/tax-invoice.schema.json",
+    "title": "POS sync: tax invoice",
+    "description": "A full tax invoice, or a refund note or credit note against one (B14a, B14c), as the change feed carries it to every device of the outlet (record type tax_invoice): the server's state of what an order's TaxInvoiceRequested asked for and what follows from it, appended when it is requested, issued, declined, and at each change of its LHDN status (command_id null for a change the server's outbox or the Back Office made). An order may have several: key them by order_id (a re-issued invoice has a server-made ID under the same order_id). The server numbers it; the device never builds one. Never the buyer. General-public and consolidated e-invoices are the supplier's books, never on the feed.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "order_id",
+        "kind",
+        "refund_id",
+        "number",
+        "status",
+        "total",
+        "issued_at",
+        "validated_at",
+        "validation_url",
+        "view_url",
+        "problem"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7",
+            "description": "A till's invoice's is the device's (the order's tax_invoice.id); a re-issued invoice's and a note's are the server's."
+        },
+        "order_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7"
+        },
+        "kind": {
+            "enum": [
+                "invoice",
+                "refund_note",
+                "credit_note"
+            ],
+            "description": "An invoice for the order as sold (the till's, or re-issued by the Back Office); a refund note for one refund of an invoiced order (money paid back); a credit note for what an invoice still stood for when the Back Office corrected it after 72 hours (B14c): the invoice is credited."
+        },
+        "refund_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "A refund note's refund; null for an invoice."
+        },
+        "number": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "string",
+                    "pattern": "^(INV|RN|CN)-[0-9]{4}-[0-9]{5,}$"
+                }
+            ],
+            "description": "INV-2026-00418, RN-…, CN-…: the supplier's own series per calendar year, made by the server at issue; null while requested on an unsold order, or withdrawn before issue."
+        },
+        "status": {
+            "enum": [
+                "requested",
+                "issued",
+                "submitted",
+                "valid",
+                "invalid",
+                "cancelled",
+                "withdrawn",
+                "declined"
+            ],
+            "description": "requested (the order not sold yet) → issued (numbered, queued for LHDN) → submitted (LHDN took it) → valid or invalid; withdrawn when its order was cancelled or voided before issue; cancelled at LHDN by the Back Office within 72 hours of validation (B14c); declined (B14c): the sale was already in the outlet's consolidated e-invoice or a general-public invoice, or has a re-issued invoice (problem.code says which), never numbered. An invalid one is corrected in the Back Office and goes back to issued under the same number."
+        },
+        "total": {
+            "$ref": "definitions.schema.json#/$defs/sen",
+            "description": "What it is for, tax included: the order's bill total, or the refund's; 0 while requested."
+        },
+        "issued_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "validated_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "validation_url": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "string",
+                    "format": "uri"
+                }
+            ],
+            "description": "LHDN's validation link (the QR's content) once valid."
+        },
+        "view_url": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "string",
+                    "format": "uri"
+                }
+            ],
+            "description": "The buyer's copy (GET /i/{token}) once issued."
+        },
+        "problem": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "code",
+                        "errors"
+                    ],
+                    "properties": {
+                        "code": {
+                            "type": "string",
+                            "description": "Why it is invalid, stuck or declined: LHDN's error code, or the POS's: not_submitted, not_validated, not_authorised (given up); cancel_refused (LHDN refused the Back Office's cancel: still valid, errors carry LHDN's code), cancel_window_passed; declined: already_consolidated, general_public_invoice_issued, invoice_exists (errors empty)."
+                        },
+                        "errors": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "code",
+                                    "target"
+                                ],
+                                "properties": {
+                                    "code": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "target": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "description": "The property LHDN names, never a value."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "description": "LHDN's error codes and property paths when invalid, never a value; null otherwise."
+        }
+    }
+}

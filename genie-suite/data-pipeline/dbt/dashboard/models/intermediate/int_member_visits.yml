@@ -1,0 +1,125 @@
+unit_tests:
+  - name: member_visits_counts_hh_customer_order_by_customer_id
+    description: HH tenant uses source_fk link; a completed order with customer_id yields a Member visit.
+    model: int_member_visits
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              103::bigint as data_source_id,
+              'c-100'::text as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              'hh-customer-1'::text as member_key,
+              'source_fk'::text as link_type
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'c-100'::text as source_user_id,
+              cast(null as text) as customer_phone,
+              'completed'::text as order_status,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - tenant_id: 3
+          member_key: hh-customer-1
+          visit_date: '2026-05-10'
+
+  - name: member_visits_skips_hh_walk_in_customer_id_zero
+    description: HH walk-in orders with customer_id 0 do not count as Member visits.
+    model: int_member_visits
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as data_source_id,
+              cast(null as text) as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              cast(null as text) as member_key,
+              cast(null as text) as link_type
+          where false
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '0'::text as source_user_id,
+              cast(null as text) as customer_phone,
+              'completed'::text as order_status,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows: []
+
+  - name: member_visits_counts_mk_member_by_phone
+    description: MK tenant resolves Members via phone link on MP API records.
+    model: int_member_visits
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as data_source_id,
+              cast(null as text) as source_customer_id,
+              1::bigint as tenant_id,
+              '60123456789'::text as normalized_phone,
+              'mk-member-1'::text as member_key,
+              'phone'::text as link_type
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              cast(null as text) as source_user_id,
+              '0123456789'::text as customer_phone,
+              'completed'::text as order_status,
+              '2026-05-15'::date as business_date,
+              '2026-05-15T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - tenant_id: 1
+          member_key: mk-member-1
+          visit_date: '2026-05-15'
+
+version: 2
+
+models:
+  - name: int_member_visits
+    description: >
+      One row per Member per distinct visit date (business_date). Orders resolve to
+      dim_members via int_member_identity_links (source_fk for HH customer_id, phone
+      for MP API). Walk-in orders (customer_id = 0) are excluded. See ADR-013.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - member_key
+            - visit_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: visit_date
+        tests:
+          - not_null

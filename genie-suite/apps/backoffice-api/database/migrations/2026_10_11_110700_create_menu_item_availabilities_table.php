@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Time control: when a menu item is orderable, per day of week. No rows for an
+ * item = always available (time-wise).
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('menu_item_availabilities', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('menu_item_id')->constrained('menu_items')->cascadeOnDelete();
+            $table->string('day_of_week'); // Genie\Shared\Enums\DayOfWeek value
+            $table->time('start_time')->nullable();
+            $table->time('end_time')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->index('menu_item_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('menu_item_availabilities');
+    }
+};

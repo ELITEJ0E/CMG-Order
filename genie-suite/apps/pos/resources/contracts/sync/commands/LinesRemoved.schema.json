@@ -1,0 +1,30 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/LinesRemoved.schema.json",
+    "title": "POS sync: LinesRemoved payload",
+    "description": "Unsent lines taken off an open order, all or none.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "line_ids",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "line_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+                "$ref": "../definitions.schema.json#/$defs/uuid7"
+            }
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./typeset.css";
+@import "./midfi-chrome.css";
+@import "./midfi-bridge.css";
+@import "@genie/ui/theme.css";
+/* after the shared theme: it re-points the midfi variables for the Dashboard only */
+@import "./hifi.css";
+
+/* Dashboard-only theme additions. The shared Genie theme is @genie/ui/theme.css; the Dashboard's tokens are hifi.css. */
+
+@layer base {
+  [data-dashboard] [data-dashboard-popover] {
+    border-radius: var(--r-card);
+    border-color: var(--line2);
+    box-shadow: var(--el-float);
+    background-color: var(--card-bg);
+  }
+
+  [data-dashboard-modal] {
+    border-radius: var(--r-card);
+    box-shadow: var(--el-modal);
+  }
+
+  [data-dashboard-overlay] {
+    background-color: color-mix(in srgb, var(--ink) 34%, transparent);
+  }
+}
+
+[data-dashboard] [data-slot="card"].dashboard-surface--kpi {
+  width: 100%;
+  max-width: 100%;
+}

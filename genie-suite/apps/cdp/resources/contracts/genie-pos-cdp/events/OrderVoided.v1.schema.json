@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderVoided v1",
+  "description": "`data` of an OrderVoided event: a completed order was voided (contract §4.3). Fields not listed here are ignored (§9).",
+  "type": "object",
+  "required": ["pos_order_id", "order_version"],
+  "properties": {
+    "pos_order_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "order_version": { "type": "integer", "minimum": 1 }
+  }
+}

@@ -1,0 +1,114 @@
+{
+    "filter": {
+      "location": "All",
+      "start": "2026-07-01",
+      "end": "2026-07-09",
+      "months": [
+        "2026-07"
+      ],
+      "outlets": 5
+    },
+    "cards": [
+      {
+        "title": "First Month Snapshot: Network Opens with Modest Volume",
+        "angle": "Baseline establishment across five outlets",
+        "what_we_can_see": "The network recorded its first month of operations in July 2026 with gross_sales: RM 5,997 across total_orders: 46, yielding avg_order_value: RM 130.37. No promotional discounts were applied, and amount_collected: RM 6,357 includes tax_amount: RM 360. This represents the initial trading baseline with no prior month for comparison.",
+        "key_stats": [
+          "Network gross_sales: RM 5,997 from total_orders: 46",
+          "avg_order_value: RM 130.37 network-wide",
+          "amount_collected: RM 6,357 including tax_amount: RM 360",
+          "total_discounts: RM 0 across all outlets"
+        ],
+        "what_genie_suggests": "Establish this as your performance baseline. Track whether order volume and average ticket size grow as brand awareness builds in subsequent months.",
+        "confidence": 0.8,
+        "confidence_label": "High",
+        "cited_candidate_ids": [
+          "facts_network"
+        ],
+        "claimed_scopes": [],
+        "source": "llm",
+        "verify": "ok"
+      },
+      {
+        "title": "outlet_45dfda67b794 Commands Highest Average Ticket",
+        "angle": "Premium order value despite mid-range volume",
+        "what_we_can_see": "outlet_45dfda67b794 achieved avg_order_value: RM 148.89, the highest across the network, from total_orders: 10 yielding gross_sales: RM 1,489. While order count sits in the middle of the pack, each transaction is notably larger than peers. This suggests either a different customer mix or more add-ons per order.",
+        "key_stats": [
+          "outlet_45dfda67b794 avg_order_value: RM 148.89, network peak",
+          "gross_sales: RM 1,489 from total_orders: 10",
+          "amount_collected: RM 1,578 including tax_amount: RM 89",
+          "total_discounts: RM 0, no promotional pressure"
+        ],
+        "what_genie_suggests": "Examine outlet_45dfda67b794's menu mix and upsell practices. If customers naturally order more premium items or sides, document the approach for training at lower-ticket outlets.",
+        "confidence": 0.8,
+        "confidence_label": "High",
+        "cited_candidate_ids": [
+          "facts_outlet_outlet_45dfda67b794",
+          "facts_network"
+        ],
+        "claimed_scopes": [
+          "outlet_45dfda67b794"
+        ],
+        "source": "llm",
+        "verify": "ok"
+      },
+      {
+        "title": "Zero Discounting Preserves Margin in Launch Month",
+        "angle": "Full-price strategy across all outlets",
+        "what_we_can_see": "The network applied total_discounts: RM 0 across all outlets, with each location also recording total_discounts: RM 0 individually. Every sale was transacted at menu price, preserving gross margin. This disciplined approach in the launch month establishes a full-price brand positioning without reliance on promotional crutches.",
+        "key_stats": [
+          "Network total_discounts: RM 0",
+          "All five outlets individually: total_discounts: RM 0",
+          "gross_sales: RM 5,997 equals net_sales: RM 5,997",
+          "No promotional dilution of brand value"
+        ],
+        "what_genie_suggests": "Maintain this full-price discipline as long as order volume grows organically. Reserve discounting for strategic moments—slow days or new customer acquisition—rather than habitual promotions that erode perceived value.",
+        "confidence": 0.8,
+        "confidence_label": "High",
+        "cited_candidate_ids": [
+          "facts_network",
+          "facts_outlet_outlet_b9dae8c77fda",
+          "facts_outlet_outlet_9a289e607306",
+          "facts_outlet_outlet_45dfda67b794",
+          "facts_outlet_outlet_a39310610893",
+          "facts_outlet_outlet_a46ee588c2a2"
+        ],
+        "claimed_scopes": [],
+        "source": "llm",
+        "verify": "ok"
+      }
+    ],
+    "meta": {
+      "candidates": 10,
+      "field_bundles": 10,
+      "pattern_candidates": 0,
+      "llm_cards": 3,
+      "backfill_cards": 0,
+      "rejected": [
+        {
+          "title": "OUTLET_12 Leads Network in Revenue and Order Volume",
+          "reason": "unbacked_number:28%"
+        },
+        {
+          "title": "OUTLET_11 Shows Weakest Engagement",
+          "reason": "unbacked_number:8%"
+        },
+        {
+          "title": "Pizza Dominates Menu Mix at Premium Pricing",
+          "reason": "unbacked_number:73%"
+        },
+        {
+          "title": "Sides Attach at Moderate Rate with Healthy Margin Potential",
+          "reason": "unbacked_number:50%"
+        },
+        {
+          "title": "Beverage and Dessert Categories Underutilized",
+          "reason": "unbacked_number:10%"
+        }
+      ]
+    },
+    "llm": {
+      "provider": "openrouter",
+      "model": "anthropic/claude-sonnet-4.5"
+    }
+  }

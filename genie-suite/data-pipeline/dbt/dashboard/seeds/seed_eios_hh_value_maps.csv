@@ -1,0 +1,23 @@
+map_type,source_value,mapped_value
+order_status,COMPLETED,completed
+order_status,VOID,voided
+order_status,VOIDED,voided
+channel,Beep Delivery,beep
+channel,FoodPanda,foodpanda
+channel,GrabFood,grabfood
+channel,ShopeeFood,shopeefood
+channel,BYOD,qr
+channel,Call Centre,call_centre
+channel,Drive-Thru Lane,drive_thru
+channel,Kiosk,kiosk
+channel,Mini Program,mobile_web
+channel,POS,pos
+channel,Website,web
+channel,delivery,delivery
+channel,instore,store
+order_type,Catering,catering
+order_type,Curbside,curbside
+order_type,Delivery,delivery
+order_type,Dine-in,dinein
+order_type,Drive-Thru,drive_thru
+order_type,Takeaway,takeaway

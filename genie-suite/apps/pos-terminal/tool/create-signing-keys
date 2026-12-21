@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Makes the staging and prod release keys, once (docs/plans/pos/plan.md, D3).
+#
+#   tool/create-signing-keys
+#
+# Writes staging-release.p12, prod-release.p12 and key.properties to $GENIE_POS_SIGNING_DIR (default
+# ~/.config/genie/pos-terminal-signing), readable by you only, and prints each certificate's SHA-256 fingerprint.
+# Refuses when any of them exists: a key is made once, then only ever restored from its backup.
+#
+# Back the folder up off this Mac straight away (README, "Release signing"). Android refuses an update signed with
+# another key, so a lost key means every tablet on that flavour must uninstall the app, losing its unsent sales.
+set -euo pipefail
+# shellcheck source=lib.sh
+source "$(dirname "$0")/lib.sh"
+
+FLAVOURS=(staging prod)
+VALIDITY_DAYS=10000 # about 27 years; Google Play wants a key valid past 2033
+
+KEYTOOL="$(java_home)/bin/keytool"
+
+[[ ! -e $SIGNING_DIR/key.properties ]] ||
+    die "$SIGNING_DIR/key.properties exists: the keys are made once. Restore them from the backup instead."
+for flavour in "${FLAVOURS[@]}"; do
+    [[ ! -e $SIGNING_DIR/$flavour-release.p12 ]] ||
+        die "$SIGNING_DIR/$flavour-release.p12 exists without a key.properties: restore both from the backup."
+done
+
+umask 077
+mkdir -p "$SIGNING_DIR"
+chmod 700 "$SIGNING_DIR"
+
+# Made in a scratch folder and moved in at the end, so a failure halfway leaves nothing behind.
+scratch=$(mktemp -d "$SIGNING_DIR/.new.XXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+
+properties="# The POS terminal's release keys (apps/pos-terminal/README.md, \"Release signing\"). Back this folder up.
+"
+for flavour in "${FLAVOURS[@]}"; do
+    step "The $flavour key"
+    # A PKCS12 store has one password for the store and its key. Passed through the environment, never argv.
+    password=$(openssl rand -hex 24)
+    KEY_PASSWORD=$password "$KEYTOOL" -genkeypair -keystore "$scratch/$flavour-release.p12" -storetype PKCS12 \
+        -alias "$flavour" -keyalg RSA -keysize 4096 -validity "$VALIDITY_DAYS" \
+        -dname "CN=Genie POS terminal ($flavour)" -storepass:env KEY_PASSWORD -keypass:env KEY_PASSWORD
+    KEY_PASSWORD=$password "$KEYTOOL" -list -v -keystore "$scratch/$flavour-release.p12" -storepass:env KEY_PASSWORD |
+        grep -m 1 'SHA256:' | sed 's/^[[:space:]]*/  /'
+    properties+="$flavour.storeFile=$flavour-release.p12
+$flavour.storePassword=$password
+$flavour.keyAlias=$flavour
+$flavour.keyPassword=$password
+"
+done
+printf '%s' "$properties" >"$scratch/key.properties"
+
+mv "$scratch"/*.p12 "$scratch/key.properties" "$SIGNING_DIR/"
+
+step "Done"
+echo "The keys are in $SIGNING_DIR."
+echo "Back that folder up off this Mac now (a password manager or an encrypted drive): without it, no tablet can"
+echo "take an update of a build signed with these keys."

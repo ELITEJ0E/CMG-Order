@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderCompleted v1",
+  "description": "`data` of an OrderCompleted event: an order was paid and closed (contract §4.2). Fields not listed here are ignored (§9).",
+  "type": "object",
+  "required": ["pos_order_id", "order_version", "outlet_id", "business_date", "completed_at", "captured_offline", "channel", "order_type", "member", "lines", "totals"],
+  "properties": {
+    "pos_order_id": { "$ref": "#/$defs/posId" },
+    "order_version": { "type": "integer", "minimum": 1 },
+    "outlet_id": { "$ref": "#/$defs/posId" },
+    "business_date": { "type": "string", "format": "date", "description": "The outlet's local trading date." },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "captured_offline": { "type": "boolean", "description": "True when the outlet could not reach the CDP at checkout." },
+    "channel": { "type": "string", "minLength": 1, "maxLength": 30, "examples": ["pos"] },
+    "order_type": { "type": "string", "minLength": 1, "maxLength": 30, "examples": ["dine_in", "takeaway", "delivery"] },
+    "member": {
+      "description": "Who the order is for: a Member looked up online, a customer captured offline, or null for a Walk-in.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "title": "Looked up online",
+          "type": "object",
+          "required": ["member_id"],
+          "properties": { "member_id": { "type": "string", "format": "uuid" } }
+        },
+        {
+          "title": "Captured offline",
+          "description": "The CDP finds the Member with this phone, or signs them up with the consent recorded at the till. A phone that is not a Malaysian mobile makes the order a Walk-in. The terminal always sends `consent`, defaulted to yes as online; without it, none is recorded and the Member cannot be messaged.",
+          "type": "object",
+          "required": ["phone"],
+          "not": { "required": ["member_id"] },
+          "properties": {
+            "phone": { "type": "string", "maxLength": 30, "examples": ["+60123456789"] },
+            "first_name": { "type": ["string", "null"], "maxLength": 100 },
+            "email": { "type": ["string", "null"], "maxLength": 255, "description": "Needed for consent to email. Added in v0.2." },
+            "consent": { "$ref": "#/$defs/consent" },
+            "asked_by": {
+              "type": "object",
+              "required": ["pos_staff_id"],
+              "properties": { "pos_staff_id": { "oneOf": [{ "$ref": "#/$defs/posId" }, { "type": "null" }] } }
+            }
+          }
+        }
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "item_id", "qty", "unit_price", "net"],
+        "properties": {
+          "line_id": { "$ref": "#/$defs/posId" },
+          "item_id": { "$ref": "#/$defs/posId" },
+          "category_id": { "oneOf": [{ "$ref": "#/$defs/posId" }, { "type": "null" }] },
+          "combo_id": { "oneOf": [{ "$ref": "#/$defs/posId" }, { "type": "null" }] },
+          "qty": { "type": "integer", "minimum": 1 },
+          "unit_price": { "$ref": "#/$defs/sen" },
+          "promotion_discount": { "$ref": "#/$defs/sen" },
+          "voucher_discount": { "$ref": "#/$defs/sen" },
+          "net": { "$ref": "#/$defs/sen" }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["gross", "collected", "currency"],
+      "properties": {
+        "gross": { "$ref": "#/$defs/sen" },
+        "promotion_discount": { "$ref": "#/$defs/sen" },
+        "voucher_discount": { "$ref": "#/$defs/sen" },
+        "service_charge": { "$ref": "#/$defs/sen" },
+        "tax": { "$ref": "#/$defs/sen" },
+        "collected": { "$ref": "#/$defs/sen", "description": "What the customer paid, after everything. Points are earned on it." },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "examples": ["MYR"] }
+      }
+    },
+    "payments": {
+      "type": "array",
+      "examples": [[
+        { "method": "ewallet", "provider": "TNG eWallet", "amount": 2000 },
+        { "method": "cash", "provider": null, "amount": 948 }
+      ]],
+      "description": "How the order was paid, one entry per payment (v0.8). Optional: an order without it keeps no payments. The CDP records them as sent, and does not check that they add up to `totals.collected`; a `loyalty` payment spends no points (the reservations do). A `cash_voucher` payment names its `reservation_id`, which `reservations` lists too (v0.9).",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["method", "amount"],
+        "properties": {
+          "method": {
+            "enum": ["cash", "ewallet", "card", "cash_voucher", "duitnow", "loyalty", "other"],
+            "description": "`card` is a credit or debit card; `cash_voucher` a CDP cash voucher held in the mobile app, paying after tax (a paper or gift voucher is `other`, named by its `provider`); `other` a method not listed yet, named by its `provider`."
+          },
+          "reservation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "A `cash_voucher` payment's reservation, required on it and on no other payment (v0.9)."
+          },
+          "provider": {
+            "type": ["string", "null"],
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Who carried the payment, when it has one: the e-wallet, card scheme or bank.",
+            "examples": ["TNG eWallet", "VISA", "Maybank"]
+          },
+          "amount": { "$ref": "#/$defs/sen", "description": "What this payment paid towards the order, after any change given." }
+        },
+        "if": { "properties": { "method": { "const": "cash_voucher" } } },
+        "then": { "required": ["reservation_id"] },
+        "else": { "not": { "required": ["reservation_id"] } }
+      }
+    },
+    "reservations": {
+      "type": "array",
+      "description": "The `reservation_id`s of the points and Voucher reservations this order uses (§3.5, §3.6): points, a discount voucher and any cash vouchers. Each is confirmed, even after it expired or was released (§4.2, §8).",
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    }
+  },
+  "$defs": {
+    "posId": { "type": "string", "minLength": 1, "maxLength": 100, "description": "An opaque Genie POS ID." },
+    "sen": { "type": "integer", "minimum": 0, "description": "An amount in minor units (sen)." },
+    "consent": {
+      "type": "object",
+      "description": "Every channel, as left ticked at the till. The terminal ticks each by default under its privacy notice (email only once an email is entered); the customer may untick any.",
+      "required": ["sms", "email", "whatsapp"],
+      "properties": {
+        "sms": { "type": "boolean" },
+        "email": { "type": "boolean" },
+        "whatsapp": { "type": "boolean" }
+      }
+    }
+  }
+}

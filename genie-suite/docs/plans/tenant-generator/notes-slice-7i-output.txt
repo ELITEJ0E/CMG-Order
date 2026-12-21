@@ -1,0 +1,39 @@
+Slice 7i output (2026-12-10). Read-only dbt against dev, as the transform logins from dbt/.env; target and logs in
+the scratchpad; no --store-failures; no runs requested.
+
+== dbt ls --select tag:demo
+dashboard.demo.assert_demo_orders_reach_the_daily_marts
+dashboard.demo.assert_demo_tenants_closed_yesterday
+cdp.demo.assert_demo_orders_reach_cdp_orders_daily
+cdp.demo.assert_demo_tenants_reach_the_as_of_date
+== dbt ls --resource-type test --exclude batch_watermark tag:demo (dashboard): 526 tests, none under demo
+== dbt ls --resource-type test --exclude tag:demo (cdp): none under demo
+
+== dbt test --select tag:demo, cdp_warehouse (dev)
+PASS assert_demo_orders_reach_cdp_orders_daily
+FAIL 1 assert_demo_tenants_reach_the_as_of_date
+== with --vars '{first_demo_tenant_id: 99999}': PASS=2
+== sync.cdp.check_cdp_demo_data() on dev (paths redirected to the scratchpad), the run's error would be:
+A Demo data test failed (dbt test --select tag:demo): Demo Tenant 9001 (kopitiam) in cdp_warehouse: its orders end
+2026-12-03; the CDP is as of 2026-12-07, with 0 of its orders that day. It is behind: extend it with bin/demo-tenant up
+kopitiam (on staging, with --stack compose).
+(as of 2026-12-07: dev's CDP marts were last built 2026-12-08.)
+
+== dbt test --select tag:demo, pool_1 (dev): ERROR x2, relation "marts.mart_serving_daily_sales_by_outlet" does not
+exist. Dev's genie_analytics has no `core` schema and no serving views now (last batch_build, run 9, failed
+2026-12-07 at `build`). Not touched. dbt compile --select tag:demo passes (rc 0). The raw side, read-only on dev:
+raw_kopitiam_genie 9001: 183 days, last 2026-12-03, 26158 orders, 25624 completed, net 954942.50;
+raw_kopitiam_chain_genie: 915402 orders, 90 days, aggregate in 3.9 s.
+
+== pytest (pure tests only, while 7h runs): tests/test_sync.py -k "batch_build or demo or dbt_runs_against": 8 passed;
+test_cdp_source.py's two CDP step tests: 2 passed; tests/test_demo_data_tests.py (parse, both projects): 3 passed.
+== apps/cdp: php artisan test --parallel tests/Feature/Warehouse/SyncTest.php: 10 passed (41 assertions); pint passed.
+
+Pending until 7h is done: tests/test_runner.py, tests/test_fingerprint.py, the whole pipeline suite.
+
+== Whole pipeline suite (after 7h's build; pg_stat_activity on genie_runner_testing_* empty first; docs/*.json
+restored after): 5 failed, 450 passed. The 5 are HEAD's: test_eios_fake_source::test_ort_product_rows_use_upper_snake_columns,
+test_eios_source::test_dimension_table_configs_use_boh_database_keys, test_reshape_hh_order_members (3 golden/band tests).
+First run had a 6th: test_a_run_that_failed_at_demo_data_built_its_data, ('failed', NULL step) gave NULL, not false:
+BUILT_ITS_DATA now uses `step is not distinct from 'demo data'`. A rerun in between collided with another process on
+the fixed-name runner test databases (22 failures); waited until idle, then this clean run.

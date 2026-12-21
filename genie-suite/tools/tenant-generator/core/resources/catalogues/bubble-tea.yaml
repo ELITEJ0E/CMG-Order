@@ -1,0 +1,36 @@
+# A Klang Valley bubble tea kiosk's menu, regular size with pearls. Prices are MYR, major units, in multiples of
+# 10 sen; the generator draws each item's price in sen within its band and rounds it to 10 sen.
+# Each category holds at least 1.5 times the items any Archetype asks for, so the menu varies with the seed.
+catalogue: bubble-tea
+currency: MYR
+categories:
+  Milk Tea:
+    - { name: Classic Pearl Milk Tea,    price_min: 8.90,  price_max: 10.90 }
+    - { name: Hokkaido Milk Tea,         price_min: 9.90,  price_max: 11.90 }
+    - { name: Okinawa Milk Tea,          price_min: 9.90,  price_max: 11.90 }
+    - { name: Taro Milk Tea,             price_min: 9.90,  price_max: 12.90 }
+    - { name: Thai Milk Tea,             price_min: 9.50,  price_max: 11.90 }
+    - { name: Oolong Milk Tea,           price_min: 9.50,  price_max: 11.90 }
+    - { name: Jasmine Green Milk Tea,    price_min: 8.90,  price_max: 10.90 }
+    - { name: Earl Grey Milk Tea,        price_min: 9.50,  price_max: 11.90 }
+    - { name: Matcha Milk Tea,           price_min: 10.90, price_max: 13.90 }
+    - { name: Pandan Milk Tea,           price_min: 9.50,  price_max: 11.90 }
+  Fruit Tea:
+    - { name: Passion Fruit Green Tea,   price_min: 8.90,  price_max: 10.90 }
+    - { name: Mango Green Tea,           price_min: 9.50,  price_max: 11.90 }
+    - { name: Lychee Oolong,             price_min: 9.50,  price_max: 11.90 }
+    - { name: Peach Oolong,              price_min: 9.50,  price_max: 11.90 }
+    - { name: Lemon Black Tea,           price_min: 7.90,  price_max: 9.90 }
+    - { name: Grapefruit Green Tea,      price_min: 10.90, price_max: 12.90 }
+    - { name: Strawberry Yakult,         price_min: 10.90, price_max: 12.90 }
+    - { name: Calamansi Honey Tea,       price_min: 8.90,  price_max: 10.90 }
+  Brown Sugar:
+    - { name: Brown Sugar Boba Milk,     price_min: 11.90, price_max: 13.90 }
+    - { name: Brown Sugar Boba Latte,    price_min: 12.90, price_max: 14.90 }
+    - { name: Brown Sugar Matcha Milk,   price_min: 12.90, price_max: 15.90 }
+    - { name: Brown Sugar Cheese Foam,   price_min: 12.90, price_max: 15.90 }
+    - { name: Brown Sugar Oat Milk,      price_min: 12.90, price_max: 14.90 }
+  Snacks:
+    - { name: Popcorn Chicken,           price_min: 7.90,  price_max: 9.90 }
+    - { name: Seaweed Fries,             price_min: 5.90,  price_max: 7.90 }
+    - { name: Egg Waffle,                price_min: 6.90,  price_max: 8.90 }

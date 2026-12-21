@@ -1,0 +1,1561 @@
+{
+    "description": "The day summary (App\\Domain\\Report\\DaySummary): a business day's orders closed on it, payments taken and refunds made on it, and drawer sessions, and the summary they make, for the whole outlet or one counter. The Z-report's summary is the same of the records it covers.",
+    "cases": [
+        {
+            "name": "a day with no records",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "orders": [],
+                "payments": [],
+                "refunds": [],
+                "drawers": []
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "sales": {
+                    "gross": 0,
+                    "discount": 0,
+                    "net": 0,
+                    "service_charge": 0,
+                    "tax": 0,
+                    "total": 0
+                },
+                "orders": {
+                    "completed": 0,
+                    "cancelled": 0,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "collected": 0
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [],
+                "cash": {
+                    "expected": 0,
+                    "counted": 0,
+                    "variance": 0,
+                    "uncounted": 0
+                },
+                "flagged_orders": []
+            }
+        },
+        {
+            "name": "a full day at two counters",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "orders": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a001",
+                        "display_number": "T1-0001",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 4500,
+                            "discount": 0,
+                            "net": 4500,
+                            "service_charge": 450,
+                            "tax": 297,
+                            "total": 5247
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 1290,
+                            "discount": 129,
+                            "net": 1161,
+                            "service_charge": 116,
+                            "tax": 77,
+                            "total": 1354
+                        },
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a003",
+                        "display_number": "T1-0003",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 8800,
+                            "discount": 0,
+                            "net": 8800,
+                            "service_charge": 880,
+                            "tax": 581,
+                            "total": 10261
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a101",
+                        "display_number": "T2-0257",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 2350,
+                            "discount": 0,
+                            "net": 2350,
+                            "service_charge": 235,
+                            "tax": 155,
+                            "total": 2740
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a102",
+                        "display_number": "T2-0258",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "cancelled",
+                        "bill": {
+                            "gross": 990,
+                            "discount": 0,
+                            "net": 990,
+                            "service_charge": 99,
+                            "tax": 65,
+                            "total": 1154
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a103",
+                        "display_number": "T2-0259",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 3000,
+                            "discount": 0,
+                            "net": 3000,
+                            "service_charge": 300,
+                            "tax": 198,
+                            "total": 3498
+                        },
+                        "flags": [
+                            "price_differs",
+                            "price_differs",
+                            "underpaid"
+                        ]
+                    }
+                ],
+                "payments": [
+                    {
+                        "tender": "cash",
+                        "amount": 5247,
+                        "rounding": -2,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "card",
+                        "amount": 1354,
+                        "rounding": 0,
+                        "offline": true,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "duitnow",
+                        "amount": 10261,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "cash",
+                        "amount": 2740,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000012"
+                    },
+                    {
+                        "tender": "ewallet",
+                        "amount": 3000,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000012"
+                    },
+                    {
+                        "tender": "cash",
+                        "amount": 1203,
+                        "rounding": 2,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    }
+                ],
+                "refunds": [],
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000012",
+                            "number": 2,
+                            "name": "Counter 2"
+                        },
+                        "status": "counted",
+                        "opening_float": 10000,
+                        "floats_added": 0,
+                        "cash_sales": 2740,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "counted": 12700,
+                        "variance_reason": "Gave wrong change"
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 5000,
+                        "cash_sales": 6450,
+                        "cash_refunds": 0,
+                        "pickups": 10000,
+                        "counted": 21450,
+                        "variance_reason": null
+                    }
+                ]
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "sales": {
+                    "gross": 19940,
+                    "discount": 129,
+                    "net": 19811,
+                    "service_charge": 1981,
+                    "tax": 1308,
+                    "total": 23100
+                },
+                "orders": {
+                    "completed": 5,
+                    "cancelled": 1,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 6,
+                    "amount": 23805,
+                    "rounding": 0,
+                    "collected": 23805
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 3,
+                        "collected": 9190,
+                        "online": 9190,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 1,
+                        "collected": 1354,
+                        "online": 0,
+                        "offline": 1354
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 1,
+                        "collected": 10261,
+                        "online": 10261,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 1,
+                        "collected": 3000,
+                        "online": 3000,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 5000,
+                        "cash_sales": 6450,
+                        "cash_refunds": 0,
+                        "pickups": 10000,
+                        "expected": 21450,
+                        "counted": 21450,
+                        "variance": 0,
+                        "variance_reason": null
+                    },
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d002",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000012",
+                            "number": 2,
+                            "name": "Counter 2"
+                        },
+                        "status": "counted",
+                        "opening_float": 10000,
+                        "floats_added": 0,
+                        "cash_sales": 2740,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "expected": 12740,
+                        "counted": 12700,
+                        "variance": -40,
+                        "variance_reason": "Gave wrong change"
+                    }
+                ],
+                "cash": {
+                    "expected": 34190,
+                    "counted": 34150,
+                    "variance": -40,
+                    "uncounted": 0
+                },
+                "flagged_orders": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "status": "completed",
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    },
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a103",
+                        "display_number": "T2-0259",
+                        "status": "completed",
+                        "flags": [
+                            "price_differs",
+                            "underpaid"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "counter 1's summary",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": {
+                    "id": "0193a000-0000-7000-8000-000000000011",
+                    "number": 1,
+                    "name": "Counter 1"
+                },
+                "orders": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a001",
+                        "display_number": "T1-0001",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 4500,
+                            "discount": 0,
+                            "net": 4500,
+                            "service_charge": 450,
+                            "tax": 297,
+                            "total": 5247
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 1290,
+                            "discount": 129,
+                            "net": 1161,
+                            "service_charge": 116,
+                            "tax": 77,
+                            "total": 1354
+                        },
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a003",
+                        "display_number": "T1-0003",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 8800,
+                            "discount": 0,
+                            "net": 8800,
+                            "service_charge": 880,
+                            "tax": 581,
+                            "total": 10261
+                        },
+                        "flags": []
+                    }
+                ],
+                "payments": [
+                    {
+                        "tender": "cash",
+                        "amount": 5247,
+                        "rounding": -2,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "card",
+                        "amount": 1354,
+                        "rounding": 0,
+                        "offline": true,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "duitnow",
+                        "amount": 10261,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "cash",
+                        "amount": 1203,
+                        "rounding": 2,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    }
+                ],
+                "refunds": [],
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 5000,
+                        "cash_sales": 6450,
+                        "cash_refunds": 0,
+                        "pickups": 10000,
+                        "counted": 21450,
+                        "variance_reason": null
+                    }
+                ]
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": {
+                    "id": "0193a000-0000-7000-8000-000000000011",
+                    "number": 1,
+                    "name": "Counter 1"
+                },
+                "sales": {
+                    "gross": 14590,
+                    "discount": 129,
+                    "net": 14461,
+                    "service_charge": 1446,
+                    "tax": 955,
+                    "total": 16862
+                },
+                "orders": {
+                    "completed": 3,
+                    "cancelled": 0,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 4,
+                    "amount": 18065,
+                    "rounding": 0,
+                    "collected": 18065
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 2,
+                        "collected": 6450,
+                        "online": 6450,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 1,
+                        "collected": 1354,
+                        "online": 0,
+                        "offline": 1354
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 1,
+                        "collected": 10261,
+                        "online": 10261,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 5000,
+                        "cash_sales": 6450,
+                        "cash_refunds": 0,
+                        "pickups": 10000,
+                        "expected": 21450,
+                        "counted": 21450,
+                        "variance": 0,
+                        "variance_reason": null
+                    }
+                ],
+                "cash": {
+                    "expected": 21450,
+                    "counted": 21450,
+                    "variance": 0,
+                    "uncounted": 0
+                },
+                "flagged_orders": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "status": "completed",
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "counter 2's summary",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": {
+                    "id": "0193a000-0000-7000-8000-000000000012",
+                    "number": 2,
+                    "name": "Counter 2"
+                },
+                "orders": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a101",
+                        "display_number": "T2-0257",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 2350,
+                            "discount": 0,
+                            "net": 2350,
+                            "service_charge": 235,
+                            "tax": 155,
+                            "total": 2740
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a102",
+                        "display_number": "T2-0258",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "cancelled",
+                        "bill": {
+                            "gross": 990,
+                            "discount": 0,
+                            "net": 990,
+                            "service_charge": 99,
+                            "tax": 65,
+                            "total": 1154
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a103",
+                        "display_number": "T2-0259",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "completed",
+                        "bill": {
+                            "gross": 3000,
+                            "discount": 0,
+                            "net": 3000,
+                            "service_charge": 300,
+                            "tax": 198,
+                            "total": 3498
+                        },
+                        "flags": [
+                            "price_differs",
+                            "price_differs",
+                            "underpaid"
+                        ]
+                    }
+                ],
+                "payments": [
+                    {
+                        "tender": "cash",
+                        "amount": 2740,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000012"
+                    },
+                    {
+                        "tender": "ewallet",
+                        "amount": 3000,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000012"
+                    }
+                ],
+                "refunds": [],
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000012",
+                            "number": 2,
+                            "name": "Counter 2"
+                        },
+                        "status": "counted",
+                        "opening_float": 10000,
+                        "floats_added": 0,
+                        "cash_sales": 2740,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "counted": 12700,
+                        "variance_reason": "Gave wrong change"
+                    }
+                ]
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": {
+                    "id": "0193a000-0000-7000-8000-000000000012",
+                    "number": 2,
+                    "name": "Counter 2"
+                },
+                "sales": {
+                    "gross": 5350,
+                    "discount": 0,
+                    "net": 5350,
+                    "service_charge": 535,
+                    "tax": 353,
+                    "total": 6238
+                },
+                "orders": {
+                    "completed": 2,
+                    "cancelled": 1,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 2,
+                    "amount": 5740,
+                    "rounding": 0,
+                    "collected": 5740
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 1,
+                        "collected": 2740,
+                        "online": 2740,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 1,
+                        "collected": 3000,
+                        "online": 3000,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d002",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000012",
+                            "number": 2,
+                            "name": "Counter 2"
+                        },
+                        "status": "counted",
+                        "opening_float": 10000,
+                        "floats_added": 0,
+                        "cash_sales": 2740,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "expected": 12740,
+                        "counted": 12700,
+                        "variance": -40,
+                        "variance_reason": "Gave wrong change"
+                    }
+                ],
+                "cash": {
+                    "expected": 12740,
+                    "counted": 12700,
+                    "variance": -40,
+                    "uncounted": 0
+                },
+                "flagged_orders": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a103",
+                        "display_number": "T2-0259",
+                        "status": "completed",
+                        "flags": [
+                            "price_differs",
+                            "underpaid"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a drawer not counted yet",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "orders": [],
+                "payments": [
+                    {
+                        "tender": "cash",
+                        "amount": 1500,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    }
+                ],
+                "refunds": [],
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 0,
+                        "cash_sales": 0,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "counted": 19990,
+                        "variance_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d003",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "open",
+                        "opening_float": 5000,
+                        "floats_added": 0,
+                        "cash_sales": 1500,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "counted": null,
+                        "variance_reason": null
+                    }
+                ]
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "sales": {
+                    "gross": 0,
+                    "discount": 0,
+                    "net": 0,
+                    "service_charge": 0,
+                    "tax": 0,
+                    "total": 0
+                },
+                "orders": {
+                    "completed": 0,
+                    "cancelled": 0,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 1,
+                    "amount": 1500,
+                    "rounding": 0,
+                    "collected": 1500
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 1,
+                        "collected": 1500,
+                        "online": 1500,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d001",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 0,
+                        "cash_sales": 0,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "expected": 20000,
+                        "counted": 19990,
+                        "variance": -10,
+                        "variance_reason": null
+                    },
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d003",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "open",
+                        "opening_float": 5000,
+                        "floats_added": 0,
+                        "cash_sales": 1500,
+                        "cash_refunds": 0,
+                        "pickups": 0,
+                        "expected": 6500,
+                        "counted": null,
+                        "variance": null,
+                        "variance_reason": null
+                    }
+                ],
+                "cash": {
+                    "expected": 26500,
+                    "counted": 19990,
+                    "variance": -10,
+                    "uncounted": 1
+                },
+                "flagged_orders": []
+            }
+        },
+        {
+            "name": "cancelled orders are counted, not their bills",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "orders": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a102",
+                        "display_number": "T2-0258",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "cancelled",
+                        "bill": {
+                            "gross": 990,
+                            "discount": 0,
+                            "net": 990,
+                            "service_charge": 99,
+                            "tax": 65,
+                            "total": 1154
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a104",
+                        "display_number": "T2-0260",
+                        "counter_id": "0193a000-0000-7000-8000-000000000012",
+                        "status": "cancelled",
+                        "bill": {
+                            "gross": 500,
+                            "discount": 0,
+                            "net": 500,
+                            "service_charge": 50,
+                            "tax": 33,
+                            "total": 583
+                        },
+                        "flags": [
+                            "after_day_close"
+                        ]
+                    }
+                ],
+                "payments": [],
+                "refunds": [],
+                "drawers": []
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "sales": {
+                    "gross": 0,
+                    "discount": 0,
+                    "net": 0,
+                    "service_charge": 0,
+                    "tax": 0,
+                    "total": 0
+                },
+                "orders": {
+                    "completed": 0,
+                    "cancelled": 2,
+                    "voided": 0,
+                    "refunded": 0
+                },
+                "payments": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "collected": 0
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 0,
+                    "amount": 0,
+                    "rounding": 0,
+                    "total": 0,
+                    "sales": {
+                        "gross": 0,
+                        "discount": 0,
+                        "net": 0,
+                        "service_charge": 0,
+                        "tax": 0,
+                        "total": 0
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "card",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [],
+                "cash": {
+                    "expected": 0,
+                    "counted": 0,
+                    "variance": 0,
+                    "uncounted": 0
+                },
+                "flagged_orders": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a104",
+                        "display_number": "T2-0260",
+                        "status": "cancelled",
+                        "flags": [
+                            "after_day_close"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "refunds and voids on the day",
+            "input": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "orders": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a001",
+                        "display_number": "T1-0001",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "partially_refunded",
+                        "bill": {
+                            "gross": 4500,
+                            "discount": 0,
+                            "net": 4500,
+                            "service_charge": 450,
+                            "tax": 297,
+                            "total": 5247
+                        },
+                        "flags": []
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "refunded",
+                        "bill": {
+                            "gross": 1290,
+                            "discount": 129,
+                            "net": 1161,
+                            "service_charge": 116,
+                            "tax": 77,
+                            "total": 1354
+                        },
+                        "flags": [
+                            "refund_tenders_differ"
+                        ]
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000a004",
+                        "display_number": "T1-0004",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "status": "voided",
+                        "bill": {
+                            "gross": 990,
+                            "discount": 0,
+                            "net": 990,
+                            "service_charge": 99,
+                            "tax": 65,
+                            "total": 1154
+                        },
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    }
+                ],
+                "payments": [
+                    {
+                        "tender": "cash",
+                        "amount": 5247,
+                        "rounding": -2,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "tender": "card",
+                        "amount": 1354,
+                        "rounding": 0,
+                        "offline": false,
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    }
+                ],
+                "refunds": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "kind": "sale",
+                        "bill": {
+                            "gross": 1500,
+                            "discount": 0,
+                            "net": 1500,
+                            "service_charge": 150,
+                            "tax": 99,
+                            "total": 1749
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 1749,
+                                "rounding": 1
+                            }
+                        ],
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a002",
+                        "kind": "sale",
+                        "bill": {
+                            "gross": 1290,
+                            "discount": 129,
+                            "net": 1161,
+                            "service_charge": 116,
+                            "tax": 77,
+                            "total": 1354
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d002",
+                                "tender": "card",
+                                "amount": 1354,
+                                "rounding": 0
+                            }
+                        ],
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a009",
+                        "kind": "payment",
+                        "bill": null,
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d009",
+                                "tender": "card",
+                                "amount": 2000,
+                                "rounding": 0
+                            }
+                        ],
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    },
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "kind": "sale",
+                        "bill": {
+                            "gross": 1000,
+                            "discount": 0,
+                            "net": 1000,
+                            "service_charge": 100,
+                            "tax": 66,
+                            "total": 1166
+                        },
+                        "payments": [
+                            {
+                                "payment_id": "0193b000-0000-7000-8000-00000000d001",
+                                "tender": "cash",
+                                "amount": 1166,
+                                "rounding": -1
+                            }
+                        ],
+                        "counter_id": "0193a000-0000-7000-8000-000000000011"
+                    }
+                ],
+                "drawers": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d101",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 0,
+                        "cash_sales": 5245,
+                        "cash_refunds": 2915,
+                        "pickups": 0,
+                        "counted": 22330,
+                        "variance_reason": null
+                    }
+                ]
+            },
+            "expected": {
+                "business_date": "2026-12-10",
+                "counter": null,
+                "sales": {
+                    "gross": 5790,
+                    "discount": 129,
+                    "net": 5661,
+                    "service_charge": 566,
+                    "tax": 374,
+                    "total": 6601
+                },
+                "orders": {
+                    "completed": 2,
+                    "cancelled": 0,
+                    "voided": 1,
+                    "refunded": 2
+                },
+                "payments": {
+                    "count": 2,
+                    "amount": 6601,
+                    "rounding": -2,
+                    "collected": 6599
+                },
+                "tenders": [
+                    {
+                        "tender": "cash",
+                        "count": 1,
+                        "collected": 5245,
+                        "online": 5245,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "card",
+                        "count": 1,
+                        "collected": 1354,
+                        "online": 1354,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "duitnow",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    },
+                    {
+                        "tender": "ewallet",
+                        "count": 0,
+                        "collected": 0,
+                        "online": 0,
+                        "offline": 0
+                    }
+                ],
+                "refunds": {
+                    "count": 4,
+                    "amount": 6269,
+                    "rounding": 0,
+                    "total": 6269,
+                    "sales": {
+                        "gross": 3790,
+                        "discount": 129,
+                        "net": 3661,
+                        "service_charge": 366,
+                        "tax": 242,
+                        "total": 4269
+                    },
+                    "tenders": [
+                        {
+                            "tender": "cash",
+                            "count": 2,
+                            "refunded": 2915
+                        },
+                        {
+                            "tender": "card",
+                            "count": 2,
+                            "refunded": 3354
+                        },
+                        {
+                            "tender": "duitnow",
+                            "count": 0,
+                            "refunded": 0
+                        },
+                        {
+                            "tender": "ewallet",
+                            "count": 0,
+                            "refunded": 0
+                        }
+                    ]
+                },
+                "drawers": [
+                    {
+                        "drawer_session_id": "0193b000-0000-7000-8000-00000000d101",
+                        "counter": {
+                            "id": "0193a000-0000-7000-8000-000000000011",
+                            "number": 1,
+                            "name": "Counter 1"
+                        },
+                        "status": "counted",
+                        "opening_float": 20000,
+                        "floats_added": 0,
+                        "cash_sales": 5245,
+                        "cash_refunds": 2915,
+                        "pickups": 0,
+                        "expected": 22330,
+                        "counted": 22330,
+                        "variance": 0,
+                        "variance_reason": null
+                    }
+                ],
+                "cash": {
+                    "expected": 22330,
+                    "counted": 22330,
+                    "variance": 0,
+                    "uncounted": 0
+                },
+                "flagged_orders": [
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a002",
+                        "display_number": "T1-0002",
+                        "status": "refunded",
+                        "flags": [
+                            "refund_tenders_differ"
+                        ]
+                    },
+                    {
+                        "order_id": "0193b000-0000-7000-8000-00000000a004",
+                        "display_number": "T1-0004",
+                        "status": "voided",
+                        "flags": [
+                            "approval_missing"
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

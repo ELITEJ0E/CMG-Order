@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/RoundUncollected.schema.json",
+    "title": "POS sync: RoundUncollected payload",
+    "description": "The Undo after Collected: the round back to ready, its lines still served. A round at ready is unchanged; one at new or preparing is refused (illegal_transition).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "round_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "round_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The round, as RoundSent named it."
+        }
+    }
+}

@@ -1,0 +1,177 @@
+unit_tests:
+  - name: synthetic_member_tiers_skips_walk_in_orders
+    description: Walk-in orders (customer_id 0) are not assigned a programme tier.
+    model: int_hh_synthetic_member_tiers
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2026-05-10T00:00:00Z'
+            customer_id: 0
+            customer_code: WALKIN
+            full_name: Walk-in Guest
+            phone: null
+            preferred_lang: en
+            membership_tier: BRONZE
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: null
+            last_visit: null
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              'BRONZE'::text as tier_name,
+              1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm,
+              1::numeric as points_earn_per_rm
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              'walkin-order-key'::text as order_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '0'::text as source_user_id,
+              '2026-05-10'::date as business_date,
+              30::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+    expect:
+      rows: []
+
+  - name: synthetic_member_tiers_promotes_on_trailing_12m_spend
+    description: >
+      Trailing 12-month payable spend maps to dim_hh_loyalty_tiers
+      equivalent_annual_spend_rm. 400 stays BRONZE; 400+150 crosses 500 → SILVER.
+    model: int_hh_synthetic_member_tiers
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2025-06-10T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: BRONZE
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: '2025-01-01'
+            last_visit: '2025-06-20'
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'BRONZE'::text as tier_name, 1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm, 1::numeric as points_earn_per_rm
+          union all
+          select 3, 'SILVER', 2, 500, 1.25
+          union all
+          select 3, 'GOLD', 3, 1500, 1.5
+          union all
+          select 3, 'PLATINUM', 4, 3500, 2
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              'order-a'::text as order_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_user_id,
+              '2025-06-10'::date as business_date,
+              400::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+          union all
+          select
+              'order-b',
+              3,
+              103,
+              '42',
+              '2025-06-20',
+              150,
+              0,
+              'completed'
+    expect:
+      rows:
+        - order_key: order-a
+          source_customer_id: '42'
+          trailing_12m_spend: 400
+          tier: BRONZE
+        - order_key: order-b
+          source_customer_id: '42'
+          trailing_12m_spend: 550
+          tier: SILVER
+
+  - name: synthetic_member_tiers_demotes_when_spend_ages_out
+    description: >
+      Spend older than 365 days drops out of the window. 2000 RM qualifies GOLD;
+      a 100 RM order 13 months later is only 100 trailing → BRONZE.
+    model: int_hh_synthetic_member_tiers
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2026-02-01T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: GOLD
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 2000
+            is_active: true
+            joined_at: '2024-01-01'
+            last_visit: '2026-02-01'
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'BRONZE'::text as tier_name, 1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm, 1::numeric as points_earn_per_rm
+          union all
+          select 3, 'SILVER', 2, 500, 1.25
+          union all
+          select 3, 'GOLD', 3, 1500, 1.5
+          union all
+          select 3, 'PLATINUM', 4, 3500, 2
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              'order-gold'::text as order_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_user_id,
+              '2025-01-10'::date as business_date,
+              2000::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+          union all
+          select
+              'order-later',
+              3,
+              103,
+              '42',
+              '2026-02-01',
+              100,
+              0,
+              'completed'
+    expect:
+      rows:
+        - order_key: order-gold
+          trailing_12m_spend: 2000
+          tier: GOLD
+        - order_key: order-later
+          trailing_12m_spend: 100
+          tier: BRONZE

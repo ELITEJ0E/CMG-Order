@@ -1,0 +1,18 @@
+# The runner's image (Dockerfile): the pipeline's code, never its secrets, local state or tests.
+.venv
+.env
+.env.*
+.dlt/secrets*.toml
+.dlt/data
+.dlt/state
+.tmp_pipelines
+.pytest_cache
+tests
+logs
+data-pipeline
+dbt/.env
+dbt/**/dbt_packages
+dbt/**/target
+dbt/**/logs
+**/__pycache__
+**/.DS_Store

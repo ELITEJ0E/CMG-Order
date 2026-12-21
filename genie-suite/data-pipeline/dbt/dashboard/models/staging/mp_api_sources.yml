@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: mp_api_source
+    database: "{{ target.database }}"
+    schema: "{{ var('mp_api_raw_schema', 'raw_mk_mp_api') }}"
+    quoting:
+      database: false
+      schema: false
+      identifier: true
+    tables:
+      - name: loyalty_member_list
+        quoting:
+          identifier: true
+        columns:
+          - name: accountId
+            quote: true
+            tests:
+              - not_null
+      - name: loyalty_points_report
+        quoting:
+          identifier: true
+        columns:
+          - name: pointsEventId
+            quote: true
+            tests:
+              - not_null
+              - unique

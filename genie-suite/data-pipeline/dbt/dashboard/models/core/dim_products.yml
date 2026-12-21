@@ -1,0 +1,228 @@
+unit_tests:
+  - name: dim_products_recipe_key_from_single_active_recipe
+    description: >
+      PRODUCT_CODE maps to exactly one active recipe → recipe_key is set.
+    model: dim_products
+    overrides:
+      macros:
+        is_incremental: false
+    config:
+      compare_columns:
+        - product_key
+        - tenant_id
+        - data_source_id
+        - ingested_at
+        - source_product_id
+        - source_product_code
+        - source_product_type
+        - source_product_subcategory
+        - source_product_name
+        - source_product_category
+        - product_name
+        - display_name
+        - category_name
+        - category_display_name
+        - description
+        - image_url
+        - product_status
+        - source_data_stamp
+        - source_updated_at
+        - recipe_key
+    given:
+      - input: ref('int_products_canonical')
+        format: sql
+        rows: |
+          select
+            'p1'::text as product_key,
+            1::bigint as tenant_id,
+            'ds1'::text as data_source_id,
+            '2026-01-01'::timestamptz as ingested_at,
+            'PID-1'::text as source_product_id,
+            'NASI'::text as source_product_code,
+            cast(null as text) as source_product_type,
+            cast(null as text) as source_product_subcategory,
+            'Nasi Lemak'::text as source_product_name,
+            'Rice'::text as source_product_category,
+            'Nasi Lemak'::text as product_name,
+            'Nasi Lemak'::text as display_name,
+            'Rice'::text as category_name,
+            'Rice'::text as category_display_name,
+            cast(null as text) as item_class,
+            cast(null as text) as description,
+            cast(null as text) as image_url,
+            'A'::text as product_status,
+            cast(null as text) as source_data_stamp,
+            '2026-01-01'::timestamptz as source_updated_at
+      - input: ref('dim_recipes')
+        format: sql
+        rows: |
+          select
+            'r1'::text as recipe_key,
+            'ds1'::text as data_source_id,
+            'NASI'::text as recipe_code,
+            'A'::text as recipe_status
+    expect:
+      format: sql
+      rows: |
+        select
+          'p1'::text as product_key,
+          1::bigint as tenant_id,
+          'ds1'::text as data_source_id,
+          '2026-01-01'::timestamptz as ingested_at,
+          'PID-1'::text as source_product_id,
+          'NASI'::text as source_product_code,
+          cast(null as text) as source_product_type,
+          cast(null as text) as source_product_subcategory,
+          'Nasi Lemak'::text as source_product_name,
+          'Rice'::text as source_product_category,
+          'Nasi Lemak'::text as product_name,
+          'Nasi Lemak'::text as display_name,
+          'Rice'::text as category_name,
+          'Rice'::text as category_display_name,
+          cast(null as text) as item_class,
+          cast(null as text) as description,
+          cast(null as text) as image_url,
+          'A'::text as product_status,
+          cast(null as text) as source_data_stamp,
+          '2026-01-01'::timestamptz as source_updated_at,
+          'r1'::text as recipe_key,
+          current_timestamp as updated_at
+
+  - name: dim_products_recipe_key_null_when_recipe_missing
+    description: No active recipe for the product code → null recipe_key.
+    model: dim_products
+    overrides:
+      macros:
+        is_incremental: false
+    config:
+      compare_columns:
+        - product_key
+        - recipe_key
+    given:
+      - input: ref('int_products_canonical')
+        format: sql
+        rows: |
+          select
+            'p2'::text as product_key,
+            1::bigint as tenant_id,
+            'ds1'::text as data_source_id,
+            '2026-01-01'::timestamptz as ingested_at,
+            'PID-2'::text as source_product_id,
+            'NOBOM'::text as source_product_code,
+            cast(null as text) as source_product_type,
+            cast(null as text) as source_product_subcategory,
+            'No Recipe'::text as source_product_name,
+            'Other'::text as source_product_category,
+            'No Recipe'::text as product_name,
+            'No Recipe'::text as display_name,
+            'Other'::text as category_name,
+            'Other'::text as category_display_name,
+            cast(null as text) as item_class,
+            cast(null as text) as description,
+            cast(null as text) as image_url,
+            'A'::text as product_status,
+            cast(null as text) as source_data_stamp,
+            '2026-01-01'::timestamptz as source_updated_at
+      - input: ref('dim_recipes')
+        format: sql
+        rows: |
+          select
+            'r-other'::text as recipe_key,
+            'ds1'::text as data_source_id,
+            'OTHER'::text as recipe_code,
+            'A'::text as recipe_status
+    expect:
+      format: sql
+      rows: |
+        select
+          'p2'::text as product_key,
+          1::bigint as tenant_id,
+          'ds1'::text as data_source_id,
+          '2026-01-01'::timestamptz as ingested_at,
+          'PID-2'::text as source_product_id,
+          'NOBOM'::text as source_product_code,
+          cast(null as text) as source_product_type,
+          cast(null as text) as source_product_subcategory,
+          'No Recipe'::text as source_product_name,
+          'Other'::text as source_product_category,
+          'No Recipe'::text as product_name,
+          'No Recipe'::text as display_name,
+          'Other'::text as category_name,
+          'Other'::text as category_display_name,
+          cast(null as text) as item_class,
+          cast(null as text) as description,
+          cast(null as text) as image_url,
+          'A'::text as product_status,
+          cast(null as text) as source_data_stamp,
+          '2026-01-01'::timestamptz as source_updated_at,
+          cast(null as text) as recipe_key,
+          current_timestamp as updated_at
+
+  - name: dim_products_recipe_key_null_when_ambiguous_recipes
+    description: Two active recipes share the product code → null recipe_key (ADR-005).
+    model: dim_products
+    overrides:
+      macros:
+        is_incremental: false
+    config:
+      compare_columns:
+        - product_key
+        - recipe_key
+    given:
+      - input: ref('int_products_canonical')
+        format: sql
+        rows: |
+          select
+            'p3'::text as product_key,
+            1::bigint as tenant_id,
+            'ds1'::text as data_source_id,
+            '2026-01-01'::timestamptz as ingested_at,
+            'PID-3'::text as source_product_id,
+            'TEH'::text as source_product_code,
+            cast(null as text) as source_product_type,
+            cast(null as text) as source_product_subcategory,
+            'Teh'::text as source_product_name,
+            'Drinks'::text as source_product_category,
+            'Teh'::text as product_name,
+            'Teh'::text as display_name,
+            'Drinks'::text as category_name,
+            'Drinks'::text as category_display_name,
+            cast(null as text) as item_class,
+            cast(null as text) as description,
+            cast(null as text) as image_url,
+            'A'::text as product_status,
+            cast(null as text) as source_data_stamp,
+            '2026-01-01'::timestamptz as source_updated_at
+      - input: ref('dim_recipes')
+        format: sql
+        rows: |
+          select 'r-a'::text as recipe_key, 'ds1'::text as data_source_id,
+                 'TEH'::text as recipe_code, 'A'::text as recipe_status
+          union all
+          select 'r-b', 'ds1', 'TEH', 'A'
+    expect:
+      format: sql
+      rows: |
+        select
+          'p3'::text as product_key,
+          1::bigint as tenant_id,
+          'ds1'::text as data_source_id,
+          '2026-01-01'::timestamptz as ingested_at,
+          'PID-3'::text as source_product_id,
+          'TEH'::text as source_product_code,
+          cast(null as text) as source_product_type,
+          cast(null as text) as source_product_subcategory,
+          'Teh'::text as source_product_name,
+          'Drinks'::text as source_product_category,
+          'Teh'::text as product_name,
+          'Teh'::text as display_name,
+          'Drinks'::text as category_name,
+          'Drinks'::text as category_display_name,
+          cast(null as text) as item_class,
+          cast(null as text) as description,
+          cast(null as text) as image_url,
+          'A'::text as product_status,
+          cast(null as text) as source_data_stamp,
+          '2026-01-01'::timestamptz as source_updated_at,
+          cast(null as text) as recipe_key,
+          current_timestamp as updated_at

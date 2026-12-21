@@ -1,0 +1,14 @@
+[tenant]
+tenant_id = 3
+# The warehouse database its data lives in, by name (ingestion/tenant_config.py).
+warehouse = "pool_1"
+
+[sources.eios_hh]
+data_source_id = 103
+lookback_days = 7
+dataset_name = "raw_hh_eios"
+incremental_start_date = "2025-01-01"
+
+[sources.eios_hh.databases]
+eios_menu = "eios_menu"
+eios_transaction = "eios_transaction"

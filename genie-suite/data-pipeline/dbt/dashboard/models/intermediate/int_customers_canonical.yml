@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_customers_canonical
+    description: >
+      POS guest records from HH mst_customer. MK eios has no customer master;
+      this intermediate is HH-only today. Phone normalized for optional
+      Customer ↔ Loyalty Member matching at query time.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - data_source_id
+            - source_customer_id
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: data_source_id
+        tests:
+          - not_null
+      - name: source_customer_id
+        tests:
+          - not_null
+      - name: phone
+        description: Customer phone from source. Treat as PII.
+      - name: normalized_phone
+        description: Malaysian-normalized phone for optional Customer ↔ Loyalty Member matching.

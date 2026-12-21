@@ -1,0 +1,24 @@
+# The Demo Tenants' day on staging (docs/plans/tenant-generator/staging.md, "A day on staging"), for every Demo the
+# Registry (demo-tenants.yaml) names, one after the other: its files extended to today, the CDP's new days and a CDP
+# build, then the CDP's check. The Dashboard's load and pool_1's batch build are left to the runner's nightly at 03:00
+# (--before-nightly), which loads the same orders. A Demo that fails doesn't stop the next; the run then ends failed,
+# its last lines naming each Demo, ok or failed.
+# demo-tenant.timer starts it at 02:00; `sudo systemctl start demo-tenant` runs it now and waits for it. Its output is
+# in the journal: journalctl -u demo-tenant. Installed by infra/staging/README.md (Demo Tenants).
+[Unit]
+Description=Demo Tenants, extended to today (bin/demo-tenant up --all)
+Documentation=file:///opt/docker/genie-suite/infra/staging/README.md
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+# The checkout's owner, as whom the deploy job runs git, a member of group docker. The runbook writes the name here as
+# it installs this file; this one, which no host has, fails the run (status 217/USER) until it does.
+User=genie-checkout-owner
+WorkingDirectory=/opt/docker/genie-suite
+ExecStart=/opt/docker/genie-suite/bin/demo-tenant up --all -y --stack compose --before-nightly
+# A run takes minutes a Demo. One still going at 03:00, as the nightly starts, is stuck (a run that never leaves the
+# runner's queue): stopped then, it fails, and the journal shows the step.
+TimeoutStartSec=1h
+SyslogIdentifier=demo-tenant

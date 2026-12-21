@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTPS only. The dev flavour's debug build replaces this file (src/devDebug) to reach the backend on the dev
+     machine over HTTP, and staging (src/staging) to reach the staging VM over HTTP until it has HTTPS. Dart's own HTTP client does not read this file: lib/core/config/app_config.dart refuses an
+     http:// base URL outside staging and a dev debug build, and this file covers native code (plugins, SDKs). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

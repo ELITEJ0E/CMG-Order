@@ -1,0 +1,11 @@
+{
+    "question": "Which outlets have the worst ops health?",
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-4.5",
+    "mode": "refused",
+    "answer": "I can only answer questions about our aggregated business metrics (sales, food cost, members, menu, outlets). I don't have data on that.",
+    "refused": true,
+    "reason": "out_of_scope",
+    "used_llm": false,
+    "numbers": []
+}

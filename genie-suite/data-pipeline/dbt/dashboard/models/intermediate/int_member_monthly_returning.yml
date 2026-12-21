@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_member_monthly_returning
+    description: >
+      One row per Member active in a month. is_returning is true when any visit
+      in the month followed a prior visit within 30 days (previous visit may be
+      in a prior month).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - member_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: is_active
+        tests:
+          - not_null
+      - name: is_returning
+        tests:
+          - not_null

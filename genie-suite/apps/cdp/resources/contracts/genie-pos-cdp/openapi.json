@@ -1,0 +1,1832 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "Genie POS \u2194 CDP",
+        "version": "0.6.0",
+        "description": "The CDP's API for Genie POS: Member lookup and sign-up at the till, the loyalty programme, and the events of POS orders. Points are\nnot spent at the till: Members spend them in the mini program. Vouchers are not used at the till either:\nMembers use them in the mobile app, and the order's `OrderCompleted` lists the reservation.\n\nThe prose contract is `docs/plans/customer-data-platform/contracts/genie-pos-cdp.md`; this spec is\ngenerated from the code (`php artisan scramble:export`), and the event schemas are in `events/` next to\nit. Every request carries a Genie POS service token from Keycloak (client credentials, audience\n`cdp-api`) and names its Tenant in `Genie-Tenant-Id`. Every `POST` takes an `Idempotency-Key`. Errors\nare `application/problem+json` with a stable `code`."
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8002/api/v1",
+            "description": "Local"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Members"
+        },
+        {
+            "name": "Points"
+        },
+        {
+            "name": "Events"
+        }
+    ],
+    "security": [
+        {
+            "serviceToken": []
+        }
+    ],
+    "paths": {
+        "/events": {
+            "post": {
+                "operationId": "events",
+                "description": "A batch of up to 100 events for the Tenant in `Genie-Tenant-Id`. `202` means every `accepted` event is\nstored and will be processed; a `duplicate` was stored before, so a batch can be sent again safely. A\n`rejected` event is a bug in Genie POS: sending it again gives the same answer.",
+                "summary": "Deliver events",
+                "tags": [
+                    "Events"
+                ],
+                "parameters": [
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. Genie POS is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request through both systems. Echoed on the response; made up when absent.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true,
+                        "description": "Unique per operation, reused on every retry of it (a UUID is best). The same key with the same body replays the first response, for 72 hours.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[\\x21-\\x7E]{1,255}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AcceptPosEventsRequest"
+                            },
+                            "examples": {
+                                "OrderCompleted": {
+                                    "value": {
+                                        "events": [
+                                            {
+                                                "event_id": "0b5c8e2a-4f7d-4c1e-9a3b-6d2f1e8c7a90",
+                                                "event_type": "OrderCompleted",
+                                                "event_version": 1,
+                                                "tenant_id": "3",
+                                                "occurred_at": "2026-10-20T04:16:02Z",
+                                                "producer": "genie-pos",
+                                                "data": {
+                                                    "pos_order_id": "ORD-20261020-0042",
+                                                    "order_version": 3,
+                                                    "outlet_id": "OUT-12",
+                                                    "business_date": "2026-10-20",
+                                                    "completed_at": "2026-10-20T04:16:00Z",
+                                                    "captured_offline": false,
+                                                    "channel": "pos",
+                                                    "order_type": "dine_in",
+                                                    "member": null,
+                                                    "lines": [
+                                                        {
+                                                            "line_id": "1",
+                                                            "item_id": "ITM-88",
+                                                            "category_id": "CAT-3",
+                                                            "combo_id": null,
+                                                            "qty": 2,
+                                                            "unit_price": 1590,
+                                                            "promotion_discount": 0,
+                                                            "voucher_discount": 500,
+                                                            "net": 2680
+                                                        }
+                                                    ],
+                                                    "totals": {
+                                                        "gross": 3180,
+                                                        "promotion_discount": 0,
+                                                        "voucher_discount": 500,
+                                                        "service_charge": 268,
+                                                        "tax": 0,
+                                                        "collected": 2948,
+                                                        "currency": "MYR"
+                                                    },
+                                                    "payments": [
+                                                        {
+                                                            "method": "ewallet",
+                                                            "provider": "TNG eWallet",
+                                                            "amount": 2000
+                                                        },
+                                                        {
+                                                            "method": "cash",
+                                                            "provider": null,
+                                                            "amount": 948
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "summary": "An order completed, paid by e-wallet and cash",
+                                    "description": "The POS contract's \u00a74.2 example, as a Guest order: give `\"member\": {\"member_id\": \u2026}` for one of the Tenant's Members."
+                                },
+                                "DiscountVoucher": {
+                                    "value": {
+                                        "events": [
+                                            {
+                                                "event_id": "4b7d2e9f-8a1c-4f3e-b6d5-2c9a7e1f4b08",
+                                                "event_type": "OrderCompleted",
+                                                "event_version": 1,
+                                                "tenant_id": "3",
+                                                "occurred_at": "2026-10-20T04:16:02Z",
+                                                "producer": "genie-pos",
+                                                "data": {
+                                                    "pos_order_id": "ORD-20261020-0042",
+                                                    "order_version": 3,
+                                                    "outlet_id": "OUT-12",
+                                                    "business_date": "2026-10-20",
+                                                    "completed_at": "2026-10-20T04:16:00Z",
+                                                    "captured_offline": false,
+                                                    "channel": "pos",
+                                                    "order_type": "dine_in",
+                                                    "member": null,
+                                                    "lines": [
+                                                        {
+                                                            "line_id": "1",
+                                                            "item_id": "ITM-88",
+                                                            "category_id": "CAT-3",
+                                                            "combo_id": null,
+                                                            "qty": 2,
+                                                            "unit_price": 1590,
+                                                            "promotion_discount": 0,
+                                                            "voucher_discount": 500,
+                                                            "net": 2680
+                                                        },
+                                                        {
+                                                            "line_id": "2",
+                                                            "item_id": "ITM-21",
+                                                            "category_id": "CAT-7",
+                                                            "combo_id": null,
+                                                            "qty": 1,
+                                                            "unit_price": 450,
+                                                            "promotion_discount": 0,
+                                                            "voucher_discount": 0,
+                                                            "net": 450
+                                                        }
+                                                    ],
+                                                    "totals": {
+                                                        "gross": 3630,
+                                                        "promotion_discount": 0,
+                                                        "voucher_discount": 500,
+                                                        "service_charge": 313,
+                                                        "tax": 207,
+                                                        "collected": 3650,
+                                                        "currency": "MYR"
+                                                    },
+                                                    "payments": [
+                                                        {
+                                                            "method": "ewallet",
+                                                            "provider": "TNG eWallet",
+                                                            "amount": 3650
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "summary": "An order with a discount voucher (before tax)",
+                                    "description": "RM5 off a line, before tax: the service charge and SST are on the discounted RM31.30, so the bill is RM36.50. The discount is in the line's and the totals' `voucher_discount`, and `collected` is after it. A CDP Voucher held in the mobile app would also list its `reservation_id` in `reservations`."
+                                },
+                                "OrderVoided": {
+                                    "value": {
+                                        "events": [
+                                            {
+                                                "event_id": "3d8f1b6e-2a4c-4e9d-b7f0-5c1a9e3d2b84",
+                                                "event_type": "OrderVoided",
+                                                "event_version": 1,
+                                                "tenant_id": "3",
+                                                "occurred_at": "2026-10-20T05:02:11Z",
+                                                "producer": "genie-pos",
+                                                "data": {
+                                                    "pos_order_id": "ORD-20261020-0042",
+                                                    "order_version": 4
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "summary": "An order voided"
+                                },
+                                "OrderRefunded": {
+                                    "value": {
+                                        "events": [
+                                            {
+                                                "event_id": "6a2e4c8f-1d3b-4f7a-9e5c-8b0d2f4a6c13",
+                                                "event_type": "OrderRefunded",
+                                                "event_version": 1,
+                                                "tenant_id": "3",
+                                                "occurred_at": "2026-10-20T05:02:11Z",
+                                                "producer": "genie-pos",
+                                                "data": {
+                                                    "pos_order_id": "ORD-20261020-0042",
+                                                    "order_version": 4,
+                                                    "lines": [
+                                                        {
+                                                            "line_id": "1",
+                                                            "qty": 1,
+                                                            "amount": 1474
+                                                        }
+                                                    ],
+                                                    "refund_total": 1474
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "summary": "An order refunded in part",
+                                    "description": "One of the first example's two items, with its share of the service charge."
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "One result per event, in the order sent.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "index": {
+                                                        "type": "integer"
+                                                    },
+                                                    "event_id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "status": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "accepted",
+                                                            "duplicate",
+                                                            "rejected"
+                                                        ]
+                                                    },
+                                                    "code": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "schema_invalid",
+                                                            "producer_mismatch",
+                                                            "tenant_mismatch",
+                                                            "unsupported_event"
+                                                        ]
+                                                    },
+                                                    "errors": {
+                                                        "type": "object",
+                                                        "additionalProperties": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "index",
+                                                    "event_id",
+                                                    "status"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "results"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The request is malformed: a header is missing or wrong, or the body or query fails validation (`errors` says how).",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `unauthenticated`: No service token, or one that is expired, not for `cdp-api`, or not from Genie POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `cdp_not_entitled`: The Tenant does not exist, is disabled, or does not have the CDP.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "- `idempotency_conflict`: The `Idempotency-Key` was used before with a different request.\n- `request_in_progress`: The first request with this `Idempotency-Key` is still running. Retry shortly.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `rate_limited`: Too many requests for this Tenant. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the Tenant may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The CDP cannot check the token or the Tenant just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/members/lookup": {
+            "get": {
+                "operationId": "members.lookup",
+                "description": "By the phone the customer gives at the till.",
+                "summary": "Look a Member up",
+                "tags": [
+                    "Members"
+                ],
+                "parameters": [
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "required": true,
+                        "description": "The customer's phone, E.164 or as the cashier typed it.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 30
+                        },
+                        "example": "+60123456789"
+                    },
+                    {
+                        "name": "outlet_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100
+                        },
+                        "example": "OUT-12"
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. Genie POS is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request through both systems. Echoed on the response; made up when absent.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`MemberResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MemberResource"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The request is malformed: a header is missing or wrong, or the body or query fails validation (`errors` says how).",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `unauthenticated`: No service token, or one that is expired, not for `cdp-api`, or not from Genie POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `cdp_not_entitled`: The Tenant does not exist, is disabled, or does not have the CDP.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "- `member_not_found`: No Member has this phone. POS may offer sign-up.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `invalid_phone`: The phone is not a Malaysian mobile number: the cashier mistyped it.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `rate_limited`: Too many requests for this Tenant. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the Tenant may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The CDP cannot check the token or the Tenant just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/members": {
+            "post": {
+                "operationId": "members.store",
+                "description": "With the consent recorded at the till on every channel, ticked by default under the terminal's privacy notice\n(ADR-023). `201` with the new Member, or `200` with the Member who already has this phone, unchanged: their\nprofile and consent stay as they were.",
+                "summary": "Sign a Member up",
+                "tags": [
+                    "Members"
+                ],
+                "parameters": [
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. Genie POS is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request through both systems. Echoed on the response; made up when absent.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true,
+                        "description": "Unique per operation, reused on every retry of it (a UUID is best). The same key with the same body replays the first response, for 72 hours.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[\\x21-\\x7E]{1,255}$"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignUpMemberRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The Member who already has this phone, unchanged.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MemberResource"
+                                }
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "The new Member.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MemberResource"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The request is malformed: a header is missing or wrong, or the body or query fails validation (`errors` says how).",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `unauthenticated`: No service token, or one that is expired, not for `cdp-api`, or not from Genie POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `cdp_not_entitled`: The Tenant does not exist, is disabled, or does not have the CDP.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "- `idempotency_conflict`: The `Idempotency-Key` was used before with a different request.\n- `request_in_progress`: The first request with this `Idempotency-Key` is still running. Retry shortly.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `invalid_phone`: The phone is not a Malaysian mobile number: the cashier mistyped it.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `rate_limited`: Too many requests for this Tenant. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the Tenant may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The CDP cannot check the token or the Tenant just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/loyalty/programme": {
+            "get": {
+                "operationId": "loyalty.programme",
+                "description": "For the till's labels: whether loyalty is on, the earning rate, the tiers, what Members call points and expiry.\nRead it at config sync and keep it; send its `ETag` back in `If-None-Match` for a `304` while it is unchanged.\nIt is never needed to work out what an order earns: the CDP does that.",
+                "summary": "Get the loyalty programme",
+                "tags": [
+                    "Points"
+                ],
+                "parameters": [
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. Genie POS is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request through both systems. Echoed on the response; made up when absent.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`LoyaltyProgrammeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoyaltyProgrammeResource"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: A header is missing or wrong, or the body or query fails validation (`errors` says how).",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `unauthenticated`: No service token, or one that is expired, not for `cdp-api`, or not from Genie POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `cdp_not_entitled`: The Tenant does not exist, is disabled, or does not have the CDP.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `rate_limited`: Too many requests for this Tenant. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the Tenant may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The CDP cannot check the token or the Tenant just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "serviceToken": {
+                "type": "oauth2",
+                "description": "The Genie POS backend's service token from Keycloak, by the client credentials grant as `genie-pos`. Keycloak adds the audience `cdp-api`.",
+                "flows": {
+                    "clientCredentials": {
+                        "tokenUrl": "http://localhost:8180/realms/genie/protocol/openid-connect/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "schemas": {
+            "AcceptPosEventsRequest": {
+                "type": "object",
+                "description": "Genie POS delivers a batch of events (contract \u00a74.1). Only the batch is checked here: each event is checked\nagainst its JSON Schema by AcceptPosEvents, so one bad event is rejected on its own and the rest are stored.",
+                "properties": {
+                    "events": {
+                        "type": "array",
+                        "description": "From 1 to 100 events, oldest first. Each is an envelope (`events/envelope.schema.json`) whose `data` matches\nthe schema of its type and version.",
+                        "items": {
+                            "oneOf": [
+                                {
+                                    "$ref": "#/components/schemas/OrderCompleted"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/OrderVoided"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/OrderRefunded"
+                                }
+                            ],
+                            "discriminator": {
+                                "propertyName": "event_type",
+                                "mapping": {
+                                    "OrderCompleted": "#/components/schemas/OrderCompleted",
+                                    "OrderVoided": "#/components/schemas/OrderVoided",
+                                    "OrderRefunded": "#/components/schemas/OrderRefunded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "events"
+                ],
+                "title": "AcceptPosEventsRequest"
+            },
+            "LoyaltyProgrammeResource": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "description": "While it is `inactive`, POS hides points: nothing is earned. Points are not spent at the till.",
+                        "enum": [
+                            "active",
+                            "inactive"
+                        ]
+                    },
+                    "version": {
+                        "type": "integer",
+                        "description": "Goes up with every change that starts; 0 before the Tenant's first programme starts. A change staff\nset to start on a later day shows here from 00:00 that day (Malaysian time), not before, and a numbered\nchange they cancelled never does, so a number may be skipped."
+                    },
+                    "earn": {
+                        "type": "object",
+                        "description": "Points per RM1 of `totals.collected`, before the tier multiplier, rounded down per order. `channels`: the\norder channels whose orders earn (HITL 37), of `pos` (the till's orders, whatever channel it names them,\nbut `app`), `app` and `mini_program`; empty while the Tenant has turned earning on spend off. An order in\nanother earns nothing, so POS shows no points to earn on it.",
+                        "properties": {
+                            "points_per_ringgit": {
+                                "type": "number"
+                            },
+                            "channels": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "enum": [
+                                        "pos",
+                                        "mini_program",
+                                        "app"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "points_per_ringgit",
+                            "channels"
+                        ]
+                    },
+                    "tiers": {
+                        "type": "array",
+                        "description": "Lowest first. A Member reaches the highest tier whose `qualifying_points_from` their qualifying points\nreach: each order's points at the base rate, without a tier's multiplier, over the `tier_counting` period.\n`multiplier_bp` is in basis points: 12500 is 1.25\u00d7. `perk` is what the tier gives in a few words to show\nMembers, or null when it has none.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "rank": {
+                                    "type": "integer"
+                                },
+                                "multiplier_bp": {
+                                    "type": "integer"
+                                },
+                                "qualifying_points_from": {
+                                    "type": "integer"
+                                },
+                                "perk": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "code",
+                                "name",
+                                "rank",
+                                "multiplier_bp",
+                                "qualifying_points_from",
+                                "perk"
+                            ]
+                        }
+                    },
+                    "tier_counting": {
+                        "type": "object",
+                        "description": "How tiers are counted, for POS's labels. `period`: `rolling_12` (the 12 months up to the day) or\n`calendar_year` (the higher of last year and this year so far). `review`: `monthly`, `quarterly` or\n`yearly`, on the first of the month, quarter or year, once a Member's tier is 12 months old. `move_down`:\n`one_tier` at a time or straight to the tier they `qualified` for.",
+                        "properties": {
+                            "period": {
+                                "type": "string",
+                                "enum": [
+                                    "rolling_12",
+                                    "calendar_year"
+                                ]
+                            },
+                            "review": {
+                                "type": "string",
+                                "enum": [
+                                    "monthly",
+                                    "quarterly",
+                                    "yearly"
+                                ]
+                            },
+                            "move_down": {
+                                "type": "string",
+                                "enum": [
+                                    "one_tier",
+                                    "qualified"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "period",
+                            "review",
+                            "move_down"
+                        ]
+                    },
+                    "points_name": {
+                        "type": "object",
+                        "description": "What the Tenant's Members call points (HITL 36): `one` for 1, `many` for any other number, such as\n\"point\" and \"points\", or \"bean\" and \"beans\". For every label a Member reads beside a number of points.",
+                        "properties": {
+                            "one": {
+                                "type": "string"
+                            },
+                            "many": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "one",
+                            "many"
+                        ]
+                    },
+                    "expiry": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Points expire `months` after the business day they were earned on; null when they never do.",
+                        "properties": {
+                            "months": {
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "months"
+                        ]
+                    }
+                },
+                "required": [
+                    "status",
+                    "version",
+                    "earn",
+                    "tiers",
+                    "tier_counting",
+                    "points_name",
+                    "expiry"
+                ],
+                "title": "LoyaltyProgrammeResource"
+            },
+            "MemberResource": {
+                "type": "object",
+                "properties": {
+                    "member_id": {
+                        "type": "string"
+                    },
+                    "first_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "tier": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "The Member's tier, or null while the Tenant's loyalty programme is off. `multiplier_bp` is in basis\npoints: 12500 is 1.25\u00d7. `perk` is what the tier gives, in a few words to show the Member, or null when\nit has none; the tier's Vouchers are in the Member's Wallet.",
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "multiplier_bp": {
+                                "type": "integer"
+                            },
+                            "perk": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "code",
+                            "name",
+                            "multiplier_bp",
+                            "perk"
+                        ]
+                    },
+                    "points_balance": {
+                        "type": "integer",
+                        "description": "The Points Ledger's balance. Negative when a void or refund took back points already spent: nothing\ncan be spent until later earnings pay it back. 0 while the programme is off."
+                    },
+                    "points_held": {
+                        "type": "integer",
+                        "description": "Points held on the Member's unpaid mini program orders (points-to-cash)."
+                    },
+                    "points_available": {
+                        "type": "integer",
+                        "description": "What the Member can spend now, in the mini program: the balance less what is held, never below 0."
+                    },
+                    "points_expiring": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "The next points to expire, and the day they are gone. Null when none will.",
+                        "properties": {
+                            "points": {
+                                "type": "integer"
+                            },
+                            "on": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "points",
+                            "on"
+                        ]
+                    },
+                    "points_name": {
+                        "type": "object",
+                        "description": "What the Tenant's Members call points (HITL 36): `one` for 1, `many` for any other number, such as\n\"point\" and \"points\", or \"bean\" and \"beans\". Put it beside every number of points a Member reads.",
+                        "properties": {
+                            "one": {
+                                "type": "string"
+                            },
+                            "many": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "one",
+                            "many"
+                        ]
+                    },
+                    "next_tier": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "The next tier, and the qualifying points still to earn to reach it: points at the base rate, before a\ntier's multiplier, in the period the programme counts. Null at the top tier.",
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "points_to_go": {
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "code",
+                            "name",
+                            "points_to_go"
+                        ]
+                    }
+                },
+                "required": [
+                    "member_id",
+                    "first_name",
+                    "tier",
+                    "points_balance",
+                    "points_held",
+                    "points_available",
+                    "points_expiring",
+                    "points_name",
+                    "next_tier"
+                ],
+                "title": "MemberResource"
+            },
+            "OrderCompleted": {
+                "description": "A `OrderCompleted` event, version 1: the envelope (contract \u00a74.1), with its `data`.",
+                "type": "object",
+                "required": [
+                    "event_id",
+                    "event_type",
+                    "event_version",
+                    "tenant_id",
+                    "occurred_at",
+                    "producer",
+                    "data"
+                ],
+                "properties": {
+                    "event_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Unique per Tenant. A repeat is ignored."
+                    },
+                    "event_type": {
+                        "const": "OrderCompleted"
+                    },
+                    "event_version": {
+                        "const": 1
+                    },
+                    "tenant_id": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,17}$",
+                        "description": "The Tenant's ID, the same as the request's Genie-Tenant-Id."
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "producer": {
+                        "const": "genie-pos"
+                    },
+                    "data": {
+                        "title": "OrderCompleted v1",
+                        "description": "`data` of an OrderCompleted event: an order was paid and closed (contract \u00a74.2). Fields not listed here are ignored (\u00a79).",
+                        "type": "object",
+                        "required": [
+                            "pos_order_id",
+                            "order_version",
+                            "outlet_id",
+                            "business_date",
+                            "completed_at",
+                            "captured_offline",
+                            "channel",
+                            "order_type",
+                            "member",
+                            "lines",
+                            "totals"
+                        ],
+                        "properties": {
+                            "pos_order_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "description": "An opaque Genie POS ID."
+                            },
+                            "order_version": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "outlet_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "description": "An opaque Genie POS ID."
+                            },
+                            "business_date": {
+                                "type": "string",
+                                "format": "date",
+                                "description": "The outlet's local trading date."
+                            },
+                            "completed_at": {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            "captured_offline": {
+                                "type": "boolean",
+                                "description": "True when the outlet could not reach the CDP at checkout."
+                            },
+                            "channel": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30,
+                                "examples": [
+                                    "pos"
+                                ]
+                            },
+                            "order_type": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 30,
+                                "examples": [
+                                    "dine_in",
+                                    "takeaway",
+                                    "delivery"
+                                ]
+                            },
+                            "member": {
+                                "description": "Who the order is for: a Member looked up online, a customer captured offline, or null for a Walk-in.",
+                                "oneOf": [
+                                    {
+                                        "type": "null"
+                                    },
+                                    {
+                                        "title": "Looked up online",
+                                        "type": "object",
+                                        "required": [
+                                            "member_id"
+                                        ],
+                                        "properties": {
+                                            "member_id": {
+                                                "type": "string",
+                                                "format": "uuid"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "title": "Captured offline",
+                                        "description": "The CDP finds the Member with this phone, or signs them up with the consent recorded at the till. A phone that is not a Malaysian mobile makes the order a Walk-in. The terminal always sends `consent`, defaulted to yes as online; without it, none is recorded and the Member cannot be messaged.",
+                                        "type": "object",
+                                        "required": [
+                                            "phone"
+                                        ],
+                                        "not": {
+                                            "required": [
+                                                "member_id"
+                                            ]
+                                        },
+                                        "properties": {
+                                            "phone": {
+                                                "type": "string",
+                                                "maxLength": 30,
+                                                "examples": [
+                                                    "+60123456789"
+                                                ]
+                                            },
+                                            "first_name": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "maxLength": 100
+                                            },
+                                            "email": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ],
+                                                "maxLength": 255,
+                                                "description": "Needed for consent to email. Added in v0.2."
+                                            },
+                                            "consent": {
+                                                "type": "object",
+                                                "description": "Every channel, as left ticked at the till. The terminal ticks each by default under its privacy notice (email only once an email is entered); the customer may untick any.",
+                                                "required": [
+                                                    "sms",
+                                                    "email",
+                                                    "whatsapp"
+                                                ],
+                                                "properties": {
+                                                    "sms": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "email": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "whatsapp": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            },
+                                            "asked_by": {
+                                                "type": "object",
+                                                "required": [
+                                                    "pos_staff_id"
+                                                ],
+                                                "properties": {
+                                                    "pos_staff_id": {
+                                                        "oneOf": [
+                                                            {
+                                                                "type": "string",
+                                                                "minLength": 1,
+                                                                "maxLength": 100,
+                                                                "description": "An opaque Genie POS ID."
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            "lines": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "line_id",
+                                        "item_id",
+                                        "qty",
+                                        "unit_price",
+                                        "net"
+                                    ],
+                                    "properties": {
+                                        "line_id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100,
+                                            "description": "An opaque Genie POS ID."
+                                        },
+                                        "item_id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100,
+                                            "description": "An opaque Genie POS ID."
+                                        },
+                                        "category_id": {
+                                            "oneOf": [
+                                                {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 100,
+                                                    "description": "An opaque Genie POS ID."
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "combo_id": {
+                                            "oneOf": [
+                                                {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 100,
+                                                    "description": "An opaque Genie POS ID."
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "qty": {
+                                            "type": "integer",
+                                            "minimum": 1
+                                        },
+                                        "unit_price": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "An amount in minor units (sen)."
+                                        },
+                                        "promotion_discount": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "An amount in minor units (sen)."
+                                        },
+                                        "voucher_discount": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "An amount in minor units (sen)."
+                                        },
+                                        "net": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "An amount in minor units (sen)."
+                                        }
+                                    }
+                                }
+                            },
+                            "totals": {
+                                "type": "object",
+                                "required": [
+                                    "gross",
+                                    "collected",
+                                    "currency"
+                                ],
+                                "properties": {
+                                    "gross": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "An amount in minor units (sen)."
+                                    },
+                                    "promotion_discount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "An amount in minor units (sen)."
+                                    },
+                                    "voucher_discount": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "An amount in minor units (sen)."
+                                    },
+                                    "service_charge": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "An amount in minor units (sen)."
+                                    },
+                                    "tax": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "An amount in minor units (sen)."
+                                    },
+                                    "collected": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "description": "What the customer paid, after everything. Points are earned on it."
+                                    },
+                                    "currency": {
+                                        "type": "string",
+                                        "pattern": "^[A-Z]{3}$",
+                                        "examples": [
+                                            "MYR"
+                                        ]
+                                    }
+                                }
+                            },
+                            "payments": {
+                                "type": "array",
+                                "examples": [
+                                    [
+                                        {
+                                            "method": "ewallet",
+                                            "provider": "TNG eWallet",
+                                            "amount": 2000
+                                        },
+                                        {
+                                            "method": "cash",
+                                            "provider": null,
+                                            "amount": 948
+                                        }
+                                    ]
+                                ],
+                                "description": "How the order was paid, one entry per payment (v0.8). Optional: an order without it keeps no payments. The CDP records them as sent, and does not check that they add up to `totals.collected`; a `loyalty` payment spends no points (the reservations do). A `cash_voucher` payment names its `reservation_id`, which `reservations` lists too (v0.9).",
+                                "maxItems": 50,
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "method",
+                                        "amount"
+                                    ],
+                                    "properties": {
+                                        "method": {
+                                            "enum": [
+                                                "cash",
+                                                "ewallet",
+                                                "card",
+                                                "cash_voucher",
+                                                "duitnow",
+                                                "loyalty",
+                                                "other"
+                                            ],
+                                            "description": "`card` is a credit or debit card; `cash_voucher` a CDP cash voucher held in the mobile app, paying after tax (a paper or gift voucher is `other`, named by its `provider`); `other` a method not listed yet, named by its `provider`."
+                                        },
+                                        "reservation_id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100,
+                                            "description": "A `cash_voucher` payment's reservation, required on it and on no other payment (v0.9)."
+                                        },
+                                        "provider": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ],
+                                            "minLength": 1,
+                                            "maxLength": 100,
+                                            "description": "Who carried the payment, when it has one: the e-wallet, card scheme or bank.",
+                                            "examples": [
+                                                "TNG eWallet",
+                                                "VISA",
+                                                "Maybank"
+                                            ]
+                                        },
+                                        "amount": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "What this payment paid towards the order, after any change given."
+                                        }
+                                    },
+                                    "if": {
+                                        "properties": {
+                                            "method": {
+                                                "const": "cash_voucher"
+                                            }
+                                        }
+                                    },
+                                    "then": {
+                                        "required": [
+                                            "reservation_id"
+                                        ]
+                                    },
+                                    "else": {
+                                        "not": {
+                                            "required": [
+                                                "reservation_id"
+                                            ]
+                                        }
+                                    }
+                                }
+                            },
+                            "reservations": {
+                                "type": "array",
+                                "description": "The `reservation_id`s of the points and Voucher reservations this order uses (\u00a73.5, \u00a73.6): points, a discount voucher and any cash vouchers. Each is confirmed, even after it expired or was released (\u00a74.2, \u00a78).",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            }
+                        }
+                    }
+                },
+                "title": "OrderCompleted"
+            },
+            "OrderRefunded": {
+                "description": "A `OrderRefunded` event, version 1: the envelope (contract \u00a74.1), with its `data`.",
+                "type": "object",
+                "required": [
+                    "event_id",
+                    "event_type",
+                    "event_version",
+                    "tenant_id",
+                    "occurred_at",
+                    "producer",
+                    "data"
+                ],
+                "properties": {
+                    "event_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Unique per Tenant. A repeat is ignored."
+                    },
+                    "event_type": {
+                        "const": "OrderRefunded"
+                    },
+                    "event_version": {
+                        "const": 1
+                    },
+                    "tenant_id": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,17}$",
+                        "description": "The Tenant's ID, the same as the request's Genie-Tenant-Id."
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "producer": {
+                        "const": "genie-pos"
+                    },
+                    "data": {
+                        "title": "OrderRefunded v1",
+                        "description": "`data` of an OrderRefunded event: part or all of a completed order was refunded (contract \u00a74.3). Fields not listed here are ignored (\u00a79).",
+                        "type": "object",
+                        "required": [
+                            "pos_order_id",
+                            "order_version",
+                            "lines",
+                            "refund_total"
+                        ],
+                        "properties": {
+                            "pos_order_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                            },
+                            "order_version": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "description": "The order's version after the refund. A refund is never discarded as stale (\u00a74.3)."
+                            },
+                            "lines": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "required": [
+                                        "line_id",
+                                        "qty",
+                                        "amount"
+                                    ],
+                                    "properties": {
+                                        "line_id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 100
+                                        },
+                                        "qty": {
+                                            "type": "integer",
+                                            "minimum": 1
+                                        },
+                                        "amount": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "description": "In sen."
+                                        }
+                                    }
+                                }
+                            },
+                            "refund_total": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "description": "This refund's amount, in sen. Each refund counts once, in whatever order refunds arrive, and the order's refunds together never count for more than it collected (\u00a74.3)."
+                            }
+                        }
+                    }
+                },
+                "title": "OrderRefunded"
+            },
+            "OrderVoided": {
+                "description": "A `OrderVoided` event, version 1: the envelope (contract \u00a74.1), with its `data`.",
+                "type": "object",
+                "required": [
+                    "event_id",
+                    "event_type",
+                    "event_version",
+                    "tenant_id",
+                    "occurred_at",
+                    "producer",
+                    "data"
+                ],
+                "properties": {
+                    "event_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Unique per Tenant. A repeat is ignored."
+                    },
+                    "event_type": {
+                        "const": "OrderVoided"
+                    },
+                    "event_version": {
+                        "const": 1
+                    },
+                    "tenant_id": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]{0,17}$",
+                        "description": "The Tenant's ID, the same as the request's Genie-Tenant-Id."
+                    },
+                    "occurred_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "producer": {
+                        "const": "genie-pos"
+                    },
+                    "data": {
+                        "title": "OrderVoided v1",
+                        "description": "`data` of an OrderVoided event: a completed order was voided (contract \u00a74.3). Fields not listed here are ignored (\u00a79).",
+                        "type": "object",
+                        "required": [
+                            "pos_order_id",
+                            "order_version"
+                        ],
+                        "properties": {
+                            "pos_order_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 100
+                            },
+                            "order_version": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        }
+                    }
+                },
+                "title": "OrderVoided"
+            },
+            "Problem": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "Always `about:blank`: `code` says what went wrong."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The HTTP status phrase."
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "detail": {
+                        "type": "string",
+                        "description": "For people: what went wrong, in English."
+                    },
+                    "code": {
+                        "type": "string",
+                        "description": "For code: what went wrong. Stable (contract \u00a76)."
+                    },
+                    "request_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "The `Genie-Request-Id` of the request, for support."
+                    },
+                    "errors": {
+                        "type": "object",
+                        "description": "For `invalid_request` from a bad body or query: what is wrong, by field.",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "code",
+                    "request_id"
+                ],
+                "title": "Problem"
+            },
+            "SignUpMemberRequest": {
+                "type": "object",
+                "description": "Genie POS signs a customer up at the till, with the consent recorded there on every channel (contract \u00a73.2,\nADR-023).",
+                "properties": {
+                    "phone": {
+                        "type": "string",
+                        "description": "The customer's phone, E.164 or as typed.",
+                        "examples": [
+                            "+60123456789"
+                        ],
+                        "maxLength": 30
+                    },
+                    "first_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "examples": [
+                            "Aina"
+                        ],
+                        "maxLength": 100
+                    },
+                    "email": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "email",
+                        "description": "Needed for consent to email.",
+                        "maxLength": 255
+                    },
+                    "outlet_id": {
+                        "type": "string",
+                        "description": "Where the customer signed up.",
+                        "examples": [
+                            "OUT-12"
+                        ],
+                        "maxLength": 100
+                    },
+                    "consent": {
+                        "type": "object",
+                        "description": "Every channel, as the customer left it ticked. Each is ticked by default under the privacy notice; the customer may untick any. Email may be ticked with no email given: the consent covers the details they give, and nothing is emailed until there is an address (R4).",
+                        "properties": {
+                            "sms": {
+                                "type": "boolean"
+                            },
+                            "email": {
+                                "type": "boolean"
+                            },
+                            "whatsapp": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "sms",
+                            "email",
+                            "whatsapp"
+                        ]
+                    },
+                    "asked_by": {
+                        "type": "object",
+                        "description": "The staff member at the till who signed the customer up.",
+                        "properties": {
+                            "pos_staff_id": {
+                                "type": "string",
+                                "examples": [
+                                    "STF-4"
+                                ],
+                                "maxLength": 100
+                            }
+                        },
+                        "required": [
+                            "pos_staff_id"
+                        ]
+                    }
+                },
+                "required": [
+                    "phone",
+                    "outlet_id",
+                    "consent",
+                    "asked_by"
+                ],
+                "title": "SignUpMemberRequest"
+            }
+        }
+    }
+}

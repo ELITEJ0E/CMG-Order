@@ -1,0 +1,30 @@
+{
+    "name": "genie/period",
+    "version": "0.1.0",
+    "description": "Genie period and comparison math: the period's URL token, and the dates a period is compared with (Previous Period, Previous Year, by weekday or date).",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "nesbot/carbon": "^3.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Genie\\Period\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

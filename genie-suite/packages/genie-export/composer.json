@@ -1,0 +1,22 @@
+{
+    "name": "genie/export",
+    "version": "0.1.0",
+    "description": "Genie page export: the Excel workbook a page's cards are written into (its payload, its writer, an export's status).",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "illuminate/validation": "^13.0",
+        "openspout/openspout": "^5.14"
+    },
+    "autoload": {
+        "psr-4": {
+            "Genie\\Export\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POS Event envelope",
+  "description": "Every event Genie POS, or the Mini Program Backend (consumer contract §3.4), delivers to the CDP (contract §4.1). `data` is checked against the schema for `event_type` and `event_version`. Fields not listed here are ignored (§9).",
+  "type": "object",
+  "required": ["event_id", "event_type", "event_version", "tenant_id", "occurred_at", "producer", "data"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid", "description": "Unique per Tenant. A repeat is ignored." },
+    "event_type": { "type": "string", "minLength": 1, "maxLength": 50, "examples": ["OrderCompleted"] },
+    "event_version": { "type": "integer", "minimum": 1 },
+    "tenant_id": { "type": "string", "pattern": "^[1-9][0-9]{0,17}$", "description": "The Tenant's ID, the same as the request's Genie-Tenant-Id." },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "producer": { "enum": ["genie-pos", "genie-mini-program"], "description": "Who reports the order: `genie-pos` on the POS API, `genie-mini-program` on the consumer API. Each API takes only its own." },
+    "data": { "type": "object" }
+  }
+}

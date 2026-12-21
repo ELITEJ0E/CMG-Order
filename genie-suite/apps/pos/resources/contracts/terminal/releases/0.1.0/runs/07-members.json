@@ -1,0 +1,137 @@
+{
+  "description": "A member captured at the till and unlinked, then another linked.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000007f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000007f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007004",
+      "sequence": 4,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000007a00001",
+        "type": "takeaway",
+        "number": 1,
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007005",
+      "sequence": 5,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000007a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000007b00001",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 1720,
+          "discount": 0,
+          "net": 1720,
+          "service_charge": 0,
+          "tax": 103,
+          "total": 1823
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007006",
+      "sequence": 6,
+      "type": "MemberCaptured",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000007a00001",
+        "phone": "+60123456789",
+        "first_name": "Aminah",
+        "email": "aminah@example.com",
+        "consent": {
+          "sms": true,
+          "email": true,
+          "whatsapp": false
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007007",
+      "sequence": 7,
+      "type": "MemberUnlinked",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000007a00001"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000007008",
+      "sequence": 8,
+      "type": "MemberLinked",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000007a00001",
+        "member_id": "{{member}}"
+      }
+    }
+  ],
+  "flags": []
+}

@@ -1,0 +1,675 @@
+// Warehouse star schema for schema core.*
+// Source of truth: data-pipeline/dbt/dashboard/models/core/
+// Control plane (tenants, data_sources, ingestion) lives in genie.dbml — not here.
+//
+// This is a constellation, not one star. Facts share conformed dimensions.
+// Surrogate keys are md5 hashes (dbt_utils.generate_surrogate_key), stored as text.
+// Every analytical row carries tenant_id. Dashboard queries filter tenant_id.
+//
+// Stars:
+//   Sales     fct_orders, fct_order_items
+//             → dim_outlets, dim_products, dim_recipes, dim_customers (HH)
+//   Loyalty   fct_hh_order_loyalty_points → dim_members, dim_outlets, fct_orders
+//             fct_loyalty_points is tenant-grain (MK); no member or outlet key
+//   Inventory fct_inventory_ending → dim_outlets, dim_inventory_items
+//             Ideal unit cost walks dim_recipes → br_recipe_inventory → dim_inventory_items
+
+Project core {
+  database_type: 'PostgreSQL'
+  Note: 'dbt core layer. Incremental facts and dimensions. tenant_id on every row.'
+}
+
+// ---------------------------------------------------------------------------
+// Conformed dimensions
+// ---------------------------------------------------------------------------
+
+Table core.dim_outlets {
+  outlet_key varchar [pk, not null, note: "md5(data_source_id, source_outlet_id)"]
+  tenant_id bigint [not null]
+  data_source_id bigint [not null]
+  ingested_at timestamp [note: "timestamptz"]
+  source_outlet_id varchar [not null]
+  outlet_name varchar
+  display_name varchar [not null, note: "seed override else outlet_name"]
+  override_region varchar [note: "curated state label; null when unmatched"]
+  outlet_code varchar
+  outlet_address varchar
+  outlet_city varchar
+  outlet_state varchar
+  outlet_zip varchar
+  outlet_country varchar
+  outlet_phone varchar
+  outlet_email varchar
+  timezone varchar
+  source_region_id varchar
+  region_name varchar [note: "denormalized from source region; not region_key"]
+  region_code varchar
+  outlet_status varchar
+  start_operation_date date [note: "SSSG maturity"]
+  stop_operation_date date [note: "null while open"]
+  updated_at timestamp [note: "timestamptz"]
+
+  Note: "Outlet dimension. Coordinates live on dim_outlet_geo, not here."
+}
+
+Table core.dim_outlet_geo {
+  outlet_key varchar [pk, not null, ref: - core.dim_outlets.outlet_key]
+  tenant_id bigint
+  data_source_id bigint
+  source_outlet_id varchar
+  latitude decimal [note: "WGS84; null when postcode does not resolve"]
+  longitude decimal
+  geo_source varchar [note: "postcode_centroid today"]
+  geo_precision varchar [note: "postcode today"]
+  postcode_normalized varchar
+  postcode_place_name varchar
+  state_code varchar
+  state_name varchar
+  map_pane varchar [note: "peninsular or borneo"]
+  outlet_status varchar
+  updated_at timestamp
+
+  Note: "1:1 outlet extension. View. Do not join coordinates onto dim_outlets."
+}
+
+Table core.dim_regions {
+  region_key varchar [pk, not null, note: "md5(data_source_id, source_region_id)"]
+  tenant_id bigint
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_region_id varchar [not null]
+  region_name varchar
+  region_name_alt varchar
+  region_code varchar
+  source_country_id varchar
+  updated_at timestamp
+
+  Indexes {
+    (data_source_id, source_region_id) [unique]
+  }
+}
+
+Table core.dim_products {
+  product_key varchar [pk, not null]
+  tenant_id bigint
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_product_id varchar [not null, note: "EIOS PRODUCT_ID grain"]
+  source_product_code varchar [note: "not unique; latest UPD_DATE wins on the fact"]
+  source_product_type varchar
+  source_product_subcategory varchar [note: "menu sub-category"]
+  source_product_name varchar
+  source_product_category varchar
+  product_name varchar
+  display_name varchar [not null]
+  category_name varchar
+  category_display_name varchar [not null]
+  item_class varchar [note: "HH mix band: Food, Beverage, Dessert, Merchandise"]
+  description varchar
+  image_url varchar
+  product_status varchar
+  source_data_stamp varchar
+  source_updated_at timestamp
+  recipe_key varchar [ref: > core.dim_recipes.recipe_key, note: "current active recipe; null if none or ambiguous"]
+  updated_at timestamp
+
+  Note: "Ideal unit cost is not stored here. It is period-dependent on fct_order_items."
+}
+
+Table core.dim_customers {
+  customer_key varchar [pk, not null]
+  tenant_id bigint [not null]
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_customer_id varchar [not null]
+  customer_code varchar
+  full_name varchar
+  phone varchar [note: "PII"]
+  normalized_phone varchar [note: "Malaysian-normalized; optional member match"]
+  preferred_lang varchar
+  membership_tier varchar [note: "HH: latest trailing-12-month spend band"]
+  price_tier_id varchar
+  loyalty_points bigint [note: "current balance snapshot, not a ledger"]
+  lifetime_spend decimal
+  is_active boolean
+  joined_at timestamp
+  last_visit timestamp
+  updated_at timestamp
+
+  Indexes {
+    (data_source_id, source_customer_id) [unique]
+  }
+
+  Note: "POS guest master. HH mst_customer today. MK has no customer master."
+}
+
+Table core.dim_loyalty_members {
+  member_key varchar [pk, not null, note: "source loyalty account, not the resolved Member"]
+  tenant_id bigint [not null]
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_account_id varchar [not null]
+  contact_no varchar [note: "PII"]
+  normalized_contact_no varchar
+  enrolled_at timestamp
+  updated_at timestamp
+
+  Indexes {
+    (data_source_id, source_account_id) [unique]
+  }
+}
+
+Table core.dim_members {
+  member_key varchar [pk, not null, note: "resolved identity across customer and loyalty sources"]
+  tenant_id bigint [not null]
+  data_source_id bigint
+  normalized_phone varchar
+  customer_key varchar [ref: > core.dim_customers.customer_key]
+  loyalty_member_key varchar [ref: > core.dim_loyalty_members.member_key]
+  joined_at timestamp [note: "earliest enrolment across phone-merged sources"]
+  ingested_at timestamp
+  updated_at timestamp
+
+  Note: "One row per identified Member. Walk-ins are not Members."
+}
+
+Table core.dim_recipes {
+  recipe_key varchar [pk, not null]
+  product_key varchar [ref: > core.dim_products.product_key]
+  tenant_id bigint
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_recipe_id varchar
+  recipe_type varchar
+  recipe_code varchar
+  recipe_description varchar
+  source_product_type varchar
+  source_product_code varchar
+  source_product_size_code varchar
+  source_product_variant_code varchar
+  recipe_status varchar [note: "A = active"]
+  topping_code varchar
+  updated_at timestamp
+}
+
+Table core.dim_recipe_components {
+  recipe_component_key varchar [pk, not null]
+  recipe_key varchar [not null, ref: > core.dim_recipes.recipe_key]
+  inventory_item_key varchar [ref: > core.dim_inventory_items.inventory_item_key, note: "set when ref type is INVENTORY"]
+  child_recipe_key varchar [ref: > core.dim_recipes.recipe_key, note: "set when ref type is BOM"]
+  tenant_id bigint
+  data_source_id bigint
+  ingested_at timestamp
+  source_recipe_detail_id varchar
+  source_recipe_id varchar
+  recipe_ref_type varchar [note: "INVENTORY or BOM"]
+  source_recipe_item_id varchar
+  recipe_value decimal
+  source_replacement_item_id varchar
+  channels_validity varchar
+  component_status varchar
+  recipe_extra_value decimal
+  source_store_not_valid_for_id varchar
+  source_store_valid_for_id varchar
+  applicable_setting varchar
+  store_tier_id varchar
+  updated_at timestamp
+}
+
+Table core.dim_inventory_items {
+  inventory_item_key varchar [pk, not null]
+  tenant_id bigint
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_inventory_id varchar
+  inventory_name varchar
+  inventory_code varchar
+  sku_number varchar
+  jde_ref_number varchar
+  inventory_status varchar
+  unit_price decimal [note: "master unit price; null when unset"]
+  cost_per_recipe_uom decimal [note: "ideal unit cost only"]
+  source_category_id varchar
+  source_subcategory_id varchar
+  allow_wastage boolean
+  updated_at timestamp
+}
+
+Table core.br_recipe_inventory {
+  recipe_explosion_key varchar [pk, not null, note: "md5(recipe_key, inventory_item_key)"]
+  recipe_key varchar [not null, ref: > core.dim_recipes.recipe_key]
+  inventory_item_key varchar [ref: > core.dim_inventory_items.inventory_item_key, note: "null when the path is incomplete"]
+  exploded_recipe_value decimal [note: "cumulative recipe_value along the BOM path"]
+  is_incomplete boolean [note: "cycle, dangling nested recipe, unknown ref, or depth cap"]
+  tenant_id bigint
+  data_source_id bigint
+  ingested_at timestamp
+  updated_at timestamp
+
+  Indexes {
+    (recipe_key, inventory_item_key) [unique]
+  }
+
+  Note: "Bridge. One row per root recipe × inventory leaf after recursive BOM expansion."
+}
+
+// ---------------------------------------------------------------------------
+// Sales star
+// ---------------------------------------------------------------------------
+
+Table core.fct_orders {
+  order_key varchar [pk, not null]
+  outlet_key varchar [ref: > core.dim_outlets.outlet_key]
+  tenant_id bigint [not null]
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_order_id varchar [not null]
+  source_outlet_id varchar [not null]
+  source_outlet_name varchar
+  business_date date
+  ordered_at timestamp
+  submitted_at timestamp [note: "HH; null for MK"]
+  kitchen_at timestamp [note: "HH"]
+  ready_at timestamp [note: "HH"]
+  completed_at timestamp [note: "HH; dine-in includes eating time"]
+  gross_amount decimal
+  discount_amount decimal
+  service_charge_amount decimal
+  currency varchar
+  tax_amount decimal
+  tax_rate decimal
+  total_before_rounding_amount decimal
+  rounding_amount decimal
+  total_amount decimal
+  order_status varchar
+  channel varchar [note: "degenerate: store, grab, mobile"]
+  channel_display varchar
+  order_type varchar [note: "degenerate: delivery, dinein, pickup, takeaway"]
+  order_type_display varchar
+  payment_method varchar [note: "degenerate"]
+  source_channel varchar
+  source_coupon_name varchar
+  coupon_name varchar
+  coupon_amount decimal
+  source_user_id varchar [note: "HH: customer_id. MK: ORT_USERID, not a customer FK"]
+  customer_phone varchar [note: "PII"]
+  source_order_status varchar
+  source_payment_method varchar
+  updated_at timestamp
+
+  Indexes {
+    (data_source_id, business_date, source_outlet_id, source_order_id) [unique]
+  }
+
+  Note: "Grain: one order. Channel, order type, and payment method are degenerate dimensions."
+}
+
+Table core.fct_order_items {
+  order_item_key varchar [pk, not null]
+  order_key varchar [not null, ref: > core.fct_orders.order_key]
+  outlet_key varchar [ref: > core.dim_outlets.outlet_key]
+  product_key varchar [ref: > core.dim_products.product_key]
+  recipe_key varchar [ref: > core.dim_recipes.recipe_key, note: "MK only; null for HH and unmatched recipes"]
+  tenant_id bigint [not null]
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_order_item_id varchar
+  source_order_id varchar
+  source_outlet_id varchar
+  business_date date
+  source_line_seq varchar
+  source_line_sub_seq varchar
+  line_rank int
+  source_product_code varchar
+  source_item_status varchar
+  product_name varchar
+  category_name varchar
+  metadata json [note: "always null in core today"]
+  quantity decimal
+  unit_price decimal
+  gross_amount decimal
+  discount_amount decimal
+  line_total_amount decimal
+  ideal_unit_cost decimal [note: "MK: exploded BOM. HH: as-of seed book"]
+  ideal_food_cost decimal [note: "ideal_unit_cost × quantity"]
+  ideal_cost_complete boolean
+  gross_profit decimal [note: "gross_amount − ideal_food_cost"]
+  item_status varchar
+  ordered_at timestamp
+  updated_at timestamp
+
+  Indexes {
+    (data_source_id, business_date, source_outlet_id, source_order_id, source_line_seq, source_line_sub_seq, line_rank) [unique]
+    (tenant_id, source_product_code, business_date)
+  }
+
+  Note: "Grain: one order line. Central sales fact for margin."
+}
+
+// ---------------------------------------------------------------------------
+// Loyalty star
+// ---------------------------------------------------------------------------
+
+Table core.fct_hh_order_loyalty_points {
+  points_event_id varchar [pk, not null]
+  tenant_id bigint [not null]
+  data_source_id bigint
+  ingested_at timestamp
+  points_reference varchar [note: "source_order_id"]
+  source_customer_id varchar
+  acc_contact varchar
+  store_name varchar
+  points_collected bigint
+  points_redeemed bigint
+  transaction_at timestamp
+  business_date date [not null]
+  exchange_type varchar [note: "reward_code"]
+  source varchar [note: "hh_synthetic"]
+  is_synthetic boolean [not null, note: "always true"]
+  order_key varchar [ref: > core.fct_orders.order_key]
+  member_key varchar [ref: > core.dim_members.member_key]
+  outlet_key varchar [ref: > core.dim_outlets.outlet_key]
+  earn_boost_reward_code varchar
+  redeem_reward_code varchar
+
+  Note: "Grain: one complete HH member order with earn and/or redeem. Demo overlay, not POS truth."
+}
+
+Table core.fct_loyalty_points {
+  points_event_id varchar [pk, not null]
+  tenant_id bigint [not null]
+  data_source_id bigint
+  ingested_at timestamp
+  points_reference varchar
+  source_customer_id varchar [note: "not resolved to dim_customers or dim_members"]
+  acc_contact varchar
+  store_name varchar [note: "degenerate; no outlet_key"]
+  points_collected bigint
+  points_redeemed bigint
+  transaction_at timestamp
+  business_date date [not null]
+  exchange_type varchar
+  source varchar
+
+  Note: "Grain: one MK loyalty points transaction. Tenant-level only."
+}
+
+// ---------------------------------------------------------------------------
+// Inventory star
+// ---------------------------------------------------------------------------
+
+Table core.fct_inventory_ending {
+  inventory_ending_key varchar [pk, not null]
+  outlet_key varchar [ref: > core.dim_outlets.outlet_key]
+  inventory_item_key varchar [ref: > core.dim_inventory_items.inventory_item_key]
+  tenant_id bigint
+  data_source_id bigint [not null]
+  ingested_at timestamp
+  source_inventory_ending_id varchar
+  source_outlet_id varchar
+  business_date date
+  source_inventory_id varchar
+  unit_price_1 decimal [note: "actual food cost rate"]
+  unit_price_2 decimal
+  unit_price_3 decimal
+  order_uom_code varchar
+  count_uom_code varchar
+  recipe_uom_code varchar
+  opening_quantity decimal
+  receiving_quantity decimal
+  transfer_in_quantity decimal
+  transfer_out_quantity decimal
+  wastage_quantity decimal
+  ending_quantity decimal
+  actual_usage_quantity decimal
+  ideal_usage_quantity decimal
+  staff_meal_quantity decimal
+  food_cost decimal [note: "(open + recv + xfer in − xfer out − waste − end − staff meal) × unit_price_1"]
+  ideal_food_cost decimal [note: "ideal_usage_quantity × unit_price_1"]
+  updated_at timestamp
+
+  Note: "Grain: one inventory item at one outlet on one business date."
+}
+
+// ---------------------------------------------------------------------------
+// Menu structure (timeless). Joined to sales at query time on product code.
+// ---------------------------------------------------------------------------
+
+Table core.dim_menu_combos {
+  tenant_id bigint
+  data_source_id bigint
+  combo_id varchar [not null]
+  product_key varchar [ref: > core.dim_products.product_key]
+  product_id varchar [pk, not null, note: "source_product_code"]
+  product_name varchar
+  combo_code varchar
+  combo_type varchar
+  bundle_price decimal [note: "listed price, not realized selling price"]
+  max_slots int
+  slot_count int
+  is_active boolean [not null]
+  created_at timestamp
+  updated_at timestamp
+  refreshed_at timestamp
+
+  Note: "HH only. Combo sales stay on fct_order_items; this is the menu definition."
+}
+
+Table core.dim_menu_combo_components {
+  tenant_id bigint
+  data_source_id bigint
+  combo_product_id varchar [not null, ref: > core.dim_menu_combos.product_id]
+  combo_name varchar
+  combo_id varchar
+  bundle_price decimal
+  slot_id varchar [not null]
+  slot_name varchar
+  slot_sort int
+  component_product_id varchar [not null, note: "source_product_code of the default slot item"]
+  component_name varchar
+  qty decimal [not null]
+  unit_price decimal [note: "lowest sort_order tier list price"]
+  refreshed_at timestamp
+
+  Indexes {
+    (combo_product_id, slot_id, component_product_id) [unique]
+  }
+
+  Note: "HH only. One row per combo × default slot item."
+}
+
+Table core.dim_product_modifiers {
+  tenant_id bigint
+  data_source_id bigint
+  product_id varchar [not null, note: "source_product_code"]
+  group_id varchar [not null]
+  group_name varchar
+  group_sort int
+  modifier_id varchar [not null]
+  modifier_name varchar
+  flat_upcharge decimal [note: "0 = included"]
+  is_default boolean
+  modifier_sort int
+  refreshed_at timestamp
+
+  Indexes {
+    (product_id, group_id, modifier_id) [unique]
+  }
+
+  Note: "HH only. One row per product × modifier option."
+}
+
+Table core.dim_product_list_prices {
+  tenant_id bigint
+  data_source_id bigint
+  product_id varchar [not null, note: "source_product_code"]
+  row_kind varchar [not null, note: "tier or delivery"]
+  tier_id varchar
+  label varchar [not null]
+  price decimal [not null]
+  sort_order int
+  refreshed_at timestamp
+
+  Indexes {
+    (product_id, row_kind, tier_id) [unique]
+  }
+
+  Note: "HH only. In-store tier prices plus an optional delivery row."
+}
+
+// ---------------------------------------------------------------------------
+// Reference catalogs. No fact foreign keys.
+// ---------------------------------------------------------------------------
+
+Table core.dim_eios_value_aliases {
+  map_type varchar [not null, note: "channel or order_type"]
+  alias varchar [not null, note: "canonical filter id"]
+  display_value varchar [not null]
+
+  Indexes {
+    (map_type, alias) [pk]
+  }
+
+  Note: "Curated alias → UI label. Outlet labels stay on dim_outlets.display_name."
+}
+
+Table core.dim_hh_loyalty_tiers {
+  tenant_id bigint [not null]
+  tier_name varchar [not null, note: "BRONZE, SILVER, GOLD, PLATINUM"]
+  tier_rank int [not null]
+  qualification_points_12m int
+  equivalent_annual_spend_rm decimal
+  points_earn_per_rm decimal [not null]
+  benefits varchar
+  validity_months int
+  enrolment_channels varchar
+  refreshed_at timestamp
+
+  Indexes {
+    (tenant_id, tier_name) [pk]
+    (tenant_id, tier_rank) [unique]
+  }
+
+  Note: "Join dim_customers on (tenant_id, membership_tier = tier_name). Current snapshot, not tier history."
+}
+
+Table core.dim_hh_loyalty_rewards {
+  reward_key varchar [pk, not null]
+  tenant_id bigint [not null]
+  data_source_id bigint
+  reward_code varchar [not null]
+  reward_name varchar [not null]
+  reward_type varchar [not null]
+  points_price int [not null]
+  terms varchar
+  eligible_tiers varchar
+  redemption_channels varchar
+  validity varchar
+  kind varchar [not null, note: "voucher, free_item, earn_boost"]
+  cost_basis varchar
+  cost_item_code varchar
+  cost_item_name varchar
+  face_value decimal
+  reward_cost decimal
+  refreshed_at timestamp
+
+  Indexes {
+    (tenant_id, reward_code) [unique]
+  }
+
+  Note: "HH reward catalogue. Not redemption volumes."
+}
+
+Table core.dim_hh_customer_segments {
+  tenant_id bigint [not null]
+  segment_code varchar [not null]
+  segment_name varchar [not null]
+  segment_type varchar
+  definition varchar
+  qualifying_rule varchar
+  primary_day_part varchar
+  typical_channels varchar
+  typical_categories varchar
+  pct_of_member_base decimal
+  indicative_members int
+  avg_order_value decimal
+  visits_per_month decimal
+  avg_basket_items decimal
+  recommended_action varchar
+  status varchar [not null, note: "Active"]
+  refreshed_at timestamp
+
+  Indexes {
+    (tenant_id, segment_code) [pk]
+  }
+
+  Note: "HH demo segment catalog. Overlaps by design. Not computed from facts."
+}
+
+Table core.dim_performance_targets {
+  tenant_id bigint [not null]
+  metric varchar [not null, note: "sales_amount, gross_margin_pct, food_cost_pct, avg_bill_size"]
+  cadence varchar [not null, note: "weekly"]
+  target_value decimal [not null]
+  higher_better boolean [not null]
+  refreshed_at timestamp
+
+  Indexes {
+    (tenant_id, metric) [pk]
+  }
+
+  Note: "Tenant operating targets. Business input, not transaction-derived."
+}
+
+// Logical joins that are not stored as a surrogate on the fact.
+Ref: core.dim_outlets.(data_source_id, source_region_id) > core.dim_regions.(data_source_id, source_region_id)
+
+Ref: core.fct_orders.(data_source_id, source_user_id) > core.dim_customers.(data_source_id, source_customer_id)
+
+Ref: core.dim_customers.(tenant_id, membership_tier) > core.dim_hh_loyalty_tiers.(tenant_id, tier_name)
+
+Ref: core.dim_product_modifiers.product_id > core.dim_products.source_product_code
+
+Ref: core.dim_product_list_prices.product_id > core.dim_products.source_product_code
+
+Ref: core.dim_menu_combo_components.component_product_id > core.dim_products.source_product_code
+
+TableGroup sales_star {
+  core.fct_orders
+  core.fct_order_items
+  core.dim_outlets
+  core.dim_outlet_geo
+  core.dim_regions
+  core.dim_products
+  core.dim_customers
+  core.dim_eios_value_aliases
+}
+
+TableGroup loyalty_star {
+  core.fct_hh_order_loyalty_points
+  core.fct_loyalty_points
+  core.dim_members
+  core.dim_loyalty_members
+  core.dim_hh_loyalty_tiers
+  core.dim_hh_loyalty_rewards
+  core.dim_hh_customer_segments
+}
+
+TableGroup inventory_star {
+  core.fct_inventory_ending
+  core.dim_recipes
+  core.dim_recipe_components
+  core.dim_inventory_items
+  core.br_recipe_inventory
+}
+
+TableGroup menu_structure {
+  core.dim_menu_combos
+  core.dim_menu_combo_components
+  core.dim_product_modifiers
+  core.dim_product_list_prices
+}
+
+TableGroup reference_catalogs {
+  core.dim_performance_targets
+}

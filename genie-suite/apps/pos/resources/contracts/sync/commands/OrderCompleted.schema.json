@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderCompleted.schema.json",
+    "title": "POS sync: OrderCompleted payload",
+    "description": "An open order paid and completed: the bill the device showed at the end, and the e-receipt token it made. Payments short of the bill are flagged (underpaid), not refused.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "bill",
+        "receipt_token",
+        "business_date"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        },
+        "receipt_token": {
+            "$ref": "../definitions.schema.json#/$defs/receipt_token"
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date",
+            "description": "The business day the device has open at completion: the day whose reports count the sale."
+        }
+    }
+}

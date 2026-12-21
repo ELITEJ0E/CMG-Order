@@ -1,0 +1,60 @@
+# The CDP's dbt project: `raw_cdp`, which sync/cdp.py loads from the CDP's
+# databases, into the `cdp` marts the CDP's Segments and analytics read (CDP
+# slice 8a), all in the CDP's own warehouse (genie_cdp_warehouse), as
+# cdp_transform. It reads nothing the Dashboard's project (../dashboard) builds;
+# the macros and packages both use are ../shared (packages.yml).
+name: 'cdp'
+version: '1.0.0'
+config-version: 2
+
+# Its profile in ../profiles.yml (--profiles-dir ..): a target per warehouse it builds.
+profile: 'cdp'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Eager (dbt default) also selects tests that merely *reference* a selected
+# model. Cautious only runs a test when every parent model is selected.
+flags:
+  indirect_selection: cautious
+
+# Business dates are calendar days in shared.business_timezone(); the marts'
+# as-of date is shared.cdp_as_of_date(), the last Closed Day unless var
+# cdp_as_of_date pins it.
+vars:
+  cdp_raw_schema: raw_cdp
+
+models:
+  cdp:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: staging
+    # The CDP's contract: rebuilt in full each night, and dbt swaps each
+    # table in one transaction. Only cdp_reader, the CDP's warehouse role
+    # (infra/postgres/grants/warehouse.sql), reads them.
+    marts:
+      +materialized: table
+      +schema: cdp
+      +contract:
+        enforced: true
+      # `usage` on the schema is granted once by warehouse.sql: models
+      # granting it in parallel collide ("tuple concurrently updated").
+      +grants:
+        select: [cdp_reader]
+
+# The Demo data tests (tests/demo/): each Demo Tenant's raw orders against the
+# marts, and its last Closed Day. The runner's build excludes them and runs them
+# after it, as the run's own step `demo data` (data-pipeline/sync/transform.py,
+# DEMO_SELECTOR; runner/work.py), so a failure never holds back the build.
+data_tests:
+  cdp:
+    demo:
+      +tags: ['demo']

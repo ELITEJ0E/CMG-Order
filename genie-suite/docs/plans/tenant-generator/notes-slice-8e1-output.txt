@@ -1,0 +1,200 @@
+Slice 8e-1, 2026-12-16 15:54, on 2fc9bcea, uncommitted
+
+## bash -n bin/demo-tenant (shellcheck isn't installed)
+clean
+
+## CDP: php artisan test tests/Feature/DemoTenants
+{"tool":"pest","result":"passed","tests":17,"passed":17,"assertions":2635,"duration_ms":8320}
+
+## CDP: composer test (the two failures are CheckDemoTenant's, unchanged here, and were in notes-slice-7e-output.txt)
+ INFO Configuration cache cleared successfully. 
+
+{"tool":"pest","result":"failed","tests":1979,"passed":1976,"assertions":51561,"duration_ms":97232,"failed":2,"failures":[{"test":"P\\Tests\\Arch\\CustomerApiTest::__pest_evaluable_the_Customer_API_is_used_only_by_itself__the_providers_that_register_it__and_its_factories__seeders_and_tests","file":"/Users/bx.chiew/dev/work/genie-suite/apps/cdp/app/DemoTenants/CheckDemoTenant.php","line":6,"message":"Expecting 'App\\Customer\\CustomerDatabase' not to be used on 'App\\DemoTenants\\CheckDemoTenant'."},{"test":"P\\Tests\\Arch\\WarehouseTest::__pest_evaluable_only_App_Warehouse_queries_the_warehouse","file":"/Users/bx.chiew/dev/work/genie-suite/apps/cdp/app/DemoTenants/CheckDemoTenant.php","line":9,"message":"Expecting 'App\\Warehouse\\WarehouseDatabase' not to be used on 'App\\DemoTenants\\CheckDemoTenant'."}],"skipped":1}
+Script @php artisan test --parallel handling the test event returned with error code 1
+
+## Dashboard: php artisan test --filter=DemoTenantTest
+{"tool":"pest","result":"passed","tests":12,"passed":12,"assertions":50,"duration_ms":9242}
+
+## Generator: vendor/bin/pest (DemoLoginTest and RegistryRealmTest included)
+  ✓ it shows hungry-house's delivery, channels and payments over all or… 0.02s  
+  ✓ it shows the mamak's around-the-clock hours and its after-midnight…  0.02s  
+
+   PASS  Tests\Feature\DemoLoginTest
+  ✓ it adds the whole login as the stack's realm file has it, then chan… 4.95s  
+  ✓ it adds the whole login as the stack's realm file has it, then chan… 4.01s  
+  ✓ it never shows a password, in an argument or in its output, even wh… 6.73s  
+  ✓ it never shows a password, in an argument or in its output, even wh… 6.27s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  3.43s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  2.93s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  2.47s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  2.35s  
+  ✓ it finishes a run that stopped half-way when it is run again         4.78s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.07s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.08s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.06s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.06s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.12s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.71s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.71s  
+  ✓ it notes an Organization that differs from the realm file, and leav… 1.08s  
+  ✓ it changes nothing in a dry run, or when the answer is no with data… 5.80s  
+  ✓ it changes nothing in a dry run, or when the answer is no with data… 4.89s  
+  ✓ it refuses on staging when Keycloak's container has no DEMO_TENANT_… 2.00s  
+  ✓ it is the command that up names when the login is missing with ('de… 2.20s  
+  ✓ it is the command that up names when the login is missing with ('co… 3.54s  
+  ✓ it seeds only the Demo named, and checks it with 512 MB              2.39s  
+
+   PASS  Tests\Feature\GenerateCommandTest
+  ✓ it generates a Demo Tenant that verify accepts                       0.08s  
+  ✓ it resolves --anchor=yesterday in the Archetype's time zone          0.04s  
+  ✓ it resolves --anchor=today in the Archetype's time zone              0.03s  
+  ✓ it takes an Archetype by path                                        0.03s  
+  ✓ it refuses a directory that is not empty, unless forced              0.04s  
+  ✓ it refuses a period that starts on or before 2024-12-31, when customers are still joining
+  ✓ it rejects bad input with a clear message with dataset "an unknown Archetype"
+  ✓ it rejects bad input with a clear message with dataset "a malformed anchor"
+  ✓ it rejects bad input with a clear message with dataset "zero days"
+  ✓ it rejects bad input with a clear message with dataset "a seed that is not a number"
+
+   PASS  Tests\Feature\RegistryCommandTest
+  ✓ it prints an entry as KEY=value lines for bash, resolving yesterday… 0.01s  
+  ✓ it resolves today in the Archetype's time zone
+  ✓ it prints a fixed anchor as written, and with --generate-command only the command that generates the entry
+  ✓ it reads the repo root's Registry by default
+  ✓ it fails on a name the Registry does not have, listing the ones it has
+  ✓ it prints how a generated Demo Tenant differs from the entry, one l… 0.08s  
+  ✓ it fails with --differences on a directory that holds no Demo Tenant
+
+   PASS  Tests\Feature\RegistryRealmTest
+  ✓ it has every Registry entry's login and Organization in the realm with dataset "dev"
+  ✓ it has every Registry entry's login and Organization in the realm with dataset "staging"
+
+   PASS  Tests\Feature\VerifyCommandTest
+  ✓ it fails on a tampered Demo Tenant, listing the reasons              0.04s  
+  ✓ it fails on a directory that holds no Demo Tenant
+
+  Tests:    47 passed (173 assertions)
+  Duration: 69.20s
+
+
+## The throwaway Keycloak, dev's realm file
+=== dev: genie-kc-8e1 started, realm file infra/keycloak/realm-genie.json without Kopi Lane
+PASS  dry run on a realm without the Demo: lists all parts, changes nothing
+==> Keycloak (container genie-keycloak): the login of Tenant 9001
+  missing: the user demo-kopitiam@genie.test, to be made with the realm file's password
+  missing: its role dashboard/admin
+  missing: its role cdp/admin
+  missing: the Organization Kopi Lane (#9001) (tenant-9001) of Tenant 9001
+  missing: the user's membership of it
+  added: the user demo-kopitiam@genie.test (ID d7182f0a-dc81-44c8-a360-91b6189f9fb2)
+  added: its roles dashboard/admin
+  added: its roles cdp/admin
+  added: the Organization Kopi Lane (#9001) (ID cde37026-789c-4f4e-9f16-c5d175f547d1)
+  added: the user's membership of it
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+PASS  everything added
+PASS  client roles are the realm file's: {'dashboard': ['admin'], 'cdp': ['admin']}
+PASS  a second run changes nothing: same user ID, credential and everything else
+PASS  signs in with the realm file's password, client cdp: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "cde37026-789c-4f4e-9f16-c5d175f547d1"}}
+PASS  signs in with the realm file's password, client dashboard: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "cde37026-789c-4f4e-9f16-c5d175f547d1"}}
+PASS  missing on its own: the membership; added, the user's ID and password as before
+PASS  missing on its own: a role; added, the user's ID and password as before
+PASS  missing on its own: the Organization; added, the user's ID and password as before
+PASS  the credential was never touched
+PASS  missing on its own: the user; added, a new user
+PASS  stopped after the user and roles: exit 1, says to run it again
+PASS  run again: finished, the same user
+PASS  signs in after the interrupted run, client cdp: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "0e548448-227b-4de9-aff2-a257849a5178"}}
+PASS  signs in after the interrupted run, client dashboard: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "0e548448-227b-4de9-aff2-a257849a5178"}}
+PASS  refused, nothing written: the name and alias are another Tenant's
+PASS  refused, nothing written: two Organizations of the Tenant
+PASS  refused, nothing written: the user is in another Organization too
+PASS  refused, nothing written: the user is disabled
+PASS  refused, nothing written: the Organization is disabled
+PASS  refused, nothing written: the client lacks the role
+PASS  refused, nothing written: the realm lacks the client
+sampled: 215 kcadm lines in docker top, 25 of them creates; 421 lines in ps
+PASS  no password in docker top, in ps or in the output
+removed: genie-kc-8e1 is gone
+=== dev: 0 failed
+exit 0
+
+## The throwaway Keycloak, staging's realm file
+=== staging: genie-kc-8e1 started, realm file infra/staging/keycloak/realm-genie.json without Kopi Lane
+PASS  dry run on a realm without the Demo: lists all parts, changes nothing
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Keycloak (service keycloak): the login of Tenant 9001
+  missing: the user demo-kopitiam@genie.test, to be made with the password DEMO_TENANT_PASSWORD has in Keycloak's container
+  missing: its role cdp/admin
+  missing: the Organization Kopi Lane (#9001) (tenant-9001) of Tenant 9001
+  missing: the user's membership of it
+  added: the user demo-kopitiam@genie.test (ID c59f860b-586b-4e8c-9c32-07ba39d568f4)
+  added: its roles cdp/admin
+  added: the Organization Kopi Lane (#9001) (ID 01ede43d-caf7-41a4-9fb3-fb6da0d11684)
+  added: the user's membership of it
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+The Dashboard signs in locally on staging: its Tenant and user are made once, at host setup (infra/staging/README.md).
+PASS  everything added
+PASS  client roles are the realm file's: {'cdp': ['admin']}
+PASS  a second run changes nothing: same user ID, credential and everything else
+PASS  signs in with the realm file's password, client cdp: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "01ede43d-caf7-41a4-9fb3-fb6da0d11684"}}
+PASS  missing on its own: the membership; added, the user's ID and password as before
+PASS  missing on its own: a role; added, the user's ID and password as before
+PASS  missing on its own: the Organization; added, the user's ID and password as before
+PASS  the credential was never touched
+PASS  missing on its own: the user; added, a new user
+PASS  stopped after the user and roles: exit 1, says to run it again
+PASS  run again: finished, the same user
+PASS  signs in after the interrupted run, client cdp: genie_organization {"tenant-9001": {"entitlements": ["dashboard", "cdp", "mobile_app"], "tenant_id": ["9001"], "tenant_name": ["Kopi Lane"], "id": "d8f8eb04-effe-4269-a480-6a9625b6da3d"}}
+PASS  refused, nothing written: the name and alias are another Tenant's
+PASS  refused, nothing written: two Organizations of the Tenant
+PASS  refused, nothing written: the user is in another Organization too
+PASS  refused, nothing written: the user is disabled
+PASS  refused, nothing written: the Organization is disabled
+PASS  refused, nothing written: the client lacks the role
+PASS  refused, nothing written: the realm lacks the client
+sampled: 171 kcadm lines in docker top, 28 of them creates; 371 lines in ps
+PASS  no password in docker top, in ps or in the output
+removed: genie-kc-8e1 is gone
+=== staging: 0 failed
+exit 0
+
+## Dev, read only: bin/demo-tenant login kopitiam --dry-run
+
+==> Keycloak (container genie-keycloak): the login of Tenant 9001
+  exists: the user demo-kopitiam@genie.test (ID 3166b889-6e05-466a-8fc5-7679e9a90450; its ID, password and profile stay as they are)
+  exists: its role dashboard/admin
+  exists: its role cdp/admin
+  exists: the Organization Kopi Lane (#9001) (tenant-9001) of Tenant 9001
+  exists: the user's membership of it
+Nothing to add.
+
+Dry run: nothing was changed.
+exit 0
+
+## Dev, read only: bin/demo-tenant up kopitiam --dry-run, HEAD's script (<) against this one (>): all that differs
+29c29
+<   [dry run] in apps/cdp: php artisan db:seed --class=DemoTenantSeeder --force
+---
+>   [dry run] in apps/cdp: php artisan demo-tenant:seed kopitiam
+49c49
+<   [dry run] in apps/dashboard: php artisan demo-tenant:check kopitiam
+---
+>   [dry run] in apps/dashboard: php -d memory_limit=512M artisan demo-tenant:check kopitiam
+52c52
+<   [dry run] in apps/cdp: php artisan demo-tenant:check kopitiam
+---
+>   [dry run] in apps/cdp: php -d memory_limit=512M artisan demo-tenant:check kopitiam
+
+## The runbook's blocks, pasted from the raw file
+bash -n 0 clean | name=kopitiam
+bash -n 0 clean | # The Demo's password as Compose reads it from .env (quotes, export an
+bash -n 0 clean | bin/demo-tenant up kopitiam --stack compose --dry-run
+bash -n 0 clean | while sleep 1; do docker stats --no-stream --format '{{.Name}} {{.MemU
+bash -n 0 clean | owner=$(stat -c %U .)
+step 4, pasted raw, runs:
+bin/demo-tenant login kopitiam --stack compose --dry-run
+bin/demo-tenant login kopitiam --stack compose
+step 5's password lines, pasted raw, read: made-up

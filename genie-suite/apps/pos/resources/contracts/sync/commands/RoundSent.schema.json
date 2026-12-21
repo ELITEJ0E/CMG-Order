@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/RoundSent.schema.json",
+    "title": "POS sync: RoundSent payload",
+    "description": "Unsent lines sent to the kitchen as one round, named by the device: a table's, or a takeaway's with its payment. The round is new on the Queue. The bill is unchanged; rounds only append.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "round_id",
+        "line_ids"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "round_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The round, named by the device."
+        },
+        "line_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+                "$ref": "../definitions.schema.json#/$defs/uuid7"
+            },
+            "description": "The unsent lines sent in the round."
+        }
+    }
+}

@@ -1,0 +1,73 @@
+unit_tests:
+  - name: recipe_ideal_unit_cost_explodes_nested_recipe
+    description: >
+      Parent recipe uses 2× of a child recipe; child uses 0.5 inventory at price 4.
+      Ideal unit cost = 2 × 0.5 × 4 = 4.
+    model: int_recipe_ideal_unit_costs
+    given:
+      - input: ref('br_recipe_inventory')
+        format: sql
+        rows: |
+          select 'parent'::text as recipe_key, 'milk'::text as inventory_item_key,
+                 1.0::numeric as exploded_recipe_value, false as is_incomplete
+          union all
+          select 'child', 'milk', 0.5::numeric, false
+      - input: ref('dim_inventory_items')
+        format: sql
+        rows: |
+          select 'milk'::text as inventory_item_key, 4::numeric as cost_per_recipe_uom
+    expect:
+      format: sql
+      rows: |
+        select 'parent'::text as recipe_key, 4.0::numeric as ideal_unit_cost, true as ideal_cost_complete
+        union all
+        select 'child', 2.0::numeric, true
+
+  - name: recipe_ideal_unit_cost_partial_when_nested_incomplete
+    description: >
+      Incomplete paths are excluded from the sum; priced leaves still contribute.
+      Parent has one incomplete path and no priced leaf → 0 + incomplete.
+      Child has unpriced inventory → 0 + incomplete.
+    model: int_recipe_ideal_unit_costs
+    given:
+      - input: ref('br_recipe_inventory')
+        format: sql
+        rows: |
+          select 'parent'::text as recipe_key, cast(null as text) as inventory_item_key,
+                 1::numeric as exploded_recipe_value, true as is_incomplete
+          union all
+          select 'child', 'milk', 1::numeric, false
+      - input: ref('dim_inventory_items')
+        format: sql
+        rows: |
+          select 'milk'::text as inventory_item_key, cast(null as numeric) as cost_per_recipe_uom
+    expect:
+      format: sql
+      rows: |
+        select 'parent'::text as recipe_key, 0::numeric as ideal_unit_cost, false as ideal_cost_complete
+        union all
+        select 'child', 0::numeric, false
+
+  - name: recipe_ideal_unit_cost_partial_sum_with_priced_and_missing
+    description: >
+      One priced leaf and one unpriced leaf → partial sum of the priced leaf,
+      ideal_cost_complete = false.
+    model: int_recipe_ideal_unit_costs
+    given:
+      - input: ref('br_recipe_inventory')
+        format: sql
+        rows: |
+          select 'r1'::text as recipe_key, 'rice'::text as inventory_item_key,
+                 2::numeric as exploded_recipe_value, false as is_incomplete
+          union all
+          select 'r1', 'oil', 1::numeric, false
+      - input: ref('dim_inventory_items')
+        format: sql
+        rows: |
+          select 'rice'::text as inventory_item_key, 1.5::numeric as cost_per_recipe_uom
+          union all
+          select 'oil', cast(null as numeric)
+    expect:
+      format: sql
+      rows: |
+        select 'r1'::text as recipe_key, 3.0::numeric as ideal_unit_cost, false as ideal_cost_complete

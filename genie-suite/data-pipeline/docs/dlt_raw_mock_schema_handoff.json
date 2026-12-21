@@ -1,0 +1,121 @@
+{
+  "dataset_name": "raw_eios_handoff_test",
+  "generated_at": "2026-07-06T02:51:02.726662Z",
+  "tables": {
+    "MasterStore": {
+      "source_table": "MasterStore",
+      "normalized_table": "MasterStore",
+      "primary_key": [
+        "StoreID"
+      ],
+      "source_primary_key": [
+        "StoreID"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "StoreID": "text",
+        "StoreName": "text",
+        "StoreStatus": "text",
+        "OpenDate": "text"
+      }
+    },
+    "ORT_PRODUCT": {
+      "source_table": "ORT_PRODUCT",
+      "normalized_table": "ORT_PRODUCT",
+      "primary_key": [
+        "PRODUCT_ID"
+      ],
+      "source_primary_key": [
+        "PRODUCT_ID"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "PRODUCT_ID": "text",
+        "PRODUCT_NAME": "text",
+        "MENU_GROUP": "text",
+        "PRODUCT_PRICE": "double",
+        "PRODUCT_STATUS": "text"
+      }
+    },
+    "ort_odr_order": {
+      "source_table": "ort_odr_order",
+      "normalized_table": "ort_odr_order",
+      "primary_key": [
+        "ORT_DATE",
+        "ORT_STORE_ID",
+        "ORT_ORDER_ID"
+      ],
+      "source_primary_key": [
+        "ORT_DATE",
+        "ORT_STORE_ID",
+        "ORT_ORDER_ID"
+      ],
+      "incremental_cursor": "ORT_DATE",
+      "source_incremental_cursor": "ORT_DATE",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "ORT_ORDER_ID": "text",
+        "ORT_STORE_ID": "text",
+        "ORT_STORENAME": "text",
+        "ORT_DATE": "text",
+        "ORT_TIME": "text",
+        "ORT_SUBTOTAL": "double",
+        "ORT_TAX1": "double",
+        "ORT_TAX2": "double",
+        "ORT_TOTAL_BEF_ROUND": "double",
+        "ORT_GRANDTOTAL": "double",
+        "ORT_PAYBY": "text",
+        "ORT_STATUS": "text",
+        "ORT_CUSTID": "text",
+        "ORT_ORDER_TYPE": "text"
+      }
+    },
+    "ort_odt_orderdtl": {
+      "source_table": "ort_odt_orderdtl",
+      "normalized_table": "ort_odt_orderdtl",
+      "primary_key": [
+        "ODT_DATE",
+        "ODT_STORE_ID",
+        "ODT_ORDERID",
+        "ODT_SEQ",
+        "ODT_SEQ_SUB"
+      ],
+      "source_primary_key": [
+        "ODT_DATE",
+        "ODT_STORE_ID",
+        "ODT_ORDERID",
+        "ODT_SEQ",
+        "ODT_SEQ_SUB"
+      ],
+      "incremental_cursor": "ODT_DATE",
+      "source_incremental_cursor": "ODT_DATE",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "ODT_ORDERID": "text",
+        "ODT_STORE_ID": "text",
+        "ODT_DATE": "text",
+        "ODT_SEQ": "bigint",
+        "ODT_SEQ_SUB": "bigint",
+        "ODT_ITEMID": "text",
+        "ODT_ITEM_ID_STATUS": "text",
+        "ODT_MENU_GRP": "text",
+        "ODT_QTY": "text",
+        "ODT_PRICE": "double",
+        "ODT_TOTAL": "double",
+        "DATA_STAMP": "text"
+      }
+    }
+  }
+}

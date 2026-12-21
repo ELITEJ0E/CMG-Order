@@ -1,0 +1,42 @@
+{
+  "dataset_name": "raw_mp_db_handoff_test",
+  "generated_at": "2026-12-18T01:16:33.240273Z",
+  "tables": {
+    "ort_odr_order": {
+      "source_table": "ort_odr_order",
+      "normalized_table": "ort_odr_order",
+      "primary_key": [
+        "ort_id"
+      ],
+      "source_primary_key": [
+        "ort_id"
+      ],
+      "incremental_cursor": "ort_id",
+      "source_incremental_cursor": "ort_id"
+    },
+    "ORT_ODT_ORDERDTL": {
+      "source_table": "ORT_ODT_ORDERDTL",
+      "normalized_table": "ORT_ODT_ORDERDTL",
+      "primary_key": [
+        "UNIQUE_ID"
+      ],
+      "source_primary_key": [
+        "UNIQUE_ID"
+      ],
+      "incremental_cursor": "UNIQUE_ID",
+      "source_incremental_cursor": "UNIQUE_ID",
+      "join": {
+        "parent_table": "ort_odr_order",
+        "parent_column": "ort_id",
+        "column": "ODT_ORDERID"
+      },
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "UNIQUE_ID": "bigint",
+        "ODT_ORDERID": "bigint"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+map_type,source_value,mapped_value
+order_status,NEW,completed
+order_status,VOID,voided
+channel,0,store
+channel,GRAB,grab
+channel,MOBILE,mobile
+order_type,DELIVERY NOW,delivery_now
+order_type,DELIVERY TIMED,delivery_timed
+order_type,DINEIN NOW,dinein_now
+order_type,PICK UP NOW,pickup_now
+order_type,PICK UP TIMED,pickup_timed
+order_type,PICKUP NOW,pickup_now
+order_type,TAKEAWAY NOW,takeaway_now
+order_type,TAKEAWAY TIMED,takeaway_timed
+order_status,COMPLETED,completed
+channel,BEEP,beep
+channel,CALL_CENTRE,call_centre
+channel,DRIVE_THRU,drive_thru
+channel,FOODPANDA,foodpanda
+channel,GRABFOOD,grabfood
+channel,KIOSK,kiosk
+channel,POS,pos
+channel,QR,qr
+channel,SHOPEEFOOD,shopeefood
+channel,WEB,web
+order_type,DELIVERY,delivery
+order_type,DINE_IN,dinein
+order_type,TAKEAWAY,takeaway
+order_type,DRIVE_THRU,drive_thru
+order_type,CURBSIDE,curbside
+order_type,CATERING,catering

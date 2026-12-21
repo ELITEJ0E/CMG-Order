@@ -1,0 +1,60 @@
+# A Klang Valley family restaurant's menu: Malaysian rice and noodle dishes, Western plates, sides to share, drinks
+# and desserts. Prices are MYR, major units, in multiples of 10 sen; the generator draws each item's price in sen
+# within its band and rounds it to 10 sen.
+# Each category holds at least 1.5 times the items any Archetype asks for, so the menu varies with the seed.
+catalogue: family-restaurant
+currency: MYR
+categories:
+  Rice:
+    - { name: Nasi Lemak Ayam Berempah,  price_min: 18.90, price_max: 22.90 }
+    - { name: Nasi Goreng Kampung,       price_min: 15.90, price_max: 18.90 }
+    - { name: Nasi Goreng Seafood,       price_min: 19.90, price_max: 23.90 }
+    - { name: Nasi Ayam Hainan,          price_min: 16.90, price_max: 19.90 }
+    - { name: Nasi Kerabu Ayam Percik,   price_min: 19.90, price_max: 23.90 }
+    - { name: Nasi Briyani Kambing,      price_min: 24.90, price_max: 29.90 }
+    - { name: Butter Chicken Rice,       price_min: 18.90, price_max: 22.90 }
+    - { name: Claypot Chicken Rice,      price_min: 19.90, price_max: 23.90 }
+    - { name: Salted Egg Chicken Rice,   price_min: 18.90, price_max: 22.90 }
+    - { name: Beef Rendang Rice,         price_min: 21.90, price_max: 25.90 }
+    - { name: Sweet Sour Fish Rice,      price_min: 19.90, price_max: 23.90 }
+  Noodles:
+    - { name: Char Kuey Teow,            price_min: 16.90, price_max: 19.90 }
+    - { name: Mee Goreng Mamak,          price_min: 14.90, price_max: 17.90 }
+    - { name: Laksa Penang,              price_min: 16.90, price_max: 19.90 }
+    - { name: Curry Laksa,               price_min: 17.90, price_max: 21.90 }
+    - { name: Wantan Mee,                price_min: 14.90, price_max: 17.90 }
+    - { name: Hokkien Mee,               price_min: 16.90, price_max: 19.90 }
+    - { name: Mee Bandung,               price_min: 16.90, price_max: 19.90 }
+    - { name: Pan Mee,                   price_min: 14.90, price_max: 17.90 }
+    - { name: Kuey Teow Kungfu,          price_min: 16.90, price_max: 19.90 }
+  Western:
+    - { name: Chicken Chop,              price_min: 24.90, price_max: 29.90 }
+    - { name: Fish and Chips,            price_min: 24.90, price_max: 29.90 }
+    - { name: Lamb Chop,                 price_min: 36.90, price_max: 42.90 }
+    - { name: Ribeye Steak,              price_min: 52.90, price_max: 62.90 }
+    - { name: Spaghetti Carbonara,       price_min: 21.90, price_max: 25.90 }
+    - { name: Spaghetti Bolognese,       price_min: 19.90, price_max: 23.90 }
+    - { name: Grilled Chicken Burger,    price_min: 21.90, price_max: 25.90 }
+    - { name: Kids Chicken Nuggets,      price_min: 13.90, price_max: 16.90 }
+  Sides:
+    - { name: Fried Chicken Wings,       price_min: 14.90, price_max: 18.90 }
+    - { name: Spring Rolls,              price_min: 10.90, price_max: 13.90 }
+    - { name: Satay Ayam 10 Cucuk,       price_min: 18.90, price_max: 22.90 }
+    - { name: French Fries,              price_min: 8.90,  price_max: 10.90 }
+    - { name: Kangkung Belacan,          price_min: 12.90, price_max: 15.90 }
+    - { name: Telur Dadar,               price_min: 6.90,  price_max: 8.90 }
+    - { name: Tauhu Bakar,               price_min: 10.90, price_max: 13.90 }
+    - { name: Garden Salad,              price_min: 11.90, price_max: 14.90 }
+  Drinks:
+    - { name: Teh Tarik,                 price_min: 4.50,  price_max: 5.90 }
+    - { name: Kopi Ais,                  price_min: 4.90,  price_max: 6.50 }
+    - { name: Milo Ais,                  price_min: 5.90,  price_max: 7.50 }
+    - { name: Sirap Bandung,             price_min: 4.90,  price_max: 6.50 }
+    - { name: Fresh Watermelon Juice,    price_min: 8.90,  price_max: 10.90 }
+    - { name: Iced Lemon Tea,            price_min: 5.90,  price_max: 7.50 }
+    - { name: Mineral Water,             price_min: 2.50,  price_max: 3.50 }
+    - { name: Coconut Shake,             price_min: 9.90,  price_max: 12.90 }
+  Desserts:
+    - { name: Cendol,                    price_min: 7.90,  price_max: 9.90 }
+    - { name: Ais Kacang,                price_min: 8.90,  price_max: 10.90 }
+    - { name: Chocolate Lava Cake,       price_min: 13.90, price_max: 16.90 }

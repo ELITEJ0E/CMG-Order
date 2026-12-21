@@ -1,0 +1,87 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/receipts/tax-invoice-page.schema.json",
+    "title": "POS tax invoice page document",
+    "description": "The buyer's copy of a full tax invoice or refund note (B14a), as the page /i/{token} and its email lay it out: read from the document submitted to LHDN. Server-side only: the device has the feed's tax_invoice record. Amounts are sen.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["kind", "number", "invoice_number", "status", "issued_at", "validated_at", "validation_url", "currency", "supplier", "buyer", "lines", "adjustments", "totals"],
+    "properties": {
+        "kind": {"enum": ["invoice", "refund_note", "credit_note"]},
+        "number": {"type": "string", "pattern": "^(INV|RN|CN)-[0-9]{4}-[0-9]{5,}$"},
+        "invoice_number": {"description": "A note's invoice; null for an invoice.", "type": ["string", "null"]},
+        "status": {"enum": ["issued", "submitted", "valid", "invalid", "cancelled"]},
+        "issued_at": {"type": "string", "format": "date-time"},
+        "validated_at": {"type": ["string", "null"], "format": "date-time"},
+        "validation_url": {"description": "LHDN's link, once valid.", "type": ["string", "null"]},
+        "currency": {"const": "MYR"},
+        "supplier": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "tin", "sst_no", "address", "phone", "email"],
+            "properties": {
+                "name": {"type": "string"},
+                "tin": {"type": "string"},
+                "sst_no": {"type": ["string", "null"]},
+                "address": {"$ref": "#/$defs/address"},
+                "phone": {"type": "string"},
+                "email": {"type": "string"}
+            }
+        },
+        "buyer": {
+            "description": "Name, TIN, SST number and address: never the phone or the email.",
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["name", "tin", "sst_no", "address"],
+            "properties": {
+                "name": {"type": "string"},
+                "tin": {"type": "string"},
+                "sst_no": {"type": ["string", "null"]},
+                "address": {"$ref": "#/$defs/address"}
+            }
+        },
+        "lines": {
+            "description": "Empty until the document is built (a refund note, until its invoice is valid).",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["description", "quantity", "unit_price", "discount", "amount"],
+                "properties": {
+                    "description": {"type": "string"},
+                    "quantity": {"type": "integer", "minimum": 1},
+                    "unit_price": {"$ref": "#/$defs/sen"},
+                    "discount": {"$ref": "#/$defs/sen"},
+                    "amount": {"description": "The line's amount after its discounts, tax excluded.", "$ref": "#/$defs/sen"}
+                }
+            }
+        },
+        "adjustments": {
+            "description": "Document-level allowances (negative: bill discounts) and charges (positive: service charge).",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["reason", "amount"],
+                "properties": {"reason": {"type": "string"}, "amount": {"type": "integer"}}
+            }
+        },
+        "totals": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["subtotal", "tax_exclusive", "tax", "tax_inclusive", "rounding", "payable"],
+            "properties": {
+                "subtotal": {"$ref": "#/$defs/sen"},
+                "tax_exclusive": {"$ref": "#/$defs/sen"},
+                "tax": {"$ref": "#/$defs/sen"},
+                "tax_inclusive": {"$ref": "#/$defs/sen"},
+                "rounding": {"type": "integer"},
+                "payable": {"$ref": "#/$defs/sen"}
+            }
+        }
+    },
+    "$defs": {
+        "sen": {"type": "integer", "minimum": 0},
+        "address": {"description": "The address's lines, then postcode and city.", "type": "array", "items": {"type": "string"}, "minItems": 2}
+    }
+}

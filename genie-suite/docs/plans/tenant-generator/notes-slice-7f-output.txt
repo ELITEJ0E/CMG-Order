@@ -1,0 +1,743 @@
+# Slice 7f test output (2026-12-10, worktree genie-suite-tenant-sim, on 46346dec + 7f's uncommitted changes, after the verifier's two fixes)
+
+## bash -n bin/demo-tenant
+ok
+shellcheck: not installed
+
+## Dev, unchanged: dry runs of HEAD's script (46346dec) and of this one, diffed (the runner's timestamped log lines dropped)
+- up kopitiam --dry-run: identical, exit 1 both (dev's guards: no runner; reset also the queues at 0002 and 7d's refusal)
+- reset kopitiam --dry-run: identical, exit 1 both (dev's guards: no runner; reset also the queues at 0002 and 7d's refusal)
+
+## Dev: up kopitiam --dry-run against up kopitiam --dry-run --no-batch-build
+15c15
+<   Dashboard: a Sync, then a batch build of pool_1: Tenant 9001 has no Closed Days yet.
+---
+>   Dashboard: a Sync only. --no-batch-build leaves pool_1's batch build to the runner's nightly, which runs on dev only if data-pipeline/.env sets PIPELINE_NIGHTLY_AT.
+22c22
+<     a batch build of pool_1, which rebuilds every Tenant in that warehouse;
+---
+>     no batch build of pool_1: --no-batch-build leaves it to the runner's nightly, which runs on dev only if data-pipeline/.env sets PIPELINE_NIGHTLY_AT;
+46c46
+< ==> Dashboard pipeline: a Sync of Tenant 9001, then a batch build of pool_1
+---
+> ==> Dashboard pipeline: a Sync of Tenant 9001
+48c48
+<   [dry run] in data-pipeline: uv run python -m runner request dashboard batch_build --warehouse pool_1 --wait
+---
+>   Batch build skipped: --no-batch-build leaves it to the runner's nightly, which runs on dev only if data-pipeline/.env sets PIPELINE_NIGHTLY_AT.
+60a61
+> --no-batch-build left pool_1's batch build, which closes yesterday, to the runner's nightly, which runs on dev only if data-pipeline/.env sets PIPELINE_NIGHTLY_AT.
+
+## Argument errors (dev, exit at parse; run under bash -c, since zsh doesn't word-split)
+- up kopitiam --stack foo -> exit 2: (usage on stdout)
+- up kopitiam --stack -> exit 2: (usage on stdout)
+- reset kopitiam --no-batch-build -> exit 2: --no-batch-build is up's: reset requests no batch build.
+- check kopitiam --no-batch-build -> exit 2: check only reads: it takes no -y, --dry-run or --no-batch-build.
+- check kopitiam --dry-run -> exit 2: check only reads: it takes no -y, --dry-run or --no-batch-build.
+
+## compose_setting against a .env of tricky lines (as Compose reads them)
+```
+# comment
+A=plain
+B=plain # a comment
+C="quoted # not a comment" # a comment
+D='single'   # c
+export E=exported
+F=
+G=#notcomment
+H=first
+H=last
+I = spaced
+J=a#b
+```
+- A=[plain]
+- B=[plain]
+- C=[quoted # not a comment]
+- D=[single]
+- E=[exported]
+- F=[]
+- G=[#notcomment]
+- H=[last]
+- I=[spaced]
+- J=[a#b]
+- Z=[]
+
+## Compose, against a docker shim
+Scratch root (bin/demo-tenant symlinked, so ROOT is the scratch root; data-pipeline, tools, demo-tenants.yaml symlinked;
+fake infra/docker/.env, its values with trailing # comments and one quoted; fake apps/cdp/.env.staging). PATH starts with
+shims: docker (logs cwd | args; answers config --images, image inspect (missing with SHIM_NOIMAGE), ps, pg_isready, psql
+reads by SQL, runner test/ls/env/request, kcadm; delegates the Registry, verify, test -d and cat to this worktree's files
+with the real php; logs writes only), php and uv (log 'HOST <tool>' and exit 99). The shim script is below.
+
+```bash
+#!/usr/bin/env bash
+# A stand-in for docker: logs each call (cwd | args) and answers what bin/demo-tenant reads on --stack compose.
+WT=/Users/bx.chiew/dev/work/genie-suite-tenant-sim
+REAL_PHP="/Users/bx.chiew/Library/Application Support/Herd/bin/php"
+echo "$(pwd) | docker $*" >>"$SHIM_LOG"
+if [[ $1 == image && $2 == inspect ]]; then [[ -n ${SHIM_NOIMAGE:-} ]] && exit 1; exit 0; fi
+[[ $1 == compose ]] || { echo "SHIM: direct docker call: $*" >>"$SHIM_LOG"; exit 98; }
+shift
+[[ $1 == --profile ]] && shift 2
+sub=$1; shift
+case $sub in
+    build) exit 0 ;;
+    config) [[ $1 == --images ]] && { echo genie-suite-cdp-demo:staging; exit 0; } ;;
+    ps) echo "${SHIM_RUNNER-runner}"; exit 0 ;;
+    run)
+        while [[ $1 == -* ]]; do shift; done
+        [[ $1 == demo ]] || exit 96
+        shift
+        cd "$WT" || exit 95
+        case "$1 $2 $3" in
+            "php tools/tenant-generator/tenant-generator registry"*|"php tools/tenant-generator/tenant-generator verify"*) shift; exec "$REAL_PHP" "$@" ;;
+        esac
+        case $1 in
+            test) [[ -n ${SHIM_NOFILES:-} ]] && exit 1; exec "$@" ;;
+            cat) exec "$@" ;;
+        esac
+        echo "  [shim] would run in demo: $*"; exit "${SHIM_DEMO_EXIT:-0}" ;;
+    exec)
+        [[ $1 == -T ]] && shift
+        service=$1; shift
+        case $service in
+            postgres|cdp-postgres)
+                [[ $3 == *pg_isready* ]] && exit 0
+                db=$5 sql=$6
+                echo "    psql service=$service db=$db" >>"$SHIM_LOG"
+                case $sql in
+                    *"from cdp_customer.pos_orders"*) echo "${SHIM_ORDERS-26278}" ;;
+                    *batch_watermark*) [[ -n ${SHIM_CLOSED:-} ]] && echo "$SHIM_CLOSED" ;;
+                    *"from pipeline.runs"*) ;;
+                    *to_regclass*) echo t ;;
+                    *"from pipeline.schema_migrations"*) ls "$WT/data-pipeline/runner/migrations" | sed -n 's/\.sql$//p' ;;
+                    *"max(completed_at)"*) echo "2026-12-10 01:00:00" ;;
+                    *) echo "SHIM: unknown SQL: $sql" >>"$SHIM_LOG"; exit 94 ;;
+                esac
+                exit 0 ;;
+            runner)
+                cd "$WT/data-pipeline" || exit 95
+                case $1 in
+                    test) exec "$@" ;;
+                    ls) exec "$@" ;;
+                    sh) printf '%s' "${SHIM_TENANTS-}"; exit 0 ;;
+                    python)
+                        if [[ " $* " == *" --dry-run "* ]]; then
+                            echo "dry run: $5 $6 of Tenant 9001 would run these; nothing queued"
+                            echo "delete from somewhere where tenant_id = 9001;"
+                            [[ -n ${SHIM_REFUSE:-} ]] && echo "-- refused: a shim refusal"
+                            exit 0
+                        fi
+                        echo "  [shim] runner: $*"
+                        [[ -n ${SHIM_FAILRUN:-} && " $* " == *" $SHIM_FAILRUN "* ]] && { echo "run 7 failed: shim"; exit 1; }
+                        echo "run 7 succeeded"; exit 0 ;;
+                esac ;;
+            keycloak)
+                case "$*" in
+                    *"get users"*) echo "user-1" ;;
+                    *organizations*) echo '[{"attributes":{"tenant_id":["9001"]}}]' ;;
+                esac
+                exit 0 ;;
+        esac ;;
+esac
+echo "SHIM: unhandled: $sub $*" >>"$SHIM_LOG"
+exit 97
+```
+
+### Assertions over every log
+- calls not from <root>/infra/docker: 0
+- HOST php/uv, direct docker other than image inspect (docker exec genie-*), unhandled calls or SQL: 0
+- image builds (compose build) per case: only the real runs build:
+  - check-noimage: 0
+  - check: 0
+  - no-env: 0
+  - reset-dry: 0
+  - reset-fail: 1
+  - reset-guards-dry: 0
+  - reset-noimage-dry: 0
+  - up-dry: 0
+  - up-generate-dry: 0
+  - up-noimage-dry: 0
+  - up-real: 1
+  - up-tenants-dry: 0
+- psql by service and database:
+   4     psql service=cdp-postgres db=genie_cdp_customer
+  13     psql service=postgres db=genie_cdp_warehouse
+  21     psql service=postgres db=genie_pool_1
+- docker calls, by their first line (run from <root>/infra/docker):
+   2 compose --profile demo build --quiet demo
+   9 compose --profile demo config --images demo
+   3 compose --profile demo run --rm -T demo cat .demo-tenants/kopitiam/manifest.json
+   1 compose --profile demo run --rm -T demo php artisan db:seed --class=DemoTenantSeeder --force
+   2 compose --profile demo run --rm -T demo php artisan demo-tenant:check kopitiam
+   1 compose --profile demo run --rm -T demo php artisan demo-tenant:reset kopitiam
+   1 compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator generate …
+   8 compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam
+   4 compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam --generate-command
+   1 compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam
+   4 compose --profile demo run --rm -T demo test -d .demo-tenants/kopitiam
+   8 compose exec -T cdp-postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+   4 compose exec -T cdp-postgres sh -c psql -U "$POSTGRES_USER" … psql genie_cdp_customer <sql>
+   4 compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh … kcadm get organizations/members/<id>/organizations …
+   4 compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh … kcadm get users …
+   8 compose exec -T postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+  13 compose exec -T postgres sh -c psql -U "$POSTGRES_USER" … psql genie_cdp_warehouse <sql>
+  21 compose exec -T postgres sh -c psql -U "$POSTGRES_USER" … psql genie_pool_1 <sql>
+   3 compose exec -T runner ls runner/migrations
+   1 compose exec -T runner python -m runner request cdp build … --wait
+   2 compose exec -T runner python -m runner request cdp reset_tenant … --dry-run
+   1 compose exec -T runner python -m runner request cdp reset_tenant … --wait
+   2 compose exec -T runner python -m runner request dashboard reset_tenant … --dry-run
+   1 compose exec -T runner python -m runner request dashboard sync … --wait
+   6 compose exec -T runner sh -c printf "%s" "${PIPELINE_TENANTS-}"
+   6 compose exec -T runner test -f tenants/kopitiam.toml
+   7 compose ps --status running --services runner
+   9 image inspect genie-suite-cdp-demo:staging
+
+### up kopitiam --stack compose --dry-run (image present: no build)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  This dry run reads with genie-suite-cdp-demo:staging as it is.
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+
+==> Files: .demo-tenants/kopitiam
+  [dry run] in demo (docker compose run): php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam
+  branch: extend. The Demo ends on 2026-12-03, before 2026-12-10: it will be regenerated ending 2026-12-10
+  (the same 182 days, so the period slides; the days it has stay as they are), then the new days are loaded below.
+
+==> Plan
+  CDP: branch extend. Tenant 9001 has 26278 orders: the seeder adds the files' days after its latest loaded day (none on the same day).
+  Dashboard: a Sync, then a batch build of pool_1: Tenant 9001 has no Closed Days yet.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001's orders on the files' days after its latest loaded day, if any;
+  - genie_pool_1: a Sync of Tenant 9001, which loads the orders completed by now;
+    a batch build of pool_1, which rebuilds every Tenant in that warehouse;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+And in the volume demo_tenants: .demo-tenants/kopitiam, regenerated ending 2026-12-10 (no reset: the loads add only what's new).
+  [dry run] would ask: Go ahead? [y/N] (answering yes)
+
+==> Files: regenerating .demo-tenants/kopitiam, ending 2026-12-10
+  [dry run] in demo (docker compose run): php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+
+==> CDP: Tenant 9001's orders on the files' days after its latest loaded day
+  [dry run] in demo (docker compose run): php artisan db:seed --class=DemoTenantSeeder --force
+
+==> CDP warehouse: a CDP build
+  [dry run] in runner (docker compose exec): python -m runner request cdp build --wait
+
+==> Dashboard: Tenant 9001, its login, and schema raw_kopitiam_genie's grants
+  Skipped on --stack compose: staging's Tenant row and login are made once, at host setup (infra/staging/README.md), and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: a Sync of Tenant 9001, then a batch build of pool_1
+  [dry run] in runner (docker compose exec): python -m runner request dashboard sync --tenant-id 9001 --wait
+  [dry run] in runner (docker compose exec): python -m runner request dashboard batch_build --warehouse pool_1 --wait
+
+==> Check: the Dashboard
+  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's data tests check the Dashboard there.
+
+==> Check: the CDP
+  [dry run] in demo (docker compose run): php artisan demo-tenant:check kopitiam
+
+==> Signing in
+Dashboard: http://10.9.9.9:8080, as demo-kopitiam@genie.test with the password set at host setup: Overview, sales by hour.
+CDP:       http://10.9.9.9:8082, as demo-kopitiam@genie.test through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-10. The Dashboard's orders are loaded up to 2026-12-10 01:00:00 (before this dry run); its Sync adds the rest.
+The CDP holds the files' days in full, through 2026-12-10, today's included.
+On a new day: bin/demo-tenant up kopitiam --stack compose again extends both.
+
+Dry run: nothing was changed.
+exit 0
+```
+Its docker calls:
+```
+<root>/infra/docker | docker compose --profile demo config --images demo
+/private/tmp/claude-502/s/710157051063/scratchpad/7f/root | docker image inspect genie-suite-cdp-demo:staging
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam
+<root>/infra/docker | docker compose exec -T postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose exec -T cdp-postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose ps --status running --services runner
+<root>/infra/docker | docker compose exec -T runner test -f tenants/kopitiam.toml
+<root>/infra/docker | docker compose exec -T runner sh -c printf "%s" "${PIPELINE_TENANTS-}"
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select format('run %s in genie_pool_1: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'dashboard' and status in ('queued', 'running')
+            and (tenant_id = 9001 or kind = 'batch_build') order by id
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_warehouse select format('run %s in genie_cdp_warehouse: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'cdp' and status in ('queued', 'running')
+            and (kind = 'build' or tenant_id = 9001) order by id
+    psql service=postgres db=genie_cdp_warehouse
+<root>/infra/docker | docker compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh "$@" --no-config --server http://localhost:8080 --realm master --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD" kcadm get users -r genie -q email=demo-kopitiam@genie.test -q exact=true --fields id --format csv --noquotes
+<root>/infra/docker | docker compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh "$@" --no-config --server http://localhost:8080 --realm master --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD" kcadm get organizations/members/user-1/organizations -r genie -q briefRepresentation=false
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam --generate-command
+<root>/infra/docker | docker compose --profile demo run --rm -T demo test -d .demo-tenants/kopitiam
+<root>/infra/docker | docker compose --profile demo run --rm -T demo cat .demo-tenants/kopitiam/manifest.json
+<root>/infra/docker | docker compose exec -T cdp-postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_customer select count(*) from cdp_customer.pos_orders where tenant_id = 9001
+    psql service=cdp-postgres db=genie_cdp_customer
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select closed_through_date from core.batch_watermark where tenant_id = 9001
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select to_char(max(completed_at), 'YYYY-MM-DD HH24:MI:SS') from (
+        select completed_at from core.fct_orders where tenant_id = 9001
+        union all select completed_at from core.fct_speed_orders where tenant_id = 9001) orders
+    psql service=postgres db=genie_pool_1
+```
+
+### reset kopitiam --stack compose --dry-run (image present: no build)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  This dry run reads with genie-suite-cdp-demo:staging as it is.
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: both run queues (genie_pool_1, genie_cdp_warehouse) have the runner image's migrations.
+
+==> Reset
+This deletes Demo Tenant 'kopitiam' (Tenant 9001)'s data from the staging stack's databases:
+  1. the CDP (genie_cdp_customer): its Members, orders and Segment memberships (refused if it has points or Moments);
+  2. genie_cdp_warehouse, a run of cdp reset_tenant: its rows in the raw_cdp tables the CDP's own reset empties (Members,
+     their consents, POS Orders with their lines and payments, Segment memberships), as cdp_raw_loader; then a CDP
+     build, which drops it from every mart;
+  3. genie_pool_1, a run of dashboard reset_tenant: its rows in every core, marts and staging table with a tenant_id,
+     and its finished runs, as dashboard_transform; as the loader, its raw datasets
+     raw_kopitiam_genie and raw_kopitiam_genie_staging; and dlt's local folder for its pipeline kopitiam_genie, on the runner's machine.
+Both runs refuse a Tenant below 9001, and the second one with another run queued or running. A reset that stops
+part-way is finished by running it again: each step is safe to repeat.
+Kept: the Keycloak login, the Tenant rows in both apps and the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+  [dry run] would ask: Reset Demo Tenant 'kopitiam'? [y/N] (answering yes)
+
+==> CDP: emptying Tenant 9001
+  [dry run] in demo (docker compose run): php artisan demo-tenant:reset kopitiam
+
+==> CDP warehouse: a run of cdp reset_tenant (Tenant 9001's raw_cdp rows, then a CDP build)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+    dry run: cdp reset_tenant of Tenant 9001 would run these; nothing queued
+    delete from somewhere where tenant_id = 9001;
+  [dry run] in runner (docker compose exec): python -m runner request cdp reset_tenant --tenant-id 9001 --wait
+
+==> Dashboard warehouse: a run of dashboard reset_tenant (Tenant 9001's rows and runs, its raw datasets, dlt's local state)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+    dry run: dashboard reset_tenant of Tenant 9001 would run these; nothing queued
+    delete from somewhere where tenant_id = 9001;
+  [dry run] in runner (docker compose exec): python -m runner request dashboard reset_tenant --tenant-id 9001 --wait
+
+==> Done
+Kept: the Keycloak login demo-kopitiam@genie.test, Tenant 9001 in the CDP and the Dashboard with the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+Bring it back with: bin/demo-tenant up kopitiam --stack compose
+
+Dry run: nothing was changed.
+exit 0
+```
+Its docker calls:
+```
+<root>/infra/docker | docker compose --profile demo config --images demo
+/private/tmp/claude-502/s/710157051063/scratchpad/7f/root | docker image inspect genie-suite-cdp-demo:staging
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam
+<root>/infra/docker | docker compose exec -T postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose exec -T cdp-postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose ps --status running --services runner
+<root>/infra/docker | docker compose exec -T runner test -f tenants/kopitiam.toml
+<root>/infra/docker | docker compose exec -T runner sh -c printf "%s" "${PIPELINE_TENANTS-}"
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select format('run %s in genie_pool_1: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'dashboard' and status in ('queued', 'running')
+            and (tenant_id = 9001 or kind = 'batch_build') order by id
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_warehouse select format('run %s in genie_cdp_warehouse: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'cdp' and status in ('queued', 'running')
+            and (kind = 'build' or tenant_id = 9001) order by id
+    psql service=postgres db=genie_cdp_warehouse
+<root>/infra/docker | docker compose exec -T runner ls runner/migrations
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select to_regclass('pipeline.schema_migrations') is not null
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select version from pipeline.schema_migrations
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_warehouse select to_regclass('pipeline.schema_migrations') is not null
+    psql service=postgres db=genie_cdp_warehouse
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_warehouse select version from pipeline.schema_migrations
+    psql service=postgres db=genie_cdp_warehouse
+<root>/infra/docker | docker compose exec -T runner python -m runner request cdp reset_tenant --tenant-id 9001 --dry-run
+<root>/infra/docker | docker compose exec -T runner python -m runner request dashboard reset_tenant --tenant-id 9001 --dry-run
+```
+
+### up kopitiam --stack=compose -y --no-batch-build (a real run, against the shim: builds)
+```
+
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+
+==> Files: .demo-tenants/kopitiam
+
+   INFO  .demo-tenants/kopitiam is valid: format 0.1, kopitiam, 2026-06-05 – 2026-12-03, 1 outlets, 20 menu items, 400 customers, 26153 orders.  
+
+  branch: extend. The Demo ends on 2026-12-03, before 2026-12-10: it will be regenerated ending 2026-12-10
+  (the same 182 days, so the period slides; the days it has stay as they are), then the new days are loaded below.
+
+==> Plan
+  CDP: branch extend. Tenant 9001 has 26278 orders: the seeder adds the files' days after its latest loaded day (none on the same day).
+  Dashboard: a Sync only. --no-batch-build leaves pool_1's batch build to the runner's nightly at 03:00.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001's orders on the files' days after its latest loaded day, if any;
+  - genie_pool_1: a Sync of Tenant 9001, which loads the orders completed by now;
+    no batch build of pool_1: --no-batch-build leaves it to the runner's nightly at 03:00;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+And in the volume demo_tenants: .demo-tenants/kopitiam, regenerated ending 2026-12-10 (no reset: the loads add only what's new).
+
+==> Files: regenerating .demo-tenants/kopitiam, ending 2026-12-10
+  [shim] would run in demo: php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+
+==> CDP: Tenant 9001's orders on the files' days after its latest loaded day
+  [shim] would run in demo: php artisan db:seed --class=DemoTenantSeeder --force
+
+==> CDP warehouse: a CDP build
+  [shim] runner: python -m runner request cdp build --wait
+run 7 succeeded
+
+==> Dashboard: Tenant 9001, its login, and schema raw_kopitiam_genie's grants
+  Skipped on --stack compose: staging's Tenant row and login are made once, at host setup (infra/staging/README.md), and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: a Sync of Tenant 9001
+  [shim] runner: python -m runner request dashboard sync --tenant-id 9001 --wait
+run 7 succeeded
+  Batch build skipped: --no-batch-build leaves it to the runner's nightly at 03:00.
+
+==> Check: the Dashboard
+  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's data tests check the Dashboard there.
+
+==> Check: the CDP
+  [shim] would run in demo: php artisan demo-tenant:check kopitiam
+
+==> Signing in
+Dashboard: http://10.9.9.9:8080, as demo-kopitiam@genie.test with the password set at host setup: Overview, sales by hour.
+CDP:       http://10.9.9.9:8082, as demo-kopitiam@genie.test through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-10. The Dashboard's orders are loaded up to 2026-12-10 01:00:00; its Sync adds the rest.
+The CDP holds the files' days in full, through 2026-12-10, today's included.
+--no-batch-build left pool_1's batch build, which closes yesterday, to the runner's nightly at 03:00.
+On a new day: bin/demo-tenant up kopitiam --stack compose again extends both.
+exit 0
+```
+Its docker calls:
+```
+<root>/infra/docker | docker compose --profile demo build --quiet demo
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam
+<root>/infra/docker | docker compose exec -T postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose exec -T cdp-postgres sh -c pg_isready -U "$POSTGRES_USER" -q
+<root>/infra/docker | docker compose ps --status running --services runner
+<root>/infra/docker | docker compose exec -T runner test -f tenants/kopitiam.toml
+<root>/infra/docker | docker compose exec -T runner sh -c printf "%s" "${PIPELINE_TENANTS-}"
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select format('run %s in genie_pool_1: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'dashboard' and status in ('queued', 'running')
+            and (tenant_id = 9001 or kind = 'batch_build') order by id
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_warehouse select format('run %s in genie_cdp_warehouse: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'cdp' and status in ('queued', 'running')
+            and (kind = 'build' or tenant_id = 9001) order by id
+    psql service=postgres db=genie_cdp_warehouse
+<root>/infra/docker | docker compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh "$@" --no-config --server http://localhost:8080 --realm master --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD" kcadm get users -r genie -q email=demo-kopitiam@genie.test -q exact=true --fields id --format csv --noquotes
+<root>/infra/docker | docker compose exec -T keycloak bash -c /opt/keycloak/bin/kcadm.sh "$@" --no-config --server http://localhost:8080 --realm master --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD" kcadm get organizations/members/user-1/organizations -r genie -q briefRepresentation=false
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator registry kopitiam --generate-command
+<root>/infra/docker | docker compose --profile demo run --rm -T demo test -d .demo-tenants/kopitiam
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam
+<root>/infra/docker | docker compose --profile demo run --rm -T demo cat .demo-tenants/kopitiam/manifest.json
+<root>/infra/docker | docker compose exec -T cdp-postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_cdp_customer select count(*) from cdp_customer.pos_orders where tenant_id = 9001
+    psql service=cdp-postgres db=genie_cdp_customer
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select closed_through_date from core.batch_watermark where tenant_id = 9001
+    psql service=postgres db=genie_pool_1
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php artisan db:seed --class=DemoTenantSeeder --force
+<root>/infra/docker | docker compose exec -T runner python -m runner request cdp build --wait
+<root>/infra/docker | docker compose exec -T runner python -m runner request dashboard sync --tenant-id 9001 --wait
+<root>/infra/docker | docker compose --profile demo run --rm -T demo php artisan demo-tenant:check kopitiam
+<root>/infra/docker | docker compose exec -T postgres sh -c psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2" psql genie_pool_1 select to_char(max(completed_at), 'YYYY-MM-DD HH24:MI:SS') from (
+        select completed_at from core.fct_orders where tenant_id = 9001
+        union all select completed_at from core.fct_speed_orders where tenant_id = 9001) orders
+    psql service=postgres db=genie_pool_1
+```
+
+### check kopitiam --stack compose (image present: no build)
+```
+
+==> The Demo image
+  check only reads: it uses genie-suite-cdp-demo:staging as it is (up builds it from this checkout).
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+
+==> Check: the Dashboard
+  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's data tests check the Dashboard there.
+
+==> Check: the CDP
+  [shim] would run in demo: php artisan demo-tenant:check kopitiam
+exit 0
+```
+
+### SHIM_NOIMAGE=1 up kopitiam --stack compose --dry-run (image missing)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  genie-suite-cdp-demo:staging isn't built yet, and every step reads the Registry in it, so this dry run skips them all. A real up or reset builds it first; or build it in infra/docker (docker compose --profile demo build --quiet demo), then dry-run again.
+
+Dry run: nothing was changed.
+exit 0
+```
+
+### SHIM_NOIMAGE=1 reset kopitiam --stack compose --dry-run (image missing)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  genie-suite-cdp-demo:staging isn't built yet, and every step reads the Registry in it, so this dry run skips them all. A real up or reset builds it first; or build it in infra/docker (docker compose --profile demo build --quiet demo), then dry-run again.
+
+Dry run: nothing was changed.
+exit 0
+```
+
+### SHIM_NOIMAGE=1 check kopitiam --stack compose (image missing)
+```
+
+==> The Demo image
+genie-suite-cdp-demo:staging isn't built yet, and check reads the files and the Registry in it. up builds it; or build it in infra/docker (docker compose --profile demo build --quiet demo), then check again.
+exit 1
+```
+
+### SHIM_NOFILES=1 up kopitiam --stack compose --dry-run (no files: the generate branch)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  This dry run reads with genie-suite-cdp-demo:staging as it is.
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+
+==> Files: .demo-tenants/kopitiam
+  branch: generate. They are missing: they will be generated, ending 2026-12-10.
+
+==> Plan
+  CDP: branch extend. Tenant 9001 has 26278 orders: the seeder adds the files' days after its latest loaded day (none on the same day).
+  Dashboard: a Sync, then a batch build of pool_1: Tenant 9001 has no Closed Days yet.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001's orders on the files' days after its latest loaded day, if any;
+  - genie_pool_1: a Sync of Tenant 9001, which loads the orders completed by now;
+    a batch build of pool_1, which rebuilds every Tenant in that warehouse;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+And in the volume demo_tenants: .demo-tenants/kopitiam, generated ending 2026-12-10.
+  [dry run] would ask: Go ahead? [y/N] (answering yes)
+
+==> Files: generating .demo-tenants/kopitiam, ending 2026-12-10
+  [dry run] in demo (docker compose run): php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+
+==> CDP: Tenant 9001's orders on the files' days after its latest loaded day
+  [dry run] in demo (docker compose run): php artisan db:seed --class=DemoTenantSeeder --force
+
+==> CDP warehouse: a CDP build
+  [dry run] in runner (docker compose exec): python -m runner request cdp build --wait
+
+==> Dashboard: Tenant 9001, its login, and schema raw_kopitiam_genie's grants
+  Skipped on --stack compose: staging's Tenant row and login are made once, at host setup (infra/staging/README.md), and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: a Sync of Tenant 9001, then a batch build of pool_1
+  [dry run] in runner (docker compose exec): python -m runner request dashboard sync --tenant-id 9001 --wait
+  [dry run] in runner (docker compose exec): python -m runner request dashboard batch_build --warehouse pool_1 --wait
+
+==> Check: the Dashboard
+  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's data tests check the Dashboard there.
+
+==> Check: the CDP
+  [dry run] in demo (docker compose run): php artisan demo-tenant:check kopitiam
+
+==> Signing in
+Dashboard: http://10.9.9.9:8080, as demo-kopitiam@genie.test with the password set at host setup: Overview, sales by hour.
+CDP:       http://10.9.9.9:8082, as demo-kopitiam@genie.test through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-10. The Dashboard's orders are loaded up to 2026-12-10 01:00:00 (before this dry run); its Sync adds the rest.
+The CDP holds the files' days in full, through 2026-12-10, today's included.
+On a new day: bin/demo-tenant up kopitiam --stack compose again extends both.
+
+Dry run: nothing was changed.
+exit 0
+```
+
+### SHIM_RUNNER= SHIM_REFUSE=1 reset kopitiam --stack compose --dry-run (runner down, both plans refuse)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  This dry run reads with genie-suite-cdp-demo:staging as it is.
+
+==> Checking this checkout's stack
+  The runner service isn't running: start the stack (docker compose up -d, in infra/docker). The Demo's runs go through it.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: both run queues (genie_pool_1, genie_cdp_warehouse) have the runner image's migrations.
+
+==> Reset
+This deletes Demo Tenant 'kopitiam' (Tenant 9001)'s data from the staging stack's databases:
+  1. the CDP (genie_cdp_customer): its Members, orders and Segment memberships (refused if it has points or Moments);
+  2. genie_cdp_warehouse, a run of cdp reset_tenant: its rows in the raw_cdp tables the CDP's own reset empties (Members,
+     their consents, POS Orders with their lines and payments, Segment memberships), as cdp_raw_loader; then a CDP
+     build, which drops it from every mart;
+  3. genie_pool_1, a run of dashboard reset_tenant: its rows in every core, marts and staging table with a tenant_id,
+     and its finished runs, as dashboard_transform; as the loader, its raw datasets
+     raw_kopitiam_genie and raw_kopitiam_genie_staging; and dlt's local folder for its pipeline kopitiam_genie, on the runner's machine.
+Both runs refuse a Tenant below 9001, and the second one with another run queued or running. A reset that stops
+part-way is finished by running it again: each step is safe to repeat.
+Kept: the Keycloak login, the Tenant rows in both apps and the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+  [dry run] would ask: Reset Demo Tenant 'kopitiam'? [y/N] (answering yes)
+
+==> CDP: emptying Tenant 9001
+  [dry run] in demo (docker compose run): php artisan demo-tenant:reset kopitiam
+
+==> CDP warehouse: a run of cdp reset_tenant (Tenant 9001's raw_cdp rows, then a CDP build)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+    dry run: cdp reset_tenant of Tenant 9001 would run these; nothing queued
+    delete from somewhere where tenant_id = 9001;
+    -- refused: a shim refusal
+  The runner refuses cdp reset_tenant --tenant-id 9001: a shim refusal
+  [dry run] in runner (docker compose exec): python -m runner request cdp reset_tenant --tenant-id 9001 --wait
+
+==> Dashboard warehouse: a run of dashboard reset_tenant (Tenant 9001's rows and runs, its raw datasets, dlt's local state)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+    dry run: dashboard reset_tenant of Tenant 9001 would run these; nothing queued
+    delete from somewhere where tenant_id = 9001;
+    -- refused: a shim refusal
+  The runner refuses dashboard reset_tenant --tenant-id 9001: a shim refusal
+  [dry run] in runner (docker compose exec): python -m runner request dashboard reset_tenant --tenant-id 9001 --wait
+
+==> Done
+Kept: the Keycloak login demo-kopitiam@genie.test, Tenant 9001 in the CDP and the Dashboard with the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+Bring it back with: bin/demo-tenant up kopitiam --stack compose
+
+Dry run: nothing was changed, and a real run would stop at:
+  - The runner service isn't running: start the stack (docker compose up -d, in infra/docker). The Demo's runs go through it.
+  - The runner refuses cdp reset_tenant --tenant-id 9001: a shim refusal
+  - The runner refuses dashboard reset_tenant --tenant-id 9001: a shim refusal
+exit 1
+```
+
+### SHIM_TENANTS=3,4 up kopitiam --stack compose --dry-run (PIPELINE_TENANTS lacks 9001)
+```
+
+==> The Demo image
+  [dry run] would build it from this checkout: docker compose --profile demo build --quiet demo (mostly cached).
+  This dry run reads with genie-suite-cdp-demo:staging as it is.
+
+==> Checking this checkout's stack
+  The runner loads only Tenants 3,4 (PIPELINE_TENANTS) and refuses Tenant 9001's runs: add it in infra/docker/.env, then recreate the runner (docker compose up -d runner).
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+
+==> Files: .demo-tenants/kopitiam
+  [dry run] in demo (docker compose run): php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam
+  branch: extend. The Demo ends on 2026-12-03, before 2026-12-10: it will be regenerated ending 2026-12-10
+  (the same 182 days, so the period slides; the days it has stay as they are), then the new days are loaded below.
+
+==> Plan
+  CDP: branch extend. Tenant 9001 has 26278 orders: the seeder adds the files' days after its latest loaded day (none on the same day).
+  Dashboard: a Sync, then a batch build of pool_1: Tenant 9001 has no Closed Days yet.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001's orders on the files' days after its latest loaded day, if any;
+  - genie_pool_1: a Sync of Tenant 9001, which loads the orders completed by now;
+    a batch build of pool_1, which rebuilds every Tenant in that warehouse;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+And in the volume demo_tenants: .demo-tenants/kopitiam, regenerated ending 2026-12-10 (no reset: the loads add only what's new).
+  [dry run] would ask: Go ahead? [y/N] (answering yes)
+
+==> Files: regenerating .demo-tenants/kopitiam, ending 2026-12-10
+  [dry run] in demo (docker compose run): php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+
+==> CDP: Tenant 9001's orders on the files' days after its latest loaded day
+  [dry run] in demo (docker compose run): php artisan db:seed --class=DemoTenantSeeder --force
+
+==> CDP warehouse: a CDP build
+  [dry run] in runner (docker compose exec): python -m runner request cdp build --wait
+
+==> Dashboard: Tenant 9001, its login, and schema raw_kopitiam_genie's grants
+  Skipped on --stack compose: staging's Tenant row and login are made once, at host setup (infra/staging/README.md), and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: a Sync of Tenant 9001, then a batch build of pool_1
+  [dry run] in runner (docker compose exec): python -m runner request dashboard sync --tenant-id 9001 --wait
+  [dry run] in runner (docker compose exec): python -m runner request dashboard batch_build --warehouse pool_1 --wait
+
+==> Check: the Dashboard
+  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's data tests check the Dashboard there.
+
+==> Check: the CDP
+  [dry run] in demo (docker compose run): php artisan demo-tenant:check kopitiam
+
+==> Signing in
+Dashboard: http://10.9.9.9:8080, as demo-kopitiam@genie.test with the password set at host setup: Overview, sales by hour.
+CDP:       http://10.9.9.9:8082, as demo-kopitiam@genie.test through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-10. The Dashboard's orders are loaded up to 2026-12-10 01:00:00 (before this dry run); its Sync adds the rest.
+The CDP holds the files' days in full, through 2026-12-10, today's included.
+On a new day: bin/demo-tenant up kopitiam --stack compose again extends both.
+
+Dry run: nothing was changed, and a real run would stop at:
+  - The runner loads only Tenants 3,4 (PIPELINE_TENANTS) and refuses Tenant 9001's runs: add it in infra/docker/.env, then recreate the runner (docker compose up -d runner).
+exit 1
+```
+
+### SHIM_FAILRUN=reset_tenant reset kopitiam --stack compose -y (a run fails)
+```
+
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: both run queues (genie_pool_1, genie_cdp_warehouse) have the runner image's migrations.
+
+==> Reset
+This deletes Demo Tenant 'kopitiam' (Tenant 9001)'s data from the staging stack's databases:
+  1. the CDP (genie_cdp_customer): its Members, orders and Segment memberships (refused if it has points or Moments);
+  2. genie_cdp_warehouse, a run of cdp reset_tenant: its rows in the raw_cdp tables the CDP's own reset empties (Members,
+     their consents, POS Orders with their lines and payments, Segment memberships), as cdp_raw_loader; then a CDP
+     build, which drops it from every mart;
+  3. genie_pool_1, a run of dashboard reset_tenant: its rows in every core, marts and staging table with a tenant_id,
+     and its finished runs, as dashboard_transform; as the loader, its raw datasets
+     raw_kopitiam_genie and raw_kopitiam_genie_staging; and dlt's local folder for its pipeline kopitiam_genie, on the runner's machine.
+Both runs refuse a Tenant below 9001, and the second one with another run queued or running. A reset that stops
+part-way is finished by running it again: each step is safe to repeat.
+Kept: the Keycloak login, the Tenant rows in both apps and the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+
+==> CDP: emptying Tenant 9001
+  [shim] would run in demo: php artisan demo-tenant:reset kopitiam
+
+==> CDP warehouse: a run of cdp reset_tenant (Tenant 9001's raw_cdp rows, then a CDP build)
+  [shim] runner: python -m runner request cdp reset_tenant --tenant-id 9001 --wait
+run 7 failed: shim
+The run cdp reset_tenant --tenant-id 9001 failed (its error is above): stopped here. Run bin/demo-tenant reset kopitiam --stack compose again to finish the reset: each step is safe to repeat.
+exit 1
+```
+
+### up kopitiam --stack compose --dry-run without apps/cdp/.env.staging
+```
+No apps/cdp/.env.staging, which Compose needs before it starts anything: the staging host's own, which bin/demo-tenant never writes (infra/staging/README.md).
+exit 1
+```

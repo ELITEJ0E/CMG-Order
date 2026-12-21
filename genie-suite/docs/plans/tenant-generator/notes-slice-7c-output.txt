@@ -1,0 +1,40 @@
+# Slice 7c test output, 2026-12-10, on 1227b095 + 7c's working tree (pg_stat_activity on genie_runner_testing%: 0 rows before the first runner run and before the whole suite; the two counts below are a rerun just after)
+
+## uv run --extra dev pytest -q tests/test_runner.py
+72 passed in 11.24s
+
+## uv run --extra dev pytest -q tests/test_cdp_source.py
+25 passed in 1.83s
+
+## uv run --extra dev pytest -q (whole pipeline suite; the same 5 failures as notes-slice-3.md / notes-slice-7b-output.txt)
+FAILED tests/test_eios_fake_source.py::test_ort_product_rows_use_upper_snake_columns
+FAILED tests/test_eios_source.py::test_dimension_table_configs_use_boh_database_keys
+FAILED tests/test_reshape_hh_order_members.py::test_golden_identified_share_for_fixture_seed
+FAILED tests/test_reshape_hh_order_members.py::test_golden_visit_band_mix_for_fixture_seed
+FAILED tests/test_reshape_hh_order_members.py::test_returning_members_can_land_in_silver_spend_band
+5 failed, 423 passed in 34.89s
+
+## Mutations (each restored after)
+- pos_order_payments dropped from CDP_RESET_TABLES: 3 failed (list test, dry run, delete counts)
+- commit after each delete (not one transaction): test_a_cdp_reset_that_fails_part_way_deletes_nothing failed
+- no to_regclass check (every table deleted): 4 failed (dry run, delete, part-way, work)
+
+data-pipeline/docs/*.json rewritten by the suite: restored with git checkout.
+
+## After the verifier's two gaps (2026-12-10; pg_stat_activity on genie_runner_testing%: 0 rows before the run)
+New: fixture cdp_loader; test_a_cdp_reset_whose_delete_fails_never_builds (a real failing delete through execute:
+error UndefinedColumn, step delete failed, build pending, build_cdp_marts not called, rows kept);
+test_a_cdp_reset_deletes_signed_in_as_the_loader (warehouse_credentials("cdp_warehouse") and psycopg2.connect
+monkeypatched: the connection opens with the loader's user, password, host, port and database).
+The work test was renamed test_a_cdp_reset_deletes_then_builds and uses cdp_loader.
+
+### uv run --extra dev pytest -q tests/test_runner.py
+74 passed in 11.44s
+
+### uv run --extra dev pytest -q tests/test_cdp_source.py
+25 passed in 1.79s
+
+### Mutations (each restored; quick -k reset runs, without a second pg_stat_activity check)
+- delete failure swallowed, build carries on: test_a_cdp_reset_whose_delete_fails_never_builds failed
+- delete signs in as user cdp_transform instead of the loader's: 3 failed, the new loader test among them
+docs/*.json: not rewritten (the whole suite was not rerun).

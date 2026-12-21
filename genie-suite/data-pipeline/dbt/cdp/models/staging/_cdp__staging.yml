@@ -1,0 +1,127 @@
+version: 2
+
+# Tested here rather than on their sources, which do not exist until the first
+# Segment run reaches raw_cdp (CDP slice 8c).
+models:
+  - name: stg_cdp__segment_runs
+    columns:
+      - name: run_id
+        tests: [not_null, unique]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [segment_id, as_of_date]
+  - name: stg_cdp__segment_memberships
+    columns:
+      - name: membership_id
+        tests: [not_null, unique]
+      - name: member_id
+        tests: [not_null]
+    tests:
+      # At most one open period per Segment and Member.
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [segment_id, member_id]
+          config:
+            where: exited_on is null
+  # Campaign Results (CDP slice 11).
+  # Campaign Results (CDP slice 13g): the Offer Issue was the Voucher Issue.
+  - name: stg_cdp__offer_issues
+    columns:
+      - name: offer_issue_id
+        tests: [not_null, unique]
+      - name: offer
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [voucher, profile]
+  # A Member's Preferred Payment (CDP v1.1 gaps W6).
+  - name: stg_cdp__pos_order_payments
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, pos_order_id, position]
+    columns:
+      - name: method
+        tests: [not_null]
+  - name: stg_cdp__member_vouchers
+    columns:
+      - name: member_voucher_id
+        tests: [not_null, unique]
+  - name: stg_cdp__offer_members
+    columns:
+      - name: offer_issue_id
+        tests: [not_null]
+      - name: member_id
+        tests: [not_null]
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [offer_issue_id, member_id]
+  - name: stg_cdp__voucher_uses
+    columns:
+      - name: reservation_id
+        tests: [not_null, unique]
+  - name: stg_cdp__broadcasts
+    columns:
+      - name: broadcast_id
+        tests: [not_null, unique]
+  - name: stg_cdp__automation_runs
+    columns:
+      - name: automation_run_id
+        tests: [not_null, unique]
+  - name: stg_cdp__cost_settings
+    columns:
+      - name: tenant_id
+        tests: [not_null, unique]
+  - name: stg_cdp__sms_messages
+    columns:
+      - name: sms_message_id
+        tests: [not_null, unique]
+  - name: stg_cdp__sms_deliveries
+    columns:
+      - name: delivery_id
+        tests: [not_null, unique]
+  - name: stg_cdp__member_app_days
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, client, business_date]
+    columns:
+      - name: app_day_id
+        tests: [not_null, unique]
+  - name: stg_cdp__push_devices
+    columns:
+      - name: device_id
+        tests: [not_null, unique]
+  - name: stg_cdp__push_messages
+    columns:
+      - name: push_message_id
+        tests: [not_null, unique]
+      - name: broadcast_id
+        tests: [not_null, unique]
+  - name: stg_cdp__push_deliveries
+    columns:
+      - name: delivery_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [queued, sending, sent, failed, skipped]
+  - name: stg_cdp__whatsapp_messages
+    columns:
+      - name: whatsapp_message_id
+        tests: [not_null, unique]
+      - name: broadcast_id
+        tests: [not_null, unique]
+  - name: stg_cdp__whatsapp_deliveries
+    columns:
+      - name: delivery_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [queued, sending, sent, delivered, failed, skipped]

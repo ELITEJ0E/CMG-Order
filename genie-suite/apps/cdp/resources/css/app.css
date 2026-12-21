@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@genie/ui/theme.css";
+/* after the shared theme: the design system's tokens, and the midfi variables re-pointed to them */
+@import "./hifi.css";
+/* the design system's components (ported from the Dashboard) and the CDP's own */
+@import "./components.css";
+
+/*
+ * No italics in the CDP (prototype v1.1 `shell.js` `em,i,cite`, Ivy 28 Nov): emphasis sets upright. A WhatsApp message's
+ * own _italic_ is the message as the phone shows it, not the CDP's copy, so it keeps its slant.
+ */
+:where(em, i, cite, var, dfn, address) {
+    font-style: normal;
+}
+
+.msg-italic {
+    font-style: italic;
+}
+
+/*
+ * Lifecycle Stages (slice 12): an ordered severity scale, calm to alarming, from the user's prototype (midfi.css
+ * --band-1..4) re-stepped so neighbours stay apart: ΔE ≥ 17 to normal vision and ≥ 8.6 to colour-blind vision
+ * (dataviz validate_palette.js, light surface). Lapsing's gold is under 3:1 on white, so a stage is always named
+ * beside its colour. Never visited is off the scale: neutral grey on purpose.
+ */
+:root {
+    --cdp-stage-active: #0b8c60;
+    --cdp-stage-lapsing: #c9a000;
+    --cdp-stage-at-risk: #e2560a;
+    --cdp-stage-dormant: #9b1c3c;
+    --cdp-stage-never-visited: #8b93a7;
+}

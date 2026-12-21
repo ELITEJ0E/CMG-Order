@@ -1,0 +1,378 @@
+# Slice 7a checks: output (2026-12-10, worktree genie-suite-tenant-sim at cc09f387 plus the slice's changes)
+
+## 1. docker build -f apps/cdp/Dockerfile --target demo -t genie-suite-cdp-demo:check .
+
+First build (build stage cached from earlier builds): real 46.96 s. Rebuild of the two demo stages only (--no-cache-filter demo-build,demo), log below without the per-package Downloading/Installing lines bar the three the seeder needs:
+```
+#25 [demo-build 1/3] COPY tools/tenant-generator tools/tenant-generator
+#25 DONE 0.0s
+
+#26 [demo-build 2/3] COPY demo-tenants.yaml ./
+#26 DONE 0.0s
+
+#27 [demo-build 3/3] RUN cd apps/cdp     && composer install --optimize-autoloader --no-interaction     && cd ../../tools/tenant-generator     && composer install --no-dev --optimize-autoloader --no-interaction
+#27 0.137 Installing dependencies from lock file (including require-dev)
+#27 0.139 Verifying lock file contents can be installed on current platform.
+#27 0.199 Package operations: 51 installs, 0 updates, 0 removals
+#27 0.212   0/50 [>---------------------------]   0%
+#27 0.664   9/50 [=====>----------------------]  18%
+#27 0.886  10/50 [=====>----------------------]  20%
+#27 1.361  18/50 [==========>-----------------]  36%
+#27 1.465  25/50 [==============>-------------]  50%
+#27 1.887  30/50 [================>-----------]  60%
+#27 2.108  38/50 [=====================>------]  76%
+#27 2.226  40/50 [======================>-----]  80%
+#27 2.328  45/50 [=========================>--]  90%
+#27 2.921  50/50 [============================] 100%
+#27 2.965   0/49 [>---------------------------]   0%
+#27 3.092  31/49 [=================>----------]  63%
+#27 3.143  49/49 [============================] 100%
+#27 3.462 Generating optimized autoload files
+#27 4.190 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#27 4.207 > @php artisan package:discover --ansi
+#27 4.279 
+#27 4.279    INFO  Discovering packages.  
+#27 4.279 
+#27 4.280   dedoc/scramble  ...  DONE
+#27 4.280   genie/auth  ...  DONE
+#27 4.281   inertiajs/inertia-laravel  ...  DONE
+#27 4.282   laravel/octane  ...  DONE
+#27 4.282   laravel/pail  ...  DONE
+#27 4.282   laravel/pao  ...  DONE
+#27 4.282   laravel/socialite  ...  DONE
+#27 4.282   laravel/tinker  ...  DONE
+#27 4.282   nesbot/carbon  ...  DONE
+#27 4.282   nunomaduro/collision  ...  DONE
+#27 4.282   nunomaduro/termwind  ...  DONE
+#27 4.283   pestphp/pest-plugin-laravel  ...  DONE
+#27 4.283 
+#27 4.285 96 packages you are using are looking for funding.
+#27 4.285 Use the `composer fund` command to find out more!
+#27 4.341 Installing dependencies from lock file
+#27 4.343 Verifying lock file contents can be installed on current platform.
+#27 4.399 Package operations: 80 installs, 0 updates, 0 removals
+#27 4.438   0/54 [>---------------------------]   0%
+#27 4.861   9/54 [====>-----------------------]  16%
+#27 5.152  15/54 [=======>--------------------]  27%
+#27 5.394  21/54 [==========>-----------------]  38%
+#27 5.542  22/54 [===========>----------------]  40%
+#27 5.745  30/54 [===============>------------]  55%
+#27 5.893  34/54 [=================>----------]  62%
+#27 6.232  41/54 [=====================>------]  75%
+#27 6.437  45/54 [=======================>----]  83%
+#27 6.751  49/54 [=========================>--]  90%
+#27 7.598  54/54 [============================] 100%
+#27 7.640   0/79 [>---------------------------]   0%
+#27 7.750  65/79 [=======================>----]  82%
+#27 7.781  79/79 [============================] 100%
+#27 8.045 Generating optimized autoload files
+#27 8.269 43 packages you are using are looking for funding.
+#27 8.269 Use the `composer fund` command to find out more!
+#27 DONE 8.4s
+
+#28 [demo 1/5] COPY --from=demo-build /repo/apps/cdp/vendor /app/vendor
+#28 DONE 1.0s
+
+#29 [demo 2/5] COPY --from=demo-build --chown=www-data:www-data     /repo/apps/cdp/bootstrap/cache/packages.php /repo/apps/cdp/bootstrap/cache/services.php /app/bootstrap/cache/
+#29 DONE 0.1s
+
+#30 [demo 3/5] COPY --from=demo-build /repo/tools/tenant-generator /app/tools/tenant-generator
+#30 DONE 0.2s
+
+#31 [demo 4/5] COPY --from=demo-build /repo/demo-tenants.yaml /app/demo-tenants.yaml
+#31 DONE 0.0s
+
+#32 [demo 5/5] RUN mkdir -p /app/.demo-tenants
+#32 DONE 0.1s
+
+#33 exporting to image
+#33 exporting layers
+#33 exporting layers 0.7s done
+#33 exporting manifest sha256:f03c72bb5362ead0ad9f96e988e23bd531aef274fb0911f48868af00c8d62c03 done
+#33 exporting config sha256:1ca025393156ebfee02a536a195642a9681a6edb2623a11b3bea85beb904eb45 done
+#33 exporting attestation manifest sha256:6968961f05a25dd05f9e49a423d4bba72b15f67c562e88933efa542b9a1823ce done
+#33 exporting manifest list sha256:d7da00036fe2691984397cd7374f1cb175825e8119930b44575b92933f390d15 done
+#33 naming to docker.io/library/genie-suite-cdp-demo:check done
+#33 unpacking to docker.io/library/genie-suite-cdp-demo:check
+#33 unpacking to docker.io/library/genie-suite-cdp-demo:check 0.4s done
+#33 DONE 1.2s
+
+View build details: docker-desktop://dashboard/build/colima/colima/uqn3yqcqwvec6yfytfi0vs2hl
+real 12.07
+user 0.12
+sys 0.14
+#27 2.949   - Installing symfony/yaml (v8.1.13): Extracting archive
+#27 2.949   - Installing fakerphp/faker (v1.24.1): Extracting archive
+#27 2.949   - Installing genie/tenant-generator-core (0.1.0): Mirroring from ../../tools/tenant-generator/core
+#27 7.604   - Installing symfony/yaml (v8.2.0): Extracting archive
+#27 7.609   - Installing fakerphp/faker (v1.24.1): Extracting archive
+#27 7.612   - Installing genie/tenant-generator-core (0.1.0): Mirroring from ./core
+```
+
+## 2. docker run --rm genie-suite-cdp-demo:check php tools/tenant-generator/tenant-generator registry kopitiam
+```
+NAME=kopitiam
+TENANT_ID=9001
+ARCHETYPE=kopitiam
+SEED=42
+DAYS=182
+ANCHOR=today
+RESOLVED_ANCHOR=2026-12-10
+YESTERDAY=2026-12-09
+DIRECTORY=.demo-tenants/kopitiam
+SLUG=kopitiam
+EMAIL=demo-kopitiam@genie.test
+exit=0
+```
+
+## 3. Artisan commands, and the core's Reader autoloads
+
+docker run --rm genie-suite-cdp-demo:check php artisan list | grep -E 'demo-tenant|rhythms'
+```
+ demo-tenant
+  demo-tenant:check          Compare a Demo Tenant's orders by hour in the CDP with its generated files
+  demo-tenant:reset          Delete a Demo Tenant's Members and orders from the CDP, keeping the Tenant
+ rhythms
+  rhythms:check              Compare the Members' rhythms in the Customer API with the warehouse's
+  rhythms:rebuild            Rebuild Members' rhythms from their POS Orders
+```
+
+docker run --rm genie-suite-cdp-demo:check php -r '<the CDP's autoload; class_exists of the core's Reader (the seeder's check), Faker, symfony/yaml, the seeder; then the app booted: base_path() and Registry::find(base_path())>'
+```
+Genie\TenantGenerator\Core\Format\Reader: autoloads
+Faker\Factory: autoloads
+Symfony\Component\Yaml\Yaml: autoloads
+Database\Seeders\DemoTenantSeeder: autoloads
+base_path(): /app
+Registry path: /app/demo-tenants.yaml
+kopitiam directory: /app/.demo-tenants/kopitiam
+exit=0
+```
+
+## 4. Generate and verify into a throwaway volume (genie-7a-check-demo-tenants), as the container's user
+
+The Registry's generate command, from `Registry::find('/app')->entry('kopitiam')->generateCommand()` in the image:
+```
+php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+```
+
+docker run --rm -v genie-7a-check-demo-tenants:/app/.demo-tenants genie-suite-cdp-demo:check sh -c 'id; <generate> && php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam; <timestamps>; cat /sys/fs/cgroup/memory.peak'
+```
+uid=0(root) gid=0(root) groups=0(root)
+
+   INFO  Demo Tenant written to .demo-tenants/kopitiam.  
+
+  Archetype  ...  kopitiam (sha256 02b306cc26b8)  
+  Tenant  ...  Kopi Lane (kopitiam, Asia/Kuala_Lumpur)  
+  Restaurant type  ...  kopitiam  
+  Random seed  ...  42  
+  Period  ...  2026-06-12 – 2026-12-10 (182 days)  
+  Outlets  ...  1  
+  Menu items  ...  20  
+  Customers  ...  400  
+  Orders  ...  26183 (25645 completed, 538 voided)  
+  Customer orders  ...  7694 (30.0% of completed)  
+  Net sales  ...  MYR 953,895.90  
+  Collected  ...  MYR 1,076,585.77  
+  Collected per outlet-day  ...  MYR 5,915.31  
+  Mean ticket  ...  MYR 41.98  
+
+   INFO  .demo-tenants/kopitiam is valid: format 0.1, kopitiam, 2026-06-12 – 2026-12-10, 1 outlets, 20 menu items, 400 customers, 26183 orders.  
+
+t0=1796866958.043728172 t1=1796866958.440346508 t2=1796866958.769649551
+cgroup_memory_peak_bytes=47542272
+exit=0
+wall=1s
+```
+
+Generate: t1 - t0 = 0.40 s; verify: t2 - t1 = 0.33 s; the whole container 1 s wall. Peak memory of the container's cgroup (memory.peak, every process in it): 47,542,272 bytes = 45.3 MiB. /usr/bin/time is not in the image, and docker stats sampled nothing in a 1 s run, so memory.peak is the measure. PHP's memory_limit is the CLI default, 128M.
+
+Files and their owners and modes in the volume:
+```
+drwxr-xr-x 3 root root 4096 Dec 10 01:42 /app/.demo-tenants
+drwxr-xr-x 2 root root 4096 Dec 10 01:42 /app/.demo-tenants/kopitiam
+total 17960
+-rw-r--r-- 1 root root    68903 Dec 10 01:42 customers.jsonl
+-rw-r--r-- 1 root root    77154 Dec 10 01:42 expected.json
+-rw-r--r-- 1 root root     1569 Dec 10 01:42 manifest.json
+-rw-r--r-- 1 root root     3423 Dec 10 01:42 menu_items.jsonl
+-rw-r--r-- 1 root root 18230487 Dec 10 01:42 orders.jsonl
+-rw-r--r-- 1 root root      416 Dec 10 01:42 outlets.jsonl
+18M	/app/.demo-tenants/kopitiam
+```
+
+## 5. The runner reads the files: the volume read-only at /.demo-tenants, as uid 10001
+
+genie-suite-runner:staging was absent, so built from data-pipeline/ as genie-suite-runner:check (the same Dockerfile; not tagged :staging on this laptop). Its entrypoint is `python -m runner`, so overridden.
+
+docker run --rm --entrypoint sh -v genie-7a-check-demo-tenants:/.demo-tenants:ro genie-suite-runner:check -c 'id; ls -l /.demo-tenants/kopitiam; head -c 200 /.demo-tenants/kopitiam/manifest.json; touch /.demo-tenants/kopitiam/x'
+```
+uid=10001(runner) gid=10001(runner) groups=10001(runner)
+total 17960
+-rw-r--r-- 1 root root    68903 Dec 10 01:42 customers.jsonl
+-rw-r--r-- 1 root root    77154 Dec 10 01:42 expected.json
+-rw-r--r-- 1 root root     1569 Dec 10 01:42 manifest.json
+-rw-r--r-- 1 root root     3423 Dec 10 01:42 menu_items.jsonl
+-rw-r--r-- 1 root root 18230487 Dec 10 01:42 orders.jsonl
+-rw-r--r-- 1 root root      416 Dec 10 01:42 outlets.jsonl
+{
+    "format": "genie.demo-tenant",
+    "format_version": "0.1",
+    "generator": {
+        "name": "tenant-generator",
+        "version": "0.2.0"
+    },
+    "archetype": {
+        "name": "kopitiam"
+touch: cannot touch '/.demo-tenants/kopitiam/x': Read-only file system
+exit=1 (touch refused: read-only, as wanted)
+```
+
+And the runner's own code finds and opens it with no code change (tenants/kopitiam.toml's demo_directory, resolved by genie.pipeline.demo_directory_of, opened by genie.demo.open_demo, which checks the manifest's hashes):
+
+docker run --rm --entrypoint python -v genie-7a-check-demo-tenants:/.demo-tenants:ro genie-suite-runner:check -c '<demo_directory_of(".demo-tenants/kopitiam"); open_demo(it); count its orders>'
+```
+REPO_ROOT: / directory: /.demo-tenants/kopitiam
+opened; archetype: kopitiam orders: 26183
+exit=0
+```
+
+## 6. The live image is unchanged
+
+docker build -f apps/cdp/Dockerfile --target runtime -t genie-suite-cdp:check . : exit 0, every base, build and runtime
+step CACHED (18 of 18; the new dockerignore entries change no layer of theirs).
+
+Against the live image as it was: the base commit's Dockerfile and dockerignore (git show cc09f387:…, into a scratch
+folder) built with the same context as genie-suite-cdp:check-head, no target (its last stage was runtime):
+```
+                              sha256 of RootFS.Layers (24 layers)  sha256 of .Config
+genie-suite-cdp:check-head    344776b726701479b97418392aff97eddc6b9ebd802e1ffeff546cbd6fd53175  9f700428abaf017745388bf56b4d93304f5544c7d469ee8329569172834d799b
+genie-suite-cdp:check         344776b726701479b97418392aff97eddc6b9ebd802e1ffeff546cbd6fd53175  9f700428abaf017745388bf56b4d93304f5544c7d469ee8329569172834d799b
+```
+Identical layers and config. (The image IDs differ, 12a7d720… and f0901381…: with the containerd store the ID is the
+manifest list's digest, which takes in the build's provenance attestation, where the target differs.)
+
+docker run --rm genie-suite-cdp:check sh -c 'ls -d /app/tools /app/demo-tenants.yaml /app/.demo-tenants vendor/fakerphp vendor/genie/tenant-generator-core vendor/symfony/yaml vendor/pestphp; ls vendor/genie'
+```
+ls: cannot access '/app/tools': No such file or directory
+ls: cannot access '/app/demo-tenants.yaml': No such file or directory
+ls: cannot access '/app/.demo-tenants': No such file or directory
+ls: cannot access 'vendor/fakerphp': No such file or directory
+ls: cannot access 'vendor/genie/tenant-generator-core': No such file or directory
+ls: cannot access 'vendor/symfony/yaml': No such file or directory
+ls: cannot access 'vendor/pestphp': No such file or directory
+vendor/genie:
+auth
+export
+period
+```
+
+## 7. docker compose config, with dummy values for the required variables
+
+Every `${VAR:?}` the file names (27 of them) set to `dummy` on the command line (`env VAR=dummy … docker compose …`); no .env written. `--no-env-resolution`: the services' env_file apps/cdp/.env.staging (and the others) exist only on the host.
+
+env <27 dummies> docker compose -f infra/docker/docker-compose.yml --profile demo config --no-env-resolution (exit 0; without --profile demo, exit 0). The changed parts:
+```yaml
+  cdp:
+    build:
+      context: /Users/bx.chiew/dev/work/genie-suite-tenant-sim
+      dockerfile: apps/cdp/Dockerfile
+      target: runtime
+    ...
+  demo:
+    profiles:
+      - demo
+    build:
+      context: /Users/bx.chiew/dev/work/genie-suite-tenant-sim
+      dockerfile: apps/cdp/Dockerfile
+      target: demo
+    environment:
+      APP_DEBUG: "false"
+      APP_ENV: staging
+      APP_URL: http://dummy:8082
+      COMPOSER_ALLOW_SUPERUSER: "1"
+      DB_CUSTOMER_DATABASE: genie_cdp_customer
+      DB_DATABASE: genie_cdp
+      DB_HOST: cdp-postgres
+      DB_PASSWORD: dummy
+      DB_PORT: "5432"
+      DB_USERNAME: cdp_app
+      GENIE_AUTH_CLIENT_SECRET: dummy
+      GENIE_AUTH_ISSUER: http://dummy:8180/realms/genie
+      KEYCLOAK_ADMIN_CLIENT_SECRET: dummy
+      WAREHOUSE_DATABASE: genie_cdp_warehouse
+      WAREHOUSE_HOST: postgres
+      WAREHOUSE_PASSWORD: dummy
+      WAREHOUSE_PORT: "5432"
+      WAREHOUSE_USERNAME: cdp_reader
+    env_file:
+      - path: /Users/bx.chiew/dev/work/genie-suite-tenant-sim/apps/cdp/.env.staging
+    healthcheck:
+      disable: true
+    image: genie-suite-cdp-demo:staging
+    networks:
+      genie-network: null
+    pull_policy: never
+    restart: "no"
+    volumes:
+      - type: volume
+        source: demo_tenants
+        target: /app/.demo-tenants
+        volume: {}
+    working_dir: /app
+  runner:
+    ...
+    volumes:
+      - type: bind
+        source: /Users/bx.chiew/dev/work/genie-suite-tenant-sim/data-pipeline/.dlt/secrets.staging.toml
+        target: /data-pipeline/.dlt/secrets.toml
+        read_only: true
+        bind: {}
+      - type: volume
+        source: dlt_state
+        target: /var/lib/dlt
+        volume: {}
+      - type: volume
+        source: demo_tenants
+        target: /.demo-tenants
+        read_only: true
+        volume: {}
+volumes:
+  ...
+  demo_tenants:
+    name: genie-staging_demo_tenants
+```
+
+`demo` inherits no depends_on (cdp-migrate's is gone), no ports, no entrypoint (the image's: docker-php-entrypoint), the anchor's network and environment (cdp_app).
+
+env <27 dummies> docker compose -f infra/docker/docker-compose.yml config --services (exit 0): 24 services, `demo` absent:
+```
+adminer ai-gateway cdp cdp-customer-queue cdp-db-init cdp-exports cdp-migrate cdp-postgres cdp-queue cdp-scheduler cdp-source-grants daily-brief dashboard-db-init dashboard-migrate exports hh-eios keycloak php pipeline-migrate postgres queue redis runner scheduler 
+```
+
+With --profile demo: 25 services, `demo` present.
+
+## Image sizes
+```
+genie-suite-runner:check  744MB
+genie-suite-cdp-demo:check  1.07GB
+genie-suite-cdp:check  962MB
+genie-suite-cdp:check-head  962MB
+
+docker history genie-suite-cdp-demo:check (the demo stage's layers over runtime):
+12.3kB	RUN /bin/sh -c mkdir -p /app/.demo-tenants #…
+12.3kB	COPY /repo/demo-tenants.yaml /app/demo-tenan…
+48.3MB	COPY /repo/tools/tenant-generator /app/tools…
+45.1kB	COPY --chown=www-data:www-data /repo/apps/cd…
+37.9MB	COPY /repo/apps/cdp/vendor /app/vendor # bui…
+```
+
+The vendor/ layer holds only what the dev install adds or changes (BuildKit's diff against runtime's vendor/), not a second copy.
+
+## Cleanup
+```
+images untagged: 4
+genie-7a-check-demo-tenants
+no :check images left
+no genie-7a volume left
+```

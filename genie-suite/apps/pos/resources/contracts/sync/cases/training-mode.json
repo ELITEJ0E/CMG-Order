@@ -1,0 +1,595 @@
+{
+    "description": "What a device in training may do to orders, and the server's refusal of any training order (B15r). From a device in training mode (terminal.training_session_id) no real order is opened or touched, and an OrderOpened naming a training session is refused from any device: training_mode on both copies. A practice order's own rules are the tablet's alone (pos_rules/test/practice/cases), since practice orders never reach the server.",
+    "record": "order",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1,
+            "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+        },
+        "settings": {
+            "service_charge_bp": 1000,
+            "service_charge_on_takeaway": false,
+            "tax_bp": 600,
+            "tax_on_takeaway": true,
+            "order_number_prefix": "T",
+            "cash_rounding": true,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        "items": [
+            {
+                "id": "0193a000-0000-7000-8000-000000300001",
+                "price": 2580,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004003",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004004",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004018",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300002",
+                "price": 1720,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004002",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300003",
+                "price": 1180,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300004",
+                "price": 3010,
+                "active": true,
+                "available": false,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300005",
+                "price": 640,
+                "active": false,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            }
+        ],
+        "modifier_groups": [
+            {
+                "id": "0193a000-0000-7000-8000-000000004001",
+                "min": 0,
+                "max": 2,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400101",
+                        "price": 250,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400102",
+                        "price": 400,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400103",
+                        "price": 350,
+                        "takes_quantity": true
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004002",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400201",
+                        "price": 590,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400202",
+                        "price": 550,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004003",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400301",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400302",
+                        "price": 350,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400303",
+                        "price": 450,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004004",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400401",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400403",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400407",
+                        "price": 300,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004015",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401501",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401502",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004018",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401801",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401802",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401803",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            }
+        ],
+        "discounts": [
+            {
+                "id": "0193a000-0000-7000-8000-000000500001",
+                "code": "STAFF10",
+                "name": "Staff 10%",
+                "level": "bill",
+                "percent_bp": 1000,
+                "amount": null,
+                "cap": null,
+                "category_id": null,
+                "requires_permission": null,
+                "days": [],
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500002",
+                "code": "SIDE2",
+                "name": "RM2 off sides",
+                "level": "item",
+                "percent_bp": null,
+                "amount": 200,
+                "cap": null,
+                "category_id": "0193a000-0000-7000-8000-000000000203",
+                "requires_permission": null,
+                "days": [],
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500003",
+                "code": "MGR20",
+                "name": "Manager 20%",
+                "level": "bill",
+                "percent_bp": 2000,
+                "amount": null,
+                "cap": 1000,
+                "category_id": null,
+                "requires_permission": "apply_manager_discount",
+                "days": [],
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500004",
+                "code": "WKND15",
+                "name": "Weekend 15%",
+                "level": "bill",
+                "percent_bp": 1500,
+                "amount": null,
+                "cap": null,
+                "category_id": null,
+                "requires_permission": null,
+                "days": [
+                    6,
+                    7
+                ],
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500005",
+                "code": "OLD5",
+                "name": "RM5 off (retired)",
+                "level": "bill",
+                "percent_bp": null,
+                "amount": 500,
+                "cap": null,
+                "category_id": null,
+                "requires_permission": null,
+                "days": [],
+                "active": false
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500006",
+                "code": "SIDE50",
+                "name": "Half-price side",
+                "level": "item",
+                "percent_bp": 5000,
+                "amount": null,
+                "cap": null,
+                "category_id": "0193a000-0000-7000-8000-000000000203",
+                "requires_permission": null,
+                "days": [],
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000500007",
+                "code": "WKDAY10",
+                "name": "Weekday 10%",
+                "level": "bill",
+                "percent_bp": 1000,
+                "amount": null,
+                "cap": null,
+                "category_id": null,
+                "requires_permission": null,
+                "days": [
+                    1,
+                    2,
+                    3,
+                    4
+                ],
+                "active": true
+            }
+        ],
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "orders": [],
+        "business_days": [
+            {
+                "business_date": "2026-12-10",
+                "status": "open"
+            }
+        ],
+        "drawers": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000031",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "status": "open"
+            }
+        ],
+        "cdp": true,
+        "tables": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000701",
+                "name": "T1",
+                "seats": 2,
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000703",
+                "name": "T3",
+                "seats": 4,
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000704",
+                "name": "T4",
+                "seats": 4,
+                "active": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000709",
+                "name": "T9",
+                "seats": 6,
+                "active": false
+            }
+        ]
+    },
+    "cases": [
+        {
+            "name": "a payload's session not the device's is refused: training_mode",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 1,
+                        "business_date": "2026-12-10",
+                        "training_session_id": "0193b000-0000-7000-8000-0000000f0002"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        },
+        {
+            "name": "a real order from a device in training is refused: training_mode",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        },
+        {
+            "name": "a training order from a device not in training is refused: training_mode",
+            "context": {
+                "terminal": {
+                    "device_id": "0193a000-0000-7000-8000-000000000021",
+                    "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                    "counter_id": "0193a000-0000-7000-8000-000000000011",
+                    "counter_number": 1,
+                    "training_session_id": null
+                }
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 1,
+                        "business_date": "2026-12-10",
+                        "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        },
+        {
+            "name": "a device in training touches no real order: training_mode",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "server_bill": {
+                    "gross": 2580,
+                    "discount": 0,
+                    "net": 2580,
+                    "service_charge": 0,
+                    "tax": 155,
+                    "total": 2735
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:32:05.120Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c003",
+                    "sequence": 3,
+                    "type": "OrderHeld",
+                    "occurred_at": "2026-12-10T14:33:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        }
+    ]
+}

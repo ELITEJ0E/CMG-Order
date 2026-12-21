@@ -1,0 +1,15 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "@genie/mini-program",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "dev": "node --env-file-if-exists=.env --watch server.js",
+        "start": "node --env-file-if-exists=.env server.js",
+        "test": "node --test",
+        "consumer-flow": "node --env-file-if-exists=.env scripts/consumer-flow.js"
+    }
+}

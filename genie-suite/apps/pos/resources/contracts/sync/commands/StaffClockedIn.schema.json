@@ -1,0 +1,20 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/StaffClockedIn.schema.json",
+    "title": "POS sync: StaffClockedIn payload",
+    "description": "The envelope's staff member clocked in at the device's counter. Clocked in already is flagged already_clocked_in; under a closed day, after_day_close.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "clock_entry_id",
+        "business_date"
+    ],
+    "properties": {
+        "clock_entry_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date"
+        }
+    }
+}

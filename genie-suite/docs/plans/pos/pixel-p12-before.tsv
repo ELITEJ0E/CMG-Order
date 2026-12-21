@@ -1,0 +1,6 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+g01_eod_open_checks	g01-end-of-day-open-checks.png	112	10	1614	78	12
+g02_day_closed	g02-day-closed.png	2	0	951	33	0
+g07_eod_ready	g07-end-of-day-ready-to-close.png	112	7	1276	77	7
+g08_eod_previous_day	g08-end-of-day-previous-day.png	112	10	1612	79	12
+g10_day_closed_previous_day	g10-day-closed-previous-day.png	2	0	949	33	0

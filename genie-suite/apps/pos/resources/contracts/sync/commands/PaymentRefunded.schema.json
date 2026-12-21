@@ -1,0 +1,58 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/PaymentRefunded.schema.json",
+    "title": "POS sync: PaymentRefunded payload",
+    "description": "One payment of a closed order paid back, in whole or in part, with no lines: money the order did not need, such as a payment taken after another device completed or cancelled it.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "refund_id",
+        "payment_id",
+        "tender",
+        "amount",
+        "rounding",
+        "reason",
+        "business_date"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "refund_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "payment_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The order's payment this part pays back."
+        },
+        "tender": {
+            "enum": [
+                "cash",
+                "card",
+                "duitnow",
+                "ewallet"
+            ],
+            "description": "How it goes back: the payment's tender, or cash for any (cash for a card sale needs the manager's refund)."
+        },
+        "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000,
+            "description": "Sen of the refund this part settles: at most what the payment has left to pay back."
+        },
+        "rounding": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 2,
+            "description": "Cash: the 5-sen rounding of amount (B2's CashRounding, the mirror of a payment's; 0 where the outlet does not round). Other tenders: 0."
+        },
+        "reason": {
+            "$ref": "../definitions.schema.json#/$defs/reason"
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date",
+            "description": "The business day the device has open at the refund: the day whose reports count it."
+        }
+    }
+}

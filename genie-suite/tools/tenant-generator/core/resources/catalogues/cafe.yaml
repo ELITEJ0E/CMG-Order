@@ -1,0 +1,44 @@
+# A Klang Valley specialty café menu: brunch plates, pastries, coffee and other drinks. Prices are MYR, major units,
+# in multiples of 10 sen; the generator draws each item's price in sen within its band and rounds it to 10 sen.
+# Each category holds at least 1.5 times the items any Archetype asks for, so the menu varies with the seed.
+catalogue: cafe
+currency: MYR
+categories:
+  Brunch:
+    - { name: Big Breakfast,             price_min: 28.00, price_max: 34.00 }
+    - { name: Eggs Benedict,             price_min: 24.00, price_max: 29.00 }
+    - { name: Avocado Toast,             price_min: 22.00, price_max: 27.00 }
+    - { name: Shakshuka,                 price_min: 24.00, price_max: 28.00 }
+    - { name: Buttermilk Pancakes,       price_min: 20.00, price_max: 25.00 }
+    - { name: French Toast Brioche,      price_min: 21.00, price_max: 26.00 }
+    - { name: Nasi Lemak Bowl,           price_min: 19.00, price_max: 24.00 }
+    - { name: Truffle Mushroom Pasta,    price_min: 26.00, price_max: 32.00 }
+    - { name: Chicken Pesto Sandwich,    price_min: 19.00, price_max: 24.00 }
+    - { name: Granola Yoghurt Bowl,      price_min: 16.00, price_max: 20.00 }
+  Pastries:
+    - { name: Butter Croissant,          price_min: 7.50,  price_max: 9.50 }
+    - { name: Almond Croissant,          price_min: 10.00, price_max: 12.50 }
+    - { name: Pain au Chocolat,          price_min: 9.00,  price_max: 11.00 }
+    - { name: Cinnamon Roll,             price_min: 9.50,  price_max: 12.00 }
+    - { name: Basque Burnt Cheesecake,   price_min: 15.00, price_max: 18.00 }
+    - { name: Pandan Gula Melaka Cake,   price_min: 13.00, price_max: 16.00 }
+    - { name: Banana Walnut Loaf,        price_min: 8.00,  price_max: 10.00 }
+  Coffee:
+    - { name: Espresso,                  price_min: 7.00,  price_max: 9.00 }
+    - { name: Long Black,                price_min: 9.00,  price_max: 11.00 }
+    - { name: Flat White,                price_min: 11.00, price_max: 13.50 }
+    - { name: Cafe Latte,                price_min: 11.00, price_max: 13.50 }
+    - { name: Cappuccino,                price_min: 11.00, price_max: 13.50 }
+    - { name: Mocha,                     price_min: 13.00, price_max: 15.50 }
+    - { name: Iced Spanish Latte,        price_min: 13.50, price_max: 16.00 }
+    - { name: Gula Melaka Latte,         price_min: 13.50, price_max: 16.00 }
+    - { name: Cold Brew,                 price_min: 12.00, price_max: 15.00 }
+    - { name: Piccolo,                   price_min: 9.50,  price_max: 11.50 }
+  Tea & Others:
+    - { name: Matcha Latte,              price_min: 13.50, price_max: 16.00 }
+    - { name: Hojicha Latte,             price_min: 13.50, price_max: 16.00 }
+    - { name: Earl Grey Tea,             price_min: 9.00,  price_max: 11.00 }
+    - { name: Chai Latte,                price_min: 12.00, price_max: 14.50 }
+    - { name: Iced Lemon Tea,            price_min: 8.00,  price_max: 10.00 }
+    - { name: Chocolate,                 price_min: 12.00, price_max: 14.50 }
+    - { name: Fresh Orange Juice,        price_min: 12.00, price_max: 15.00 }

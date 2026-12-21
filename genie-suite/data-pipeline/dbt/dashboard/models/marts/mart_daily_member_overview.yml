@@ -1,0 +1,163 @@
+unit_tests:
+  - name: daily_member_overview_new_members_from_joined_at
+    description: >
+      New members count mst_customer.joined_at day (dim_customers), not first visit.
+    model: mart_daily_member_overview
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('dim_customers')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              '2026-05-15 10:00:00'::timestamp as joined_at
+          union all
+          select
+              1::bigint as tenant_id,
+              '2026-04-01 10:00:00'::timestamp as joined_at
+      - input: ref('dim_loyalty_members')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as tenant_id,
+              cast(null as timestamptz) as enrolled_at
+          where false
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-06-10'::date as visit_date,
+              '2026-06-10T12:00:00Z'::timestamptz as ingested_at
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as order_key,
+              cast(null as date) as business_date,
+              cast(null as text) as source_user_id,
+              cast(null as text) as customer_phone,
+              cast(null as text) as order_status,
+              cast(null as numeric) as gross_amount,
+              cast(null as numeric) as discount_amount,
+              cast(null as bigint) as data_source_id,
+              cast(null as timestamptz) as ingested_at
+          where false
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as data_source_id,
+              cast(null as text) as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              cast(null as text) as member_key,
+              cast(null as text) as link_type
+          where false
+    expect:
+      rows:
+        - tenant_id: 1
+          business_date: '2026-04-01'
+          new_members: 1
+          visitor_members: 0
+          total_net_sales: 0
+          receipt_count: 0
+        - tenant_id: 1
+          business_date: '2026-05-15'
+          new_members: 1
+          visitor_members: 0
+          total_net_sales: 0
+          receipt_count: 0
+        - tenant_id: 1
+          business_date: '2026-06-10'
+          new_members: 0
+          visitor_members: 1
+          total_net_sales: 0
+          receipt_count: 0
+
+  - name: daily_member_overview_new_members_from_enroll_date
+    description: >
+      MK new members count loyalty_member_list.enrollDate day (dim_loyalty_members.enrolled_at),
+      not first visit day.
+    model: mart_daily_member_overview
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('dim_customers')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as tenant_id,
+              cast(null as timestamp) as joined_at
+          where false
+      - input: ref('dim_loyalty_members')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              '2026-05-15T10:00:00Z'::timestamptz as enrolled_at
+          union all
+          select
+              1::bigint as tenant_id,
+              '2026-04-01T10:00:00Z'::timestamptz as enrolled_at
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              201::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-06-10'::date as visit_date,
+              '2026-06-10T12:00:00Z'::timestamptz as ingested_at
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as order_key,
+              cast(null as date) as business_date,
+              cast(null as text) as source_user_id,
+              cast(null as text) as customer_phone,
+              cast(null as text) as order_status,
+              cast(null as numeric) as gross_amount,
+              cast(null as numeric) as discount_amount,
+              cast(null as bigint) as data_source_id,
+              cast(null as timestamptz) as ingested_at
+          where false
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as data_source_id,
+              cast(null as text) as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              cast(null as text) as member_key,
+              cast(null as text) as link_type
+          where false
+    expect:
+      rows:
+        - tenant_id: 1
+          business_date: '2026-04-01'
+          new_members: 1
+          visitor_members: 0
+          total_net_sales: 0
+          receipt_count: 0
+        - tenant_id: 1
+          business_date: '2026-05-15'
+          new_members: 1
+          visitor_members: 0
+          total_net_sales: 0
+          receipt_count: 0
+        - tenant_id: 1
+          business_date: '2026-06-10'
+          new_members: 0
+          visitor_members: 1
+          total_net_sales: 0
+          receipt_count: 0

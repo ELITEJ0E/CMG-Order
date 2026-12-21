@@ -1,0 +1,15 @@
+reward_code,reward_name,reward_type,points_price,terms,eligible_tiers,redemption_channels,validity,kind,cost_basis,cost_item_code,face_value
+RWD-001,Welcome RM10 Voucher,Welcome Reward,0,Issued after first successful membership registration,Bronze,mobile_web,30 Days,voucher,face_value,,10
+RWD-002,Birthday Cheesecake,Birthday Reward,0,Redeem once during birthday month,Bronze+,pos|kiosk|mobile_web,Birthday Month,free_item,item_unit_cost,DES-001,
+RWD-003,Free Garlic Bread,Points Redemption,250,One redemption per transaction,Bronze+,pos|kiosk|mobile_web,90 Days,free_item,item_unit_cost,ADD-005,
+RWD-004,BBQ Sauce,Points Redemption,80,Unlimited redemption,Bronze+,pos|kiosk|qr|drive_thru|mobile_web,90 Days,free_item,item_unit_cost,ADD-006,
+RWD-005,Truffle Mayo Dip,Points Redemption,150,Unlimited redemption,Silver+,pos|kiosk|qr|mobile_web,90 Days,free_item,item_unit_cost,ADD-007,
+RWD-006,Free Americano,Points Redemption,350,One redemption per visit,Silver+,pos|kiosk|mobile_web,90 Days,free_item,item_unit_cost,DRK-001,
+RWD-007,Free Café Latte,Points Redemption,450,One redemption per visit,Gold+,pos|kiosk|mobile_web,90 Days,free_item,item_unit_cost,DRK-002,
+RWD-008,Free Loaded Fries,Points Redemption,500,One redemption per transaction,Silver+,pos|kiosk|drive_thru|mobile_web,90 Days,free_item,item_unit_cost,APP-001,
+RWD-009,Free Cheesecake,Points Redemption,650,Subject to availability,Gold+,pos|kiosk|mobile_web,90 Days,free_item,item_unit_cost,DES-001,
+RWD-010,RM10 Reward Voucher,Points Redemption,800,Minimum spend RM50,Gold+,pos|kiosk|qr|mobile_web|web,60 Days,voucher,face_value,,10
+RWD-011,RM20 Reward Voucher,Points Redemption,1500,Minimum spend RM80,Platinum,pos|kiosk|qr|mobile_web|web|call_centre,60 Days,voucher,face_value,,20
+RWD-012,Double Points Weekend,Points Booster,0,Earn 2× points on eligible purchases,All Members,pos|kiosk|qr|mobile_web,Ongoing,earn_boost,none,,
+RWD-013,Free Reusable Tumbler,Points Redemption,2500,"Retail channels only, while stocks last",Platinum,pos|kiosk|mobile_web,60 Days,free_item,item_unit_cost,MER-001,
+RWD-014,Free Hash Brown (Breakfast),Points Redemption,180,Redeemable 07:00–11:00 only,Bronze+,pos|kiosk|drive_thru|mobile_web,90 Days,free_item,item_unit_cost,BRK-006,

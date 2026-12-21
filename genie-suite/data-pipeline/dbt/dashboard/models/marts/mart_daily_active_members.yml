@@ -1,0 +1,111 @@
+unit_tests:
+  - name: daily_active_members_returning_within_30_days
+    description: Daily returning_members counts members with a 30-day return on that day.
+    model: mart_daily_active_members
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              '2026-05-01T12:00:00Z'::timestamptz as ingested_at
+          union all
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-05-21'::date as visit_date,
+              '2026-05-21T12:00:00Z'::timestamptz as ingested_at
+      - input: ref('int_member_visit_returns')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              'member-1'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              cast(null as date) as prev_visit_date,
+              cast(null as integer) as gap_days,
+              false as is_returning
+          union all
+          select
+              1::bigint as tenant_id,
+              'member-1'::text as member_key,
+              '2026-05-21'::date as visit_date,
+              '2026-05-01'::date as prev_visit_date,
+              20 as gap_days,
+              true as is_returning
+    expect:
+      rows:
+        - tenant_id: 1
+          business_date: '2026-05-01'
+          returning_members: 0
+          active_members: 1
+          total_members: 1
+        - tenant_id: 1
+          business_date: '2026-05-21'
+          returning_members: 1
+          active_members: 1
+          total_members: 1
+
+  - name: daily_active_members_trailing_90_days
+    description: >
+      active_members is distinct visitors in the 90 days ending on that
+      business_date, not same-day visitors only. total_members is cumulative
+      as of that date.
+    model: mart_daily_active_members
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-04-01'::date as visit_date,
+              '2026-04-01T12:00:00Z'::timestamptz as ingested_at
+          union all
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-2'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              '2026-05-01T12:00:00Z'::timestamptz as ingested_at
+      - input: ref('int_member_visit_returns')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              'member-1'::text as member_key,
+              '2026-04-01'::date as visit_date,
+              cast(null as date) as prev_visit_date,
+              cast(null as integer) as gap_days,
+              false as is_returning
+          union all
+          select
+              1::bigint as tenant_id,
+              'member-2'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              cast(null as date) as prev_visit_date,
+              cast(null as integer) as gap_days,
+              false as is_returning
+    expect:
+      rows:
+        - tenant_id: 1
+          business_date: '2026-04-01'
+          returning_members: 0
+          active_members: 1
+          total_members: 1
+        - tenant_id: 1
+          business_date: '2026-05-01'
+          returning_members: 0
+          active_members: 2
+          total_members: 2

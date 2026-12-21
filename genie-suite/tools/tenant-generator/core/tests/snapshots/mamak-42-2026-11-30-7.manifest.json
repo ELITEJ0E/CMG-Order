@@ -1,0 +1,52 @@
+{
+    "format": "genie.demo-tenant",
+    "format_version": "0.1",
+    "generator": {
+        "name": "tenant-generator",
+        "version": "0.2.0"
+    },
+    "archetype": {
+        "name": "mamak",
+        "sha256": "54d471e3e255fffea1132fb074d19595d97f1c8af99781614dc95ba1b21e1ba5"
+    },
+    "random_seed": 42,
+    "anchor_date": "2026-11-30",
+    "period": {
+        "from": "2026-11-24",
+        "to": "2026-11-30",
+        "days": 7
+    },
+    "tenant": {
+        "tenant_ref": "mamak",
+        "brand_name": "Restoran Sri Lampu",
+        "restaurant_type": "mamak",
+        "currency": "MYR",
+        "timezone": "Asia/Kuala_Lumpur"
+    },
+    "files": {
+        "outlets": {
+            "path": "outlets.jsonl",
+            "rows": 1,
+            "sha256": "9bc682c770f54b65165513bfe2568acb22bddf16618213f2df31ef551e66ba66"
+        },
+        "menu_items": {
+            "path": "menu_items.jsonl",
+            "rows": 24,
+            "sha256": "114d4e913720d738c99f52edac7db1e6b57b43a01a8ad6db26a0b206760bbbde"
+        },
+        "customers": {
+            "path": "customers.jsonl",
+            "rows": 500,
+            "sha256": "f064d7ae3a8b325cc0e75aa083af5b1f823233176877b51909843f5d7c242855"
+        },
+        "orders": {
+            "path": "orders.jsonl",
+            "rows": 2695,
+            "sha256": "579c42bf6227735dc1b862ec19c09ed4dba7ecf4da7cfbfa68e3ec58f148112b"
+        },
+        "expected": {
+            "path": "expected.json",
+            "sha256": "8cf4ad994dac1af5e5b1c933efdc63899c42c8da56d9ff370f01ff7a596195e5"
+        }
+    }
+}

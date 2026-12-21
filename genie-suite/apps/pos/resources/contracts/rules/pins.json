@@ -1,0 +1,289 @@
+{
+    "description": "PIN rules: a PIN is exactly 6 ASCII digits, not one digit six times, and not a straight run up or down (no wrapping past 9). Cases with a hash check a PIN against a stored hash: bcrypt, cost 10, in the $2b$ form the POS stores and serves (GET /staff's pin_hash); a device verifies PINs offline this way.",
+    "cases": [
+        {
+            "name": "482915: a mixed PIN",
+            "input": {
+                "pin": "482915"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "142142: a staff number twice (the dev PINs)",
+            "input": {
+                "pin": "142142"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "098098: starts with 0",
+            "input": {
+                "pin": "098098"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "112233: pairs",
+            "input": {
+                "pin": "112233"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "135790: odd digits then 0",
+            "input": {
+                "pin": "135790"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "123457: a run broken at the end",
+            "input": {
+                "pin": "123457"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "987653: a falling run broken at the end",
+            "input": {
+                "pin": "987653"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "010101: two digits alternating",
+            "input": {
+                "pin": "010101"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "000001: five the same, one not",
+            "input": {
+                "pin": "000001"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "890123: a run that wraps past 9 is not a straight run",
+            "input": {
+                "pin": "890123"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "456654: up then down",
+            "input": {
+                "pin": "456654"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "024680: steps of 2 are not a straight run",
+            "input": {
+                "pin": "024680"
+            },
+            "expected": {
+                "valid": true
+            }
+        },
+        {
+            "name": "\"\": empty",
+            "input": {
+                "pin": ""
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"12345\": 5 digits",
+            "input": {
+                "pin": "12345"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"4829150\": 7 digits",
+            "input": {
+                "pin": "4829150"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"48291a\": a letter",
+            "input": {
+                "pin": "48291a"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\" 482915\": a leading space",
+            "input": {
+                "pin": " 482915"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"482915\\n\": a trailing newline",
+            "input": {
+                "pin": "482915\n"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"48 915\": a space inside",
+            "input": {
+                "pin": "48 915"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"４８２９１５\": full-width digits",
+            "input": {
+                "pin": "４８２９１５"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"-48291\": a sign",
+            "input": {
+                "pin": "-48291"
+            },
+            "error": "pin_not_six_digits"
+        },
+        {
+            "name": "\"000000\": all zeros, the prototype's wrong-PIN demo",
+            "input": {
+                "pin": "000000"
+            },
+            "error": "pin_all_same_digit"
+        },
+        {
+            "name": "\"777777\": one digit six times",
+            "input": {
+                "pin": "777777"
+            },
+            "error": "pin_all_same_digit"
+        },
+        {
+            "name": "\"999999\": all nines",
+            "input": {
+                "pin": "999999"
+            },
+            "error": "pin_all_same_digit"
+        },
+        {
+            "name": "\"123456\": a run up",
+            "input": {
+                "pin": "123456"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "\"012345\": a run up from 0",
+            "input": {
+                "pin": "012345"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "\"456789\": a run up to 9",
+            "input": {
+                "pin": "456789"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "\"654321\": a run down",
+            "input": {
+                "pin": "654321"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "\"987654\": a run down from 9",
+            "input": {
+                "pin": "987654"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "\"543210\": a run down to 0",
+            "input": {
+                "pin": "543210"
+            },
+            "error": "pin_sequential"
+        },
+        {
+            "name": "hash: the right PIN matches",
+            "input": {
+                "pin": "482915",
+                "hash": "$2b$10$kFpem4zWiQtdQD71q82rxuWev1pqk5zzuzgCCwtUG5g4x0ElLoVVe"
+            },
+            "expected": {
+                "matches": true
+            }
+        },
+        {
+            "name": "hash: another PIN does not",
+            "input": {
+                "pin": "482916",
+                "hash": "$2b$10$kFpem4zWiQtdQD71q82rxuWev1pqk5zzuzgCCwtUG5g4x0ElLoVVe"
+            },
+            "expected": {
+                "matches": false
+            }
+        },
+        {
+            "name": "hash: a dev PIN matches its hash",
+            "input": {
+                "pin": "142142",
+                "hash": "$2b$10$lVc/z7oz0D1VAbgtMqEsFeGOgaZCEW2n7GDOV3pwKIEqAZjUw.FCe"
+            },
+            "expected": {
+                "matches": true
+            }
+        },
+        {
+            "name": "hash: a dev PIN does not match another's hash",
+            "input": {
+                "pin": "142142",
+                "hash": "$2b$10$kFpem4zWiQtdQD71q82rxuWev1pqk5zzuzgCCwtUG5g4x0ElLoVVe"
+            },
+            "expected": {
+                "matches": false
+            }
+        },
+        {
+            "name": "hash: the PIN with a seventh digit does not",
+            "input": {
+                "pin": "4829150",
+                "hash": "$2b$10$kFpem4zWiQtdQD71q82rxuWev1pqk5zzuzgCCwtUG5g4x0ElLoVVe"
+            },
+            "expected": {
+                "matches": false
+            }
+        }
+    ]
+}

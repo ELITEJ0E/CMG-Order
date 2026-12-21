@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini program to CDP</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="demo">
+    <header class="top">
+        <div>
+            <h1>Hungry House mini program → CDP</h1>
+            <p class="muted" id="context">Connecting to the CDP…</p>
+        </div>
+    </header>
+
+    <main class="demo-grid">
+        <section class="phone" aria-label="The customer's phone">
+            <div class="phone-top">
+                <strong>Hungry House</strong>
+                <button type="button" class="link" id="account">Sign in</button>
+            </div>
+
+            <section id="shop">
+                <div class="card" id="card" hidden>
+                    <div class="card-head">
+                        <span id="greeting"></span>
+                        <span><small>POINTS</small> <strong id="points"></strong></span>
+                    </div>
+                    <p class="card-tier"><small>TIER</small><br><strong id="tier"></strong></p>
+                    <p class="card-note" id="as-of"></p>
+                </div>
+                <div id="menu"></div>
+                <div class="cart" id="cart" hidden>
+                    <div class="cart-row"><span id="cart-count"></span><strong class="price" id="cart-total"></strong></div>
+                    <button type="button" class="primary" id="checkout">Checkout</button>
+                </div>
+            </section>
+
+            <form id="identify" class="panel" hidden>
+                <h2 id="identify-title">Earn points on this order</h2>
+                <p class="muted">Enter your mobile number. We'll send a code to check it's yours: new numbers join Hungry House Rewards.</p>
+                <label for="phone">Mobile number</label>
+                <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required>
+                <label for="first-name">First name <span class="muted">(optional)</span></label>
+                <input id="first-name" autocomplete="given-name">
+                <label for="email">Email <span class="muted">(optional)</span></label>
+                <input id="email" type="email" autocomplete="email">
+                <fieldset class="consent">
+                    <legend>Send me offers by</legend>
+                    <label><input type="checkbox" id="consent-sms" checked> SMS</label>
+                    <label><input type="checkbox" id="consent-whatsapp" checked> WhatsApp</label>
+                    <label><input type="checkbox" id="consent-email" checked> Email</label>
+                </fieldset>
+                <p class="fine">By joining, you agree to the Hungry House privacy notice. Untick any channel you don't want. A new Member only: a returning one keeps their choices.</p>
+                <p class="error" id="identify-error" role="alert"></p>
+                <button type="submit" class="primary">Send me a code</button>
+                <button type="button" class="secondary" id="guest">Continue as guest</button>
+                <button type="button" class="link" data-back>Back to menu</button>
+            </form>
+
+            <form id="code-form" class="panel" hidden>
+                <h2>Enter your code</h2>
+                <p class="muted">We sent a 6-digit code to <strong id="sent-to"></strong>.</p>
+                <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" placeholder="123456" required>
+                <p class="fine">No real SMS here: read it on the CDP's <a id="fake-phone" target="_blank" rel="noopener">Fake phone</a>.</p>
+                <p class="error" id="code-error" role="alert"></p>
+                <button type="submit" class="primary">Confirm</button>
+                <button type="button" class="link" id="other-number">Use another number</button>
+            </form>
+
+            <section id="review" class="panel" hidden>
+                <h2>Your order</h2>
+                <p class="muted" id="who"></p>
+                <div id="bill"></div>
+                <div id="spend-field" hidden>
+                    <label for="spend">Spend points <span class="muted">(100 points = RM 1.00)</span></label>
+                    <select id="spend"></select>
+                </div>
+                <p class="fine">A pretend payment gateway: choose how it answers.</p>
+                <p class="error" id="review-error" role="alert"></p>
+                <button type="button" class="primary" id="paid">Pay</button>
+                <button type="button" class="secondary" id="failed">Payment fails</button>
+                <button type="button" class="link" data-back>Back to menu</button>
+            </section>
+
+            <section id="done" class="panel" hidden>
+                <h2 id="done-title"></h2>
+                <p id="done-text"></p>
+                <button type="button" class="primary" id="again">Order again</button>
+            </section>
+        </section>
+
+        <aside class="wire" aria-label="What the CDP was sent">
+            <div class="wire-head">
+                <h2>What the CDP was sent</h2>
+                <a id="cdp-member" class="secondary" target="_blank" rel="noopener" hidden>Open this Member in the CDP</a>
+            </div>
+            <p class="muted">The mini program's backend calls the CDP for the phone: the phone never holds the CDP's credentials or the Member Token. Each call below is what it sent, and what the CDP answered.</p>
+            <ol class="exchanges" id="exchanges" aria-live="polite"></ol>
+            <p class="muted" id="no-exchanges">Nothing yet. Add something to the cart and check out.</p>
+        </aside>
+    </main>
+
+    <script type="module" src="/demo.js"></script>
+</body>
+</html>

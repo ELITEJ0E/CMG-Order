@@ -1,0 +1,1300 @@
+version: 2
+
+models:
+  - name: mart_daily_active_members
+    description: >
+      Tenant-level daily Member visit KPIs. active_members is distinct Members
+      with a complete-order visit in the 90 days ending on business_date.
+      total_members is distinct Members whose first visit is on or before
+      business_date. returning_members remains same-day 30-day returns.
+      Dashboard headlines read the row as of the filter end date.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: returning_members
+        description: Distinct members returning within 30 days of their prior visit on this day.
+        tests:
+          - not_null
+      - name: active_members
+        description: >
+          Distinct members with at least one visit in the 90 days ending on this
+          business_date (visit_date > business_date - 90 and visit_date <= business_date).
+        tests:
+          - not_null
+      - name: total_members
+        description: >
+          Cumulative count of distinct members whose first visit was on or before
+          this business_date — as-of snapshot, not a period sum.
+        tests:
+          - not_null
+
+  - name: mart_monthly_active_members
+    description: >
+      Tenant-level monthly active loyalty member KPIs. returning_members counts
+      members who returned within 30 days of their prior visit. total_members is
+      the cumulative count of distinct members who ever ordered, as-of month end.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: returning_members
+        description: Distinct members returning within 30 days of their prior visit.
+        tests:
+          - not_null
+      - name: active_members
+        description: Distinct members with at least one order in the month.
+        tests:
+          - not_null
+      - name: total_members
+        description: Cumulative distinct members who ever ordered, as-of month end.
+        tests:
+          - not_null
+      - name: active_percent
+        description: returning_members / total_members * 100.
+      - name: return_cycle_p25
+        description: 25th percentile of the gap (days) between consecutive returning visits in the month. 0 when no returning visits.
+      - name: return_cycle_p75
+        description: 75th percentile of the gap (days) between consecutive returning visits in the month. 0 when no returning visits.
+
+  - name: mart_monthly_member_overview
+    description: >
+      Tenant-level monthly Member KPIs for Customers overview: new members, period
+      returning members, repeat visit rate, average spend per visit, and average CLV.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: new_members
+        description: >
+          Count of source enrolments in the month. HH: dim_customers.joined_at
+          (mst_customer.joined_at). MK: dim_loyalty_members.enrolled_at
+          (loyalty_member_list.enrollDate). Not first visit, first order, or
+          dim_members identity merge.
+        tests:
+          - not_null
+      - name: period_returning_members
+        tests:
+          - not_null
+      - name: repeat_visit_rate
+        tests:
+          - not_null
+      - name: avg_spend_per_visit
+        tests:
+          - not_null
+      - name: avg_clv
+        tests:
+          - not_null
+
+  - name: mart_hourly_menu_performance_by_outlet
+    description: >
+      Hourly menu-item performance by outlet. Excludes DISCOUNT, VOUCHER, and
+      OTHERS product types (and matching non-menu categories) so the mart only
+      reflects sellable menu items. Split by channel and order_type so
+      channel / order-type filters apply.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        description: Hour of day (0–23) from fct_order_items.ordered_at.
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: category_name
+        tests:
+          - not_null
+
+  - name: mart_daily_menu_performance_by_outlet
+    description: >
+      Daily menu-item performance by outlet. Excludes DISCOUNT, VOUCHER, and
+      OTHERS product types (and matching non-menu categories). Split by
+      channel and order_type so channel / order-type filters apply to menu
+      sales and recipe food cost (a product's unit cost is the same in every
+      channel; the split carries each channel's own quantities).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+    columns:
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+
+  - name: mart_monthly_menu_performance_by_outlet
+    description: >
+      Monthly menu-item performance by outlet. Excludes DISCOUNT, VOUCHER, and
+      OTHERS product types (and matching non-menu categories). Split by
+      channel and order_type, same as the daily mart.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+    columns:
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+
+  - name: mart_daily_order_cancellations_by_outlet
+    description: >
+      Daily cancel/refund amounts by outlet, channel, order type and order status. Includes voided,
+      cancelled, and refunded orders from fct_orders.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - order_status
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: cancel_refund_amount
+        description: Sum of total_amount for cancelled/voided/refunded orders.
+        tests:
+          - not_null
+      - name: cancel_refund_orders
+        description: Count of cancelled/voided/refunded orders.
+        tests:
+          - not_null
+
+  - name: mart_hourly_order_cancellations_by_outlet
+    description: >
+      mart_daily_order_cancellations_by_outlet by hour of day (0-23, from
+      ordered_at), so a day still open compares with a closed one up to
+      the same hour.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - order_status
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - not_null
+
+  - name: mart_daily_customer_visits_by_outlet
+    description: >
+      One row per Customer identity per visit date per outlet/channel/order_type.
+      Member orders use member_key; Walk-in and unidentified orders use order_key
+      (one Customer per order). Performance Customers KPI is COUNT DISTINCT
+      customer_key over the selected date range.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - customer_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: customer_key
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+
+  - name: mart_daily_sales_by_payment_method
+    description: >
+      Daily net sales, orders and related amounts by outlet and payment
+      method. Powers the Sales by payment method panel.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - payment_method
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - not_null
+
+  - name: mart_hourly_sales_by_payment_method
+    description: >
+      mart_daily_sales_by_payment_method by hour of day (0-23, from
+      ordered_at), so a day still open compares with a closed one up to
+      the same hour.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - payment_method
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - not_null
+
+  - name: mart_monthly_sales_by_payment_method
+    description: >
+      Monthly net sales, orders and related amounts by outlet and payment
+      method. Powers the Sales by payment method panel under a monthly
+      filter window.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - payment_method
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - not_null
+
+  - name: mart_daily_sales_by_customer_segment
+    description: >
+      Daily net sales, orders and related amounts by outlet and customer
+      segment (member vs guest). Powers the Sales by customer segment panel.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - segment
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: segment
+        tests:
+          - not_null
+
+  - name: mart_monthly_sales_by_customer_segment
+    description: >
+      Monthly net sales, orders and related amounts by outlet and customer
+      segment (member vs guest). Powers the Sales by customer segment panel
+      under a monthly filter window.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - segment
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: segment
+        tests:
+          - not_null
+
+  - name: mart_daily_member_activity
+    description: >
+      Tenant-level daily member growth split. new_members counts distinct
+      members whose dim_members.joined_at falls on business_date;
+      returning_members counts distinct members who transacted but enrolled
+      earlier. total_active_members is always new_members + returning_members
+      (mutually exclusive, exhaustive buckets) — powers the Member growth
+      trend panel (Customers › Overview).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: new_members
+        description: Distinct members whose enrollment date is this business_date.
+        tests:
+          - not_null
+      - name: returning_members
+        description: Distinct members who transacted but enrolled before this business_date.
+        tests:
+          - not_null
+      - name: total_active_members
+        description: Distinct members with at least one visit on this day.
+        tests:
+          - not_null
+
+  - name: mart_member_monthly_mix
+    description: >
+      Monthly sibling of mart_daily_member_activity — new_members enrolled
+      during the month, returning_members enrolled earlier, both against
+      total_active_members who transacted in the month. Powers the New vs
+      returning members panel (Customers › Overview) under a monthly filter
+      window.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: new_members
+        description: Distinct members whose enrollment month is this month.
+        tests:
+          - not_null
+      - name: returning_members
+        description: Distinct members who transacted but enrolled before this month.
+        tests:
+          - not_null
+      - name: total_active_members
+        description: Distinct members with at least one visit in this month.
+        tests:
+          - not_null
+
+  - name: mart_daily_member_channel_breakdown
+    description: >
+      Daily member-identified orders by order source (channel) and outlet.
+      Same member-resolution join as mart_daily_customer_visits_by_outlet
+      (int_member_identity_links source_fk + phone) but restricted to rows
+      where a member WAS resolved — the walk-in fallback-to-order_key rows
+      that mart does keep are dropped here entirely, since this mart is
+      member-only by definition. Powers the Members by channel panel
+      (Customers › Overview).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+
+  - name: mart_monthly_member_channel_breakdown
+    description: >
+      Monthly sibling of mart_daily_member_channel_breakdown, for the Members
+      by channel panel under a monthly filter window.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - channel
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+
+  - name: mart_member_visit_frequency
+    description: >
+      Per-member, per-visit-day persist of int_member_visit_returns —
+      gap_days (days since this member's previous visit, null on a member's
+      first-ever visit) and is_returning (gap_days <= 30). Powers the Visit
+      frequency panel (Customers › Behaviour, grouped by member into
+      frequency bands per period) and the avg-visits / visit-cadence KPIs
+      (Customers › Lifecycle), both as tenant-level aggregates over this same
+      mart rather than needing separate marts.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - member_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: gap_days
+        description: Days since this member's previous visit — null on a member's first-ever visit.
+
+  - name: mart_top_members
+    description: >
+      Per-member, per-day net sales, plus a full-history (not incrementally
+      filtered) lifetime snapshot — lifetime_net_sales, lifetime_visit_days,
+      lifetime_last_visit_date — attached to every affected row. Powers the
+      Top members panel (Customers › Top members): period spend ranks the
+      top 10, lifetime_net_sales is this codebase's CLV concept (the same
+      per-member cumulative net sales mart_monthly_member_overview.avg_clv
+      averages away), and lifetime_last_visit_date backs recency. Tenant-level
+      grain — no outlet_id, since this is a member leaderboard, not an
+      outlet breakdown.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - member_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: net_sales
+        tests:
+          - not_null
+      - name: lifetime_net_sales
+        description: >
+          Cumulative net sales for this member across all history known as
+          of this refresh — not bounded to business_date. This codebase's
+          CLV concept; see mart_monthly_member_overview.sql's member_lifetime
+          CTE for the same quantity averaged across members.
+        tests:
+          - not_null
+      - name: lifetime_last_visit_date
+        description: True most-recent visit date for this member across all history, backing the panel's recency column.
+        tests:
+          - not_null
+
+  - name: mart_daily_customer_acquisition
+    description: >
+      Member acquisition by channel (Customers › Lifecycle). No
+      enrollment-channel field exists anywhere in the source data — channel
+      is a documented proxy: the channel of a member's FIRST identified order
+      (int_member_identity_links source_fk + phone resolution). business_date
+      is anchored to that same first order (not dim_members.joined_at) so the
+      channel and the period describe the same event — see the model's header
+      comment. second_visit_members / first_visit_spend_total are lifetime
+      attributes of the member (does this member ever return for a second
+      distinct visit_date; what was their first order's net sales), not
+      bounded to business_date. Raw counts/sums, not pre-computed rates —
+      MemberOverviewQuery::acquisitionByChannel() derives conversion %/
+      averages so summing across days stays exact.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - channel
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: new_members
+        description: Distinct members whose first identified order (the acquisition event) falls on this business_date, via this channel.
+        tests:
+          - not_null
+      - name: second_visit_members
+        description: Of new_members, how many have EVER had a second distinct visit_date (lifetime, not bounded to business_date).
+        tests:
+          - not_null
+      - name: first_visit_spend_total
+        description: Sum of first-order net sales across new_members — divide by new_members for avg first visit spend.
+        tests:
+          - not_null
+
+  - name: mart_daily_members_by_region
+    description: >
+      Regional member performance for the Members by region map (Customers ›
+      Geography). Every complete order is attributed to a state via
+      fct_orders.outlet_key -> dim_outlet_geo (postcode-centroid resolution);
+      orders whose outlet has no resolved state are excluded entirely — an
+      outlet that cannot be placed on the map cannot move a region's numbers.
+      total_receipts is every complete order (member + guest) in the state —
+      the penetration denominator; member_receipts / member_net_sales are the
+      member-only subset. Retention rate and member growth per-region are NOT
+      computed here (need visit-frequency/cohort logic at regional grain) —
+      see docs/dashboard-missing-marts.md.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - state_code
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: state_code
+        tests:
+          - not_null
+      - name: member_count
+        description: Distinct members with a member-identified order in this state on this business_date.
+        tests:
+          - not_null
+      - name: total_receipts
+        description: Every complete order (member + guest) in this state on this business_date — the penetration denominator.
+        tests:
+          - not_null
+
+  - name: mart_daily_menu_subcategory
+    description: >
+      Daily menu sales by outlet and sub-category (Menu Sub-Category).
+      Excludes DISCOUNT, VOUCHER, and OTHERS product types (and matching
+      non-menu categories), same as mart_daily_menu_performance_by_outlet.
+      subcategory comes from dim_products.source_product_subcategory.
+      MK/eios: ORT_PRODUCT.PRODUCT_SUB. HH/eios_hh: mst_category child name
+      when the item's category_id has parent_id (stg_eios_hh_products).
+      Blank/missing sub-category rolls up into 'Uncategorized' per outlet/day.
+      Split by channel and order_type so channel / order-type filters apply.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - subcategory
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: subcategory
+        tests:
+          - not_null
+
+  - name: mart_hourly_menu_subcategory
+    description: >
+      mart_daily_menu_subcategory by hour of day (0-23, from ordered_at),
+      so a day still open compares with a closed one up to the same hour.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - subcategory
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: subcategory
+        tests:
+          - not_null
+
+  - name: mart_monthly_menu_subcategory
+    description: >
+      Monthly menu sales by outlet and sub-category (Menu Sub-Category).
+      Same exclusions and sub-category sourcing as mart_daily_menu_subcategory;
+      powers the same panels under a monthly filter window. Split by channel
+      and order_type, same as the daily mart.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - channel
+            - order_type
+            - subcategory
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: subcategory
+        tests:
+          - not_null
+
+  - name: mart_daily_new_item_performance
+    description: >
+      Daily performance for recently-launched menu items by outlet. Same
+      DISCOUNT/VOUCHER/OTHERS exclusions and complete-order filter as
+      mart_daily_menu_performance_by_outlet, restricted to products whose
+      first_sale_date falls within 90 days (inclusive) of the row's
+      business_date. first_sale_date = MIN(business_date) for that product
+      across all of fct_order_items — a proxy for launch date, since no
+      genuine product-creation/launch-date field exists in this pipeline
+      (dim_products only carries source_updated_at/source_data_stamp, which
+      are last-modified timestamps that a later price edit would bump,
+      falsely flagging a long-standing item as "new"). Do not conflate
+      first_sale_date with an authoritative launch date, and do not change
+      the 90-day window without updating this description. Split by channel
+      and order_type so channel / order-type filters apply; first_sale_date
+      stays product-wide (new to the brand, not new to a channel).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: first_sale_date
+        description: >
+          Proxy "launch date" — MIN(business_date) for this product across
+          all of fct_order_items (first observed sale), not an authoritative
+          launch/creation date from master data.
+        tests:
+          - not_null
+
+  - name: mart_daily_customer_churn
+    description: >
+      Tenant-level daily churn / at-risk / reactivation snapshot for the
+      Churn & reactivation panel (Customers › Lifecycle). No churn/at-risk/
+      reactivation definition exists elsewhere in this pipeline — these are
+      explicit judgement calls anchored to this codebase's own "expected
+      visit cycle" convention (16-30 days — the Active Members KPI tooltip,
+      resources/js/data/domain-pages.ts, search 'active-members'):
+        - at_risk: last visit was 31-60 days ago (past the expected cycle,
+          not yet written off).
+        - churned: last visit was 60+ days ago.
+        - reactivated: a member whose gap since their PREVIOUS visit
+          (int_member_visit_returns.gap_days) was > 30 days, whose return
+          visit fell on this row's business_date.
+      This is a nightly snapshot (business_date = current_date at run time),
+      not an event log filtered incrementally — at_risk_members/
+      churned_members/total_members are recomputed in full every run because
+      a member's status can age purely from time passing, with no new visit
+      to trigger a row. reactivated_members IS a same-day event count and is
+      safe to SUM across a date range; the other three are point-in-time
+      counts and must be read from the latest row in a range, never summed
+      (see MemberOverviewQuery::churn()).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: at_risk_members
+        description: Members whose last visit (as of business_date) was 31-60 days ago.
+        tests:
+          - not_null
+      - name: churned_members
+        description: Members whose last visit (as of business_date) was 60+ days ago.
+        tests:
+          - not_null
+      - name: reactivated_members
+        description: >
+          Members whose most recent visit ever landed on business_date after
+          a >30 day gap since the visit before it — a same-day event count,
+          not a running total.
+        tests:
+          - not_null
+      - name: total_members
+        description: Every member with at least one visit ever, as of business_date — the churn_rate denominator.
+        tests:
+          - not_null
+
+  - name: mart_customer_cohorts
+    description: >
+      Member retention cohort analysis (Customers › Lifecycle). cohort_month
+      is dim_members.joined_at truncated to month; period_offset (0-12) is
+      the number of calendar months between the cohort month and a later
+      month with at least one visit from that cohort (int_member_visits).
+      Standard cohort-retention methodology. Full-table rebuild every run
+      (small cohort x offset universe, and "has this offset elapsed yet"
+      changes purely from time passing — no incrementally affected subset).
+      A cohort that hasn't reached a given offset month yet gets NO ROW for
+      that combination — never a fabricated 0 — see the model's
+      cohort_offset_spine CTE. This is load-bearing for the panel's
+      averaging logic: it averages every cohort old enough to have reached
+      a given month, so a too-young cohort must be entirely absent, not
+      contribute a 0.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - cohort_month
+            - period_offset
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: cohort_month
+        tests:
+          - not_null
+      - name: period_offset
+        description: Calendar months since cohort_month (0-12).
+        tests:
+          - not_null
+      - name: cohort_size
+        description: Distinct members whose joined_at truncates to this cohort_month.
+        tests:
+          - not_null
+      - name: active_members
+        description: Distinct members from this cohort with at least one visit in cohort_month + period_offset months.
+        tests:
+          - not_null
+      - name: retention_pct
+        description: active_members / cohort_size, as a 0-1 fraction.
+        tests:
+          - not_null
+
+  - name: mart_customer_rfm
+    description: >
+      Per-member Recency x Frequency scoring for the RFM analysis panels
+      (Customers › RFM). Despite the mart's name, only two axes are scored —
+      the panel copy describes a 2D grid only ("recency score across,
+      frequency score up") — net_sales_12m (Monetary) rides along as a
+      per-member fact the query layer aggregates per grid cell / segment,
+      not a third NTILE axis. Scope: identified members with at least one
+      visit in the trailing 12 months (current_date - 12 months ..
+      current_date) — a member with no visit in that window has no in-window
+      recency to score and falls out of the base entirely (a judgement call:
+      see mart_daily_customer_churn.sql for the separate concept that DOES
+      cover lapsed members). recency_score/frequency_score are NTILE(5),
+      partitioned by tenant_id (5 = most recent / most frequent). Full-table
+      rebuild every run (not incremental) — same reasoning as
+      mart_customer_cohorts/mart_daily_customer_churn: a rolling 12-month
+      window and a whole-population NTILE cannot be limited to an
+      incrementally affected subset.
+
+      segment is a standard 5x5 R/F segment map, evaluated top-down
+      (first match wins), exhaustive over all 25 R/F cells:
+        - Champions: recency_score >= 4 AND frequency_score >= 4
+        - Loyal Customers: recency_score >= 3 AND frequency_score >= 3
+          (and not already Champions)
+        - New/Promising: recency_score >= 4 AND frequency_score <= 2
+        - Needs Attention: recency_score = 3 AND frequency_score <= 2
+        - At Risk: recency_score <= 2 AND frequency_score >= 3
+        - Hibernating: everything else (recency_score <= 2 AND
+          frequency_score <= 2)
+      Champions and At Risk are the two segments the panel copy calls out
+      explicitly ("one to protect, one to rescue") — this map produces both
+      exactly. See the model's header comment for the full R/F grid.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - member_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: recency_days
+        description: current_date - last_visit_date (last visit within the trailing 12 months).
+        tests:
+          - not_null
+      - name: frequency_visits
+        description: Distinct visit days in the trailing 12 months.
+        tests:
+          - not_null
+      - name: net_sales_12m
+        description: Net sales from this member's identified orders in the trailing 12 months — the Monetary aggregate, not a scored axis.
+        tests:
+          - not_null
+      - name: recency_score
+        description: NTILE(5) over recency_days DESC, partitioned by tenant_id — 5 = most recent.
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+      - name: frequency_score
+        description: NTILE(5) over frequency_visits ASC, partitioned by tenant_id — 5 = most frequent.
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+      - name: segment
+        description: Named R/F segment — see model description for the full score-range mapping.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Champions
+                - Loyal Customers
+                - New/Promising
+                - Needs Attention
+                - At Risk
+                - Hibernating
+
+  - name: mart_monthly_new_item_performance
+    description: >
+      Monthly performance for recently-launched menu items by outlet. Same
+      first_sale_date proxy and 90-day "new" window as
+      mart_daily_new_item_performance; powers the same panel under a monthly
+      filter window. Split by channel and order_type, same as the daily mart.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: first_sale_date
+        description: >
+          Proxy "launch date" — MIN(business_date) for this product across
+          all of fct_order_items (first observed sale), not an authoritative
+          launch/creation date from master data.
+        tests:
+          - not_null
+
+  - name: mart_daily_loyalty_tiers
+    description: >
+      Daily member-count and spend/order metrics per membership tier for the
+      Loyalty > Tiers tab. HH member_count is enrolled roster as of that
+      calendar day from int_hh_synthetic_member_tier_history (as-of spend
+      band, trailing 12-month payable vs equivalent_annual_spend_rm),
+      including members with no order that day. MK falls back to distinct transactors. total_orders / net_sales
+      stay transacting. Laravel daily/weekly/custom reads the last mart day in
+      the filter, not SUM of daily headcount. A member whose resolved
+      member_key has no linked dim_customers row is excluded, not bucketed as
+      Unknown. Guest orders are excluded. Still no POS climb/slip event feed
+      — Sankey ribbons are implied net reallocation.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - tier
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: tier
+        tests:
+          - not_null
+      - name: member_count
+        description: >
+          HH: enrolled members on this spend band as of this business_date.
+          MK: distinct transactors that day. Do not SUM across days for
+          headcount — Laravel snapshots the last day in the filter.
+        tests:
+          - not_null
+
+  - name: mart_monthly_loyalty_tiers
+    description: >
+      Monthly sibling of mart_daily_loyalty_tiers — same tier resolution and
+      exclusions. Powers the Loyalty > Tiers tab under a monthly filter
+      window.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+            - tier
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+      - name: tier
+        tests:
+          - not_null
+      - name: member_count
+        description: >
+          HH: enrolled roster on the last overlay day in the month. MK:
+          distinct transactors that month.
+        tests:
+          - not_null
+
+  - name: mart_daily_loyalty_points
+    description: >
+      Tenant-level daily loyalty points earned/redeemed for the Loyalty >
+      Points tab. MK from fct_loyalty_points (mp_api); HH from
+      fct_hh_order_loyalty_points (synthetic overlay). No member/tier resolution.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+
+  - name: mart_monthly_loyalty_points
+    description: >
+      Monthly sibling of mart_daily_loyalty_points.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - month
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
+
+  - name: mart_hourly_member_activity
+    description: >
+      Tenant-level member-identified order counts by hour of day, for the
+      Customers > Behaviour "Members by time of day" heatmap. No outlet
+      grain — see the model's header for why.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+
+  - name: mart_hourly_order_lifecycle_by_outlet
+    description: >
+      Operations prep / queue / serve sums and counts at hourly sales grain.
+      HH eios_hh fills clocks from txn_order; MK rows contribute zeros.
+      queue_seconds = submitted_at to kitchen_at (Order Queue Time).
+      prep_seconds = kitchen_at to ready_at (Prep Time).
+      serve_seconds = wait_seconds = submitted_at to ready_at (Serve Time = total wait =
+      Order Queue Time + Prep Time). Not ready_at to completed_at (eating).
+      delivery_seconds = synthetic_delivery_seconds on delivery orders (demo until a
+      rider dispatch/delivered stamp exists).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+      - name: outlet_id
+        tests:
+          - not_null
+      - name: channel
+        tests:
+          - not_null
+      - name: order_type
+        tests:
+          - not_null
+      - name: serve_seconds_sum
+        description: >
+          Sum of submitted_at to ready_at seconds (Serve Time = Order Queue Time +
+          Prep Time). Same clocks as wait_seconds_sum.
+      - name: serve_order_count
+        description: Orders with monotonic submitted_at to ready_at clocks.
+      - name: wait_seconds_sum
+        description: Sum of submitted_at to ready_at seconds (same as serve_seconds_sum).
+      - name: wait_order_count
+        description: Orders with monotonic submitted_at to ready_at clocks.
+      - name: delivery_seconds_sum
+        description: >
+          Sum of synthetic demo delivery seconds on completed delivery orders
+          (typically 15–60 min, outliers allowed).
+      - name: delivery_order_count
+        description: Completed delivery orders (denominator for average delivery time).
+
+  - name: mart_daily_inventory_items
+    description: >
+      Item-level daily inventory snapshot (MK/eios only — no eios_hh
+      inventory source exists), for the Inventory dashboard. ending_quantity
+      / ending_value are a point-in-time balance snapshot, not summable
+      across a date range — see the model's header.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - inventory_item_key
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        tests:
+          - not_null
+      - name: inventory_item_key
+        tests:
+          - not_null

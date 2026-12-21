@@ -1,0 +1,729 @@
+# Staging. From this folder on the staging host:
+#   docker compose up -d --build
+# Compose fills every ${...} from .env beside this file (.env.example lists them). First time on a host:
+# infra/staging/README.md. The dev stack is docker-compose.dev.yml.
+
+# Pinned: the project name would otherwise be this folder's ("docker"), and every container would be created again.
+name: genie-suite
+
+# The Dashboard's containers: staging, and its database and warehouse credentials from .env. In its own database it
+# signs in as dashboard_app, which reads and writes rows only; dashboard-migrate migrates as dashboard_owner. In each
+# warehouse, by name (WAREHOUSES, then WAREHOUSE_<NAME>_* per name: the connection `warehouse_<name>`), it signs in as
+# dashboard_reader, which reads core and marts, read-only (infra/postgres/). A Tenant's queries go to the warehouse its
+# file names (data-pipeline/tenants/*.toml, which the image carries). Its Sync button queues a run in that warehouse's
+# run queue (schema pipeline) over the same connection, an insert of what to run and who asked, the one write
+# dashboard_reader may make; the runner runs it.
+x-dashboard-env: &dashboard-env
+  APP_ENV: staging
+  APP_DEBUG: 'false'
+  DB_DATABASE: ${DASHBOARD_DB_DATABASE:?}
+  DB_USERNAME: dashboard_app
+  DB_PASSWORD: ${DASHBOARD_APP_PASSWORD:?}
+  WAREHOUSES: pool_1
+  WAREHOUSE_POOL_1_HOST: postgres
+  WAREHOUSE_POOL_1_PORT: 5432
+  WAREHOUSE_POOL_1_DATABASE: ${WAREHOUSE_POOL_1_DATABASE:?}
+  WAREHOUSE_POOL_1_USERNAME: dashboard_reader
+  WAREHOUSE_POOL_1_PASSWORD: ${DASHBOARD_READER_PASSWORD:?}
+
+# The data pipeline's runner and pipeline-migrate: the products and Tenants installed, which decide the warehouses
+# served (each installed Tenant's, by its file, and the CDP's), and how it signs in to each: as that warehouse's
+# transform, by its dbt target (data-pipeline/runner/warehouses.py). pool_1 is WAREHOUSE_POOL_1_DATABASE, not the
+# Dashboard's own database (DB_*) on the same Postgres. Each warehouse holds its own run queue, schema pipeline, which
+# the transform owns.
+x-pipeline-env: &pipeline-env
+  PIPELINE_PRODUCTS: dashboard,cdp
+  # The Tenants it loads, by ID; every tenants/*.toml when empty. Staging's .env lists them, without Tenant 3 (Hungry
+  # House), whose POS has no stand-in here (.env.example).
+  PIPELINE_TENANTS: ${PIPELINE_TENANTS:-}
+  DBT_POOL_1_HOST: postgres
+  DBT_POOL_1_PORT: 5432
+  DBT_POOL_1_DATABASE: ${WAREHOUSE_POOL_1_DATABASE:?}
+  DBT_POOL_1_USER: dashboard_transform
+  DBT_POOL_1_PASSWORD: ${DASHBOARD_TRANSFORM_PASSWORD:?}
+  DBT_CDP_WAREHOUSE_HOST: postgres
+  DBT_CDP_WAREHOUSE_PORT: 5432
+  DBT_CDP_WAREHOUSE_DATABASE: genie_cdp_warehouse
+  DBT_CDP_WAREHOUSE_USER: cdp_transform
+  DBT_CDP_WAREHOUSE_PASSWORD: ${CDP_TRANSFORM_PASSWORD:?}
+
+# The CDP's containers share one image and one configuration; each runs a different process.
+x-cdp: &cdp
+  image: ${CDP_IMAGE:-genie-suite-cdp:staging}
+  pull_policy: never
+  working_dir: /app
+  restart: unless-stopped
+  env_file:
+    - ../../apps/cdp/.env.staging
+  # Outside production, so the fake SMS gateway and its Fake phone stand in until there is an iSMS account.
+  environment: &cdp-env
+    APP_ENV: staging
+    APP_DEBUG: 'false'
+    APP_URL: http://${STAGING_HOST:?}:8082
+    DB_HOST: cdp-postgres
+    DB_PORT: 5432
+    DB_DATABASE: genie_cdp
+    DB_CUSTOMER_DATABASE: genie_cdp_customer
+    # cdp_app reads and writes rows only; cdp-migrate migrates as cdp_owner (infra/postgres/).
+    DB_USERNAME: cdp_app
+    DB_PASSWORD: ${CDP_APP_PASSWORD:?}
+    # The CDP's warehouse, genie_cdp_warehouse on the Dashboard's Postgres; the CDP reads its `cdp` schema as cdp_reader,
+    # read-only, and nothing else there.
+    WAREHOUSE_HOST: postgres
+    WAREHOUSE_PORT: 5432
+    WAREHOUSE_DATABASE: genie_cdp_warehouse
+    WAREHOUSE_USERNAME: cdp_reader
+    WAREHOUSE_PASSWORD: ${CDP_READER_PASSWORD:?}
+    # Token requesters and the CDP must see the same issuer, so both use the host's address.
+    GENIE_AUTH_ISSUER: http://${STAGING_HOST:?}:8180/realms/genie
+    GENIE_AUTH_CLIENT_SECRET: ${CDP_CLIENT_SECRET:?}
+    KEYCLOAK_ADMIN_CLIENT_SECRET: ${CDP_ADMIN_CLIENT_SECRET:?}
+    COMPOSER_ALLOW_SUPERUSER: '1'
+  # Banner and pop-up images staff upload (the `public` disk, served at /storage): kept across rebuilds, and shared
+  # by every CDP process, so a job that removes a replaced image sees the file the web process wrote. The `local` disk
+  # likewise: `cdp-exports` writes each Excel export there and the web process serves its download.
+  volumes:
+    - cdp_public_storage:/app/storage/app/public
+    - cdp_private_storage:/app/storage/app/private
+  depends_on:
+    cdp-migrate:
+      condition: service_completed_successfully
+  networks:
+    - genie-network
+
+# The POS's containers share one image and one configuration; each runs a different process.
+x-pos: &pos
+  image: ${POS_IMAGE:-genie-suite-pos:staging}
+  pull_policy: never
+  working_dir: /app
+  restart: unless-stopped
+  env_file:
+    - ../../apps/pos/.env.staging
+  environment: &pos-env
+    APP_ENV: staging
+    APP_DEBUG: 'false'
+    # Customer links and item photo URLs; https once the hostname is in front.
+    APP_URL: http://${STAGING_HOST:?}:8086
+    # genie_pos on the Dashboard's Postgres. pos_app reads and writes rows only; pos-migrate migrates as pos_owner
+    # (infra/postgres/).
+    DB_HOST: postgres
+    DB_PORT: 5432
+    DB_DATABASE: genie_pos
+    DB_USERNAME: pos_app
+    DB_PASSWORD: ${POS_APP_PASSWORD:?}
+    # Token requesters and the POS must see the same issuer, so both use the host's address.
+    GENIE_AUTH_ISSUER: http://${STAGING_HOST:?}:8180/realms/genie
+    KEYCLOAK_ADMIN_CLIENT_ID: pos-admin
+    KEYCLOAK_ADMIN_CLIENT_SECRET: ${POS_ADMIN_CLIENT_SECRET:?}
+    CDP_URL: http://cdp:8000/api/v1
+    CDP_CLIENT_ID: genie-pos
+    CDP_CLIENT_SECRET: ${GENIE_POS_CLIENT_SECRET:?}
+    # No Reverb on staging until a device listens for its nudges: devices poll.
+    BROADCAST_CONNECTION: 'null'
+    COMPOSER_ALLOW_SUPERUSER: '1'
+  # Item photos (the `catalog_images` disk): kept across rebuilds, and shared by the web process and the worker.
+  volumes:
+    - pos_catalog_images:/app/storage/app/catalog-images
+  depends_on:
+    pos-migrate:
+      condition: service_completed_successfully
+  networks:
+    - genie-network
+
+services:
+  # --- Analytical Dashboard ---
+  php:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    build:
+      context: ../..
+      dockerfile: apps/dashboard/Dockerfile
+      target: runtime
+    working_dir: /app
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/app/docker/entrypoint.sh"]
+    ports:
+      - '8080:8000'
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    # Staging, as the CDP's containers are: the AI data API's docs open here for the AI Engine team (viewApiDocs).
+    # Outside production, Laravel's destructive commands (migrate:fresh, db:wipe) aren't blocked: mind the database.
+    environment: *dashboard-env
+    depends_on:
+      dashboard-migrate:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+  # The Dashboard's migrations, as dashboard_owner, before any other Dashboard process starts.
+  dashboard-migrate:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    working_dir: /app
+    restart: 'no'
+    entrypoint: ["php", "artisan", "migrate", "--force"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    environment:
+      <<: *dashboard-env
+      DB_USERNAME: dashboard_owner
+      DB_PASSWORD: ${DASHBOARD_OWNER_PASSWORD:?}
+    depends_on:
+      dashboard-db-init:
+        condition: service_completed_successfully
+      # Every Dashboard process waits for this one, so none serves a page before its warehouse's run queue exists.
+      pipeline-migrate:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+  queue:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    working_dir: /app
+    restart: unless-stopped
+    entrypoint: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1", "--timeout=150"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    environment: *dashboard-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      php:
+        condition: service_started
+    networks:
+      - genie-network
+
+  # The data pipeline's runner (data-pipeline/runner/): runs the loads and builds queued in each warehouse's run queue,
+  # one at a time across them: the Dashboard's Syncs, and the nightly it queues itself at PIPELINE_NIGHTLY_AT (each
+  # Tenant's full load and the Dashboard's batch build, then the CDP's build). It loads the Tenants' sources into the
+  # Dashboard's warehouse and the CDP's tables (raw_cdp) into the CDP's, and builds each product's marts with dbt. It
+  # migrates each queue when it starts, as that warehouse's transform. dlt reads its sources' credentials from data-pipeline/.dlt/secrets.staging.toml on the
+  # host (infra/staging/README.md), and the warehouses' from here; it keeps its incremental state in a volume, so each
+  # run loads only what changed. Its own image: Python and the pipeline only.
+  runner:
+    image: ${RUNNER_IMAGE:-genie-suite-runner:staging}
+    pull_policy: never
+    build:
+      context: ../../data-pipeline
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *pipeline-env
+      PIPELINE_NIGHTLY_AT: '03:00'
+      # At each start (a deploy recreates it), it queues the CDP's build when the CDP's fingerprint (its dbt project, the
+      # shared dbt package, its load code and the lockfiles) differs from its last successful build's. Not the
+      # Dashboard: its marts are incremental (data-pipeline/README.md, "Rebuild on deploy").
+      PIPELINE_REBUILD_ON_DEPLOY: cdp
+      PIPELINE_TIMEZONE: Asia/Kuala_Lumpur
+      DLT_DATA_DIR: /var/lib/dlt
+      # The Dashboard's warehouses, by name; each Tenant's file names its own (data-pipeline/tenants/*.toml), and a
+      # name the runner has no settings for fails before anything loads. dlt loads the Tenants' sources into pool_1 as
+      # dashboard_raw_loader (its destination `pool_1`, whatever secrets.staging.toml says); dbt builds the
+      # Dashboard's project there as dashboard_transform (its target `pool_1`, in pipeline-env).
+      DESTINATION__POOL_1__CREDENTIALS__HOST: postgres
+      DESTINATION__POOL_1__CREDENTIALS__PORT: 5432
+      DESTINATION__POOL_1__CREDENTIALS__DATABASE: ${WAREHOUSE_POOL_1_DATABASE:?}
+      DESTINATION__POOL_1__CREDENTIALS__USERNAME: dashboard_raw_loader
+      DESTINATION__POOL_1__CREDENTIALS__PASSWORD: ${DASHBOARD_RAW_LOADER_PASSWORD:?}
+      # The CDP's warehouse: dlt loads it as cdp_raw_loader (its destination `cdp_warehouse`), and dbt builds the CDP's
+      # project there as cdp_transform (its target `cdp_warehouse`, in pipeline-env).
+      DESTINATION__CDP_WAREHOUSE__CREDENTIALS__HOST: postgres
+      DESTINATION__CDP_WAREHOUSE__CREDENTIALS__PORT: 5432
+      DESTINATION__CDP_WAREHOUSE__CREDENTIALS__DATABASE: genie_cdp_warehouse
+      DESTINATION__CDP_WAREHOUSE__CREDENTIALS__USERNAME: cdp_raw_loader
+      DESTINATION__CDP_WAREHOUSE__CREDENTIALS__PASSWORD: ${CDP_RAW_LOADER_PASSWORD:?}
+      # Sized for the staging VM as it is (2 vCPU, 3.8 GiB): one model at a time, since each dbt thread is a query in
+      # Postgres, sharing both cores with the apps and sshd. Four at once on a slow model held both cores and SSH
+      # stopped answering. Raise it when the VM grows.
+      DBT_THREADS: 1
+    volumes:
+      - ../../data-pipeline/.dlt/secrets.staging.toml:/data-pipeline/.dlt/secrets.toml:ro
+      - dlt_state:/var/lib/dlt
+      # The Demo Tenants' files, which the `demo` service writes: a Demo's genie load reads
+      # /.demo-tenants/<name> (its tenants/<name>.toml's demo_directory, relative to the image's root).
+      - demo_tenants:/.demo-tenants:ro
+    # Sized for the staging VM as it is (2 vCPU, 3.8 GiB): a run (dlt and dbt's Python; dbt's queries run in postgres)
+    # gets one core and 1 GB, with no swap, so a runaway's process is killed and its run fails ("exited with code -9")
+    # instead of swapping the host into a hang. Raise them when the VM grows.
+    cpus: 1
+    mem_limit: 1g
+    memswap_limit: 1g
+    # On a stop the runner stops the run in progress, which fails, and exits; 10 s of those 30 are the run's to stop.
+    stop_grace_period: 30s
+    depends_on:
+      pipeline-migrate:
+        condition: service_completed_successfully
+      # Its first CDP build may start at once (a rebuild on deploy): cdp_source_reader must read the columns this
+      # deploy's CDP migrations added.
+      cdp-source-grants:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+  # Each served warehouse's run queue (schema pipeline) migrated, as its transform, before the runner or any Dashboard
+  # process starts: the Dashboard queues its Syncs there and reads them. The runner migrates them too at its start;
+  # this makes the Dashboard wait for it, not race it.
+  pipeline-migrate:
+    image: ${RUNNER_IMAGE:-genie-suite-runner:staging}
+    pull_policy: never
+    restart: 'no'
+    command: ["migrate"]
+    environment: *pipeline-env
+    depends_on:
+      dashboard-db-init:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+  # Excel exports (App\Jobs\BuildWorkbook): minutes of mart reads each, so off the default worker.
+  exports:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    working_dir: /app
+    restart: unless-stopped
+    # The connection of the same name in config/queue.php. The job sets its own timeout, under that connection's
+    # retry_after, so a job still running is never handed to a second worker.
+    entrypoint: ["php", "artisan", "queue:work", "exports", "--sleep=1", "--tries=1"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    environment: *dashboard-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      php:
+        condition: service_started
+    networks:
+      - genie-network
+
+  # Daily Business Briefs (App\Jobs\WriteDailyBrief): about a minute on the AI Engine each, so off the default worker.
+  daily-brief:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    working_dir: /app
+    restart: unless-stopped
+    # The connection of the same name in config/queue.php. The job sets its own timeout, under that connection's
+    # retry_after, so a job still running is never handed to a second worker.
+    entrypoint: ["php", "artisan", "queue:work", "daily-brief", "--sleep=1", "--tries=1"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    environment: *dashboard-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      php:
+        condition: service_started
+    networks:
+      - genie-network
+
+  # The Dashboard's schedule: pruning old Excel exports and AI data grants. The nightly loads are the runner's.
+  scheduler:
+    image: ${PHP_IMAGE:-genie-suite-php:staging}
+    pull_policy: never
+    working_dir: /app
+    restart: unless-stopped
+    entrypoint: ["php", "artisan", "schedule:work"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    env_file:
+      - ../../apps/dashboard/.env.staging
+    environment: *dashboard-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      php:
+        condition: service_started
+    networks:
+      - genie-network
+
+  # The Dashboard's database and the warehouse.
+  postgres:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      ENV: staging
+      POSTGRES_USER: ${DASHBOARD_DB_USERNAME:?}
+      POSTGRES_PASSWORD: ${DASHBOARD_DB_PASSWORD:?}
+      POSTGRES_DB: ${DASHBOARD_DB_DATABASE:?}
+      # PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - genie-elt_postgres_data:/var/lib/postgresql
+    # Sized for the staging VM as it is (3.8 GiB): about 250 MB in use under a dbt refresh, on Postgres' defaults
+    # (shared_buffers 128 MB, work_mem 4 MB, one dbt thread). No swap: past 1 GB the kernel ends the largest query
+    # and Postgres restarts its connections, rather than the host swapping into a hang. Raise it when the VM grows.
+    mem_limit: 1g
+    memswap_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DASHBOARD_DB_USERNAME} -d ${DASHBOARD_DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - genie-network
+
+  # The Dashboard's Postgres, on every `up`, before dashboard-migrate, pipeline-migrate, pos-migrate and the runner:
+  # creates the CDP's warehouse and the POS's database if they do not exist yet, then sets the logins (passwords from .env), what they may do in the Dashboard's
+  # database, in the POS's, and in each warehouse, the Dashboard's (WAREHOUSE_POOL_1_DATABASE) and the CDP's, run queue
+  # included (infra/postgres/). Each script is safe to re-run and runs in one transaction.
+  dashboard-db-init:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    environment:
+      PGHOST: postgres
+      PGUSER: ${DASHBOARD_DB_USERNAME:?}
+      PGPASSWORD: ${DASHBOARD_DB_PASSWORD:?}
+      DASHBOARD_DB_DATABASE: ${DASHBOARD_DB_DATABASE:?}
+      DASHBOARD_OWNER_PASSWORD: ${DASHBOARD_OWNER_PASSWORD:?}
+      DASHBOARD_APP_PASSWORD: ${DASHBOARD_APP_PASSWORD:?}
+      CDP_READER_PASSWORD: ${CDP_READER_PASSWORD:?}
+      CDP_RAW_LOADER_PASSWORD: ${CDP_RAW_LOADER_PASSWORD:?}
+      CDP_TRANSFORM_PASSWORD: ${CDP_TRANSFORM_PASSWORD:?}
+      POS_OWNER_PASSWORD: ${POS_OWNER_PASSWORD:?}
+      POS_APP_PASSWORD: ${POS_APP_PASSWORD:?}
+      DASHBOARD_RAW_LOADER_PASSWORD: ${DASHBOARD_RAW_LOADER_PASSWORD:?}
+      DASHBOARD_TRANSFORM_PASSWORD: ${DASHBOARD_TRANSFORM_PASSWORD:?}
+      DASHBOARD_READER_PASSWORD: ${DASHBOARD_READER_PASSWORD:?}
+      WAREHOUSE_POOL_1_DATABASE: ${WAREHOUSE_POOL_1_DATABASE:?}
+    volumes:
+      - ../postgres:/postgres:ro
+    command:
+      - sh
+      - -c
+      - >-
+        for db in genie_cdp_warehouse genie_pos; do
+        psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1
+        || psql -d postgres -c "CREATE DATABASE $$db" || exit 1;
+        done
+        && psql -1 -v ON_ERROR_STOP=1 -q -d postgres -f /postgres/roles/genie-postgres.sql
+        -v dashboard_owner_password="$$DASHBOARD_OWNER_PASSWORD" -v dashboard_app_password="$$DASHBOARD_APP_PASSWORD"
+        -v cdp_reader_password="$$CDP_READER_PASSWORD" -v cdp_raw_loader_password="$$CDP_RAW_LOADER_PASSWORD"
+        -v cdp_transform_password="$$CDP_TRANSFORM_PASSWORD"
+        -v dashboard_raw_loader_password="$$DASHBOARD_RAW_LOADER_PASSWORD"
+        -v dashboard_transform_password="$$DASHBOARD_TRANSFORM_PASSWORD"
+        -v dashboard_reader_password="$$DASHBOARD_READER_PASSWORD"
+        -v pos_owner_password="$$POS_OWNER_PASSWORD" -v pos_app_password="$$POS_APP_PASSWORD"
+        && psql -1 -v ON_ERROR_STOP=1 -q -d "$$DASHBOARD_DB_DATABASE" -f /postgres/grants/app.sql
+        -v owner=dashboard_owner -v runtime=dashboard_app -v schema=genie
+        && psql -1 -v ON_ERROR_STOP=1 -q -d "$$WAREHOUSE_POOL_1_DATABASE" -f /postgres/grants/warehouse.sql
+        -v product=dashboard
+        && psql -1 -v ON_ERROR_STOP=1 -q -d genie_cdp_warehouse -f /postgres/grants/warehouse.sql -v product=cdp
+        && psql -1 -v ON_ERROR_STOP=1 -q -d genie_pos -f /postgres/grants/app.sql
+        -v owner=pos_owner -v runtime=pos_app -v schema=pos
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - genie-network
+
+  # A web client for every database on this network: postgres and cdp-postgres (PostgreSQL). It holds no
+  # credentials: each sign-in uses the database's own.
+  adminer:
+    image: adminer:6.3.0
+    pull_policy: if_not_present
+    restart: unless-stopped
+    ports:
+      - '8100:8080'
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    networks:
+      - genie-network
+
+  # --- POS backend ---
+  # Provisional memory limits until the VM measurement (infra/staging/README.md, "Once: the POS deploy", step 6).
+  pos:
+    <<: *pos
+    build:
+      context: ../..
+      dockerfile: apps/pos/Dockerfile
+      target: runtime
+    entrypoint: ["/bin/sh", "/app/docker/entrypoint.sh"]
+    # Sized for the staging VM: provisional until D1's VM measurement.
+    mem_limit: 512m
+    memswap_limit: 512m
+    ports:
+      - '8086:8000'
+    depends_on:
+      pos-migrate:
+        condition: service_completed_successfully
+
+  # genie_pos's migrations as pos_owner, before any other POS process starts.
+  pos-migrate:
+    <<: *pos
+    restart: 'no'
+    entrypoint: ["composer", "run", "migrate"]
+    environment:
+      <<: *pos-env
+      DB_USERNAME: pos_owner
+      DB_PASSWORD: ${POS_OWNER_PASSWORD:?}
+    volumes: []
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    depends_on:
+      dashboard-db-init:
+        condition: service_completed_successfully
+
+  # The queue and the scheduler in one container (docker/worker.sh): either dying takes the container down, and
+  # `restart` brings both back.
+  pos-worker:
+    <<: *pos
+    entrypoint: ["/bin/bash", "/app/docker/worker.sh"]
+    # Sized for the staging VM: provisional until D1's VM measurement.
+    mem_limit: 256m
+    memswap_limit: 256m
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    depends_on:
+      pos-migrate:
+        condition: service_completed_successfully
+
+  # --- Customer Data Platform ---
+  cdp:
+    <<: *cdp
+    build:
+      context: ../..
+      dockerfile: apps/cdp/Dockerfile
+      # Named, though the file's last stage (`live`) is the same: never the `demo` stage.
+      target: runtime
+    entrypoint: ["/bin/sh", "/app/docker/entrypoint.sh"]
+    ports:
+      - '8082:8000'
+
+  # Both databases' migrations and the Prebuilt Segments, as cdp_owner, before any other CDP process starts.
+  cdp-migrate:
+    <<: *cdp
+    restart: 'no'
+    entrypoint: ["composer", "run", "migrate"]
+    environment:
+      <<: *cdp-env
+      DB_USERNAME: cdp_owner
+      DB_PASSWORD: ${CDP_OWNER_PASSWORD:?}
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    depends_on:
+      cdp-db-init:
+        condition: service_completed_successfully
+
+  # cdp_source_reader's columns, once this deploy's CDP migrations have made them: each run revokes every column, then
+  # grants the listed ones, in one transaction, so a column taken off the list loses its grant (infra/postgres/grants/,
+  # ADR-044). The runner waits for it: its first CDP build may start at once.
+  cdp-source-grants:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    restart: 'no'
+    environment:
+      PGHOST: cdp-postgres
+      PGUSER: ${CDP_DB_USERNAME:?}
+      PGPASSWORD: ${CDP_DB_PASSWORD:?}
+    volumes:
+      - ../postgres:/postgres:ro
+    command:
+      - sh
+      - -c
+      - >-
+        psql -1 -v ON_ERROR_STOP=1 -q -d genie_cdp_customer -f /postgres/grants/cdp-customer.sql
+        && psql -1 -v ON_ERROR_STOP=1 -q -d genie_cdp -f /postgres/grants/cdp.sql
+    depends_on:
+      cdp-migrate:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+  cdp-queue:
+    <<: *cdp
+    entrypoint: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+
+  # The Customer API's jobs, on the queue in its own database (ADR-025).
+  cdp-customer-queue:
+    <<: *cdp
+    entrypoint: ["php", "artisan", "queue:work", "customer", "--sleep=1", "--tries=1"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+
+  # The CDP's Excel exports (App\Export\BuildWorkbook): minutes of warehouse reads each, so off the default worker.
+  cdp-exports:
+    <<: *cdp
+    # The connection of the same name in config/queue.php. The job sets its own timeout (CDP_EXPORT_TIMEOUT), under that
+    # connection's retry_after, so a job still running is never handed to a second worker.
+    entrypoint: ["php", "artisan", "queue:work", "exports", "--sleep=1", "--tries=1"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+
+  cdp-scheduler:
+    <<: *cdp
+    entrypoint: ["php", "artisan", "schedule:work"]
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+
+  # The Demo container (docs/plans/tenant-generator/staging.md): the CDP's runtime with the Tenant generator, which
+  # writes a Demo Tenant's files into demo_tenants (the runner reads them) and seeds or resets its share of the CDP, as
+  # cdp_app. Under the `demo` profile, so a deploy's `up -d --build` neither builds nor starts it; bin/demo-tenant runs
+  # it with `docker compose run --rm --build demo <command>`, and it exits. Its own image name: the CDP's would retag
+  # the live image. No dependencies: it runs only on a stack that is up.
+  demo:
+    <<: *cdp
+    image: ${CDP_DEMO_IMAGE:-genie-suite-cdp-demo:staging}
+    build:
+      context: ../..
+      dockerfile: apps/cdp/Dockerfile
+      target: demo
+    profiles: [demo]
+    restart: 'no'
+    # Not a web server: the image's FrankenPHP healthcheck does not apply.
+    healthcheck:
+      disable: true
+    # Replaces the anchor's storage volumes (a merge key's lists are not merged): the Demo uploads no files.
+    volumes:
+      - demo_tenants:/app/.demo-tenants
+    depends_on: {}
+
+  # The CDP's own Postgres: genie_cdp, genie_cdp_customer and Keycloak's database. Published for the data pipeline,
+  # which reads the CDP's tables as cdp_source_reader.
+  cdp-postgres:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    restart: unless-stopped
+    shm_size: '256mb'
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: ${CDP_DB_USERNAME:?}
+      POSTGRES_PASSWORD: ${CDP_DB_PASSWORD:?}
+      POSTGRES_DB: postgres
+    volumes:
+      - cdp_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CDP_DB_USERNAME} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - genie-network
+
+  # The CDP's Postgres, on every `up`, before cdp-migrate and Keycloak: creates any of the databases that does not exist
+  # yet, then sets the logins (passwords from .env) and what each may do in each database (infra/postgres/). Each
+  # script is safe to re-run and runs in one transaction. cdp_source_reader's columns are granted after `up`, once the
+  # migrations have made the tables (.gitlab-ci.yml).
+  cdp-db-init:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    environment:
+      PGHOST: cdp-postgres
+      PGUSER: ${CDP_DB_USERNAME:?}
+      PGPASSWORD: ${CDP_DB_PASSWORD:?}
+      CDP_OWNER_PASSWORD: ${CDP_OWNER_PASSWORD:?}
+      CDP_APP_PASSWORD: ${CDP_APP_PASSWORD:?}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?}
+    volumes:
+      - ../postgres:/postgres:ro
+    command:
+      - sh
+      - -c
+      - >-
+        for db in genie_cdp genie_cdp_customer keycloak; do
+        psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1
+        || psql -d postgres -c "CREATE DATABASE $$db" || exit 1;
+        done
+        && psql -1 -v ON_ERROR_STOP=1 -q -d postgres -f /postgres/roles/cdp-postgres.sql
+        -v cdp_owner_password="$$CDP_OWNER_PASSWORD" -v cdp_app_password="$$CDP_APP_PASSWORD"
+        -v keycloak_password="$$KEYCLOAK_DB_PASSWORD"
+        && psql -1 -v ON_ERROR_STOP=1 -q -d genie_cdp -f /postgres/grants/app.sql
+        -v owner=cdp_owner -v runtime=cdp_app -v schema=cdp_app
+        && psql -1 -v ON_ERROR_STOP=1 -q -d genie_cdp_customer -f /postgres/grants/app.sql
+        -v owner=cdp_owner -v runtime=cdp_app -v schema=cdp_customer
+        && psql -1 -v ON_ERROR_STOP=1 -q -d keycloak -f /postgres/grants/app.sql -v owner=keycloak -v schema=public
+    depends_on:
+      cdp-postgres:
+        condition: service_healthy
+    networks:
+      - genie-network
+
+  # Staff sign-in for the CDP and service tokens for its APIs (ADR-021), in production mode over HTTP. Realm genie is
+  # imported from ../staging/keycloak only while it does not exist yet; the ${...} in it are filled from here.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.5
+    pull_policy: if_not_present
+    restart: unless-stopped
+    command: start --import-realm
+    ports:
+      - "8180:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://cdp-postgres:5432/keycloak
+      # Its own login, which owns its database (infra/postgres/).
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?}
+      KC_HOSTNAME: http://${STAGING_HOST:?}:8180
+      KC_HTTP_ENABLED: 'true'
+      KC_HEALTH_ENABLED: 'true'
+      CDP_URL: http://${STAGING_HOST:?}:8082
+      CDP_CLIENT_SECRET: ${CDP_CLIENT_SECRET:?}
+      CDP_ADMIN_CLIENT_SECRET: ${CDP_ADMIN_CLIENT_SECRET:?}
+      GENIE_POS_CLIENT_SECRET: ${GENIE_POS_CLIENT_SECRET:?}
+      GENIE_MINI_PROGRAM_CLIENT_SECRET: ${GENIE_MINI_PROGRAM_CLIENT_SECRET:?}
+      GENIE_MOBILE_APP_CLIENT_SECRET: ${GENIE_MOBILE_APP_CLIENT_SECRET:?}
+      CDP_STAFF_PASSWORD: ${CDP_STAFF_PASSWORD:?}
+      # The Demo Tenants' logins, demo-<name>@genie.test (infra/staging/README.md, Demo Tenants). Required like every
+      # secret here: a host that runs no Demo still sets it at setup, so their logins have a password nobody holds.
+      DEMO_TENANT_PASSWORD: ${DEMO_TENANT_PASSWORD:?}
+    volumes:
+      - ../staging/keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    depends_on:
+      cdp-db-init:
+        condition: service_completed_successfully
+    networks:
+      - genie-network
+
+volumes:
+  dlt_state:
+    name: genie-staging_dlt_state
+  demo_tenants:
+    name: genie-staging_demo_tenants
+  genie-elt_postgres_data:
+    external: true
+    name: genie-elt_postgres_data
+  cdp_postgres_data:
+    name: genie-staging_cdp_postgres_data
+  cdp_public_storage:
+    name: genie-staging_cdp_public_storage
+  cdp_private_storage:
+    name: genie-staging_cdp_private_storage
+  pos_catalog_images:
+    name: genie-staging_pos_catalog_images
+
+networks:
+  genie-network:
+    name: genie-network
+    driver: bridge

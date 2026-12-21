@@ -1,0 +1,27 @@
+# drift writes each file's code to its own library (`*.drift.dart`, the
+# "modular" mode) rather than a part, so riverpod_generator, which runs after
+# it, sees the row classes (`PairedDevice`, `StaffMember`) in providers'
+# types.
+global_options:
+  drift_dev:modular:
+    runs_before:
+      - riverpod_generator
+
+targets:
+  $default:
+    builders:
+      drift_dev:
+        enabled: false
+      drift_dev:analyzer:
+        enabled: true
+        options: &drift_options
+          # Times as ISO 8601 text (UTC kept), which reads the same in any
+          # SQLite tool, rather than Unix seconds.
+          store_date_time_values_as_text: true
+          databases:
+            app_database: lib/core/database/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
+      drift_dev:modular:
+        enabled: true
+        options: *drift_options

@@ -1,0 +1,1117 @@
+version: 2
+
+# The CDP's contract (CDP slices 8a and 8a2): apps/cdp reads these tables, as the role cdp_reader, and its tests create
+# them from this file (Tests\Support\WarehouseMarts). Renaming or retyping a column means changing the CDP too.
+
+models:
+  - name: cdp_member_daily
+    description: >
+      Visits and amount collected (less refunds) per Tenant, Member, business
+      date, outlet, channel, order type and Day Part, up to the as-of date. Window facts are
+      summed from it (slice 8, D6).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, business_date, outlet_id, channel, order_type, day_part]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "business_date <= (select as_of_date from {{ ref('cdp_refresh') }})"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: outlet_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: channel
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: order_type
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: day_part
+        description: >
+          When the orders were completed, in Malaysian time (slice 12, D14):
+          breakfast from 07:00, lunch from 11:00, tea from 15:00, dinner
+          (Evening) from 17:00 and supper (Late night) from 21:00 until 07:00.
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [breakfast, lunch, tea, dinner, supper]
+      - name: visits
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: collected
+        description: What the Visits collected less what was refunded on them, in sen (slice 15).
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: gross_sales
+        description: >
+          The Visits' Gross Sales in sen (ADR-039): the items before discounts,
+          refunds not taken off, as cdp_orders_daily's member_gross_sales.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: voucher_visits
+        description: >
+          The Visits a Voucher paid for, as a discount or as cash (Ordering
+          Habits' Discount Reliance, HITL 3 group A, A4).
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_orders_hourly
+    description: >
+      Members' orders (Visits) per Tenant, business date, outlet and hour of
+      completion in Malaysian time, up to the as-of date (Ordering Habits'
+      When Members Order, HITL 3 group A, A4).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, outlet_id, hour]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "hour between 0 and 23 and member_orders >= 1"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: outlet_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: hour
+        data_type: smallint
+        constraints: [{type: not_null}]
+      - name: member_orders
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_order_gaps
+    description: >
+      Each Member's order up to the as-of date, with the days since their
+      order before it (Ordering Habits' Median Visit Cadence, HITL 3 group A,
+      A4). Orders, as the prototype counts the gap: a second order on the
+      same day is a gap of 0.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, pos_order_id]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: pos_order_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: gap_days
+        description: Null on the Member's first order; 0 for a second order on the same day.
+        data_type: integer
+
+  - name: cdp_order_items
+    description: >
+      The items of each Member's order (a Visit) up to the as-of date, one row
+      per order, item and combo (Ordering Habits' Frequently Bought Together,
+      HITL 3 group A, A4). No Member IDs.
+    tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "business_date <= (select as_of_date from {{ ref('cdp_refresh') }})"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: pos_order_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: outlet_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: item_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: combo_id
+        description: The combo the item was sold in, null when sold alone; a combo's items never make a pair.
+        data_type: text
+
+  - name: cdp_member_profile
+    description: >
+      One row per Member, Members who never visited included: the facts with
+      one value per Member, as of the as-of date. No personal data: birth month
+      only, and no name, phone, email or gender.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: joined_on
+        description: The business date the Member joined.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: joined_outlet_id
+        data_type: text
+      - name: join_source
+        description: Where the Member joined (Joined Through) - pos, mini_program, app, staff (Add Member, CDP HITL 61) or import (CDP HITL 60).
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: birth_month
+        description: 1 to 12, or null with no birthday.
+        data_type: smallint
+      - name: consent_sms
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: consent_email
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: consent_whatsapp
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: consent_push
+        description: Set in the mobile app only (CDP slice 9c, D3).
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: push_device
+        description: >
+          The Member has an active phone for push, as the devices were when the
+          warehouse loaded (CDP slice 9c, D17, D20). Push reaches a Member with
+          this and consent_push.
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: first_visit_on
+        data_type: date
+      - name: first_channel
+        description: The order channel of the Member's first Visit, null before it.
+        data_type: text
+      - name: last_visit_on
+        data_type: date
+      - name: visits_total
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: collected_total
+        description: >
+          What the Member spent: their Visits' collected less refunded, in sen
+          (slice 15). All Members' Total Spent, which the CDP keeps live in
+          member_rhythms.spent.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: usual_gap_days
+        description: The median number of days between the days the Member visited; null with one day visited (slice 10, D3).
+        data_type: numeric
+      - name: stage_gap_days
+        description: >
+          The gap the Lifecycle Stage is judged against: the Usual Gap held
+          between 7 and 45 days, or 14 with one day visited; null when never
+          visited (slice 12).
+        data_type: numeric
+      - name: lifecycle_stage
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [never_visited, active, lapsing, at_risk, dormant]
+      - name: favourite_outlet_id
+        description: The outlet of most Visits in the 364 days to the as-of date; a tie goes to the more recent Visit.
+        data_type: text
+      - name: top_outlet_share
+        description: The share of those Visits at the favourite outlet, 0 to 1.
+        data_type: numeric
+      - name: main_channel
+        data_type: text
+      - name: main_order_type
+        data_type: text
+      - name: main_day_part
+        description: >
+          The Day Part of most of their Visits in the 364 days to the as-of
+          date, as cdp_member_daily splits the day; a tie goes to the more
+          recent Visit (slice 15, D12).
+        data_type: text
+        tests:
+          - accepted_values:
+              arguments:
+                values: [breakfast, lunch, tea, dinner, supper]
+      - name: main_payment
+        description: >
+          How they usually pay: the payment method of most of their Visits in
+          the 364 days to the as-of date, each Visit by the method that paid
+          most of it; a tie goes to the more recent Visit. Null when no Visit
+          of theirs came with payments (CDP v1.1 gaps W6).
+        data_type: text
+        tests:
+          - accepted_values:
+              arguments:
+                values: [cash, ewallet, card, cash_voucher, duitnow, loyalty, other]
+      - name: tier
+        description: The tier code of the Member's latest tier change on or before the as-of date; null with none.
+        data_type: text
+      - name: tier_reached_on
+        description: The business date of that change.
+        data_type: date
+      - name: points_balance
+        description: The Member's points after their latest ledger entry on or before the as-of date; 0 with none.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: profile_complete
+        description: >
+          First and last name, email, birthday and gender all filled in
+          (slice 13g, D5, D20), as the Customer API computes it: the fields
+          themselves never reach the warehouse. As the profile is at the load,
+          not as of the as-of date.
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: anonymised
+        description: >
+          Anonymised in the CDP at their request (HITL 10b, ADR-043): an
+          unnamed Member ID whose orders and points still count in every mart,
+          so no figure changes; the CDP leaves them out of Segments.
+        data_type: boolean
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_points_daily
+    description: >
+      Points earned (earnings and order changes, net, and a profile offer's
+      points, slice 13g), redeemed, expired and adjusted per Tenant, Member and
+      business date, up to the as-of date. Window facts are summed from it
+      (slice 8, D14); the four sum to the change in the Member's points, so a
+      tier's points are followed from it (HITL 3 group C, C1).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, business_date]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: points_earned
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_redeemed
+        description: A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_expired
+        description: A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_adjusted
+        description: >
+          Signed: added or taken by staff, with the opening balances staff
+          imported (HITL 66).
+        data_type: bigint
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_points_expiring
+    description: >
+      The points each Member has left to expire, per expiry day after the
+      as-of date. As of the load, not the as-of date: a lot's remaining points
+      have no history (slice 8, D14).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, expires_on]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: expires_on
+        description: The first day the points are gone.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: points
+        data_type: bigint
+        constraints: [{type: not_null}]
+
+  - name: cdp_refresh
+    description: One row, the date the CDP marts are built as of (the last Closed Day) and when they were built.
+    columns:
+      - name: as_of_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: built_at
+        data_type: timestamp with time zone
+        constraints: [{type: not_null}]
+
+  - name: cdp_campaign_orders
+    description: >
+      Each order credited to a Campaign's Broadcast or an Automation run
+      (ADR-045), not voided: to the latest message its Member was sent in the
+      14 days before it, on any channel; else, by Direct Attribution, to the
+      outreach whose Voucher copy it used, the one that went out last
+      (ADR-034). One outreach per order. Up to the as-of date. In sen.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, pos_order_id]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(campaign_id is null) <> (automation_run_id is null)"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: campaign_id
+        description: Null for an Automation run's order.
+        data_type: bigint
+      - name: broadcast_id
+        description: >
+          The send credited: whose message, or whose Voucher copy, it was. An
+          Automation run's when its message is credited; null when its
+          Voucher alone is.
+        data_type: bigint
+      - name: automation_id
+        data_type: bigint
+      - name: automation_run_id
+        data_type: bigint
+      - name: pos_order_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: credited_by
+        description: message (ADR-045's 14 days) or voucher (Direct Attribution, the fallback).
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [message, voucher]
+      - name: channel
+        description: The crediting message's channel; null for Direct Attribution.
+        data_type: text
+      - name: used_voucher
+        description: The order used a copy of a Voucher the credited Campaign, or Automation run, gave.
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: gross
+        description: The items before any discount, service charge or tax.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: voucher_discount
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: cash_voucher_paid
+        description: What cash vouchers paid on the order (ADR-041); a cost of the outreach, not off sales.
+        data_type: bigint
+      - name: sales
+        description: >
+          The items after promotions, before the Voucher discount (CDP HITL 93), service charge and tax, less refunds.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: food_cost
+        description: The Tenant's Food Cost % of gross; null while it is not set.
+        data_type: bigint
+
+  - name: cdp_campaign_members
+    description: >
+      Each Member a Campaign or an Automation messaged by the as-of date,
+      once (CDP K3; ADR-045): Members Messaged, the Response Rate's
+      denominator. Named by the first message it sent them, so a Campaign's
+      Members split by send, channel or day add up to the Campaign's.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, campaign_id, automation_id, member_id]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(campaign_id is null) <> (automation_id is null)"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "ordered_after = (first_ordered_on is not null)"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: campaign_id
+        description: Null for an Automation's.
+        data_type: bigint
+      - name: automation_id
+        description: Null for a Campaign's.
+        data_type: bigint
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: broadcast_id
+        description: The send of the first message to them.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: channel
+        description: The first message's channel (whatsapp, sms or push).
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: messaged_on
+        description: The business date of the first message.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: ordered_after
+        description: An order of theirs is credited to it (Ordered After).
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: first_ordered_on
+        data_type: date
+      - name: used_voucher
+        description: They used a copy of a Voucher it gave.
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: opted_out
+        description: >
+          They withdrew consent for the first message's channel after it, and
+          within 14 days of its last message to them.
+        data_type: boolean
+        constraints: [{type: not_null}]
+
+  - name: cdp_campaign_member_visits
+    description: >
+      The Visits of each Member a Campaign or an Automation reached (messaged,
+      or with an order credited to it), from 35 days before its first day to
+      the as-of date (CDP K6b): the Goal Result's before and after.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, campaign_id, automation_id, member_id, pos_order_id]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(campaign_id is null) <> (automation_id is null)"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: campaign_id
+        description: Null for an Automation's.
+        data_type: bigint
+      - name: automation_id
+        description: Null for a Campaign's.
+        data_type: bigint
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: joined_on
+        description: The business date the Member joined.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: messaged_on
+        description: The business date of its first message to them; null when it never messaged them.
+        data_type: date
+      - name: pos_order_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: collected
+        description: What the Member spent on it, in sen, refunds taken off (int_cdp_visits).
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: credited
+        description: The Visit is credited to it, by message or by its Voucher (ADR-045).
+        data_type: boolean
+        constraints: [{type: not_null}]
+
+  - name: cdp_campaign_deliveries
+    description: >
+      What became of each Campaign Broadcast's and Automation run's messages,
+      by day and channel (CDP K3): Deliveries by status and reason, and what
+      they cost. Up to the as-of date. Sums only. In sen.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, broadcast_id, day, channel, status, reason]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: campaign_id
+        data_type: bigint
+      - name: broadcast_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: automation_id
+        data_type: bigint
+      - name: automation_run_id
+        data_type: bigint
+      - name: day
+        description: The business date it was sent, or queued when it never was.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: channel
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [whatsapp, sms, push]
+      - name: status
+        description: queued, sending, sent, delivered, failed or skipped.
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: reason
+        description: >
+          Why it failed (marketing_limit, not_on_whatsapp, wrong_number,
+          other) or was skipped (no_consent, capped, no_device, no_mobile_app,
+          cancelled); null otherwise.
+        data_type: text
+      - name: deliveries
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: cost
+        description: In sen, with fractions of a sen.
+        data_type: numeric
+        constraints: [{type: not_null}]
+
+  - name: cdp_campaign_results
+    description: >
+      Campaign Results (CDP slices 11, 10b and 13g): one row per Campaign
+      Broadcast and per Automation run that went out by the as-of date, with
+      what it offered, whom that reached and what it gave. Sums only, so a
+      Campaign's Broadcasts add up to the Campaign and an Automation's runs by
+      month; the CDP works out ROI and completion rates. In sen.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, broadcast_id, automation_run_id]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(campaign_id is null) <> (automation_run_id is null)"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "campaign_id is null or broadcast_id is not null"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(food_cost is null) = (food_cost_percent is null)"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: campaign_id
+        description: Null for an Automation run.
+        data_type: bigint
+      - name: broadcast_id
+        description: >
+          The Campaign's Broadcast, whose results these are; the Campaign's
+          are its Broadcasts' summed. An Automation run's SMS, or null.
+        data_type: bigint
+      - name: automation_id
+        data_type: bigint
+      - name: automation_run_id
+        data_type: bigint
+      - name: sent_on
+        description: The business date its offer was given, or its SMS sent when it offered nothing.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: vouchers_issued
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: orders
+        description: Orders credited to it; each used one of its Voucher copies.
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: sales
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: voucher_discount
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: cash_voucher_paid
+        description: What cash vouchers paid on the orders credited to it (ADR-041).
+        data_type: bigint
+      - name: food_cost
+        description: Null while the Tenant has not set its Food Cost %.
+        data_type: bigint
+      - name: gross_profit
+        description: Sales less the Voucher discount and food cost; null while the Food Cost % is not set.
+        data_type: bigint
+      - name: messaging_cost
+        description: Parts times rate of each Delivery a gateway took, in sen with fractions of a sen.
+        data_type: numeric
+        constraints: [{type: not_null}]
+      - name: push_sent
+        description: >
+          Members its push reached: a provider accepted it on at least one of
+          their phones (CDP slice 9c, D19). A push costs nothing.
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: food_cost_percent
+        data_type: numeric
+      - name: offer
+        description: What its Offer Issue offered (voucher or profile); null when it offered nothing.
+        data_type: text
+        tests:
+          - accepted_values:
+              arguments:
+                values: [voucher, profile]
+      - name: members_reached
+        description: >
+          Whom its offer reached: a Voucher's copies issued (as
+          vouchers_issued), or the Members a profile offer recorded; 0 with no
+          offer.
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: already_complete
+        description: A profile offer's Members whose profile was complete when it went out, left out of it; else 0.
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: completed
+        description: Members who earned its points for a complete profile, by the as-of date.
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: points_given
+        description: The points those completions earned.
+        data_type: bigint
+        constraints: [{type: not_null}]
+
+  - name: cdp_tenant_history
+    description: >
+      One row per Tenant with a POS Order by the as-of date: the business date
+      of its first, where the customer analytics start (slice 12, D12).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: first_order_on
+        data_type: date
+        constraints: [{type: not_null}]
+
+  - name: cdp_orders_daily
+    description: >
+      POS Orders not voided per Tenant, business date, outlet, channel and
+      order type, up to the as-of date: all of them, and of them the Members'
+      orders, as a Visit counts; and the Gross Sales of each (ADR-039: the
+      items' prices before discounts, refunds not taken off). CDP hi-fi
+      Member Trends' Acquisition Funnel and Member Contribution.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, outlet_id, channel, order_type]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: outlet_id
+        data_type: text
+      - name: channel
+        data_type: text
+      - name: order_type
+        data_type: text
+      - name: orders
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: member_orders
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: gross_sales
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_gross_sales
+        data_type: bigint
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_stage_spans
+    description: >
+      Each Member's Lifecycle Stage spans, before cdp_member_stages merges
+      them: one row per span in a stage between two Visits, with the day
+      visited it follows, so a day's days quiet is the day less visited_on
+      (CDP v1.1 gaps W20a, Recency's band drawer). Up to the as-of date.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, started_on]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "ended_on is null or ended_on >= started_on"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(visited_on is null) = (stage = 'never_visited')"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "visited_on is null or started_on >= visited_on"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: stage
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [never_visited, active, lapsing, at_risk, dormant]
+      - name: started_on
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: ended_on
+        description: The span's last day; null while it lasts.
+        data_type: date
+      - name: visited_on
+        description: The day visited the span follows; null for never_visited.
+        data_type: date
+
+  - name: cdp_member_stages
+    description: >
+      Each Member's Lifecycle Stages over time, one row per period in a stage,
+      replayed from the days they visited by the profile's rule (slice 12, D6).
+      Up to the as-of date.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, started_on]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "ended_on is null or ended_on >= started_on"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: stage
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [never_visited, active, lapsing, at_risk, dormant]
+      - name: started_on
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: ended_on
+        description: The period's last day; null while it lasts.
+        data_type: date
+
+  - name: cdp_lifecycle_daily
+    description: >
+      Members in each Lifecycle Stage at the end of each day, from the
+      Tenant's first POS Order to the as-of date, every stage on every day
+      (slice 12).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, stage]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "members >= 0"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: stage
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: members
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_reachable_daily
+    description: >
+      Members a Campaign could reach at the end of each day, by the
+      combination of broadcast channels they had marketing consent on (sms,
+      whatsapp, push: a row per combination with at least one, each Member in
+      one), from the Tenant's first POS Order to the as-of date, every
+      combination on every day (CDP v1.1 gaps W6, Reachable Members).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, sms, whatsapp, push]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "members >= 0 and (sms or whatsapp or push)"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: sms
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: whatsapp
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: push
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: members
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_stage_moves
+    description: >
+      Stage Moves: Members entering a Lifecycle Stage per Tenant and day, by
+      the stage they left, up to the as-of date (slice 12).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, from_stage, to_stage]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "from_stage is distinct from to_stage"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: from_stage
+        description: Null on joining.
+        data_type: text
+      - name: to_stage
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: members
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_join_cohorts
+    description: >
+      The Members who joined in each calendar month, and how many of them
+      visited in each of the 12 months after (0 is the month they joined), up
+      to the as-of date's month (slice 12).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, joined_month, months_after]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "visited <= members"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: joined_month
+        description: The first day of the month.
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: months_after
+        description: 0 to 12.
+        data_type: smallint
+        constraints: [{type: not_null}]
+      - name: members
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: visited
+        description: Members of the cohort with a Visit in that month.
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_points_daily
+    description: >
+      The Tenant's points per business date, up to the as-of date: earned
+      (earnings and order changes, net, and a profile offer's points, slice
+      13g), spent as a cash discount,
+      expired and adjusted by staff, and outstanding at the day's end. One row
+      per day with a ledger entry (slice 12). Earned less spent and expired,
+      plus adjusted, is the day's change in outstanding.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: points_earned
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_spent
+        description: A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_expired
+        description: A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_adjusted
+        description: Added (positive) or taken (negative) by staff, with the opening balances staff imported from the system used before (CDP HITL 60).
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_outstanding
+        description: Every entry up to the day's end, summed.
+        data_type: bigint
+        constraints: [{type: not_null}]
+
+  - name: cdp_points_channels_daily
+    description: >
+      The Tenant's points per business date and Order Channel, up to the
+      as-of date (CDP v1.1 gaps W10, Loyalty Performance's figure pages):
+      earned as cdp_points_daily counts them, and spent split into points
+      taken off an order's bill (cash) and points exchanged for a Reward's
+      Voucher; the two add up to cdp_points_daily's points_spent. A day with
+      a row: one with an entry earned or spent.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, channel]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: channel
+        description: The Order Channel of the entry's order; null for points not on an order (a profile offer's, a referral's, a Reward's).
+        data_type: text
+      - name: points_earned
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_spent_cash
+        description: Points taken off orders' bills, less what refunds and voids gave back. A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: points_spent_voucher
+        description: Points exchanged for a Reward's Voucher. A positive number.
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: cash_uses
+        description: Orders points were taken off (each a redeem entry).
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_app_days
+    description: >
+      The days each Member used the mobile app or the mini program, up to the
+      as-of date, once a day per app (CDP HITL 14, group D2): a sign-in, or the
+      app's backend calling for them. Member IDs only.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, business_date, app]
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: app
+        description: mobile_app or mini_program.
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [mobile_app, mini_program]
+
+  - name: cdp_tier_moves
+    description: >
+      Members moving between tiers per Tenant and business date, up to the
+      as-of date, by the tier they left and the reason (slice 12).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, business_date, from_tier, to_tier, reason]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "members >= 1"
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: business_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: from_tier
+        description: Null on a Member's first tier.
+        data_type: text
+      - name: to_tier
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: reason
+        description: reached, review, programme, or staff (the CDP's Change Tier, CDP HITL 62).
+        data_type: text
+        constraints: [{type: not_null}]
+        tests:
+          - accepted_values:
+              arguments:
+                values: [reached, review, programme, staff]
+      - name: members
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: cdp_member_tier_spans
+    description: >
+      Each Member's tier spans, up to the as-of date: one row per span on a
+      tier, from the tier changes, a day's last change giving its tier, so the
+      span covering a day is the Member's tier on it (CDP v1.1 gaps W20a2,
+      Recency's band drawer). A Member's spans follow on without gaps from
+      their first tier, and only the last is open.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tenant_id, member_id, started_on]
+      - dbt_utils.mutually_exclusive_ranges:
+          arguments:
+            lower_bound_column: started_on
+            upper_bound_column: "coalesce(ended_on + 1, 'infinity'::date)"
+            partition_by: tenant_id, member_id
+            gaps: not_allowed
+    columns:
+      - name: tenant_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: member_id
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: tier
+        description: The tier's code in the programme.
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: started_on
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: ended_on
+        description: The span's last day; null while it lasts.
+        data_type: date

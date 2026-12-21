@@ -1,0 +1,1738 @@
+unit_tests:
+  - name: cdp_pos_orders_keep_the_latest_order_version
+    description: An older order_version of an order never counts.
+    model: stg_cdp__pos_orders
+    given:
+      - input: source('cdp', 'pos_orders')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'ORD-1'::text, 'm-1'::text, 1::integer, 'OUT-1'::text, '2026-10-20'::date,
+               '2026-10-20T04:00:00Z'::timestamptz, 'pos'::text, 'dine_in'::text, 9999::bigint, 0::bigint, 0::bigint,
+               9999::bigint, 0::bigint, null::timestamptz, '2026-10-20T04:00:00Z'::timestamptz, 0::bigint),
+              (2, 3, 'ORD-1', 'm-1', 2, 'OUT-1', '2026-10-20', '2026-10-20T04:00:00Z', 'pos', 'dine_in', 4200, 0, 0,
+               4200, 0, null, '2026-10-20T05:00:00Z', 0)
+          ) as orders (id, tenant_id, pos_order_id, member_id, order_version, outlet_id, business_date, completed_at,
+                       channel, order_type, gross, promotion_discount, voucher_discount, collected, refunded,
+                       voided_at, updated_at, cash_voucher_paid)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, order_version: 2, collected: 4200}
+
+  - name: cdp_anonymised_members_stay_unnamed
+    description: >
+      A Member anonymised in the CDP (ADR-043) stays, flagged, so their orders
+      and points still count; their birthday is cleared.
+    model: stg_cdp__members
+    given:
+      - input: source('cdp', 'members')
+        format: sql
+        rows: |
+          select * from (values
+              ('m-1'::text, 3::bigint, 'pos'::text, 'OUT-1'::text, null::date, '2026-10-01T04:00:00Z'::timestamptz,
+               '2026-10-01T04:00:00Z'::timestamptz, null::timestamptz, true),
+              ('m-2', 3, 'pos', 'OUT-1', '1990-05-01', '2026-10-01T04:00:00Z', '2026-10-28T04:00:00Z',
+               '2026-10-28T04:00:00Z', false)
+          ) as members (id, tenant_id, join_source, joined_outlet_id, birthday, created_at, updated_at, deleted_at,
+                        profile_complete)
+    expect:
+      rows:
+        - {member_id: m-1, birthday: null, profile_complete: true, anonymised: false}
+        - {member_id: m-2, birthday: null, profile_complete: false, anonymised: true}
+
+  - name: cdp_visits_are_a_members_orders_not_voided_up_to_the_as_of_date
+    description: >
+      A Walk-in's order, a voided order, an order after the as-of date and an
+      order naming a Member the CDP does not have (m-2) are not Visits.
+      A refunded order is a Visit, with what it collected less what was
+      refunded: ORD-6 in part, ORD-7 in full. Its Gross Sales keeps the
+      refund (ADR-039). A Voucher used as a discount (ORD-1) or as cash
+      (ORD-6) marks the Visit; no voucher discount at all (ORD-7) does not.
+    model: int_cdp_visits
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1')) as live (member_id)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 'ORD-1'::text, 'm-1'::text, 'OUT-1'::text, '2026-10-26'::date,
+               '2026-10-26T04:00:00Z'::timestamptz, 'pos'::text, 'dine_in'::text, 1000::bigint, 0::bigint,
+               null::timestamptz, 1200::bigint, 200::bigint, 0::bigint),
+              (3, 'ORD-2', null, 'OUT-1', '2026-10-25', '2026-10-25T04:00:00Z', 'pos', 'dine_in', 1000, 0, null, 1000, 0, 0),
+              (3, 'ORD-3', 'm-1', 'OUT-1', '2026-10-25', '2026-10-25T04:00:00Z', 'pos', 'dine_in', 1000, 0,
+               '2026-10-25T05:00:00Z', 1000, 0, 0),
+              (3, 'ORD-4', 'm-1', 'OUT-1', '2026-10-27', '2026-10-27T04:00:00Z', 'pos', 'dine_in', 1000, 0, null, 1000, 0, 0),
+              (3, 'ORD-5', 'm-2', 'OUT-1', '2026-10-26', '2026-10-26T04:00:00Z', 'pos', 'dine_in', 1000, 0, null, 1000, 0, 0),
+              (3, 'ORD-6', 'm-1', 'OUT-1', '2026-10-24', '2026-10-24T04:00:00Z', 'pos', 'dine_in', 1000, 400, null, 1000, 0, 300),
+              (3, 'ORD-7', 'm-1', 'OUT-1', '2026-10-23', '2026-10-23T04:00:00Z', 'pos', 'dine_in', 1000, 1000, null, 1000, null, 0)
+          ) as orders (tenant_id, pos_order_id, member_id, outlet_id, business_date, completed_at, channel, order_type,
+                       collected, refunded, voided_at, gross, voucher_discount, cash_voucher_paid)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, collected: 1000, gross: 1200, used_voucher: true}
+        - {pos_order_id: ORD-6, collected: 600, gross: 1000, used_voucher: true}
+        - {pos_order_id: ORD-7, collected: 0, gross: 1000, used_voucher: false}
+
+  - name: cdp_usual_gap_needs_two_days_visited_and_counts_a_day_once
+    description: >
+      One day visited gives no rhythm; two give their one gap (slice 10, D3);
+      three give the median gap. Two orders on one day are one day visited.
+      Each day has the gap as it stood that day (slice 12, D6), and the days
+      since the day visited before it: none on the first (A4's Visit Cadence).
+    model: int_cdp_visit_days
+    given:
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select tenant_id, member_id, business_date from (values
+              (3::bigint, 'one-day'::text, '2026-10-01'::date),
+              (3, 'one-day', '2026-10-01'),
+              (3, 'two-days', '2026-10-01'),
+              (3, 'two-days', '2026-10-11'),
+              (3, 'three-days', '2026-10-01'),
+              (3, 'three-days', '2026-10-05'),
+              (3, 'three-days', '2026-10-05'),
+              (3, 'three-days', '2026-10-25'),
+              (3, 'four-days', '2026-10-01'),
+              (3, 'four-days', '2026-10-08'),
+              (3, 'four-days', '2026-10-15'),
+              (3, 'four-days', '2026-10-24')
+          ) as visits (tenant_id, member_id, business_date)
+    expect:
+      rows:
+        - {member_id: one-day, business_date: '2026-10-01', next_visit_on: null, days_visited: 1, usual_gap_days: null, gap_days: null}
+        - {member_id: two-days, business_date: '2026-10-01', next_visit_on: '2026-10-11', days_visited: 1, usual_gap_days: null, gap_days: null}
+        - {member_id: two-days, business_date: '2026-10-11', next_visit_on: null, days_visited: 2, usual_gap_days: 10.0, gap_days: 10}
+        - {member_id: three-days, business_date: '2026-10-01', next_visit_on: '2026-10-05', days_visited: 1, usual_gap_days: null, gap_days: null}
+        - {member_id: three-days, business_date: '2026-10-05', next_visit_on: '2026-10-25', days_visited: 2, usual_gap_days: 4.0, gap_days: 4}
+        - {member_id: three-days, business_date: '2026-10-25', next_visit_on: null, days_visited: 3, usual_gap_days: 12.0, gap_days: 20}
+        - {member_id: four-days, business_date: '2026-10-01', next_visit_on: '2026-10-08', days_visited: 1, usual_gap_days: null, gap_days: null}
+        - {member_id: four-days, business_date: '2026-10-08', next_visit_on: '2026-10-15', days_visited: 2, usual_gap_days: 7.0, gap_days: 7}
+        - {member_id: four-days, business_date: '2026-10-15', next_visit_on: '2026-10-24', days_visited: 3, usual_gap_days: 7.0, gap_days: 7}
+        - {member_id: four-days, business_date: '2026-10-24', next_visit_on: null, days_visited: 4, usual_gap_days: 7.0, gap_days: 9}
+
+  - name: cdp_lifecycle_stage_against_the_members_own_rhythm
+    description: >
+      Each stage at the 2x, 3x and 4x boundaries of the usual gap (D3); the
+      14-day stand-in with one day visited; the gap held between 7 and 45
+      days; and a Member who never visited.
+    model: cdp_member_profile
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+              null::date as birthday, '2025-01-01'::date as joined_on, false as profile_complete, false as anonymised
+          from unnest(array[
+              'gap10-q20', 'gap10-q21', 'gap10-q30', 'gap10-q31', 'gap10-q40', 'gap10-q41',
+              'new-q28', 'new-q29', 'new-q43', 'new-q57',
+              'gap3-q14', 'gap3-q15', 'gap60-q170', 'gap60-q181', 'never'
+          ]) as member_id
+      - input: ref('stg_cdp__member_consents')
+        format: sql
+        rows: |
+          select null::bigint as consent_id, null::bigint as tenant_id, null::text as member_id,
+              null::text as channel, null::boolean as granted, null::timestamptz as recorded_at
+          where false
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, member_id || '-last' as pos_order_id, 'OUT-1'::text as outlet_id,
+              date '2026-10-26' - days_quiet as business_date, '2026-01-01T00:00:00Z'::timestamptz as completed_at,
+              'pos'::text as channel, 'dine_in'::text as order_type, 1000::bigint as collected
+          from (values
+              ('gap10-q20', 20), ('gap10-q21', 21), ('gap10-q30', 30), ('gap10-q31', 31), ('gap10-q40', 40),
+              ('gap10-q41', 41), ('new-q28', 28), ('new-q29', 29), ('new-q43', 43), ('new-q57', 57),
+              ('gap3-q14', 14), ('gap3-q15', 15), ('gap60-q170', 170), ('gap60-q181', 181)
+          ) as quiet (member_id, days_quiet)
+      - input: ref('int_cdp_member_gaps')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, days_visited::integer, usual_gap_days::numeric
+          from (values
+              ('gap10-q20', 5, 10), ('gap10-q21', 5, 10), ('gap10-q30', 5, 10), ('gap10-q31', 5, 10),
+              ('gap10-q40', 5, 10), ('gap10-q41', 5, 10), ('new-q28', 1, null), ('new-q29', 1, null),
+              ('new-q43', 1, null), ('new-q57', 1, null), ('gap3-q14', 9, 3), ('gap3-q15', 9, 3),
+              ('gap60-q170', 4, 60), ('gap60-q181', 4, 60)
+          ) as gaps (member_id, days_visited, usual_gap_days)
+      - input: ref('int_cdp_member_loyalty')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as member_id, null::text as tier,
+              null::date as tier_reached_on, null::bigint as points_balance
+          where false
+      - input: ref('stg_cdp__push_devices')
+        format: sql
+        rows: |
+          select null::bigint as device_id, null::bigint as tenant_id, null::text as member_id,
+              null::text as platform, null::text as provider, null::boolean as active
+          where false
+      - input: ref('stg_cdp__pos_order_payments')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as pos_order_id, null::integer as position,
+              null::text as method, null::bigint as amount
+          where false
+    expect:
+      rows:
+        - {member_id: gap10-q20, lifecycle_stage: active}
+        - {member_id: gap10-q21, lifecycle_stage: lapsing}
+        - {member_id: gap10-q30, lifecycle_stage: lapsing}
+        - {member_id: gap10-q31, lifecycle_stage: at_risk}
+        - {member_id: gap10-q40, lifecycle_stage: at_risk}
+        - {member_id: gap10-q41, lifecycle_stage: dormant}
+        - {member_id: new-q28, lifecycle_stage: active}
+        - {member_id: new-q29, lifecycle_stage: lapsing}
+        - {member_id: new-q43, lifecycle_stage: at_risk}
+        - {member_id: new-q57, lifecycle_stage: dormant}
+        - {member_id: gap3-q14, lifecycle_stage: active}
+        - {member_id: gap3-q15, lifecycle_stage: lapsing}
+        - {member_id: gap60-q170, lifecycle_stage: at_risk}
+        - {member_id: gap60-q181, lifecycle_stage: dormant}
+        - {member_id: never, lifecycle_stage: never_visited}
+
+  - name: cdp_member_stage_spans_replay_the_days_between_visits
+    description: >
+      first-gap: never visited until its first Visit, then the 14-day stand-in
+      (Active 28 days, Lapsing to 42), back to Active on a Visit 41 days later,
+      now judged on its real gap. gap3: a 3-day gap held at 7, At risk on the
+      as-of date. gap60: a 60-day gap held at 45, so Dormant after 180 days.
+      twice: a Visit while Active starts a new Active span, which follows it.
+      twice-lapsed: the same, then Lapsing and on after the second Visit.
+      never: no Visit, so a span that follows none. later: joined after the
+      as-of date, no span yet. A span reaching the as-of date lasts (slice 12,
+      D6; CDP v1.1 gaps W20a). cdp_member_stages_merge_the_spans is given these
+      spans, except twice-lapsed's.
+    model: cdp_member_stage_spans
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+              null::date as birthday, joined_on::date
+          from (values
+              ('first-gap', '2026-08-01'), ('gap3', '2026-10-01'), ('gap60', '2025-06-01'),
+              ('twice', '2026-10-01'), ('twice-lapsed', '2026-09-01'), ('never', '2026-10-20'), ('later', '2026-10-27')
+          ) as members (member_id, joined_on)
+      - input: ref('int_cdp_visit_days')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, business_date::date, next_visit_on::date,
+              days_visited::integer, usual_gap_days::numeric
+          from (values
+              ('first-gap', '2026-08-10', '2026-09-20', 1, null),
+              ('first-gap', '2026-09-20', null, 2, 41),
+              ('gap3', '2026-10-01', null, 9, 3),
+              ('gap60', '2026-01-01', null, 4, 60),
+              ('twice', '2026-10-01', '2026-10-10', 1, null),
+              ('twice', '2026-10-10', null, 2, 9),
+              ('twice-lapsed', '2026-09-01', '2026-09-05', 1, null),
+              ('twice-lapsed', '2026-09-05', null, 2, 4)
+          ) as days (member_id, business_date, next_visit_on, days_visited, usual_gap_days)
+    expect:
+      rows:
+        - {member_id: first-gap, stage: never_visited, started_on: '2026-08-01', ended_on: '2026-08-09', visited_on: null}
+        - {member_id: first-gap, stage: active, started_on: '2026-08-10', ended_on: '2026-09-07', visited_on: '2026-08-10'}
+        - {member_id: first-gap, stage: lapsing, started_on: '2026-09-08', ended_on: '2026-09-19', visited_on: '2026-08-10'}
+        - {member_id: first-gap, stage: active, started_on: '2026-09-20', ended_on: null, visited_on: '2026-09-20'}
+        - {member_id: gap3, stage: active, started_on: '2026-10-01', ended_on: '2026-10-15', visited_on: '2026-10-01'}
+        - {member_id: gap3, stage: lapsing, started_on: '2026-10-16', ended_on: '2026-10-22', visited_on: '2026-10-01'}
+        - {member_id: gap3, stage: at_risk, started_on: '2026-10-23', ended_on: null, visited_on: '2026-10-01'}
+        - {member_id: gap60, stage: never_visited, started_on: '2025-06-01', ended_on: '2025-12-31', visited_on: null}
+        - {member_id: gap60, stage: active, started_on: '2026-01-01', ended_on: '2026-04-01', visited_on: '2026-01-01'}
+        - {member_id: gap60, stage: lapsing, started_on: '2026-04-02', ended_on: '2026-05-16', visited_on: '2026-01-01'}
+        - {member_id: gap60, stage: at_risk, started_on: '2026-05-17', ended_on: '2026-06-30', visited_on: '2026-01-01'}
+        - {member_id: gap60, stage: dormant, started_on: '2026-07-01', ended_on: null, visited_on: '2026-01-01'}
+        - {member_id: twice, stage: active, started_on: '2026-10-01', ended_on: '2026-10-09', visited_on: '2026-10-01'}
+        - {member_id: twice, stage: active, started_on: '2026-10-10', ended_on: null, visited_on: '2026-10-10'}
+        - {member_id: twice-lapsed, stage: active, started_on: '2026-09-01', ended_on: '2026-09-04', visited_on: '2026-09-01'}
+        - {member_id: twice-lapsed, stage: active, started_on: '2026-09-05', ended_on: '2026-09-19', visited_on: '2026-09-05'}
+        - {member_id: twice-lapsed, stage: lapsing, started_on: '2026-09-20', ended_on: '2026-09-26', visited_on: '2026-09-05'}
+        - {member_id: twice-lapsed, stage: at_risk, started_on: '2026-09-27', ended_on: '2026-10-03', visited_on: '2026-09-05'}
+        - {member_id: twice-lapsed, stage: dormant, started_on: '2026-10-04', ended_on: null, visited_on: '2026-09-05'}
+        - {member_id: never, stage: never_visited, started_on: '2026-10-20', ended_on: null, visited_on: null}
+
+  - name: cdp_member_stages_replay_the_days_between_visits
+    description: >
+      The spans cdp_member_stage_spans_replay_the_days_between_visits expects
+      (except twice-lapsed's), merged. first-gap: never visited until its first
+      Visit, then the 14-day stand-in (Active 28 days, Lapsing to 42), back to
+      Active on a Visit 41 days later, now judged on its real gap. gap3: a
+      3-day gap held at 7, At risk on the as-of date. gap60: a 60-day gap held
+      at 45, so Dormant after 180 days. twice: a Visit while Active continues
+      the same period. never: no Visit. later: joined after the as-of date, no
+      period yet (slice 12, D6).
+    model: cdp_member_stages
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('cdp_member_stage_spans')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, stage::text, started_on::date, ended_on::date,
+              visited_on::date
+          from (values
+              ('first-gap', 'never_visited', '2026-08-01', '2026-08-09', null),
+              ('first-gap', 'active', '2026-08-10', '2026-09-07', '2026-08-10'),
+              ('first-gap', 'lapsing', '2026-09-08', '2026-09-19', '2026-08-10'),
+              ('first-gap', 'active', '2026-09-20', null, '2026-09-20'),
+              ('gap3', 'active', '2026-10-01', '2026-10-15', '2026-10-01'),
+              ('gap3', 'lapsing', '2026-10-16', '2026-10-22', '2026-10-01'),
+              ('gap3', 'at_risk', '2026-10-23', null, '2026-10-01'),
+              ('gap60', 'never_visited', '2025-06-01', '2025-12-31', null),
+              ('gap60', 'active', '2026-01-01', '2026-04-01', '2026-01-01'),
+              ('gap60', 'lapsing', '2026-04-02', '2026-05-16', '2026-01-01'),
+              ('gap60', 'at_risk', '2026-05-17', '2026-06-30', '2026-01-01'),
+              ('gap60', 'dormant', '2026-07-01', null, '2026-01-01'),
+              ('twice', 'active', '2026-10-01', '2026-10-09', '2026-10-01'),
+              ('twice', 'active', '2026-10-10', null, '2026-10-10'),
+              ('never', 'never_visited', '2026-10-20', null, null)
+          ) as spans (member_id, stage, started_on, ended_on, visited_on)
+    expect:
+      rows:
+        - {member_id: first-gap, stage: never_visited, started_on: '2026-08-01', ended_on: '2026-08-09'}
+        - {member_id: first-gap, stage: active, started_on: '2026-08-10', ended_on: '2026-09-07'}
+        - {member_id: first-gap, stage: lapsing, started_on: '2026-09-08', ended_on: '2026-09-19'}
+        - {member_id: first-gap, stage: active, started_on: '2026-09-20', ended_on: null}
+        - {member_id: gap3, stage: active, started_on: '2026-10-01', ended_on: '2026-10-15'}
+        - {member_id: gap3, stage: lapsing, started_on: '2026-10-16', ended_on: '2026-10-22'}
+        - {member_id: gap3, stage: at_risk, started_on: '2026-10-23', ended_on: null}
+        - {member_id: gap60, stage: never_visited, started_on: '2025-06-01', ended_on: '2025-12-31'}
+        - {member_id: gap60, stage: active, started_on: '2026-01-01', ended_on: '2026-04-01'}
+        - {member_id: gap60, stage: lapsing, started_on: '2026-04-02', ended_on: '2026-05-16'}
+        - {member_id: gap60, stage: at_risk, started_on: '2026-05-17', ended_on: '2026-06-30'}
+        - {member_id: gap60, stage: dormant, started_on: '2026-07-01', ended_on: null}
+        - {member_id: twice, stage: active, started_on: '2026-10-01', ended_on: null}
+        - {member_id: never, stage: never_visited, started_on: '2026-10-20', ended_on: null}
+
+  - name: cdp_stage_moves_count_each_change_once
+    description: >
+      Joining is a move from no stage; staying in a stage is no move; two
+      Members making the same move on a day are counted together (slice 12).
+    model: cdp_stage_moves
+    given:
+      - input: ref('cdp_member_stages')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, stage::text, started_on::date, ended_on::date
+          from (values
+              ('m-1', 'never_visited', '2026-08-01', '2026-08-09'),
+              ('m-1', 'active', '2026-08-10', '2026-09-07'),
+              ('m-1', 'lapsing', '2026-09-08', '2026-09-19'),
+              ('m-1', 'active', '2026-09-20', null),
+              ('m-2', 'active', '2026-08-10', '2026-09-07'),
+              ('m-2', 'lapsing', '2026-09-08', null)
+          ) as stages (member_id, stage, started_on, ended_on)
+    expect:
+      rows:
+        - {business_date: '2026-08-01', from_stage: null, to_stage: never_visited, members: 1}
+        - {business_date: '2026-08-10', from_stage: never_visited, to_stage: active, members: 1}
+        - {business_date: '2026-08-10', from_stage: null, to_stage: active, members: 1}
+        - {business_date: '2026-09-08', from_stage: active, to_stage: lapsing, members: 2}
+        - {business_date: '2026-09-20', from_stage: lapsing, to_stage: active, members: 1}
+
+  - name: cdp_lifecycle_daily_starts_at_the_first_order
+    description: >
+      Members who joined before the Tenant's first order count from its day;
+      each day has every stage, 0 included (slice 12, D12).
+    model: cdp_lifecycle_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-22'}
+    given:
+      - input: ref('cdp_member_stages')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, stage::text, started_on::date, ended_on::date
+          from (values
+              ('m-1', 'never_visited', '2026-10-01', '2026-10-20'),
+              ('m-1', 'active', '2026-10-21', null),
+              ('m-2', 'active', '2026-10-22', null)
+          ) as stages (member_id, stage, started_on, ended_on)
+      - input: ref('cdp_tenant_history')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, '2026-10-20'::date as first_order_on
+    expect:
+      rows:
+        - {business_date: '2026-10-20', stage: never_visited, members: 1}
+        - {business_date: '2026-10-20', stage: active, members: 0}
+        - {business_date: '2026-10-20', stage: lapsing, members: 0}
+        - {business_date: '2026-10-20', stage: at_risk, members: 0}
+        - {business_date: '2026-10-20', stage: dormant, members: 0}
+        - {business_date: '2026-10-21', stage: never_visited, members: 0}
+        - {business_date: '2026-10-21', stage: active, members: 1}
+        - {business_date: '2026-10-21', stage: lapsing, members: 0}
+        - {business_date: '2026-10-21', stage: at_risk, members: 0}
+        - {business_date: '2026-10-21', stage: dormant, members: 0}
+        - {business_date: '2026-10-22', stage: never_visited, members: 0}
+        - {business_date: '2026-10-22', stage: active, members: 2}
+        - {business_date: '2026-10-22', stage: lapsing, members: 0}
+        - {business_date: '2026-10-22', stage: at_risk, members: 0}
+        - {business_date: '2026-10-22', stage: dormant, members: 0}
+
+  - name: cdp_reachable_daily_replays_consent_by_broadcast_channel
+    description: >
+      A grant before the first order counts from its day; SMS then push moves
+      a Member from SMS only to both; WhatsApp joins either, and alone is a
+      combination of its own; a grant withdrawn the same Malaysian day (17:00
+      UTC is the next day there) never counts; a withdrawal takes the Member
+      out; email, and a change after the as-of date, do not count (CDP v1.1
+      gaps W6).
+    model: cdp_reachable_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-22'}
+    given:
+      - input: ref('stg_cdp__member_consents')
+        format: sql
+        rows: |
+          select consent_id::bigint, 3::bigint as tenant_id, member_id::text, channel::text, granted,
+              recorded_at::timestamptz
+          from (values
+              (1, 'm-1', 'sms', true, '2026-10-01T04:00:00Z'),
+              (2, 'm-1', 'push', true, '2026-10-21T04:00:00Z'),
+              (3, 'm-2', 'sms', true, '2026-10-20T17:00:00Z'),
+              (4, 'm-2', 'sms', false, '2026-10-21T01:00:00Z'),
+              (5, 'm-3', 'push', true, '2026-10-20T04:00:00Z'),
+              (6, 'm-3', 'push', false, '2026-10-22T04:00:00Z'),
+              (7, 'm-4', 'email', true, '2026-10-20T04:00:00Z'),
+              (8, 'm-5', 'sms', true, '2026-10-23T04:00:00Z'),
+              (9, 'm-6', 'whatsapp', true, '2026-10-19T04:00:00Z'),
+              (10, 'm-6', 'sms', true, '2026-10-21T04:00:00Z'),
+              (11, 'm-7', 'whatsapp', true, '2026-10-20T04:00:00Z'),
+              (12, 'm-7', 'push', true, '2026-10-20T04:00:00Z'),
+              (13, 'm-7', 'sms', true, '2026-10-22T04:00:00Z'),
+              (14, 'm-8', 'whatsapp', true, '2026-10-20T04:00:00Z'),
+              (15, 'm-8', 'whatsapp', false, '2026-10-21T04:00:00Z')
+          ) as consents (consent_id, member_id, channel, granted, recorded_at)
+      - input: ref('cdp_tenant_history')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, '2026-10-20'::date as first_order_on
+    expect:
+      rows:
+        - {business_date: '2026-10-20', sms: true, whatsapp: false, push: false, members: 1}
+        - {business_date: '2026-10-20', sms: false, whatsapp: true, push: false, members: 2}
+        - {business_date: '2026-10-20', sms: false, whatsapp: false, push: true, members: 1}
+        - {business_date: '2026-10-20', sms: true, whatsapp: true, push: false, members: 0}
+        - {business_date: '2026-10-20', sms: true, whatsapp: false, push: true, members: 0}
+        - {business_date: '2026-10-20', sms: false, whatsapp: true, push: true, members: 1}
+        - {business_date: '2026-10-20', sms: true, whatsapp: true, push: true, members: 0}
+        - {business_date: '2026-10-21', sms: true, whatsapp: false, push: false, members: 0}
+        - {business_date: '2026-10-21', sms: false, whatsapp: true, push: false, members: 0}
+        - {business_date: '2026-10-21', sms: false, whatsapp: false, push: true, members: 1}
+        - {business_date: '2026-10-21', sms: true, whatsapp: true, push: false, members: 1}
+        - {business_date: '2026-10-21', sms: true, whatsapp: false, push: true, members: 1}
+        - {business_date: '2026-10-21', sms: false, whatsapp: true, push: true, members: 1}
+        - {business_date: '2026-10-21', sms: true, whatsapp: true, push: true, members: 0}
+        - {business_date: '2026-10-22', sms: true, whatsapp: false, push: false, members: 0}
+        - {business_date: '2026-10-22', sms: false, whatsapp: true, push: false, members: 0}
+        - {business_date: '2026-10-22', sms: false, whatsapp: false, push: true, members: 0}
+        - {business_date: '2026-10-22', sms: true, whatsapp: true, push: false, members: 1}
+        - {business_date: '2026-10-22', sms: true, whatsapp: false, push: true, members: 1}
+        - {business_date: '2026-10-22', sms: false, whatsapp: true, push: true, members: 0}
+        - {business_date: '2026-10-22', sms: true, whatsapp: true, push: true, members: 1}
+
+  - name: cdp_join_cohorts_count_visits_from_the_month_joined
+    description: >
+      Two Visits in a month are one Member who visited; a Visit before joining
+      does not count; months after the as-of date's month are left out, and so
+      is a Member who joined after the as-of date (slice 12).
+    model: cdp_join_cohorts
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+              null::date as birthday, joined_on::date
+          from (values ('m-1', '2026-09-15'), ('m-2', '2026-09-30'), ('m-3', '2026-10-02'), ('m-4', '2026-10-27'))
+              as members (member_id, joined_on)
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, pos_order_id::text, 'OUT-1'::text as outlet_id,
+              business_date::date, '2026-01-01T00:00:00Z'::timestamptz as completed_at, 'pos'::text as channel,
+              'dine_in'::text as order_type, 1000::bigint as collected
+          from (values
+              ('m-1', 'O-1', '2026-08-30'), ('m-1', 'O-2', '2026-09-15'), ('m-1', 'O-3', '2026-09-20'),
+              ('m-1', 'O-4', '2026-10-05'), ('m-2', 'O-5', '2026-10-01')
+          ) as visits (member_id, pos_order_id, business_date)
+    expect:
+      rows:
+        - {joined_month: '2026-09-01', months_after: 0, members: 2, visited: 1}
+        - {joined_month: '2026-09-01', months_after: 1, members: 2, visited: 2}
+        - {joined_month: '2026-10-01', months_after: 0, members: 1, visited: 0}
+
+  - name: cdp_profile_consent_birth_month_and_favourites
+    description: >
+      Consent is the latest row per channel, and no row means no. One active
+      phone is a push device, beside one that is not (slice 9c). The birth
+      month only. The favourite outlet's tie goes to the more recent Visit, and
+      Visits before the 364 days do not count for it; the main Day Part the
+      same (dinner, at 19:00 in Malaysia, ties lunch). The main payment is the
+      method that paid most of each recent Visit, the first on a tie (W6).
+      Totals count every
+      Visit. Where they joined is carried over, and the first order's channel
+      is the earliest Visit's, though older than the 364 days.
+    model: cdp_member_profile
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, 'pos'::text as join_source,
+              'OUT-1'::text as joined_outlet_id, '1990-07-14'::date as birthday, '2025-01-01'::date as joined_on,
+              true as profile_complete, false as anonymised
+      - input: ref('stg_cdp__member_consents')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'sms'::text, true, '2025-01-01T00:00:00Z'::timestamptz),
+              (2, 3, 'm-1', 'sms', false, '2026-01-01T00:00:00Z'),
+              (3, 3, 'm-1', 'email', true, '2025-01-01T00:00:00Z'),
+              (4, 3, 'm-1', 'push', true, '2026-02-01T00:00:00Z')
+          ) as consents (consent_id, tenant_id, member_id, channel, granted, recorded_at)
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, pos_order_id::text, outlet_id::text,
+              business_date::date, completed_at::timestamptz, channel::text, order_type::text,
+              collected::bigint
+          from (values
+              ('O-2', 'OUT-OLD', '2025-06-01', '2025-06-01T12:00:00Z', 'pos', 'dine_in', 1000),
+              ('O-1', 'OUT-OLD', '2025-06-01', '2025-06-01T11:00:00Z', 'mini_program', 'dine_in', 1000),
+              ('O-3', 'OUT-OLD', '2025-06-03', '2025-06-03T11:00:00Z', 'pos', 'dine_in', 1000),
+              ('O-4', 'OUT-A', '2026-09-01', '2026-09-01T11:00:00Z', 'pos', 'pickup', 2000),
+              ('O-5', 'OUT-B', '2026-10-01', '2026-10-01T04:00:00Z', 'pos', 'dine_in', 3000)
+          ) as visits (pos_order_id, outlet_id, business_date, completed_at, channel, order_type, collected)
+      - input: ref('int_cdp_member_gaps')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, 5::integer as days_visited,
+              1.0::numeric as usual_gap_days
+      - input: ref('int_cdp_member_loyalty')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, 'gold'::text as tier,
+              '2026-09-01'::date as tier_reached_on, 420::bigint as points_balance
+      - input: ref('stg_cdp__push_devices')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'ios'::text, 'apns'::text, false),
+              (2, 3, 'm-1', 'android', 'fcm', true)
+          ) as devices (device_id, tenant_id, member_id, platform, provider, active)
+      - input: ref('stg_cdp__pos_order_payments')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, position::integer, method::text, amount::bigint
+          from (values
+              ('O-1', 1, 'card', 1000), ('O-2', 1, 'card', 1000), ('O-3', 1, 'card', 1000),
+              ('O-4', 1, 'ewallet', 1000), ('O-4', 2, 'card', 1000),
+              ('O-5', 1, 'cash', 500), ('O-5', 2, 'ewallet', 2500)
+          ) as payments (pos_order_id, position, method, amount)
+    expect:
+      rows:
+        - member_id: m-1
+          birth_month: 7
+          consent_sms: false
+          consent_email: true
+          consent_whatsapp: false
+          consent_push: true
+          push_device: true
+          join_source: pos
+          first_visit_on: '2025-06-01'
+          first_channel: mini_program
+          last_visit_on: '2026-10-01'
+          visits_total: 5
+          collected_total: 8000
+          favourite_outlet_id: OUT-B
+          top_outlet_share: '0.5000'
+          main_day_part: lunch
+          main_payment: ewallet
+          tier: gold
+          tier_reached_on: '2026-09-01'
+          points_balance: 420
+          profile_complete: true
+
+  - name: cdp_profile_without_points_has_a_zero_balance_and_no_tier
+    description: A Member with no tier change and no ledger entry has no tier and 0 points.
+    model: cdp_member_profile
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, null::text as join_source,
+              null::text as joined_outlet_id, null::date as birthday, '2025-01-01'::date as joined_on,
+              false as profile_complete, true as anonymised
+      - input: ref('stg_cdp__member_consents')
+        format: sql
+        rows: |
+          select null::bigint as consent_id, null::bigint as tenant_id, null::text as member_id,
+              null::text as channel, null::boolean as granted, null::timestamptz as recorded_at
+          where false
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as member_id, null::text as pos_order_id,
+              null::text as outlet_id, null::date as business_date, null::timestamptz as completed_at,
+              null::text as channel, null::text as order_type, null::bigint as collected
+          where false
+      - input: ref('int_cdp_member_gaps')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as member_id, null::integer as days_visited,
+              null::numeric as usual_gap_days
+          where false
+      - input: ref('int_cdp_member_loyalty')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as member_id, null::text as tier,
+              null::date as tier_reached_on, null::bigint as points_balance
+          where false
+      - input: ref('stg_cdp__push_devices')
+        format: sql
+        rows: |
+          select null::bigint as device_id, null::bigint as tenant_id, null::text as member_id,
+              null::text as platform, null::text as provider, null::boolean as active
+          where false
+      - input: ref('stg_cdp__pos_order_payments')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::text as pos_order_id, null::integer as position,
+              null::text as method, null::bigint as amount
+          where false
+    expect:
+      rows:
+        - {member_id: m-1, tier: null, tier_reached_on: null, points_balance: 0, profile_complete: false, anonymised: true}
+
+  - name: cdp_tier_and_balance_are_as_of_the_as_of_date
+    description: >
+      A tier change or ledger entry after the as-of date never counts. The
+      balance is the latest entry's by id, the tier the latest change's.
+      Business dates are Malaysian: 2026-10-26T17:00Z is 2026-10-27 there.
+    model: int_cdp_member_loyalty
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__member_tier_changes')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, null::text, 'silver'::text, 'reached'::text, '2026-03-01T04:00:00Z'::timestamptz, '2026-03-01'::date),
+              (2, 3, 'm-1', 'silver', 'gold', 'reached', '2026-09-01T04:00:00Z', '2026-09-01'),
+              (3, 3, 'm-1', 'gold', 'platinum', 'reached', '2026-10-26T17:00:00Z', '2026-10-27'),
+              (4, 3, 'tier-only', null, 'silver', 'reached', '2026-10-26T04:00:00Z', '2026-10-26')
+          ) as changes (change_id, tenant_id, member_id, from_tier, to_tier, reason, recorded_at, business_date)
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select * from (values
+              (10::bigint, 3::bigint, 'm-1'::text, 'earn'::text, 500::bigint, 500::bigint, '2026-09-01'::date),
+              (11, 3, 'm-1', 'redeem', -80, 420, '2026-10-26'),
+              (12, 3, 'm-1', 'earn', 100, 520, '2026-10-27'),
+              (13, 3, 'points-only', 'earn', 40, 40, '2026-10-01')
+          ) as entries (entry_id, tenant_id, member_id, kind, points, balance_after, business_date)
+    expect:
+      rows:
+        - {member_id: m-1, tier: gold, tier_reached_on: '2026-09-01', points_balance: 420}
+        - {member_id: tier-only, tier: silver, tier_reached_on: '2026-10-26', points_balance: null}
+        - {member_id: points-only, tier: null, tier_reached_on: null, points_balance: 40}
+
+  - name: cdp_points_earned_net_of_order_changes_redeemed_positive
+    description: >
+      An order change lowers the points earned that day; a profile offer's
+      points are earned too (slice 13g); points a refund gave back come off
+      redeemed (slice 06b, D13); expiry and staff adjustments are their own
+      columns, an imported opening balance counts as adjusted (HITL 66); a
+      referral's points are earned, and taken back off earned (D5); a day
+      after the as-of date is left out.
+    model: cdp_member_points_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1')) as live (member_id)
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'earn'::text, 100::bigint, 100::bigint, '2026-10-20'::date),
+              (2, 3, 'm-1', 'order_change', -30, 70, '2026-10-20'),
+              (3, 3, 'm-1', 'adjust', 50, 120, '2026-10-20'),
+              (4, 3, 'm-1', 'redeem', -40, 80, '2026-10-21'),
+              (5, 3, 'm-1', 'expire', -10, 70, '2026-10-21'),
+              (6, 3, 'm-1', 'earn', 60, 130, '2026-10-27'),
+              (7, 3, 'm-1', 'profile', 100, 170, '2026-10-22'),
+              (8, 3, 'm-1', 'given_back', 15, 85, '2026-10-21'),
+              (9, 3, 'm-1', 'opening', 200, 370, '2026-10-23'),
+              (10, 3, 'm-1', 'referral', 80, 450, '2026-10-24'),
+              (11, 3, 'm-1', 'referral', -80, 370, '2026-10-25')
+          ) as entries (entry_id, tenant_id, member_id, kind, points, balance_after, business_date)
+    expect:
+      rows:
+        - {business_date: '2026-10-20', points_earned: 70, points_redeemed: 0, points_expired: 0, points_adjusted: 50}
+        - {business_date: '2026-10-21', points_earned: 0, points_redeemed: 25, points_expired: 10, points_adjusted: 0}
+        - {business_date: '2026-10-22', points_earned: 100, points_redeemed: 0, points_expired: 0, points_adjusted: 0}
+        - {business_date: '2026-10-23', points_earned: 0, points_redeemed: 0, points_expired: 0, points_adjusted: 200}
+        - {business_date: '2026-10-24', points_earned: 80, points_redeemed: 0, points_expired: 0, points_adjusted: 0}
+        - {business_date: '2026-10-25', points_earned: -80, points_redeemed: 0, points_expired: 0, points_adjusted: 0}
+
+  - name: cdp_points_expiring_are_after_the_as_of_date
+    description: >
+      Lots expiring on or before the as-of date are gone; the others are summed
+      per day. Lots of a Member the CDP does not have (m-2) are left out.
+    model: cdp_member_points_expiring
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1')) as live (member_id)
+      - input: ref('stg_cdp__open_point_lots')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 30::bigint, '2026-10-26'::date),
+              (2, 3, 'm-1', 20, '2026-11-01'),
+              (3, 3, 'm-1', 5, '2026-11-01'),
+              (4, 3, 'm-1', 7, null),
+              (5, 3, 'm-2', 9, '2026-11-01')
+          ) as lots (lot_id, tenant_id, member_id, remaining, expires_on)
+    expect:
+      rows:
+        - {member_id: m-1, expires_on: '2026-11-01', points: 25}
+
+  - name: cdp_points_daily_sums_each_kind_and_carries_the_outstanding
+    description: >
+      Each kind of entry has its column, spent and expired as positive
+      numbers, and a profile offer's points are earned (slice 13g); points
+      a refund gave back come off spent (slice 06b, D13); an imported opening
+      balance is adjusted (CDP HITL 60); a referral's points are earned (D5); outstanding runs on across days; entries of a Member the CDP does not
+      have (m-2) and a day after the as-of date are left out (slice 12).
+    model: cdp_points_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1'), ('m-3')) as live (member_id)
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'earn'::text, 100::bigint, 100::bigint, '2026-10-20'::date),
+              (2, 3, 'm-1', 'order_change', -30, 70, '2026-10-20'),
+              (3, 3, 'm-3', 'earn', 40, 40, '2026-10-20'),
+              (4, 3, 'm-1', 'adjust', 50, 120, '2026-10-21'),
+              (5, 3, 'm-1', 'redeem', -40, 80, '2026-10-21'),
+              (6, 3, 'm-3', 'adjust', -5, 35, '2026-10-21'),
+              (7, 3, 'm-1', 'expire', -10, 70, '2026-10-23'),
+              (8, 3, 'm-2', 'earn', 900, 900, '2026-10-23'),
+              (9, 3, 'm-1', 'earn', 60, 130, '2026-10-27'),
+              (10, 3, 'm-3', 'profile', 100, 135, '2026-10-24'),
+              (11, 3, 'm-1', 'given_back', 15, 95, '2026-10-21'),
+              (12, 3, 'm-3', 'opening', 200, 335, '2026-10-24'),
+              (13, 3, 'm-1', 'referral', 50, 120, '2026-10-23')
+          ) as entries (entry_id, tenant_id, member_id, kind, points, balance_after, business_date)
+    expect:
+      rows:
+        - {business_date: '2026-10-20', points_earned: 110, points_spent: 0, points_expired: 0, points_adjusted: 0, points_outstanding: 110}
+        - {business_date: '2026-10-21', points_earned: 0, points_spent: 25, points_expired: 0, points_adjusted: 45, points_outstanding: 130}
+        - {business_date: '2026-10-23', points_earned: 50, points_spent: 0, points_expired: 10, points_adjusted: 0, points_outstanding: 170}
+        - {business_date: '2026-10-24', points_earned: 100, points_spent: 0, points_expired: 0, points_adjusted: 200, points_outstanding: 470}
+
+  - name: cdp_points_by_channel_and_what_points_bought
+    description: >
+      Points earned go to their order's channel, a profile offer's and a
+      referral's to none; points taken off a bill are cash, less what a
+      refund gave back, each redeem a use; a Reward's exchange (a redeem with
+      a Voucher copy) is voucher, with no channel. A Member the CDP does not
+      have (m-2), a day after the as-of date and a day with only expiry and
+      adjustments are left out (CDP v1.1 gaps W10).
+    model: cdp_points_channels_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1'), ('m-3')) as live (member_id)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, channel::text
+          from (values ('ORD-1', 'pos'), ('ORD-2', 'mini_program'), ('ORD-3', 'pos')) as orders (pos_order_id, channel)
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'earn'::text, 100::bigint, '2026-10-20'::date, 'ORD-1'::text, null::text),
+              (2, 3, 'm-3', 'earn', 40, '2026-10-20', 'ORD-2', null),
+              (3, 3, 'm-1', 'order_change', -30, '2026-10-20', 'ORD-1', null),
+              (4, 3, 'm-1', 'redeem', -50, '2026-10-21', 'ORD-3', null),
+              (5, 3, 'm-3', 'redeem', -20, '2026-10-21', 'ORD-2', null),
+              (6, 3, 'm-1', 'given_back', 10, '2026-10-21', 'ORD-3', null),
+              (7, 3, 'm-1', 'redeem', -60, '2026-10-21', null, 'copy-1'),
+              (8, 3, 'm-3', 'profile', 100, '2026-10-21', null, null),
+              (9, 3, 'm-2', 'earn', 900, '2026-10-21', 'ORD-1', null),
+              (10, 3, 'm-1', 'expire', -5, '2026-10-22', null, null),
+              (11, 3, 'm-1', 'adjust', 5, '2026-10-22', null, null),
+              (12, 3, 'm-1', 'earn', 70, '2026-10-27', 'ORD-1', null)
+          ) as entries (entry_id, tenant_id, member_id, kind, points, business_date, pos_order_id, member_voucher_id)
+    expect:
+      rows:
+        - {business_date: '2026-10-20', channel: pos, points_earned: 70, points_spent_cash: 0, points_spent_voucher: 0, cash_uses: 0}
+        - {business_date: '2026-10-20', channel: mini_program, points_earned: 40, points_spent_cash: 0, points_spent_voucher: 0, cash_uses: 0}
+        - {business_date: '2026-10-21', channel: pos, points_earned: 0, points_spent_cash: 40, points_spent_voucher: 0, cash_uses: 1}
+        - {business_date: '2026-10-21', channel: mini_program, points_earned: 0, points_spent_cash: 20, points_spent_voucher: 0, cash_uses: 1}
+        - {business_date: '2026-10-21', channel: null, points_earned: 100, points_spent_cash: 0, points_spent_voucher: 60, cash_uses: 0}
+
+  - name: cdp_member_app_days_names_the_app_and_keeps_members_the_cdp_has
+    description: >
+      Each day a Member used an app, named by the app (CDP HITL 14): m-1 the
+      mobile app on two days and the mini program on one, m-2 the mini program.
+      A Member the CDP does not have (m-4) and a day after the as-of date are
+      left out.
+    model: cdp_member_app_days
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1'), ('m-2')) as live (member_id)
+      - input: ref('stg_cdp__member_app_days')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'genie-mobile-app'::text, '2026-10-20'::date, '2026-10-20T04:00:00Z'::timestamptz),
+              (2, 3, 'm-1', 'genie-mobile-app', '2026-10-21', '2026-10-21T04:00:00Z'),
+              (3, 3, 'm-1', 'genie-mini-program', '2026-10-21', '2026-10-21T05:00:00Z'),
+              (4, 3, 'm-2', 'genie-mini-program', '2026-10-22', '2026-10-22T05:00:00Z'),
+              (5, 3, 'm-4', 'genie-mobile-app', '2026-10-22', '2026-10-22T06:00:00Z'),
+              (6, 3, 'm-1', 'genie-mobile-app', '2026-10-27', '2026-10-26T17:00:00Z')
+          ) as days (app_day_id, tenant_id, member_id, client, business_date, recorded_at)
+    expect:
+      rows:
+        - {member_id: m-1, business_date: '2026-10-20', app: mobile_app}
+        - {member_id: m-1, business_date: '2026-10-21', app: mobile_app}
+        - {member_id: m-1, business_date: '2026-10-21', app: mini_program}
+        - {member_id: m-2, business_date: '2026-10-22', app: mini_program}
+
+  - name: cdp_tier_moves_count_members_by_move_and_reason
+    description: >
+      Members making the same move for the same reason on a day are counted
+      together; a first tier comes from no tier; a change of a Member the CDP
+      does not have (m-4) and a day after the as-of date are left out (slice 12).
+    model: cdp_tier_moves
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-10-01'::date as joined_on
+          from (values ('m-1'), ('m-2'), ('m-3')) as live (member_id)
+      - input: ref('stg_cdp__member_tier_changes')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, null::text, 'BRONZE'::text, 'reached'::text, '2026-10-20T04:00:00Z'::timestamptz, '2026-10-20'::date),
+              (2, 3, 'm-1', 'BRONZE', 'SILVER', 'reached', '2026-10-21T04:00:00Z', '2026-10-21'),
+              (3, 3, 'm-2', 'BRONZE', 'SILVER', 'reached', '2026-10-21T05:00:00Z', '2026-10-21'),
+              (4, 3, 'm-3', 'GOLD', 'SILVER', 'review', '2026-10-21T06:00:00Z', '2026-10-21'),
+              (5, 3, 'm-4', 'BRONZE', 'SILVER', 'reached', '2026-10-21T07:00:00Z', '2026-10-21'),
+              (6, 3, 'm-1', 'SILVER', 'GOLD', 'reached', '2026-10-26T17:00:00Z', '2026-10-27')
+          ) as changes (change_id, tenant_id, member_id, from_tier, to_tier, reason, recorded_at, business_date)
+    expect:
+      rows:
+        - {business_date: '2026-10-20', from_tier: null, to_tier: BRONZE, reason: reached, members: 1}
+        - {business_date: '2026-10-21', from_tier: BRONZE, to_tier: SILVER, reason: reached, members: 2}
+        - {business_date: '2026-10-21', from_tier: GOLD, to_tier: SILVER, reason: review, members: 1}
+
+  - name: cdp_member_tier_spans_follow_the_days_last_change
+    description: >
+      up: a first tier, then up; a change after the as-of date (Malaysian
+      2026-10-27) is left out. same-day: two changes on a day, the later one
+      counts. and-back: a move and back on one day starts no span, so the
+      span before runs on to the next move. on-as-of: a first tier on the
+      as-of date lasts. gone: a Member the CDP does not have is left out (CDP
+      v1.1 gaps W20a2).
+    model: cdp_member_tier_spans
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, null::text as join_source, null::text as joined_outlet_id,
+                 null::date as birthday, '2026-01-01'::date as joined_on
+          from (values ('up'), ('same-day'), ('and-back'), ('on-as-of')) as live (member_id)
+      - input: ref('stg_cdp__member_tier_changes')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'up'::text, null::text, 'BRONZE'::text, 'reached'::text, '2026-03-01T04:00:00Z'::timestamptz, '2026-03-01'::date),
+              (2, 3, 'up', 'BRONZE', 'SILVER', 'reached', '2026-09-01T04:00:00Z', '2026-09-01'),
+              (3, 3, 'up', 'SILVER', 'GOLD', 'reached', '2026-10-26T17:00:00Z', '2026-10-27'),
+              (4, 3, 'same-day', null, 'BRONZE', 'reached', '2026-10-01T04:00:00Z', '2026-10-01'),
+              (6, 3, 'same-day', 'SILVER', 'GOLD', 'reached', '2026-10-10T06:00:00Z', '2026-10-10'),
+              (5, 3, 'same-day', 'BRONZE', 'SILVER', 'reached', '2026-10-10T04:00:00Z', '2026-10-10'),
+              (7, 3, 'and-back', null, 'BRONZE', 'reached', '2026-10-01T04:00:00Z', '2026-10-01'),
+              (8, 3, 'and-back', 'BRONZE', 'SILVER', 'staff', '2026-10-05T03:00:00Z', '2026-10-05'),
+              (9, 3, 'and-back', 'SILVER', 'BRONZE', 'staff', '2026-10-05T05:00:00Z', '2026-10-05'),
+              (10, 3, 'and-back', 'BRONZE', 'SILVER', 'reached', '2026-10-20T04:00:00Z', '2026-10-20'),
+              (11, 3, 'on-as-of', null, 'SILVER', 'staff', '2026-10-26T04:00:00Z', '2026-10-26'),
+              (12, 3, 'gone', null, 'BRONZE', 'reached', '2026-10-01T04:00:00Z', '2026-10-01')
+          ) as changes (change_id, tenant_id, member_id, from_tier, to_tier, reason, recorded_at, business_date)
+    expect:
+      rows:
+        - {member_id: up, tier: BRONZE, started_on: '2026-03-01', ended_on: '2026-08-31'}
+        - {member_id: up, tier: SILVER, started_on: '2026-09-01', ended_on: null}
+        - {member_id: same-day, tier: BRONZE, started_on: '2026-10-01', ended_on: '2026-10-09'}
+        - {member_id: same-day, tier: GOLD, started_on: '2026-10-10', ended_on: null}
+        - {member_id: and-back, tier: BRONZE, started_on: '2026-10-01', ended_on: '2026-10-19'}
+        - {member_id: and-back, tier: SILVER, started_on: '2026-10-20', ended_on: null}
+        - {member_id: on-as-of, tier: SILVER, started_on: '2026-10-26', ended_on: null}
+
+
+  - name: cdp_outreach_joins_the_offer_and_sms_and_names_its_automation
+    description: >
+      Campaign 1's first Broadcast sent a Voucher and an SMS, its second only
+      the Voucher; Campaign 2's Broadcast only an SMS, and its scheduled one
+      has not gone out. Campaign 5's Broadcast and Automation run 9 offered
+      points for a complete profile, each with no SMS: one join from issue to
+      outreach, whatever was offered (slice 13g). Slice 7's issue to
+      a Segment (no key) is no outreach. A Broadcast went out when its offer
+      was given, on its business date.
+    model: int_cdp_outreach
+    given:
+      - input: ref('stg_cdp__offer_issues')
+        format: sql
+        rows: |
+          select * from (values
+              (10::bigint, 3::bigint, 'voucher'::text, 'broadcast:20'::text, null::bigint, '2026-10-20T16:30:00Z'::timestamptz),
+              (11, 3, 'profile', 'automation-run:9', 9, '2026-10-21T02:00:00Z'),
+              (12, 3, 'voucher', null, null, '2026-10-21T02:00:00Z'),
+              (13, 3, 'voucher', 'broadcast:23', null, '2026-10-23T02:00:00Z'),
+              (14, 3, 'profile', 'broadcast:25', null, '2026-10-24T02:00:00Z')
+          ) as issues (offer_issue_id, tenant_id, offer, issue_key, automation_run_id, issued_at)
+      - input: ref('stg_cdp__broadcasts')
+        format: sql
+        rows: |
+          select * from (values
+              (20::bigint, 3::bigint, 1::bigint, null::bigint, 10::bigint, '2026-10-20T16:31:00Z'::timestamptz),
+              (23, 3, 1, null, 13, '2026-10-23T02:01:00Z'),
+              (21, 3, 2, null, null, '2026-10-22T02:00:00Z'),
+              (24, 3, 2, null, null, null),
+              (25, 3, 5, null, 14, null)
+          ) as broadcasts (broadcast_id, tenant_id, campaign_id, automation_run_id, offer_issue_id, sent_at)
+      - input: ref('stg_cdp__automation_runs')
+        format: sql
+        rows: |
+          select 9::bigint as automation_run_id, 3::bigint as tenant_id, 4::bigint as automation_id
+    expect:
+      rows:
+        - {campaign_id: 1, broadcast_id: 20, automation_id: null, automation_run_id: null, offer_issue_id: 10, offer: voucher, went_out_at: '2026-10-20T16:30:00Z', sent_on: '2026-10-21'}
+        - {campaign_id: 1, broadcast_id: 23, automation_id: null, automation_run_id: null, offer_issue_id: 13, offer: voucher, went_out_at: '2026-10-23T02:00:00Z', sent_on: '2026-10-23'}
+        - {campaign_id: 2, broadcast_id: 21, automation_id: null, automation_run_id: null, offer_issue_id: null, offer: null, went_out_at: '2026-10-22T02:00:00Z', sent_on: '2026-10-22'}
+        - {campaign_id: 5, broadcast_id: 25, automation_id: null, automation_run_id: null, offer_issue_id: 14, offer: profile, went_out_at: '2026-10-24T02:00:00Z', sent_on: '2026-10-24'}
+        - {campaign_id: null, broadcast_id: null, automation_id: 4, automation_run_id: 9, offer_issue_id: 11, offer: profile, went_out_at: '2026-10-21T02:00:00Z', sent_on: '2026-10-21'}
+
+  - name: cdp_deliveries_cost_and_went_out_by_channel
+    description: >
+      An SMS costs its parts times its rate once a gateway took it, even if it
+      failed after; a WhatsApp costs its rate once delivered, a sent one not
+      yet; a push nothing. Only an SMS or WhatsApp sent or delivered, and a
+      push sent, went out. A failed WhatsApp says why; an SMS's failure is
+      other; a skipped one gives its skip reason.
+    model: int_cdp_deliveries
+    given:
+      - input: ref('stg_cdp__sms_messages')
+        format: sql
+        rows: select 1::bigint as sms_message_id, 3::bigint as tenant_id, 20::bigint as broadcast_id
+      - input: ref('stg_cdp__sms_deliveries')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 1::bigint, 'm-1'::text, 'delivered'::text, null::text, 2::integer,
+               8.5000::numeric, '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20T02:01:00Z'::timestamptz),
+              (2, 3, 1, 'm-2', 'failed', null, 1, 8.5000, '2026-10-20T02:00:00Z', '2026-10-20T02:01:00Z'),
+              (3, 3, 1, 'm-3', 'skipped', 'no_consent', null, null, '2026-10-20T02:00:00Z', null)
+          ) as deliveries (delivery_id, tenant_id, sms_message_id, member_id, status, skip_reason, parts, rate,
+                           queued_at, sent_at)
+      - input: ref('stg_cdp__whatsapp_messages')
+        format: sql
+        rows: select 5::bigint as whatsapp_message_id, 3::bigint as tenant_id, 20::bigint as broadcast_id
+      - input: ref('stg_cdp__whatsapp_deliveries')
+        format: sql
+        rows: |
+          select * from (values
+              (7::bigint, 3::bigint, 5::bigint, 'm-3'::text, 'delivered'::text, null::text, null::text,
+               38.0000::numeric, '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20T02:00:30Z'::timestamptz),
+              (8, 3, 5, 'm-4', 'sent', null, null, 38.0000, '2026-10-20T02:00:00Z', '2026-10-20T02:00:30Z'),
+              (9, 3, 5, 'm-5', 'failed', null, 'not_on_whatsapp', null, '2026-10-20T02:00:00Z', null)
+          ) as deliveries (delivery_id, tenant_id, whatsapp_message_id, member_id, status, skip_reason,
+                           failure_reason, rate, queued_at, sent_at)
+      - input: ref('stg_cdp__push_messages')
+        format: sql
+        rows: select 6::bigint as push_message_id, 3::bigint as tenant_id, 20::bigint as broadcast_id
+      - input: ref('stg_cdp__push_deliveries')
+        format: sql
+        rows: |
+          select 11::bigint as delivery_id, 3::bigint as tenant_id, 6::bigint as push_message_id,
+                 'm-6'::text as member_id, 'sent'::text as status, null::text as skip_reason,
+                 false as fallback_sms, '2026-10-20T02:00:00Z'::timestamptz as queued_at,
+                 '2026-10-20T02:00:10Z'::timestamptz as sent_at
+    expect:
+      rows:
+        - {channel: sms, delivery_id: 1, reason: null, went_out_at: '2026-10-20T02:01:00Z', cost: '17.0000'}
+        - {channel: sms, delivery_id: 2, reason: other, went_out_at: null, cost: '8.5000'}
+        - {channel: sms, delivery_id: 3, reason: no_consent, went_out_at: null, cost: '0'}
+        - {channel: whatsapp, delivery_id: 7, reason: null, went_out_at: '2026-10-20T02:00:30Z', cost: '38.0000'}
+        - {channel: whatsapp, delivery_id: 8, reason: null, went_out_at: '2026-10-20T02:00:30Z', cost: '0'}
+        - {channel: whatsapp, delivery_id: 9, reason: not_on_whatsapp, went_out_at: null, cost: '0'}
+        - {channel: push, delivery_id: 11, reason: null, went_out_at: '2026-10-20T02:00:10Z', cost: '0'}
+
+  - name: cdp_voucher_uses_leave_out_copies_given_back
+    description: >
+      A confirmed reservation is a use; one released never was. A copy a void
+      or full refund gave back (r-2) is no use of it (slice 06b, D11), and the
+      order that uses it again (r-4, ORD-4) is.
+    model: stg_cdp__voucher_uses
+    given:
+      - input: source('cdp', 'reservations')
+        format: sql
+        rows: |
+          select * from (values
+              ('r-1'::text, 3::bigint, 'voucher'::text, 'copy-1'::text, 'ORD-1'::text, 500::bigint, 'confirmed'::text,
+               null::timestamptz, '2026-10-20T04:00:00Z'::timestamptz),
+              ('r-2', 3, 'voucher', 'copy-2', 'ORD-2', 500, 'confirmed', '2026-10-21T04:00:00Z', '2026-10-21T04:00:00Z'),
+              ('r-3', 3, 'voucher', 'copy-3', 'ORD-3', 500, 'released', null, '2026-10-21T04:00:00Z'),
+              ('r-4', 3, 'voucher', 'copy-2', 'ORD-4', 500, 'confirmed', null, '2026-10-22T04:00:00Z')
+          ) as reservations (id, tenant_id, kind, member_voucher_id, pos_order_id, discount, status, returned_at,
+                             updated_at)
+    expect:
+      rows:
+        - {reservation_id: r-1, member_voucher_id: copy-1, pos_order_id: ORD-1}
+        - {reservation_id: r-4, member_voucher_id: copy-2, pos_order_id: ORD-4}
+
+  - name: cdp_order_credits_fall_back_to_the_voucher_copy_used
+    description: >
+      No message went out, so each order falls back to Direct Attribution
+      (ADR-045, point 3). ORD-1 used the copy from Campaign 1's Broadcast.
+      ORD-2 used an older copy, so Campaign 2 gets nothing and Campaign 1's
+      Broadcast gets it. A voided order (ORD-3) and one after the as-of date
+      (ORD-4) are credited to no one.
+    model: int_cdp_order_credits
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__voucher_uses')
+        format: sql
+        rows: |
+          select * from (values
+              ('r-1'::text, 3::bigint, 'copy-1'::text, 'ORD-1'::text),
+              ('r-2', 3, 'copy-2', 'ORD-2'),
+              ('r-3', 3, 'copy-3', 'ORD-3'),
+              ('r-4', 3, 'copy-4', 'ORD-4')
+          ) as uses (reservation_id, tenant_id, member_voucher_id, pos_order_id)
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: |
+          select * from (values
+              ('copy-1'::text, 3::bigint, 10::bigint),
+              ('copy-2', 3, 10),
+              ('copy-3', 3, 10),
+              ('copy-4', 3, 10),
+              ('copy-5', 3, 11)
+          ) as copies (member_voucher_id, tenant_id, offer_issue_id)
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 20::bigint, null::bigint, null::bigint, 10::bigint, 'voucher'::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20'::date),
+              (3, 2, 21, null, null, 11, 'voucher', '2026-10-22T02:00:00Z', '2026-10-22')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 'ORD-1'::text, 'm-1'::text, 1::integer, 'OUT-1'::text, '2026-10-25'::date,
+               '2026-10-25T04:00:00Z'::timestamptz, 'app'::text, 'dine_in'::text, 3000::bigint, 200::bigint,
+               500::bigint, 2530::bigint, 300::bigint, null::timestamptz, 0::bigint),
+              (3, 'ORD-2', 'm-2', 1, 'OUT-1', '2026-10-26', '2026-10-26T04:00:00Z', 'app', 'dine_in', 2000, 0, 500,
+               1650, 0, null, 1000),
+              (3, 'ORD-3', 'm-3', 2, 'OUT-1', '2026-10-26', '2026-10-26T04:00:00Z', 'app', 'dine_in', 2000, 0, 500,
+               1650, 0, '2026-10-26T05:00:00Z', 0),
+              (3, 'ORD-4', 'm-4', 1, 'OUT-1', '2026-10-27', '2026-10-27T04:00:00Z', 'app', 'dine_in', 2000, 0, 500,
+               1650, 0, null, 0)
+          ) as orders (tenant_id, pos_order_id, member_id, order_version, outlet_id, business_date, completed_at,
+                       channel, order_type, gross, promotion_discount, voucher_discount, collected, refunded,
+                       voided_at, cash_voucher_paid)
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::bigint as broadcast_id, null::text as channel,
+                 null::bigint as delivery_id, null::text as member_id, null::text as status, null::text as reason,
+                 null::timestamptz as went_out_at, null::timestamptz as happened_at, null::numeric as cost
+          where false
+    expect:
+      rows:
+        - {campaign_id: 1, broadcast_id: 20, pos_order_id: ORD-1, member_id: m-1, credited_by: voucher, channel: null, used_voucher: true}
+        - {campaign_id: 1, broadcast_id: 20, pos_order_id: ORD-2, member_id: m-2, credited_by: voucher, channel: null, used_voucher: true}
+
+  - name: cdp_campaign_orders_count_sales_and_food_cost
+    description: >
+      Sales are the items after promotions, less the refund, before the
+      Voucher discount (CDP HITL 93); food cost is 30% of gross, before
+      discounts. Cash a voucher paid is kept apart (ADR-041).
+    model: cdp_campaign_orders
+    given:
+      - input: ref('int_cdp_order_credits')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 20::bigint, null::bigint, null::bigint, 'ORD-1'::text, 'm-1'::text,
+               '2026-10-25'::date, 'message'::text, 'sms'::text, true),
+              (3, 1, 20, null, null, 'ORD-2', 'm-2', '2026-10-26', 'voucher', null, true)
+          ) as credits (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, pos_order_id,
+                        member_id, business_date, credited_by, channel, used_voucher)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 'ORD-1'::text, 'm-1'::text, 1::integer, 'OUT-1'::text, '2026-10-25'::date,
+               '2026-10-25T04:00:00Z'::timestamptz, 'app'::text, 'dine_in'::text, 3000::bigint, 200::bigint,
+               500::bigint, 2530::bigint, 300::bigint, null::timestamptz, 0::bigint),
+              (3, 'ORD-2', 'm-2', 1, 'OUT-1', '2026-10-26', '2026-10-26T04:00:00Z', 'app', 'dine_in', 2000, 0, 500,
+               1650, 0, null, 1000)
+          ) as orders (tenant_id, pos_order_id, member_id, order_version, outlet_id, business_date, completed_at,
+                       channel, order_type, gross, promotion_discount, voucher_discount, collected, refunded,
+                       voided_at, cash_voucher_paid)
+      - input: ref('stg_cdp__cost_settings')
+        format: sql
+        rows: select 3::bigint as tenant_id, 30.00::numeric as food_cost_percent
+    expect:
+      rows:
+        - {campaign_id: 1, broadcast_id: 20, pos_order_id: ORD-1, credited_by: message, channel: sms, gross: 3000, voucher_discount: 500, cash_voucher_paid: 0, sales: 2500, food_cost: 900}
+        - {campaign_id: 1, broadcast_id: 20, pos_order_id: ORD-2, credited_by: voucher, channel: null, gross: 2000, voucher_discount: 500, cash_voucher_paid: 1000, sales: 2000, food_cost: 600}
+
+  - name: cdp_campaign_orders_without_a_food_cost_percent
+    model: cdp_campaign_orders
+    given:
+      - input: ref('int_cdp_order_credits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, null::bigint as campaign_id, null::bigint as broadcast_id,
+                 4::bigint as automation_id, 9::bigint as automation_run_id, 'ORD-1'::text as pos_order_id,
+                 'm-1'::text as member_id, '2026-10-25'::date as business_date, 'voucher'::text as credited_by,
+                 null::text as channel, true as used_voucher
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'ORD-1'::text as pos_order_id, 'm-1'::text as member_id,
+                 1::integer as order_version, 'OUT-1'::text as outlet_id, '2026-10-25'::date as business_date,
+                 '2026-10-25T04:00:00Z'::timestamptz as completed_at, 'app'::text as channel,
+                 'dine_in'::text as order_type, 3000::bigint as gross, 0::bigint as promotion_discount,
+                 500::bigint as voucher_discount, 2500::bigint as collected, 0::bigint as refunded,
+                 null::timestamptz as voided_at, 0::bigint as cash_voucher_paid
+      - input: ref('stg_cdp__cost_settings')
+        format: sql
+        rows: select 3::bigint as tenant_id, 30.00::numeric as food_cost_percent where false
+    expect:
+      rows:
+        - {automation_id: 4, automation_run_id: 9, sales: 3000, food_cost: null}
+
+  - name: cdp_order_credits_by_voucher_latest_outreach
+    description: >
+      With no message in its window, each order is credited once, to the
+      outreach whose copy it used that went out last (ADR-034, point 5). ORD-1 used only Campaign 1's copy: Campaign 1.
+      ORD-2 used only Campaign 6's. ORD-3 used copies of Campaigns 1 and 6,
+      given two days apart: Campaign 6, which went out last.
+    model: int_cdp_order_credits
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__voucher_uses')
+        format: sql
+        rows: |
+          select * from (values
+              ('r-1'::text, 3::bigint, 'copy-1'::text, 'ORD-1'::text),
+              ('r-2', 3, 'copy-2', 'ORD-2'),
+              ('r-3', 3, 'copy-3', 'ORD-3'),
+              ('r-4', 3, 'copy-4', 'ORD-3')
+          ) as uses (reservation_id, tenant_id, member_voucher_id, pos_order_id)
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: |
+          select * from (values ('copy-1'::text, 3::bigint, 10::bigint), ('copy-2', 3, 40), ('copy-3', 3, 10),
+                                ('copy-4', 3, 40))
+              as copies (member_voucher_id, tenant_id, offer_issue_id)
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 20::bigint, null::bigint, null::bigint, 10::bigint, 'voucher'::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20'::date),
+              (3, 6, 60, null, null, 40, 'voucher', '2026-10-22T06:00:00Z', '2026-10-22')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, 'm-1'::text as member_id, 1::integer as order_version,
+                 'OUT-1'::text as outlet_id, '2026-10-24'::date as business_date,
+                 '2026-10-24T04:00:00Z'::timestamptz as completed_at, 'app'::text as channel,
+                 'dine_in'::text as order_type, 2000::bigint as gross, 0::bigint as promotion_discount,
+                 500::bigint as voucher_discount, 1500::bigint as collected, 0::bigint as refunded,
+                 null::timestamptz as voided_at, 0::bigint as cash_voucher_paid
+          from (values ('ORD-1'), ('ORD-2'), ('ORD-3')) as orders (pos_order_id)
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::bigint as broadcast_id, null::text as channel,
+                 null::bigint as delivery_id, null::text as member_id, null::text as status, null::text as reason,
+                 null::timestamptz as went_out_at, null::timestamptz as happened_at, null::numeric as cost
+          where false
+    expect:
+      rows:
+        - {campaign_id: 1, broadcast_id: 20, pos_order_id: ORD-1, credited_by: voucher}
+        - {campaign_id: 6, broadcast_id: 60, pos_order_id: ORD-2, credited_by: voucher}
+        - {campaign_id: 6, broadcast_id: 60, pos_order_id: ORD-3, credited_by: voucher}
+
+  - name: cdp_order_credits_latest_message_in_14_days
+    description: >
+      ADR-045. m-1 was messaged by Campaign 1 (SMS, 10 Oct) and Campaign 2
+      (WhatsApp, 20 Oct): ORD-1 on 22 Oct is Campaign 2's, though it used
+      Campaign 1's copy, and Used the Voucher is Campaign 1's alone. ORD-2 on
+      30 Oct is 10 days after Campaign 2's message: still Campaign 2's. ORD-3
+      on 5 Nov is 16 days after it, and m-1 had no other message: it falls
+      back to the copy it used. m-2's failed WhatsApp never went out, so their
+      order ORD-4 is no one's. An order before the message (ORD-5) is not
+      credited to it.
+    model: int_cdp_order_credits
+    overrides:
+      vars: {cdp_as_of_date: '2026-11-10'}
+    given:
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, member_id::text, 1::integer as order_version,
+                 'OUT-1'::text as outlet_id, completed_at::date as business_date, completed_at::timestamptz,
+                 'app'::text as channel, 'dine_in'::text as order_type, 2000::bigint as gross,
+                 0::bigint as promotion_discount, 0::bigint as voucher_discount, 2000::bigint as collected,
+                 0::bigint as refunded, null::timestamptz as voided_at, 0::bigint as cash_voucher_paid
+          from (values
+              ('ORD-1', 'm-1', '2026-10-22T04:00:00Z'),
+              ('ORD-2', 'm-1', '2026-10-30T04:00:00Z'),
+              ('ORD-3', 'm-1', '2026-11-05T04:00:00Z'),
+              ('ORD-4', 'm-2', '2026-10-22T04:00:00Z'),
+              ('ORD-5', 'm-3', '2026-10-19T04:00:00Z')
+          ) as orders (pos_order_id, member_id, completed_at)
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 10::bigint, 'sms'::text, 1::bigint, 'm-1'::text, 'delivered'::text, null::text,
+               '2026-10-10T02:00:00Z'::timestamptz, '2026-10-10T02:00:00Z'::timestamptz, 8.0::numeric),
+              (3, 20, 'whatsapp', 2, 'm-1', 'delivered', null, '2026-10-20T02:00:00Z', '2026-10-20T02:00:00Z', 38.0),
+              (3, 20, 'whatsapp', 3, 'm-2', 'failed', 'wrong_number', null, '2026-10-20T02:00:00Z', 0),
+              (3, 20, 'whatsapp', 4, 'm-3', 'delivered', null, '2026-10-20T02:00:00Z', '2026-10-20T02:00:00Z', 38.0)
+          ) as deliveries (tenant_id, broadcast_id, channel, delivery_id, member_id, status, reason, went_out_at,
+                           happened_at, cost)
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 10::bigint, null::bigint, null::bigint, 100::bigint, 'voucher'::text,
+               '2026-10-10T02:00:00Z'::timestamptz, '2026-10-10'::date),
+              (3, 2, 20, null, null, null, null, '2026-10-20T02:00:00Z', '2026-10-20')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('stg_cdp__voucher_uses')
+        format: sql
+        rows: |
+          select * from (values ('r-1'::text, 3::bigint, 'copy-1'::text, 'ORD-1'::text), ('r-3', 3, 'copy-3', 'ORD-3'))
+              as uses (reservation_id, tenant_id, member_voucher_id, pos_order_id)
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: |
+          select * from (values ('copy-1'::text, 3::bigint, 100::bigint), ('copy-3', 3, 100))
+              as copies (member_voucher_id, tenant_id, offer_issue_id)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, campaign_id: 2, broadcast_id: 20, credited_by: message, channel: whatsapp, used_voucher: false}
+        - {pos_order_id: ORD-2, campaign_id: 2, broadcast_id: 20, credited_by: message, channel: whatsapp, used_voucher: false}
+        - {pos_order_id: ORD-3, campaign_id: 1, broadcast_id: 10, credited_by: voucher, channel: null, used_voucher: true}
+
+  - name: cdp_campaign_results_sum_orders_copies_and_cost
+    description: >
+      Campaign 1's first Broadcast issued 2 copies, one used, and its second
+      1 copy, unused: each Broadcast has its own row, and a Voucher reaches
+      the Members it gave a copy. Campaign 2 sent only a message, so it has no
+      offer and no orders, but its messages' cost and the 2 Members its push
+      reached (the other got the SMS instead). Food cost follows the Tenant's %; gross
+      profit is sales less the Voucher discount and food cost. An outreach after the as-of date is not reported yet.
+    model: cdp_campaign_results
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 20::bigint, null::bigint, null::bigint, 10::bigint, 'voucher'::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20'::date),
+              (3, 1, 23, null, null, 13, 'voucher', '2026-10-23T02:00:00Z', '2026-10-23'),
+              (3, 2, 21, null, null, null, null, '2026-10-22T02:00:00Z', '2026-10-22'),
+              (3, 3, 22, null, null, null, null, '2026-10-27T02:00:00Z', '2026-10-27')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('stg_cdp__offer_issues')
+        format: sql
+        rows: |
+          select * from (values (10::bigint, 3::bigint, 'voucher'::text, 0::integer), (13, 3, 'voucher', 0))
+              as issues (offer_issue_id, tenant_id, offer, already_complete)
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: |
+          select * from (values ('copy-1'::text, 3::bigint, 10::bigint), ('copy-2', 3, 10), ('copy-3', 3, 13))
+              as copies (member_voucher_id, tenant_id, offer_issue_id)
+      - input: ref('stg_cdp__offer_members')
+        format: sql
+        rows: &no_offer_members |
+          select null::bigint as tenant_id, null::bigint as offer_issue_id, null::text as member_id where false
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select null::bigint as entry_id, null::bigint as tenant_id, null::text as member_id, null::text as kind,
+                 null::bigint as points, null::bigint as balance_after, null::date as business_date,
+                 null::text as pos_order_id, null::bigint as offer_issue_id
+          where false
+      - input: ref('cdp_campaign_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 1::bigint as campaign_id, 20::bigint as broadcast_id,
+                 null::bigint as automation_id, null::bigint as automation_run_id, 'ORD-1'::text as pos_order_id,
+                 '2026-10-25'::date as business_date, 'voucher'::text as credited_by, null::text as channel,
+                 true as used_voucher, 3000::bigint as gross, 500::bigint as voucher_discount,
+                 0::bigint as cash_voucher_paid, 3000::bigint as sales, 900::bigint as food_cost
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 20::bigint, 'sms'::text, 1::bigint, 'm-1'::text, 'sent'::text, null::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20T02:00:00Z'::timestamptz, 16.0000::numeric),
+              (3, 21, 'sms', 2, 'm-3', 'sent', null, '2026-10-22T02:00:00Z', '2026-10-22T02:00:00Z', 8.0000),
+              (3, 21, 'push', 3, 'm-1', 'sent', null, '2026-10-22T02:00:00Z', '2026-10-22T02:00:00Z', 0),
+              (3, 21, 'push', 4, 'm-2', 'sent', null, '2026-10-22T02:00:00Z', '2026-10-22T02:00:00Z', 0),
+              (3, 21, 'push', 5, 'm-3', 'skipped', 'no_device', null, '2026-10-22T02:00:00Z', 0),
+              (3, 22, 'sms', 6, 'm-1', 'sent', null, '2026-10-27T02:00:00Z', '2026-10-27T02:00:00Z', 8.0000)
+          ) as deliveries (tenant_id, broadcast_id, channel, delivery_id, member_id, status, reason, went_out_at,
+                           happened_at, cost)
+      - input: ref('stg_cdp__cost_settings')
+        format: sql
+        rows: select 3::bigint as tenant_id, 30.00::numeric as food_cost_percent
+    expect:
+      rows:
+        - {campaign_id: 1, broadcast_id: 20, offer: voucher, vouchers_issued: 2, members_reached: 2, orders: 1, sales: 3000, voucher_discount: 500, food_cost: 900, gross_profit: 1600, messaging_cost: '16.0000', push_sent: 0, completed: 0}
+        - {campaign_id: 1, broadcast_id: 23, offer: voucher, vouchers_issued: 1, members_reached: 1, orders: 0, sales: 0, voucher_discount: 0, food_cost: 0, gross_profit: 0, messaging_cost: '0', push_sent: 0, completed: 0}
+        - {campaign_id: 2, broadcast_id: 21, offer: null, vouchers_issued: 0, members_reached: 0, orders: 0, sales: 0, voucher_discount: 0, food_cost: 0, gross_profit: 0, messaging_cost: '8.0000', push_sent: 2, completed: 0}
+
+  - name: cdp_campaign_results_count_profile_completions
+    description: >
+      Campaign 7's profile offer reached 4 Members and left out 3 whose
+      profile was complete; 2 completed theirs by the as-of date, earning 100
+      points each, and a third completed it after. Automation run 9 gave a
+      profile offer that nobody completed (slice 13g, D18). Neither has
+      orders.
+    model: cdp_campaign_results
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 7::bigint, 70::bigint, null::bigint, null::bigint, 40::bigint, 'profile'::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20'::date),
+              (3, null, null, 4, 9, 42, 'profile', '2026-10-21T02:00:00Z', '2026-10-21')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('stg_cdp__offer_issues')
+        format: sql
+        rows: |
+          select * from (values (40::bigint, 3::bigint, 'profile'::text, 3::integer), (42, 3, 'profile', 0))
+              as issues (offer_issue_id, tenant_id, offer, already_complete)
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: |
+          select null::text as member_voucher_id, null::bigint as tenant_id, null::bigint as offer_issue_id
+          where false
+      - input: ref('stg_cdp__offer_members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, offer_issue_id::bigint, member_id::text
+          from (values (40, 'm-1'), (40, 'm-2'), (40, 'm-3'), (40, 'm-4'), (42, 'm-5'))
+              as reached (offer_issue_id, member_id)
+      - input: ref('stg_cdp__point_entries')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'm-1'::text, 'profile'::text, 100::bigint, 100::bigint, '2026-10-21'::date,
+               null::text, 40::bigint),
+              (2, 3, 'm-2', 'profile', 100, 100, '2026-10-26', null, 40),
+              (3, 3, 'm-3', 'profile', 100, 100, '2026-10-27', null, 40)
+          ) as entries (entry_id, tenant_id, member_id, kind, points, balance_after, business_date, pos_order_id,
+                        offer_issue_id)
+      - input: ref('cdp_campaign_orders')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::bigint as campaign_id, null::bigint as broadcast_id,
+                 null::bigint as automation_id, null::bigint as automation_run_id, null::text as pos_order_id,
+                 null::date as business_date, null::text as credited_by, null::text as channel,
+                 null::boolean as used_voucher, null::bigint as gross, null::bigint as voucher_discount,
+                 null::bigint as cash_voucher_paid, null::bigint as sales, null::bigint as food_cost
+          where false
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select null::bigint as tenant_id, null::bigint as broadcast_id, null::text as channel,
+                 null::bigint as delivery_id, null::text as member_id, null::text as status, null::text as reason,
+                 null::timestamptz as went_out_at, null::timestamptz as happened_at, null::numeric as cost
+          where false
+      - input: ref('stg_cdp__cost_settings')
+        format: sql
+        rows: select 3::bigint as tenant_id, 30.00::numeric as food_cost_percent
+    expect:
+      rows:
+        - {campaign_id: 7, broadcast_id: 70, automation_run_id: null, offer: profile, vouchers_issued: 0, members_reached: 4, already_complete: 3, completed: 2, points_given: 200, orders: 0, sales: 0}
+        - {campaign_id: null, broadcast_id: null, automation_run_id: 9, offer: profile, vouchers_issued: 0, members_reached: 1, already_complete: 0, completed: 0, points_given: 0, orders: 0, sales: 0}
+
+  - name: cdp_member_daily_splits_visits_by_day_part_in_malaysian_time
+    description: >
+      Each Day Part starts on its hour in Malaysian time (slice 12, D14), on
+      v1.1's hours (W7b): breakfast 07:00, lunch 11:00, tea 15:00, dinner
+      17:00, supper 21:00, and an order after midnight, up to 07:00, is the
+      night's supper. Two orders in one Day
+      Part are one row with 2 Visits, and their Gross Sales summed; one of them
+      a Voucher paid for is one voucher Visit.
+    model: cdp_member_daily
+    given:
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, 'ORD-' || member_id || '-' || completed_at as pos_order_id,
+              'OUT-1'::text as outlet_id, date '2026-10-26' as business_date, completed_at::timestamptz,
+              'pos'::text as channel, 'dine_in'::text as order_type, 1000::bigint as collected, 1200::bigint as gross,
+              completed_at = '2026-10-26T04:00:00Z' as used_voucher
+          from (values
+              ('m-0659', '2026-10-25T22:59:00Z'),
+              ('m-0700', '2026-10-25T23:00:00Z'),
+              ('m-1059', '2026-10-26T02:59:00Z'),
+              ('m-1100', '2026-10-26T03:00:00Z'),
+              ('m-1500', '2026-10-26T07:00:00Z'),
+              ('m-1659', '2026-10-26T08:59:00Z'),
+              ('m-1700', '2026-10-26T09:00:00Z'),
+              ('m-2059', '2026-10-26T12:59:00Z'),
+              ('m-2100', '2026-10-26T13:00:00Z'),
+              ('m-two', '2026-10-26T04:00:00Z'),
+              ('m-two', '2026-10-26T05:30:00Z')
+          ) as visits (member_id, completed_at)
+    expect:
+      rows:
+        - {member_id: m-0659, day_part: supper, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-0700, day_part: breakfast, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-1059, day_part: breakfast, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-1100, day_part: lunch, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-1500, day_part: tea, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-1659, day_part: tea, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-1700, day_part: dinner, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-2059, day_part: dinner, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-2100, day_part: supper, visits: 1, collected: 1000, gross_sales: 1200, voucher_visits: 0}
+        - {member_id: m-two, day_part: lunch, visits: 2, collected: 2000, gross_sales: 2400, voucher_visits: 1}
+
+  - name: cdp_orders_daily_splits_members_and_guests
+    description: >
+      Every order not voided counts, a guest's too; a Member's order (a Visit)
+      counts again as a Member order, with its Gross Sales (the items before
+      discounts, refunds not taken off: ORD-2 refunded in full still counts).
+      A voided order (ORD-4) and one after the as-of date (ORD-5) do not.
+    model: cdp_orders_daily
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select tenant_id::bigint, pos_order_id::text, member_id::text, 1::integer as order_version,
+                 outlet_id::text, business_date::date, '2026-10-20T04:00:00Z'::timestamptz as completed_at,
+                 channel::text, order_type::text, gross::bigint, 0::bigint as promotion_discount,
+                 0::bigint as voucher_discount, gross::bigint as collected, refunded::bigint,
+                 voided_at::timestamptz, 0::bigint as cash_voucher_paid
+          from (values
+              (3, 'ORD-1', 'm-1', 'OUT-1', '2026-10-20', 'pos', 'dine_in', 1000, 0, null),
+              (3, 'ORD-2', 'm-1', 'OUT-1', '2026-10-20', 'pos', 'dine_in', 2000, 2000, null),
+              (3, 'ORD-3', null, 'OUT-1', '2026-10-20', 'pos', 'dine_in', 500, 0, null),
+              (3, 'ORD-4', 'm-1', 'OUT-1', '2026-10-20', 'pos', 'dine_in', 9000, 0, '2026-10-20T05:00:00Z'),
+              (3, 'ORD-5', 'm-1', 'OUT-1', '2026-10-27', 'pos', 'dine_in', 9000, 0, null),
+              (3, 'ORD-6', null, 'OUT-2', '2026-10-20', 'mini_program', 'pickup', 700, 0, null)
+          ) as orders (tenant_id, pos_order_id, member_id, outlet_id, business_date, channel, order_type, gross,
+                       refunded, voided_at)
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'm-1'::text as member_id, pos_order_id::text, 'OUT-1'::text as outlet_id,
+                 '2026-10-20'::date as business_date, '2026-10-20T04:00:00Z'::timestamptz as completed_at,
+                 'pos'::text as channel, 'dine_in'::text as order_type, 0::bigint as collected
+          from (values ('ORD-1'), ('ORD-2')) as visits (pos_order_id)
+    expect:
+      rows:
+        - {tenant_id: 3, business_date: '2026-10-20', outlet_id: OUT-1, channel: pos, order_type: dine_in, orders: 3, member_orders: 2, gross_sales: 3500, member_gross_sales: 3000}
+        - {tenant_id: 3, business_date: '2026-10-20', outlet_id: OUT-2, channel: mini_program, order_type: pickup, orders: 1, member_orders: 0, gross_sales: 700, member_gross_sales: 0}
+
+  - name: cdp_order_lines_are_the_current_order_versions
+    description: >
+      A newer order version's lines replace the order's (HITL 3 group A, A4):
+      ORD-1's version 1 lines stay in raw_cdp but do not count; ORD-2 has one
+      version.
+    model: stg_cdp__pos_order_lines
+    given:
+      - input: source('cdp', 'pos_order_lines')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'ORD-1'::text, 1::integer, 1::integer, 'ITEM-A'::text, 'CAT-1'::text, null::text, 1::integer),
+              (2, 3, 'ORD-1', 1, 2, 'ITEM-B', 'CAT-1', null, 1),
+              (3, 3, 'ORD-1', 2, 1, 'ITEM-A', 'CAT-1', null, 2),
+              (4, 3, 'ORD-2', 1, 1, 'ITEM-C', 'CAT-2', 'COMBO-1', 1)
+          ) as lines (id, tenant_id, pos_order_id, order_version, position, item_id, category_id, combo_id, qty)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, order_version::integer
+          from (values ('ORD-1', 2), ('ORD-2', 1)) as orders (pos_order_id, order_version)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, item_id: ITEM-A, qty: 2, combo_id: null}
+        - {pos_order_id: ORD-2, item_id: ITEM-C, qty: 1, combo_id: COMBO-1}
+
+  - name: cdp_order_payments_are_the_current_order_versions
+    description: >
+      A newer order version's payments replace the order's (W6, Preferred
+      Payment), as its lines do: ORD-1's version 1 payment stays in raw_cdp but
+      does not count; ORD-2 has one version, paid two ways.
+    model: stg_cdp__pos_order_payments
+    given:
+      - input: source('cdp', 'pos_order_payments')
+        format: sql
+        rows: |
+          select * from (values
+              (1::bigint, 3::bigint, 'ORD-1'::text, 1::integer, 1::integer, 'cash'::text, 1000::bigint),
+              (2, 3, 'ORD-1', 2, 1, 'card', 1200),
+              (3, 3, 'ORD-2', 1, 1, 'ewallet', 500),
+              (4, 3, 'ORD-2', 1, 2, 'cash_voucher', 300)
+          ) as payments (id, tenant_id, pos_order_id, order_version, position, method, amount)
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, order_version::integer
+          from (values ('ORD-1', 2), ('ORD-2', 1)) as orders (pos_order_id, order_version)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, position: 1, method: card, amount: 1200}
+        - {pos_order_id: ORD-2, position: 1, method: ewallet, amount: 500}
+        - {pos_order_id: ORD-2, position: 2, method: cash_voucher, amount: 300}
+
+  - name: cdp_order_items_count_an_item_once_per_order_and_combo
+    description: >
+      Only Visits' lines count, a guest's order (ORD-G) not; an item on two
+      lines of one order is one row; the same item in a combo and alone is
+      two rows, the combo's and none.
+    model: cdp_order_items
+    given:
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'ORD-1'::text as pos_order_id, '2026-10-26'::date as business_date,
+                 'OUT-1'::text as outlet_id
+      - input: ref('stg_cdp__pos_order_lines')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, pos_order_id::text, item_id::text, combo_id::text
+          from (values
+              ('ORD-1', 'ITEM-A', null),
+              ('ORD-1', 'ITEM-A', null),
+              ('ORD-1', 'ITEM-B', 'COMBO-1'),
+              ('ORD-1', 'ITEM-B', null),
+              ('ORD-G', 'ITEM-A', null)
+          ) as lines (pos_order_id, item_id, combo_id)
+    expect:
+      rows:
+        - {pos_order_id: ORD-1, item_id: ITEM-A, combo_id: null}
+        - {pos_order_id: ORD-1, item_id: ITEM-B, combo_id: COMBO-1}
+        - {pos_order_id: ORD-1, item_id: ITEM-B, combo_id: null}
+
+  - name: cdp_member_orders_hourly_count_by_the_hour_in_malaysian_time
+    description: >
+      The hour is the order's completion's in Malaysian time (HITL 3 group A,
+      A4): 23:30 UTC is 07:00 the next morning, 15:59 UTC is 23:00; two orders
+      in one hour are 2.
+    model: cdp_member_orders_hourly
+    given:
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, '2026-10-26'::date as business_date, 'OUT-1'::text as outlet_id,
+                 completed_at::timestamptz
+          from (values ('2026-10-25T23:30:00Z'), ('2026-10-26T15:59:00Z'), ('2026-10-26T04:00:00Z'),
+                       ('2026-10-26T04:45:00Z')) as visits (completed_at)
+    expect:
+      rows:
+        - {hour: 7, member_orders: 1}
+        - {hour: 12, member_orders: 2}
+        - {hour: 23, member_orders: 1}
+
+  - name: cdp_campaign_members_once_by_first_message
+    description: >
+      Campaign 1 messaged m-1 twice (SMS on 20 Oct, WhatsApp on 23 Oct) and
+      m-2 once: two Members, m-1's by the first send and channel. m-1 has an
+      order credited to Campaign 1 and used its Voucher; m-2 opted out of SMS
+      after their message. m-3's failed SMS never went out. Automation 4
+      messaged m-1 too: counted apart. A message after the as-of date is not
+      in yet.
+    model: cdp_campaign_members
+    overrides:
+      vars: {cdp_as_of_date: '2026-10-26'}
+    given:
+      - input: ref('int_cdp_deliveries')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 10::bigint, 'sms'::text, 1::bigint, 'm-1'::text, 'sent'::text, null::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20T02:00:00Z'::timestamptz, 8.0::numeric),
+              (3, 11, 'whatsapp', 2, 'm-1', 'delivered', null, '2026-10-23T02:00:00Z', '2026-10-23T02:00:00Z', 38.0),
+              (3, 10, 'sms', 3, 'm-2', 'delivered', null, '2026-10-20T02:00:00Z', '2026-10-20T02:00:00Z', 8.0),
+              (3, 10, 'sms', 4, 'm-3', 'failed', 'other', null, '2026-10-20T02:00:00Z', 8.0),
+              (3, 30, 'push', 5, 'm-1', 'sent', null, '2026-10-21T02:00:00Z', '2026-10-21T02:00:00Z', 0),
+              (3, 12, 'sms', 6, 'm-4', 'sent', null, '2026-10-27T02:00:00Z', '2026-10-27T02:00:00Z', 8.0)
+          ) as deliveries (tenant_id, broadcast_id, channel, delivery_id, member_id, status, reason, went_out_at,
+                           happened_at, cost)
+      - input: ref('int_cdp_outreach')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, 10::bigint, null::bigint, null::bigint, 100::bigint, 'voucher'::text,
+               '2026-10-20T02:00:00Z'::timestamptz, '2026-10-20'::date),
+              (3, 1, 11, null, null, null, null, '2026-10-23T02:00:00Z', '2026-10-23'),
+              (3, 1, 12, null, null, null, null, '2026-10-27T02:00:00Z', '2026-10-27'),
+              (3, null, 30, 4, 9, null, null, '2026-10-21T02:00:00Z', '2026-10-21')
+          ) as outreach (tenant_id, campaign_id, broadcast_id, automation_id, automation_run_id, offer_issue_id,
+                         offer, went_out_at, sent_on)
+      - input: ref('int_cdp_order_credits')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 1::bigint as campaign_id, 11::bigint as broadcast_id,
+                 null::bigint as automation_id, null::bigint as automation_run_id, 'ORD-1'::text as pos_order_id,
+                 'm-1'::text as member_id, '2026-10-24'::date as business_date, 'message'::text as credited_by,
+                 'whatsapp'::text as channel, true as used_voucher
+      - input: ref('stg_cdp__voucher_uses')
+        format: sql
+        rows: select 'r-1'::text as reservation_id, 3::bigint as tenant_id, 'copy-1'::text as member_voucher_id, 'ORD-1'::text as pos_order_id
+      - input: ref('stg_cdp__member_vouchers')
+        format: sql
+        rows: select 'copy-1'::text as member_voucher_id, 3::bigint as tenant_id, 100::bigint as offer_issue_id
+      - input: ref('stg_cdp__pos_orders')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'ORD-1'::text as pos_order_id, 'm-1'::text as member_id,
+                 1::integer as order_version, 'OUT-1'::text as outlet_id, '2026-10-24'::date as business_date,
+                 '2026-10-24T04:00:00Z'::timestamptz as completed_at, 'app'::text as channel,
+                 'dine_in'::text as order_type, 2000::bigint as gross, 0::bigint as promotion_discount,
+                 500::bigint as voucher_discount, 1500::bigint as collected, 0::bigint as refunded,
+                 null::timestamptz as voided_at, 0::bigint as cash_voucher_paid
+      - input: ref('stg_cdp__member_consents')
+        format: sql
+        rows: |
+          select 1::bigint as consent_id, 3::bigint as tenant_id, 'm-2'::text as member_id, 'sms'::text as channel,
+                 false as granted, '2026-10-21T02:00:00Z'::timestamptz as recorded_at
+    expect:
+      rows:
+        - {campaign_id: 1, automation_id: null, member_id: m-1, broadcast_id: 10, channel: sms, messaged_on: '2026-10-20', ordered_after: true, first_ordered_on: '2026-10-24', used_voucher: true, opted_out: false}
+        - {campaign_id: 1, automation_id: null, member_id: m-2, broadcast_id: 10, channel: sms, messaged_on: '2026-10-20', ordered_after: false, first_ordered_on: null, used_voucher: false, opted_out: true}
+        - {campaign_id: null, automation_id: 4, member_id: m-1, broadcast_id: 30, channel: push, messaged_on: '2026-10-21', ordered_after: false, first_ordered_on: null, used_voucher: false, opted_out: false}
+
+  - name: cdp_member_visits_from_35_days_before
+    description: >
+      Campaign 1 messaged m-1 on 20 Oct, so it started then: m-1's Visits from
+      15 Sep count, the one on 10 Sep does not; ORD-1 is credited to it. m-2
+      was never messaged but used its Voucher on ORD-2, so m-2 is reached
+      too, with no message day. m-3 was reached by nothing.
+    model: cdp_campaign_member_visits
+    given:
+      - input: ref('cdp_campaign_members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 1::bigint as campaign_id, null::bigint as automation_id, 'm-1'::text as member_id,
+                 '2026-10-20'::date as messaged_on
+      - input: ref('int_cdp_order_credits')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 1::bigint, null::bigint, 'ORD-1'::text, 'm-1'::text, '2026-10-24'::date),
+              (3, 1, null, 'ORD-2', 'm-2', '2026-10-22')
+          ) as credits (tenant_id, campaign_id, automation_id, pos_order_id, member_id, business_date)
+      - input: ref('stg_cdp__members')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, member_id::text, joined_on::date
+          from (values ('m-1', '2026-01-01'), ('m-2', '2026-10-21'), ('m-3', '2026-01-01')) as members (member_id, joined_on)
+      - input: ref('int_cdp_visits')
+        format: sql
+        rows: |
+          select * from (values
+              (3::bigint, 'm-1'::text, 'OLD'::text, '2026-09-10'::date, 1000::bigint),
+              (3, 'm-1', 'ORD-0', '2026-09-15', 1200),
+              (3, 'm-1', 'ORD-1', '2026-10-24', 1500),
+              (3, 'm-2', 'ORD-2', '2026-10-22', 900),
+              (3, 'm-3', 'ORD-3', '2026-10-22', 700)
+          ) as visits (tenant_id, member_id, pos_order_id, business_date, collected)
+    expect:
+      rows:
+        - {campaign_id: 1, automation_id: null, member_id: m-1, joined_on: '2026-01-01', messaged_on: '2026-10-20', pos_order_id: ORD-0, business_date: '2026-09-15', collected: 1200, credited: false}
+        - {campaign_id: 1, automation_id: null, member_id: m-1, joined_on: '2026-01-01', messaged_on: '2026-10-20', pos_order_id: ORD-1, business_date: '2026-10-24', collected: 1500, credited: true}
+        - {campaign_id: 1, automation_id: null, member_id: m-2, joined_on: '2026-10-21', messaged_on: null, pos_order_id: ORD-2, business_date: '2026-10-22', collected: 900, credited: true}

@@ -1,0 +1,363 @@
+{
+  "description": "A takeaway order paid in cash and by card then refunded whole, and a split part paid back before its order closes.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000005f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000005f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005004",
+      "sequence": 4,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "type": "takeaway",
+        "number": 1,
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005005",
+      "sequence": 5,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000005b00001",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 2,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 3440,
+          "discount": 0,
+          "net": 3440,
+          "service_charge": 0,
+          "tax": 206,
+          "total": 3646
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005006",
+      "sequence": 6,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "payment_id": "0193b000-0000-7000-8000-000005d00001",
+        "tender": "cash",
+        "amount": 1000,
+        "rounding": 0,
+        "received": 1000,
+        "offline": false,
+        "reason": null,
+        "provider": null,
+        "provider_name": null,
+        "approval_code": null,
+        "trace_number": null,
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": null,
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005007",
+      "sequence": 7,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "payment_id": "0193b000-0000-7000-8000-000005d00002",
+        "tender": "card",
+        "amount": 2646,
+        "rounding": 0,
+        "received": null,
+        "offline": false,
+        "reason": null,
+        "provider": "visa",
+        "provider_name": "Visa",
+        "approval_code": "482915",
+        "trace_number": "000420",
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": null,
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005008",
+      "sequence": 8,
+      "type": "RoundSent",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "round_id": "0193b000-0000-7000-8000-000005c00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000005b00001"
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005009",
+      "sequence": 9,
+      "type": "OrderCompleted",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "bill": {
+          "gross": 3440,
+          "discount": 0,
+          "net": 3440,
+          "service_charge": 0,
+          "tax": 206,
+          "total": 3646
+        },
+        "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b00050001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005010",
+      "sequence": 10,
+      "type": "OrderRefunded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "refund"
+      },
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00001",
+        "refund_id": "0193b000-0000-7000-8000-000005e00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000005b00001",
+            "quantity": 2
+          }
+        ],
+        "bill": {
+          "gross": 3440,
+          "discount": 0,
+          "net": 3440,
+          "service_charge": 0,
+          "tax": 206,
+          "total": 3646
+        },
+        "payments": [
+          {
+            "payment_id": "0193b000-0000-7000-8000-000005d00001",
+            "tender": "cash",
+            "amount": 1000,
+            "rounding": 0
+          },
+          {
+            "payment_id": "0193b000-0000-7000-8000-000005d00002",
+            "tender": "card",
+            "amount": 2646,
+            "rounding": 0
+          }
+        ],
+        "reason": "Order prepared wrongly",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005011",
+      "sequence": 11,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00002",
+        "type": "dine_in",
+        "number": 2,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T5}}",
+        "guests": 4
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005012",
+      "sequence": 12,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00002",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000005b00002",
+            "item_id": "{{item:BUR-002}}",
+            "item_code": "BUR-002",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Smoky BBQ Beef Burger",
+            "item_price": 2040,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          },
+          {
+            "line_id": "0193b000-0000-7000-8000-000005b00003",
+            "item_id": "{{item:SID-001}}",
+            "item_code": "SID-001",
+            "category_id": "{{category:SIDES}}",
+            "name": "Regular Fries",
+            "item_price": 750,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 2790,
+          "discount": 0,
+          "net": 2790,
+          "service_charge": 279,
+          "tax": 184,
+          "total": 3253
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005013",
+      "sequence": 13,
+      "type": "SplitSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00002",
+        "split_id": "0193b000-0000-7000-8000-000005e10001",
+        "mode": "equal",
+        "parts": [
+          {
+            "part_id": "0193b000-0000-7000-8000-000005e20001",
+            "amount": 1626,
+            "lines": [],
+            "bill": null
+          },
+          {
+            "part_id": "0193b000-0000-7000-8000-000005e20002",
+            "amount": 1627,
+            "lines": [],
+            "bill": null
+          }
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005014",
+      "sequence": 14,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00002",
+        "payment_id": "0193b000-0000-7000-8000-000005d00003",
+        "tender": "card",
+        "amount": 1626,
+        "rounding": 0,
+        "received": null,
+        "offline": false,
+        "reason": null,
+        "provider": "visa",
+        "provider_name": "Visa",
+        "approval_code": "482916",
+        "trace_number": "000421",
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": "0193b000-0000-7000-8000-000005e20001",
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000005015",
+      "sequence": 15,
+      "type": "PaymentRefunded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "refund"
+      },
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000005a00002",
+        "refund_id": "0193b000-0000-7000-8000-000005e00002",
+        "payment_id": "0193b000-0000-7000-8000-000005d00003",
+        "tender": "card",
+        "amount": 1626,
+        "rounding": 0,
+        "reason": "Payment issue",
+        "business_date": "{{today}}"
+      }
+    }
+  ],
+  "flags": []
+}

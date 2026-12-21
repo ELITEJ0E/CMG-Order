@@ -1,0 +1,25 @@
+{
+    "name": "@genie/i18n",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint . --fix",
+        "lint:check": "eslint .",
+        "test": "vitest run"
+    },
+    "peerDependencies": {
+        "@inertiajs/vue3": "^3.0.0",
+        "vue": "^3.5.13"
+    },
+    "devDependencies": {
+        "@genie/eslint-config": "workspace:*",
+        "@inertiajs/vue3": "^3.0.0",
+        "eslint": "^9.17.0",
+        "typescript": "^5.2.2",
+        "vitest": "^3.2.4",
+        "vue": "^3.5.13"
+    }
+}

@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Lists and drops the test databases each linked worktree gets (docs/plans/multi-agent-development/plan.md).
+#
+# A worktree's tests run on the names in each app's phpunit.xml with its suffix appended: genie_cdp_testing becomes
+# genie_cdp_testing_tenant_sim in genie-suite-tenant-sim, and genie_cdp_testing_tenant_sim_test_N for each --parallel
+# worker (packages/testing/WorktreeDatabases.php, which derives the same suffix as suffix_for below).
+#
+#   bin/test-databases list              each worktree's test databases, and those whose worktree is gone
+#   bin/test-databases drop [suffix]     drop this worktree's, or those of the suffix named (asks first; -y to skip)
+#
+# Run drop before or after `git worktree remove`. The main checkout's own test databases are never listed or dropped.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+psql_postgres() { docker exec genie-postgres psql -U postgres -d postgres -tAc "$1"; }
+
+# A worktree's suffix: its folder name without the main checkout's name in front, as a name part.
+suffix_for() {
+    local name=${1##*/} prefix="${2##*/}-"
+    if [[ $name == "$prefix"* && $name != "$prefix" ]]; then
+        name=${name#"$prefix"}
+    fi
+    name=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/_/g; s/^_+//; s/_+$//')
+    echo "${name:-worktree}"
+}
+
+# The test database names the apps' phpunit.xml files hold.
+bases() {
+    grep -ohE '_DATABASE" value="[a-z0-9_]*testing"' apps/*/phpunit.xml | sed -E 's/.*value="([^"]+)"/\1/' | sort -u
+}
+
+# "suffix database" for each database that is a base with a suffix (and maybe a worker's _test_N after it).
+suffixed_databases() {
+    local db base rest
+    local -a all_bases
+    read -r -d '' -a all_bases < <(bases) || true
+    while read -r db; do
+        [[ -n $db ]] || continue
+        for base in "${all_bases[@]}"; do
+            [[ $db == "${base}_"* ]] || continue
+            rest=${db#"${base}_"}
+            [[ $rest =~ ^test_[0-9]+ ]] && continue # the main checkout's own worker copy
+            echo "$(sed -E 's/_test_[0-9]+.*$//' <<<"$rest") $db"
+        done
+    done < <(psql_postgres "SELECT datname FROM pg_database ORDER BY 1")
+}
+
+main_checkout() { git worktree list --porcelain | sed -n '1s/^worktree //p'; }
+
+# "suffix path" for each linked worktree.
+worktrees() {
+    local main path
+    main=$(main_checkout)
+    git worktree list --porcelain | sed -n 's/^worktree //p' | while read -r path; do
+        [[ $path == "$main" ]] || echo "$(suffix_for "$path" "$main") $path"
+    done
+}
+
+list() {
+    # macOS's bash 3.2 has no associative arrays: look each suffix up in the worktree list.
+    local owners suffix db owner found=0
+    owners=$(worktrees)
+    while read -r suffix db; do
+        found=1
+        owner=$(awk -v s="$suffix" '$1 == s { sub(/^[^ ]+ /, ""); print; exit }' <<<"$owners")
+        printf '%-50s %-16s %s\n' "$db" "$suffix" "${owner:-(no worktree)}"
+    done < <(suffixed_databases | sort)
+    [[ $found == 1 ]] || echo "No worktree test databases."
+}
+
+drop() {
+    local target=${1:-} yes=${2:-}
+    if [[ -z $target ]]; then
+        local here
+        here=$(git rev-parse --show-toplevel)
+        [[ $here != "$(main_checkout)" ]] || { echo "This is the main checkout: name a suffix (bin/test-databases list)." >&2; exit 2; }
+        target=$(suffix_for "$here" "$(main_checkout)")
+    fi
+
+    local -a doomed=()
+    local suffix db
+    while read -r suffix db; do
+        [[ $suffix == "$target" ]] && doomed+=("$db")
+    done < <(suffixed_databases)
+
+    if [[ ${#doomed[@]} == 0 ]]; then
+        echo "No test databases for suffix '$target'."
+        return
+    fi
+
+    printf '%s\n' "${doomed[@]}"
+    if [[ $yes != -y ]]; then
+        read -r -p "Drop these ${#doomed[@]} databases? [y/N] " answer
+        [[ $answer == [yY] ]] || { echo "Nothing dropped."; return; }
+    fi
+    for db in "${doomed[@]}"; do
+        psql_postgres "DROP DATABASE IF EXISTS \"$db\" WITH (FORCE)" >/dev/null
+        echo "dropped $db"
+    done
+}
+
+case "${1:-}" in
+    list) list ;;
+    drop)
+        shift
+        args=() yes=
+        for arg in "$@"; do [[ $arg == -y ]] && yes=-y || args+=("$arg"); done
+        drop "${args[0]:-}" "$yes"
+        ;;
+    *) usage ;;
+esac

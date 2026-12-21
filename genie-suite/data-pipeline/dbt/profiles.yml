@@ -1,0 +1,39 @@
+# A profile per dbt project, and in it a target per warehouse database the project builds, so a project never builds
+# in the other product's warehouse. A target's settings are DBT_<TARGET>_* variables (DBT_POOL_1_HOST,
+# DBT_CDP_WAREHOUSE_HOST), from .env or the environment. Each signs in as its product's transform login,
+# dashboard_transform or cdp_transform (infra/postgres/); a dev checkout whose .env predates them may still sign in as
+# postgres. The runner signs in to each warehouse's run queue (schema pipeline) with the same target, rendering these
+# settings without dbt (runner/warehouses.py): keep them to env_var() and Jinja's own filters.
+dashboard:
+  # A target per warehouse database, named as the warehouse is everywhere else: the Tenants' files (`warehouse =`), dlt
+  # ([destination.<name>.credentials]), the runner, and the Dashboard's connections (WAREHOUSE_<NAME>_*). The targets
+  # here are the Dashboard's warehouses: a Tenant's file naming any other is refused (ingestion/tenant_config.py). The
+  # runner always names the target; the default is for dbt by hand.
+  target: pool_1
+  outputs:
+    # The first pool, genie_analytics.
+    pool_1:
+      type: postgres
+      host: "{{ env_var('DBT_POOL_1_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('DBT_POOL_1_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_POOL_1_USER', 'dashboard_transform') }}"
+      password: "{{ env_var('DBT_POOL_1_PASSWORD', '') }}"
+      dbname: "{{ env_var('DBT_POOL_1_DATABASE', 'genie_analytics') }}"
+      schema: staging
+      # DBT_THREADS: staging's runner sets 1, for the staging VM's size (infra/docker/docker-compose.yml).
+      threads: "{{ env_var('DBT_THREADS', '1') | int }}"
+      keepalives_idle: 0
+cdp:
+  target: cdp_warehouse
+  outputs:
+    # The CDP's warehouse (genie_cdp_warehouse), named as dlt names it ([destination.cdp_warehouse.credentials]).
+    cdp_warehouse:
+      type: postgres
+      host: "{{ env_var('DBT_CDP_WAREHOUSE_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('DBT_CDP_WAREHOUSE_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_CDP_WAREHOUSE_USER', 'cdp_transform') }}"
+      password: "{{ env_var('DBT_CDP_WAREHOUSE_PASSWORD', '') }}"
+      dbname: "{{ env_var('DBT_CDP_WAREHOUSE_DATABASE', 'genie_cdp_warehouse') }}"
+      schema: staging
+      threads: "{{ env_var('DBT_THREADS', '1') | int }}"
+      keepalives_idle: 0

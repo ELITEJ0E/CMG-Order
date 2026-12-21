@@ -1,0 +1,3077 @@
+{
+    "description": "Period and compare cases run by both the PHP (packages/genie-period) and the TypeScript (@genie/ui/lib/period) suites, so the two copies of the compare math cannot drift. Expected values are what Genie\\Period gives. A \"rolling\" period is the last N days: its Previous Period is previousDays, and its defaults are fixed in the client (the PHP skips them). Dates are YYYY-MM-DD; \"today\" is the business date.",
+    "compare": [
+        {
+            "name": "rolling 7 days to 2026-11-02: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-27",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-20",
+                "2026-10-26"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2026-11-02: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-27",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-20",
+                "2026-10-26"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2026-11-02: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-27",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-28",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2026-11-02: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-27",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-27",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-02: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-06",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-09-08",
+                "2026-10-05"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-02: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-06",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-09-08",
+                "2026-10-05"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-02: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-06",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-07",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-02: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-06",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-06",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2026-11-02: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-08-04",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-05-05",
+                "2026-08-03"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2026-11-02: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-08-04",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-05-05",
+                "2026-08-03"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2026-11-02: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-08-04",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-08-05",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2026-11-02: year, date",
+            "today": "2026-11-02",
+            "start": "2026-08-04",
+            "end": "2026-11-02",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-08-04",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-03-01: previous, weekday",
+            "today": "2026-03-01",
+            "start": "2026-02-02",
+            "end": "2026-03-01",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-01-05",
+                "2026-02-01"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-03-01: previous, date",
+            "today": "2026-03-01",
+            "start": "2026-02-02",
+            "end": "2026-03-01",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-01-05",
+                "2026-02-01"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-03-01: year, weekday",
+            "today": "2026-03-01",
+            "start": "2026-02-02",
+            "end": "2026-03-01",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-02-03",
+                "2025-03-02"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-03-01: year, date",
+            "today": "2026-03-01",
+            "start": "2026-02-02",
+            "end": "2026-03-01",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-02-02",
+                "2025-03-01"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2028-03-01: previous, weekday",
+            "today": "2028-03-01",
+            "start": "2028-02-24",
+            "end": "2028-03-01",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-17",
+                "2028-02-23"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2028-03-01: previous, date",
+            "today": "2028-03-01",
+            "start": "2028-02-24",
+            "end": "2028-03-01",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-17",
+                "2028-02-23"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2028-03-01: year, weekday",
+            "today": "2028-03-01",
+            "start": "2028-02-24",
+            "end": "2028-03-01",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-02-25",
+                "2027-03-03"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2028-03-01: year, date",
+            "today": "2028-03-01",
+            "start": "2028-02-24",
+            "end": "2028-03-01",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-24",
+                "2027-03-01"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2027-01-05: previous, weekday",
+            "today": "2027-01-05",
+            "start": "2026-10-07",
+            "end": "2027-01-05",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-07-08",
+                "2026-10-06"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2027-01-05: previous, date",
+            "today": "2027-01-05",
+            "start": "2026-10-07",
+            "end": "2027-01-05",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-07-08",
+                "2026-10-06"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2027-01-05: year, weekday",
+            "today": "2027-01-05",
+            "start": "2026-10-07",
+            "end": "2027-01-05",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-08",
+                "2026-01-06"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2027-01-05: year, date",
+            "today": "2027-01-05",
+            "start": "2026-10-07",
+            "end": "2027-01-05",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-07",
+                "2026-01-05"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-30: previous, weekday",
+            "today": "2026-11-30",
+            "start": "2026-11-03",
+            "end": "2026-11-30",
+            "rolling": true,
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-06",
+                "2026-11-02"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-30: previous, date",
+            "today": "2026-11-30",
+            "start": "2026-11-03",
+            "end": "2026-11-30",
+            "rolling": true,
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-06",
+                "2026-11-02"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-30: year, weekday",
+            "today": "2026-11-30",
+            "start": "2026-11-03",
+            "end": "2026-11-30",
+            "rolling": true,
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-04",
+                "2025-12-01"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-30: year, date",
+            "today": "2026-11-30",
+            "start": "2026-11-03",
+            "end": "2026-11-30",
+            "rolling": true,
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-03",
+                "2025-11-30"
+            ]
+        },
+        {
+            "name": "a day, today: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-02",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-26",
+                "2026-10-26"
+            ]
+        },
+        {
+            "name": "a day, today: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-11-02",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-11-01",
+                "2026-11-01"
+            ]
+        },
+        {
+            "name": "a day, today: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-02",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-03",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "a day, today: year, date",
+            "today": "2026-11-02",
+            "start": "2026-11-02",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-02",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "a day, the 1st: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-01",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-25",
+                "2026-10-25"
+            ]
+        },
+        {
+            "name": "a day, the 1st: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-01",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-31",
+                "2026-10-31"
+            ]
+        },
+        {
+            "name": "a day, the 1st: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-01",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-02",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "a day, the 1st: year, date",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-01",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-01",
+                "2025-11-01"
+            ]
+        },
+        {
+            "name": "a day, 29 February: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-22",
+                "2028-02-22"
+            ]
+        },
+        {
+            "name": "a day, 29 February: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-28",
+                "2028-02-28"
+            ]
+        },
+        {
+            "name": "a day, 29 February: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-03-02",
+                "2027-03-02"
+            ]
+        },
+        {
+            "name": "a day, 29 February: year, date",
+            "today": "2028-03-05",
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-28",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a day, 1 March after a leap day: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-03-01",
+            "end": "2028-03-01",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-23",
+                "2028-02-23"
+            ]
+        },
+        {
+            "name": "a day, 1 March after a leap day: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-03-01",
+            "end": "2028-03-01",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-29",
+                "2028-02-29"
+            ]
+        },
+        {
+            "name": "a day, 1 March after a leap day: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-03-01",
+            "end": "2028-03-01",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-03-03",
+                "2027-03-03"
+            ]
+        },
+        {
+            "name": "a day, 1 March after a leap day: year, date",
+            "today": "2028-03-05",
+            "start": "2028-03-01",
+            "end": "2028-03-01",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-03-01",
+                "2027-03-01"
+            ]
+        },
+        {
+            "name": "a day, 1 January: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2027-01-01",
+            "end": "2027-01-01",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-12-25",
+                "2026-12-25"
+            ]
+        },
+        {
+            "name": "a day, 1 January: previous, date",
+            "today": "2027-01-10",
+            "start": "2027-01-01",
+            "end": "2027-01-01",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-31",
+                "2026-12-31"
+            ]
+        },
+        {
+            "name": "a day, 1 January: year, weekday",
+            "today": "2027-01-10",
+            "start": "2027-01-01",
+            "end": "2027-01-01",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2026-01-02",
+                "2026-01-02"
+            ]
+        },
+        {
+            "name": "a day, 1 January: year, date",
+            "today": "2027-01-10",
+            "start": "2027-01-01",
+            "end": "2027-01-01",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2026-01-01",
+                "2026-01-01"
+            ]
+        },
+        {
+            "name": "a day, a month's last day: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-31",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-24",
+                "2026-10-24"
+            ]
+        },
+        {
+            "name": "a day, a month's last day: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-31",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-30",
+                "2026-10-30"
+            ]
+        },
+        {
+            "name": "a day, a month's last day: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-31",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-01",
+                "2025-11-01"
+            ]
+        },
+        {
+            "name": "a day, a month's last day: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-31",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-31",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "a day, a year's last day: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-31",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-12-24",
+                "2026-12-24"
+            ]
+        },
+        {
+            "name": "a day, a year's last day: previous, date",
+            "today": "2027-01-10",
+            "start": "2026-12-31",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-30",
+                "2026-12-30"
+            ]
+        },
+        {
+            "name": "a day, a year's last day: year, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-31",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2026-01-01",
+                "2026-01-01"
+            ]
+        },
+        {
+            "name": "a day, a year's last day: year, date",
+            "today": "2027-01-10",
+            "start": "2026-12-31",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-12-31",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a month, last month: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-08-27",
+                "2026-09-26"
+            ]
+        },
+        {
+            "name": "a month, last month: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-09-01",
+                "2026-09-30"
+            ]
+        },
+        {
+            "name": "a month, last month: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "a month, last month: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "a month, September: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-07-28",
+                "2026-08-26"
+            ]
+        },
+        {
+            "name": "a month, September: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-08-01",
+                "2026-08-31"
+            ]
+        },
+        {
+            "name": "a month, September: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-09-01",
+                "2025-09-30"
+            ]
+        },
+        {
+            "name": "a month, September: year, date",
+            "today": "2026-11-02",
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-09-01",
+                "2025-09-30"
+            ]
+        },
+        {
+            "name": "a month, a leap February: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2027-12-28",
+                "2028-01-25"
+            ]
+        },
+        {
+            "name": "a month, a leap February: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-01-01",
+                "2028-01-31"
+            ]
+        },
+        {
+            "name": "a month, a leap February: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-02-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a month, a leap February: year, date",
+            "today": "2028-03-05",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a month, March after a leap February: previous, weekday",
+            "today": "2028-04-05",
+            "start": "2028-03-01",
+            "end": "2028-03-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-01-26",
+                "2028-02-25"
+            ]
+        },
+        {
+            "name": "a month, March after a leap February: previous, date",
+            "today": "2028-04-05",
+            "start": "2028-03-01",
+            "end": "2028-03-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-01",
+                "2028-02-29"
+            ]
+        },
+        {
+            "name": "a month, March after a leap February: year, weekday",
+            "today": "2028-04-05",
+            "start": "2028-03-01",
+            "end": "2028-03-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-03-01",
+                "2027-03-31"
+            ]
+        },
+        {
+            "name": "a month, March after a leap February: year, date",
+            "today": "2028-04-05",
+            "start": "2028-03-01",
+            "end": "2028-03-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-03-01",
+                "2027-03-31"
+            ]
+        },
+        {
+            "name": "a month, January: previous, weekday",
+            "today": "2027-02-10",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-11-27",
+                "2026-12-27"
+            ]
+        },
+        {
+            "name": "a month, January: previous, date",
+            "today": "2027-02-10",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-01",
+                "2026-12-31"
+            ]
+        },
+        {
+            "name": "a month, January: year, weekday",
+            "today": "2027-02-10",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2026-01-01",
+                "2026-01-31"
+            ]
+        },
+        {
+            "name": "a month, January: year, date",
+            "today": "2027-02-10",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2026-01-01",
+                "2026-01-31"
+            ]
+        },
+        {
+            "name": "a month, December: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-27",
+                "2026-11-26"
+            ]
+        },
+        {
+            "name": "a month, December: previous, date",
+            "today": "2027-01-10",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-11-01",
+                "2026-11-30"
+            ]
+        },
+        {
+            "name": "a month, December: year, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-12-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a month, December: year, date",
+            "today": "2027-01-10",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-12-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a month to date, 2 November: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-04",
+                "2026-10-05"
+            ]
+        },
+        {
+            "name": "a month to date, 2 November: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-01",
+                "2026-10-02"
+            ]
+        },
+        {
+            "name": "a month to date, 2 November: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-02",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "a month to date, 2 November: year, date",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-01",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "a month to date, mid-month: previous, weekday",
+            "today": "2026-11-15",
+            "start": "2026-11-01",
+            "end": "2026-11-15",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-04",
+                "2026-10-18"
+            ]
+        },
+        {
+            "name": "a month to date, mid-month: previous, date",
+            "today": "2026-11-15",
+            "start": "2026-11-01",
+            "end": "2026-11-15",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-01",
+                "2026-10-15"
+            ]
+        },
+        {
+            "name": "a month to date, mid-month: year, weekday",
+            "today": "2026-11-15",
+            "start": "2026-11-01",
+            "end": "2026-11-15",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-02",
+                "2025-11-16"
+            ]
+        },
+        {
+            "name": "a month to date, mid-month: year, date",
+            "today": "2026-11-15",
+            "start": "2026-11-01",
+            "end": "2026-11-15",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-01",
+                "2025-11-15"
+            ]
+        },
+        {
+            "name": "a month to date, 31 March: previous, weekday",
+            "today": "2026-03-31",
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-01-25",
+                "2026-02-24"
+            ]
+        },
+        {
+            "name": "a month to date, 31 March: previous, date",
+            "today": "2026-03-31",
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-02-01",
+                "2026-02-28"
+            ]
+        },
+        {
+            "name": "a month to date, 31 March: year, weekday",
+            "today": "2026-03-31",
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-03-01",
+                "2025-03-31"
+            ]
+        },
+        {
+            "name": "a month to date, 31 March: year, date",
+            "today": "2026-03-31",
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-03-01",
+                "2025-03-31"
+            ]
+        },
+        {
+            "name": "a month to date, a 30th into a shorter month: previous, weekday",
+            "today": "2026-03-30",
+            "start": "2026-03-01",
+            "end": "2026-03-30",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-01-25",
+                "2026-02-23"
+            ]
+        },
+        {
+            "name": "a month to date, a 30th into a shorter month: previous, date",
+            "today": "2026-03-30",
+            "start": "2026-03-01",
+            "end": "2026-03-30",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-02-01",
+                "2026-02-28"
+            ]
+        },
+        {
+            "name": "a month to date, a 30th into a shorter month: year, weekday",
+            "today": "2026-03-30",
+            "start": "2026-03-01",
+            "end": "2026-03-30",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-03-02",
+                "2025-03-31"
+            ]
+        },
+        {
+            "name": "a month to date, a 30th into a shorter month: year, date",
+            "today": "2026-03-30",
+            "start": "2026-03-01",
+            "end": "2026-03-30",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-03-01",
+                "2025-03-30"
+            ]
+        },
+        {
+            "name": "a month to date, January: previous, weekday",
+            "today": "2027-01-15",
+            "start": "2027-01-01",
+            "end": "2027-01-15",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-12-04",
+                "2026-12-18"
+            ]
+        },
+        {
+            "name": "a month to date, January: previous, date",
+            "today": "2027-01-15",
+            "start": "2027-01-01",
+            "end": "2027-01-15",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-01",
+                "2026-12-15"
+            ]
+        },
+        {
+            "name": "a month to date, January: year, weekday",
+            "today": "2027-01-15",
+            "start": "2027-01-01",
+            "end": "2027-01-15",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2026-01-02",
+                "2026-01-16"
+            ]
+        },
+        {
+            "name": "a month to date, January: year, date",
+            "today": "2027-01-15",
+            "start": "2027-01-01",
+            "end": "2027-01-15",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2026-01-01",
+                "2026-01-15"
+            ]
+        },
+        {
+            "name": "a month to date, 29 February: previous, weekday",
+            "today": "2028-02-29",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2027-12-28",
+                "2028-01-25"
+            ]
+        },
+        {
+            "name": "a month to date, 29 February: previous, date",
+            "today": "2028-02-29",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-01-01",
+                "2028-01-31"
+            ]
+        },
+        {
+            "name": "a month to date, 29 February: year, weekday",
+            "today": "2028-02-29",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-02-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a month to date, 29 February: year, date",
+            "today": "2028-02-29",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a month to date, 1 March after a leap day: previous, weekday",
+            "today": "2028-03-02",
+            "start": "2028-03-01",
+            "end": "2028-03-02",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-02",
+                "2028-02-03"
+            ]
+        },
+        {
+            "name": "a month to date, 1 March after a leap day: previous, date",
+            "today": "2028-03-02",
+            "start": "2028-03-01",
+            "end": "2028-03-02",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-01",
+                "2028-02-02"
+            ]
+        },
+        {
+            "name": "a month to date, 1 March after a leap day: year, weekday",
+            "today": "2028-03-02",
+            "start": "2028-03-01",
+            "end": "2028-03-02",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-03-03",
+                "2027-03-04"
+            ]
+        },
+        {
+            "name": "a month to date, 1 March after a leap day: year, date",
+            "today": "2028-03-02",
+            "start": "2028-03-01",
+            "end": "2028-03-02",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-03-01",
+                "2027-03-02"
+            ]
+        },
+        {
+            "name": "a year to date, 2 November: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-01-02",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "a year to date, 2 November: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-11-02",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "a year to date, 2 November: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-02",
+                "2025-11-03"
+            ]
+        },
+        {
+            "name": "a year to date, 2 November: year, date",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-11-02",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-11-02"
+            ]
+        },
+        {
+            "name": "a year to date, 31 December: previous, weekday",
+            "today": "2026-12-31",
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-01-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a year to date, 31 December: previous, date",
+            "today": "2026-12-31",
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a year to date, 31 December: year, weekday",
+            "today": "2026-12-31",
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a year to date, 31 December: year, date",
+            "today": "2026-12-31",
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a year to date, in January: previous, weekday",
+            "today": "2026-01-15",
+            "start": "2026-01-01",
+            "end": "2026-01-15",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-12-04",
+                "2025-12-18"
+            ]
+        },
+        {
+            "name": "a year to date, in January: previous, date",
+            "today": "2026-01-15",
+            "start": "2026-01-01",
+            "end": "2026-01-15",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-12-01",
+                "2025-12-15"
+            ]
+        },
+        {
+            "name": "a year to date, in January: year, weekday",
+            "today": "2026-01-15",
+            "start": "2026-01-01",
+            "end": "2026-01-15",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-02",
+                "2025-01-16"
+            ]
+        },
+        {
+            "name": "a year to date, in January: year, date",
+            "today": "2026-01-15",
+            "start": "2026-01-01",
+            "end": "2026-01-15",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-01-15"
+            ]
+        },
+        {
+            "name": "a year to date, 1 February: previous, weekday",
+            "today": "2026-02-01",
+            "start": "2026-01-01",
+            "end": "2026-02-01",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-01-02",
+                "2025-02-02"
+            ]
+        },
+        {
+            "name": "a year to date, 1 February: previous, date",
+            "today": "2026-02-01",
+            "start": "2026-01-01",
+            "end": "2026-02-01",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-02-01"
+            ]
+        },
+        {
+            "name": "a year to date, 1 February: year, weekday",
+            "today": "2026-02-01",
+            "start": "2026-01-01",
+            "end": "2026-02-01",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-02",
+                "2025-02-02"
+            ]
+        },
+        {
+            "name": "a year to date, 1 February: year, date",
+            "today": "2026-02-01",
+            "start": "2026-01-01",
+            "end": "2026-02-01",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-02-01"
+            ]
+        },
+        {
+            "name": "a year to date, a leap year, 29 February: previous, weekday",
+            "today": "2028-02-29",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a year to date, a leap year, 29 February: previous, date",
+            "today": "2028-02-29",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a year to date, a leap year, 29 February: year, weekday",
+            "today": "2028-02-29",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a year to date, a leap year, 29 February: year, date",
+            "today": "2028-02-29",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a whole year: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2024-01-01",
+                "2024-12-31"
+            ]
+        },
+        {
+            "name": "a whole year: previous, date",
+            "today": "2026-11-02",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2024-01-01",
+                "2024-12-31"
+            ]
+        },
+        {
+            "name": "a whole year: year, weekday",
+            "today": "2026-11-02",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2024-01-01",
+                "2024-12-31"
+            ]
+        },
+        {
+            "name": "a whole year: year, date",
+            "today": "2026-11-02",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2024-01-01",
+                "2024-12-31"
+            ]
+        },
+        {
+            "name": "twelve whole months: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2025-11-01",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2024-11-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "twelve whole months: previous, date",
+            "today": "2026-11-02",
+            "start": "2025-11-01",
+            "end": "2026-10-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2024-11-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "twelve whole months: year, weekday",
+            "today": "2026-11-02",
+            "start": "2025-11-01",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2024-11-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "twelve whole months: year, date",
+            "today": "2026-11-02",
+            "start": "2025-11-01",
+            "end": "2026-10-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2024-11-01",
+                "2025-10-31"
+            ]
+        },
+        {
+            "name": "three whole months: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-03-25",
+                "2026-06-24"
+            ]
+        },
+        {
+            "name": "three whole months: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-04-01",
+                "2026-06-30"
+            ]
+        },
+        {
+            "name": "three whole months: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-07-01",
+                "2025-09-30"
+            ]
+        },
+        {
+            "name": "three whole months: year, date",
+            "today": "2026-11-02",
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-07-01",
+                "2025-09-30"
+            ]
+        },
+        {
+            "name": "two whole months across a year end: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2026-11-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-08-30",
+                "2026-10-29"
+            ]
+        },
+        {
+            "name": "two whole months across a year end: previous, date",
+            "today": "2027-01-10",
+            "start": "2026-11-01",
+            "end": "2026-12-31",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-09-01",
+                "2026-10-31"
+            ]
+        },
+        {
+            "name": "two whole months across a year end: year, weekday",
+            "today": "2027-01-10",
+            "start": "2026-11-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-11-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "two whole months across a year end: year, date",
+            "today": "2027-01-10",
+            "start": "2026-11-01",
+            "end": "2026-12-31",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-11-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "two whole months into a leap February: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2027-10-30",
+                "2027-12-28"
+            ]
+        },
+        {
+            "name": "two whole months into a leap February: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2027-11-01",
+                "2027-12-31"
+            ]
+        },
+        {
+            "name": "two whole months into a leap February: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "two whole months into a leap February: year, date",
+            "today": "2028-03-05",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-01-01",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a custom week, Monday to Sunday: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-12",
+            "end": "2026-10-18",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-05",
+                "2026-10-11"
+            ]
+        },
+        {
+            "name": "a custom week, Monday to Sunday: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-12",
+            "end": "2026-10-18",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-05",
+                "2026-10-11"
+            ]
+        },
+        {
+            "name": "a custom week, Monday to Sunday: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-12",
+            "end": "2026-10-18",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-13",
+                "2025-10-19"
+            ]
+        },
+        {
+            "name": "a custom week, Monday to Sunday: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-12",
+            "end": "2026-10-18",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-12",
+                "2025-10-18"
+            ]
+        },
+        {
+            "name": "a custom week, Wednesday to Tuesday: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-14",
+            "end": "2026-10-20",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-10-07",
+                "2026-10-13"
+            ]
+        },
+        {
+            "name": "a custom week, Wednesday to Tuesday: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-14",
+            "end": "2026-10-20",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-10-07",
+                "2026-10-13"
+            ]
+        },
+        {
+            "name": "a custom week, Wednesday to Tuesday: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-14",
+            "end": "2026-10-20",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-15",
+                "2025-10-21"
+            ]
+        },
+        {
+            "name": "a custom week, Wednesday to Tuesday: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-14",
+            "end": "2026-10-20",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-14",
+                "2025-10-20"
+            ]
+        },
+        {
+            "name": "a custom range of 10 days: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-05",
+            "end": "2026-10-14",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-09-21",
+                "2026-09-30"
+            ]
+        },
+        {
+            "name": "a custom range of 10 days: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-05",
+            "end": "2026-10-14",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-09-25",
+                "2026-10-04"
+            ]
+        },
+        {
+            "name": "a custom range of 10 days: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-05",
+            "end": "2026-10-14",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-06",
+                "2025-10-15"
+            ]
+        },
+        {
+            "name": "a custom range of 10 days: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-05",
+            "end": "2026-10-14",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-05",
+                "2025-10-14"
+            ]
+        },
+        {
+            "name": "a custom range of 50 days: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-08-03",
+            "end": "2026-09-21",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-06-08",
+                "2026-07-27"
+            ]
+        },
+        {
+            "name": "a custom range of 50 days: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-08-03",
+            "end": "2026-09-21",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-06-14",
+                "2026-08-02"
+            ]
+        },
+        {
+            "name": "a custom range of 50 days: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-08-03",
+            "end": "2026-09-21",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-08-04",
+                "2025-09-22"
+            ]
+        },
+        {
+            "name": "a custom range of 50 days: year, date",
+            "today": "2026-11-02",
+            "start": "2026-08-03",
+            "end": "2026-09-21",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-08-03",
+                "2025-09-21"
+            ]
+        },
+        {
+            "name": "a custom range across a year end: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-12-22",
+                "2026-12-28"
+            ]
+        },
+        {
+            "name": "a custom range across a year end: previous, date",
+            "today": "2027-01-10",
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-22",
+                "2026-12-28"
+            ]
+        },
+        {
+            "name": "a custom range across a year end: year, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-12-30",
+                "2026-01-05"
+            ]
+        },
+        {
+            "name": "a custom range across a year end: year, date",
+            "today": "2027-01-10",
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-12-29",
+                "2026-01-04"
+            ]
+        },
+        {
+            "name": "a custom range across a year end, week 53: previous, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-28",
+            "end": "2027-01-03",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-12-21",
+                "2026-12-27"
+            ]
+        },
+        {
+            "name": "a custom range across a year end, week 53: previous, date",
+            "today": "2027-01-10",
+            "start": "2026-12-28",
+            "end": "2027-01-03",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-12-21",
+                "2026-12-27"
+            ]
+        },
+        {
+            "name": "a custom range across a year end, week 53: year, weekday",
+            "today": "2027-01-10",
+            "start": "2026-12-28",
+            "end": "2027-01-03",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-12-29",
+                "2026-01-04"
+            ]
+        },
+        {
+            "name": "a custom range across a year end, week 53: year, date",
+            "today": "2027-01-10",
+            "start": "2026-12-28",
+            "end": "2027-01-03",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-12-28",
+                "2026-01-03"
+            ]
+        },
+        {
+            "name": "a custom range in week 53 of 2020: previous, weekday",
+            "today": "2021-01-10",
+            "start": "2020-12-28",
+            "end": "2021-01-03",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2020-12-21",
+                "2020-12-27"
+            ]
+        },
+        {
+            "name": "a custom range in week 53 of 2020: previous, date",
+            "today": "2021-01-10",
+            "start": "2020-12-28",
+            "end": "2021-01-03",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2020-12-21",
+                "2020-12-27"
+            ]
+        },
+        {
+            "name": "a custom range in week 53 of 2020: year, weekday",
+            "today": "2021-01-10",
+            "start": "2020-12-28",
+            "end": "2021-01-03",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2019-12-30",
+                "2020-01-05"
+            ]
+        },
+        {
+            "name": "a custom range in week 53 of 2020: year, date",
+            "today": "2021-01-10",
+            "start": "2020-12-28",
+            "end": "2021-01-03",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2019-12-28",
+                "2020-01-03"
+            ]
+        },
+        {
+            "name": "a custom range ending on 29 February: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-20",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-06",
+                "2028-02-15"
+            ]
+        },
+        {
+            "name": "a custom range ending on 29 February: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-02-20",
+            "end": "2028-02-29",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-10",
+                "2028-02-19"
+            ]
+        },
+        {
+            "name": "a custom range ending on 29 February: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-20",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-02-21",
+                "2027-03-02"
+            ]
+        },
+        {
+            "name": "a custom range ending on 29 February: year, date",
+            "today": "2028-03-05",
+            "start": "2028-02-20",
+            "end": "2028-02-29",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-20",
+                "2027-02-28"
+            ]
+        },
+        {
+            "name": "a custom range across a leap day: previous, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-25",
+            "end": "2028-03-03",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2028-02-11",
+                "2028-02-18"
+            ]
+        },
+        {
+            "name": "a custom range across a leap day: previous, date",
+            "today": "2028-03-05",
+            "start": "2028-02-25",
+            "end": "2028-03-03",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2028-02-17",
+                "2028-02-24"
+            ]
+        },
+        {
+            "name": "a custom range across a leap day: year, weekday",
+            "today": "2028-03-05",
+            "start": "2028-02-25",
+            "end": "2028-03-03",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2027-02-26",
+                "2027-03-05"
+            ]
+        },
+        {
+            "name": "a custom range across a leap day: year, date",
+            "today": "2028-03-05",
+            "start": "2028-02-25",
+            "end": "2028-03-03",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2027-02-25",
+                "2027-03-03"
+            ]
+        },
+        {
+            "name": "a custom range in week 1: previous, weekday",
+            "today": "2026-03-01",
+            "start": "2026-01-05",
+            "end": "2026-01-11",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-12-29",
+                "2026-01-04"
+            ]
+        },
+        {
+            "name": "a custom range in week 1: previous, date",
+            "today": "2026-03-01",
+            "start": "2026-01-05",
+            "end": "2026-01-11",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-12-29",
+                "2026-01-04"
+            ]
+        },
+        {
+            "name": "a custom range in week 1: year, weekday",
+            "today": "2026-03-01",
+            "start": "2026-01-05",
+            "end": "2026-01-11",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-06",
+                "2025-01-12"
+            ]
+        },
+        {
+            "name": "a custom range in week 1: year, date",
+            "today": "2026-03-01",
+            "start": "2026-01-05",
+            "end": "2026-01-11",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-05",
+                "2025-01-11"
+            ]
+        },
+        {
+            "name": "a custom range from 1 January, not to today: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-06-30",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2025-07-03",
+                "2025-12-30"
+            ]
+        },
+        {
+            "name": "a custom range from 1 January, not to today: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-06-30",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2025-07-01",
+                "2025-12-31"
+            ]
+        },
+        {
+            "name": "a custom range from 1 January, not to today: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-06-30",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-01-01",
+                "2025-06-30"
+            ]
+        },
+        {
+            "name": "a custom range from 1 January, not to today: year, date",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-06-30",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-01-01",
+                "2025-06-30"
+            ]
+        },
+        {
+            "name": "a custom range from the 1st, not to today: previous, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-20",
+            "mode": "previous",
+            "align": "weekday",
+            "compare": [
+                "2026-09-10",
+                "2026-09-29"
+            ]
+        },
+        {
+            "name": "a custom range from the 1st, not to today: previous, date",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-20",
+            "mode": "previous",
+            "align": "date",
+            "compare": [
+                "2026-09-11",
+                "2026-09-30"
+            ]
+        },
+        {
+            "name": "a custom range from the 1st, not to today: year, weekday",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-20",
+            "mode": "year",
+            "align": "weekday",
+            "compare": [
+                "2025-10-02",
+                "2025-10-21"
+            ]
+        },
+        {
+            "name": "a custom range from the 1st, not to today: year, date",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-20",
+            "mode": "year",
+            "align": "date",
+            "compare": [
+                "2025-10-01",
+                "2025-10-20"
+            ]
+        }
+    ],
+    "defaults": [
+        {
+            "name": "rolling 7 days to 2026-11-02",
+            "today": "2026-11-02",
+            "start": "2026-10-27",
+            "end": "2026-11-02",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-02",
+            "today": "2026-11-02",
+            "start": "2026-10-06",
+            "end": "2026-11-02",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2026-11-02",
+            "today": "2026-11-02",
+            "start": "2026-08-04",
+            "end": "2026-11-02",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-03-01",
+            "today": "2026-03-01",
+            "start": "2026-02-02",
+            "end": "2026-03-01",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 7 days to 2028-03-01",
+            "today": "2028-03-01",
+            "start": "2028-02-24",
+            "end": "2028-03-01",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 91 days to 2027-01-05",
+            "today": "2027-01-05",
+            "start": "2026-10-07",
+            "end": "2027-01-05",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "rolling 28 days to 2026-11-30",
+            "today": "2026-11-30",
+            "start": "2026-11-03",
+            "end": "2026-11-30",
+            "rolling": true,
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, today",
+            "today": "2026-11-02",
+            "start": "2026-11-02",
+            "end": "2026-11-02",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, the 1st",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-01",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, 29 February",
+            "today": "2028-03-05",
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, 1 March after a leap day",
+            "today": "2028-03-05",
+            "start": "2028-03-01",
+            "end": "2028-03-01",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, 1 January",
+            "today": "2027-01-10",
+            "start": "2027-01-01",
+            "end": "2027-01-01",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, a month's last day",
+            "today": "2026-11-02",
+            "start": "2026-10-31",
+            "end": "2026-10-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a day, a year's last day",
+            "today": "2027-01-10",
+            "start": "2026-12-31",
+            "end": "2026-12-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, last month",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, September",
+            "today": "2026-11-02",
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, a leap February",
+            "today": "2028-03-05",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, March after a leap February",
+            "today": "2028-04-05",
+            "start": "2028-03-01",
+            "end": "2028-03-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, January",
+            "today": "2027-02-10",
+            "start": "2027-01-01",
+            "end": "2027-01-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month, December",
+            "today": "2027-01-10",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, 2 November",
+            "today": "2026-11-02",
+            "start": "2026-11-01",
+            "end": "2026-11-02",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, mid-month",
+            "today": "2026-11-15",
+            "start": "2026-11-01",
+            "end": "2026-11-15",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, 31 March",
+            "today": "2026-03-31",
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, a 30th into a shorter month",
+            "today": "2026-03-30",
+            "start": "2026-03-01",
+            "end": "2026-03-30",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, January",
+            "today": "2027-01-15",
+            "start": "2027-01-01",
+            "end": "2027-01-15",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, 29 February",
+            "today": "2028-02-29",
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a month to date, 1 March after a leap day",
+            "today": "2028-03-02",
+            "start": "2028-03-01",
+            "end": "2028-03-02",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a year to date, 2 November",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-11-02",
+            "defaultAlign": "date",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a year to date, 31 December",
+            "today": "2026-12-31",
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "defaultAlign": "date",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a year to date, in January",
+            "today": "2026-01-15",
+            "start": "2026-01-01",
+            "end": "2026-01-15",
+            "defaultAlign": "date",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a year to date, 1 February",
+            "today": "2026-02-01",
+            "start": "2026-01-01",
+            "end": "2026-02-01",
+            "defaultAlign": "date",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a year to date, a leap year, 29 February",
+            "today": "2028-02-29",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "defaultAlign": "date",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a whole year",
+            "today": "2026-11-02",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "twelve whole months",
+            "today": "2026-11-02",
+            "start": "2025-11-01",
+            "end": "2026-10-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": true,
+            "modes": [
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "three whole months",
+            "today": "2026-11-02",
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "two whole months across a year end",
+            "today": "2027-01-10",
+            "start": "2026-11-01",
+            "end": "2026-12-31",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "two whole months into a leap February",
+            "today": "2028-03-05",
+            "start": "2028-01-01",
+            "end": "2028-02-29",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom week, Monday to Sunday",
+            "today": "2026-11-02",
+            "start": "2026-10-12",
+            "end": "2026-10-18",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom week, Wednesday to Tuesday",
+            "today": "2026-11-02",
+            "start": "2026-10-14",
+            "end": "2026-10-20",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range of 10 days",
+            "today": "2026-11-02",
+            "start": "2026-10-05",
+            "end": "2026-10-14",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range of 50 days",
+            "today": "2026-11-02",
+            "start": "2026-08-03",
+            "end": "2026-09-21",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range across a year end",
+            "today": "2027-01-10",
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range across a year end, week 53",
+            "today": "2027-01-10",
+            "start": "2026-12-28",
+            "end": "2027-01-03",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range in week 53 of 2020",
+            "today": "2021-01-10",
+            "start": "2020-12-28",
+            "end": "2021-01-03",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range ending on 29 February",
+            "today": "2028-03-05",
+            "start": "2028-02-20",
+            "end": "2028-02-29",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range across a leap day",
+            "today": "2028-03-05",
+            "start": "2028-02-25",
+            "end": "2028-03-03",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range in week 1",
+            "today": "2026-03-01",
+            "start": "2026-01-05",
+            "end": "2026-01-11",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range from 1 January, not to today",
+            "today": "2026-11-02",
+            "start": "2026-01-01",
+            "end": "2026-06-30",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        },
+        {
+            "name": "a custom range from the 1st, not to today",
+            "today": "2026-11-02",
+            "start": "2026-10-01",
+            "end": "2026-10-20",
+            "defaultAlign": "weekday",
+            "previousIsYear": false,
+            "modes": [
+                "previous",
+                "year",
+                "custom"
+            ]
+        }
+    ],
+    "tokens": [
+        {
+            "start": "2026-07-14",
+            "end": "2026-07-14",
+            "token": "2026-07-14"
+        },
+        {
+            "start": "2026-07-01",
+            "end": "2026-07-31",
+            "token": "2026-07"
+        },
+        {
+            "start": "2028-02-01",
+            "end": "2028-02-29",
+            "token": "2028-02"
+        },
+        {
+            "start": "2026-07-01",
+            "end": "2026-07-30",
+            "token": "2026-07-01..2026-07-30"
+        },
+        {
+            "start": "2026-07-13",
+            "end": "2026-07-19",
+            "token": "2026-07-13..2026-07-19"
+        },
+        {
+            "start": "2026-02-01",
+            "end": "2026-02-28",
+            "token": "2026-02"
+        },
+        {
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "token": "2026-12"
+        },
+        {
+            "start": "2026-01-01",
+            "end": "2026-12-31",
+            "token": "2026-01-01..2026-12-31"
+        },
+        {
+            "start": "2026-12-29",
+            "end": "2027-01-04",
+            "token": "2026-12-29..2027-01-04"
+        },
+        {
+            "start": "2028-02-29",
+            "end": "2028-02-29",
+            "token": "2028-02-29"
+        }
+    ]
+}

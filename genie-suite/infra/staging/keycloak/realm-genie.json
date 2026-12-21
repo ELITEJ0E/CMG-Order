@@ -1,0 +1,376 @@
+{
+  "realm": "genie",
+  "enabled": true,
+  "displayName": "Genie",
+  "organizationsEnabled": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en",
+    "ms",
+    "zh-CN"
+  ],
+  "defaultLocale": "en",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "registrationEmailAsUsername": true,
+  "organizations": [
+    {
+      "name": "Hungry House",
+      "alias": "hungry-house",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "3"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app"
+        ],
+        "tenant_name": [
+          "Hungry House"
+        ]
+      },
+      "domains": [
+        {
+          "name": "hungryhouse.test",
+          "verified": false
+        }
+      ],
+      "members": [
+        {
+          "username": "owner@genie.test"
+        }
+      ]
+    },
+    {
+      "name": "Kopi Lane (#9001)",
+      "alias": "tenant-9001",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "9001"
+        ],
+        "tenant_name": [
+          "Kopi Lane"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app"
+        ]
+      },
+      "members": [
+        {
+          "username": "demo-kopitiam@genie.test"
+        }
+      ]
+    },
+    {
+      "name": "Hungry House (#9003)",
+      "alias": "tenant-9003",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "9003"
+        ],
+        "tenant_name": [
+          "Hungry House"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app"
+        ]
+      },
+      "members": [
+        {
+          "username": "demo-hungry-house@genie.test"
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "client": {
+      "cdp": [
+        {
+          "name": "admin",
+          "description": "Every CDP permission, including export."
+        },
+        {
+          "name": "marketer",
+          "description": "Segments, broadcasts, vouchers, rewards, campaigns and the loyalty programme. No personal data."
+        },
+        {
+          "name": "support",
+          "description": "View personal data, edit Members, adjust points."
+        },
+        {
+          "name": "analyst",
+          "description": "Aggregate analytics only."
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "cdp",
+      "name": "Customer Data Platform",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${CDP_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "${CDP_URL}/auth/sso/callback"
+      ],
+      "webOrigins": [
+        "${CDP_URL}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${CDP_URL}/*",
+        "backchannel.logout.url": "${CDP_URL}/auth/sso/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "organization"
+      ],
+      "protocolMappers": [
+        {
+          "name": "genie-organization",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-organization-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "genie_organization",
+            "jsonType.label": "JSON",
+            "multivalued": "true",
+            "addOrganizationAttributes": "true",
+            "addOrganizationId": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "frontchannelLogout": false
+    },
+    {
+      "clientId": "cdp-admin",
+      "name": "CDP (Admin API)",
+      "description": "Service account the CDP uses to read a Tenant's Organization (entitlements, name) from the Admin API when Genie POS calls it (CDP slice 5, D2).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${CDP_ADMIN_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
+    },
+    {
+      "clientId": "genie-pos",
+      "name": "Genie POS backend",
+      "description": "The Genie POS backend calling the CDP's checkout API and delivering order events, by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${GENIE_POS_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "webOrigins": [
+        "${CDP_URL}"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "genie-mini-program",
+      "name": "Genie mini program backend",
+      "description": "The mini program's backend calling the CDP's consumer API (menu, orders, payments), by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${GENIE_MINI_PROGRAM_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "webOrigins": [
+        "${CDP_URL}"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "genie-mobile-app",
+      "name": "Genie mobile app backend",
+      "description": "The mobile app's backend calling the CDP's consumer API (sign-in, Members, Points, Vouchers), by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${GENIE_MOBILE_APP_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "webOrigins": [
+        "${CDP_URL}"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "owner@genie.test",
+      "email": "owner@genie.test",
+      "emailVerified": true,
+      "firstName": "Aina",
+      "lastName": "Owner",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${CDP_STAFF_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "demo-kopitiam@genie.test",
+      "email": "demo-kopitiam@genie.test",
+      "emailVerified": true,
+      "firstName": "Kopi Lane",
+      "lastName": "Demo",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_TENANT_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "demo-hungry-house@genie.test",
+      "email": "demo-hungry-house@genie.test",
+      "emailVerified": true,
+      "firstName": "Hungry House",
+      "lastName": "Demo",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_TENANT_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "service-account-cdp-admin",
+      "enabled": true,
+      "serviceAccountClientId": "cdp-admin",
+      "clientRoles": {
+        "realm-management": [
+          "view-organizations"
+        ]
+      }
+    },
+    {
+      "username": "service-account-genie-pos",
+      "enabled": true,
+      "serviceAccountClientId": "genie-pos"
+    },
+    {
+      "username": "service-account-genie-mini-program",
+      "enabled": true,
+      "serviceAccountClientId": "genie-mini-program"
+    },
+    {
+      "username": "service-account-genie-mobile-app",
+      "enabled": true,
+      "serviceAccountClientId": "genie-mobile-app"
+    }
+  ]
+}

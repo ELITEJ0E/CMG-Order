@@ -1,0 +1,20 @@
+[tenant]
+tenant_id = 2
+# The warehouse database its data lives in, by name (ingestion/tenant_config.py).
+warehouse = "pool_1"
+
+[sources.eios]
+data_source_id = 102
+dataset_name = "raw_sb_eios_mock"
+num_orders = 1000
+days_back = 90
+seed = 1
+
+[sources.mp_api]
+data_source_id = 202
+dataset_name = "raw_sb_mp_api_mock"
+num_members = 100
+seed = 1
+
+[sources.mp_api.client.params]
+store_name = "SB"

@@ -1,0 +1,83 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/LinesAdded.schema.json",
+    "title": "POS sync: LinesAdded payload",
+    "description": "Lines added to an open order, and the device's bill after. A line merges into a like unsent line.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "lines",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "line_id",
+                    "item_id",
+                    "item_code",
+                    "category_id",
+                    "name",
+                    "item_price",
+                    "quantity",
+                    "options",
+                    "note",
+                    "takeaway"
+                ],
+                "properties": {
+                    "line_id": {
+                        "$ref": "../definitions.schema.json#/$defs/uuid7"
+                    },
+                    "item_id": {
+                        "$ref": "../definitions.schema.json#/$defs/uuid"
+                    },
+                    "item_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "category_id": {
+                        "$ref": "../definitions.schema.json#/$defs/uuid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "item_price": {
+                        "$ref": "../definitions.schema.json#/$defs/sen",
+                        "description": "One of the item, without options, as sold."
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 999
+                    },
+                    "options": {
+                        "$ref": "../definitions.schema.json#/$defs/sold_options"
+                    },
+                    "note": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "takeaway": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "description": "Each line's ID once (the server checks)."
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

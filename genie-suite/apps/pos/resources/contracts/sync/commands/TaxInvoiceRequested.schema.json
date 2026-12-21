@@ -1,0 +1,145 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/TaxInvoiceRequested.schema.json",
+    "title": "POS sync: TaxInvoiceRequested payload",
+    "description": "A full tax invoice asked for on the order (B14a), for a business buyer: on an open, held, completed or partly refunded order, once from the till. Needs issue_tax_invoice (a manager, or a cashier with a manager's approval; without one it is applied and flagged). The device names the invoice; the server numbers it once the order is sold and submits it to LHDN. The buyer is personal data: the server keeps it encrypted in the invoice only, keeps the command without it, and never puts it in the order's document or the change feed. The buyer's fields follow LHDN's mandatory buyer fields [LHDN: check], not the prototype's five.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "tax_invoice_id",
+        "buyer"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "tax_invoice_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The invoice's ID, made by the device (the tax_invoice record's id). One taken by another invoice anywhere is refused tax_invoice_exists."
+        },
+        "buyer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name",
+                "tin",
+                "id_type",
+                "id_value",
+                "sst_no",
+                "email",
+                "phone",
+                "address"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300,
+                    "description": "The company's registered name, or the person's."
+                },
+                "tin": {
+                    "type": "string",
+                    "minLength": 9,
+                    "maxLength": 14,
+                    "pattern": "^[A-Z]{1,2}[0-9]{8,12}$",
+                    "description": "LHDN's Tax Identification Number: one or two capital letters, then 8 to 12 digits (C2584563200, IG21136626090) [LHDN: check the TIN formats]."
+                },
+                "id_type": {
+                    "enum": [
+                        "BRN",
+                        "NRIC",
+                        "PASSPORT",
+                        "ARMY"
+                    ],
+                    "description": "The kind of id_value: business registration number, MyKad, passport, MyTentera."
+                },
+                "id_value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30
+                },
+                "sst_no": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "The buyer's SST registration number; null when none (the invoice says NA)."
+                },
+                "email": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "minLength": 3,
+                    "maxLength": 254,
+                    "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                    "description": "Where the validated invoice is sent; null for none (the buyer has it only from the receipt's link)."
+                },
+                "phone": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9][0-9]{7,14}$",
+                    "description": "The buyer's contact number, E.164."
+                },
+                "address": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "line1",
+                        "line2",
+                        "line3",
+                        "postcode",
+                        "city",
+                        "state_code",
+                        "country_code"
+                    ],
+                    "properties": {
+                        "line1": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 150
+                        },
+                        "line2": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 150
+                        },
+                        "line3": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 150
+                        },
+                        "postcode": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 10
+                        },
+                        "city": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 50
+                        },
+                        "state_code": {
+                            "type": "string",
+                            "pattern": "^[0-9]{2}$",
+                            "description": "LHDN's state code: 01 Johor … 10 Selangor, 14 Kuala Lumpur, 15 Labuan, 16 Putrajaya, 17 not applicable [LHDN: check]."
+                        },
+                        "country_code": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$",
+                            "description": "ISO 3166-1 alpha-3: MYS for Malaysia."
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

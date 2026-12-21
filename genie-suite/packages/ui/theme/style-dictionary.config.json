@@ -1,0 +1,23 @@
+[
+  {
+    "source": ["theme/midfi.tokens.json"],
+    "platforms": {
+      "css": {
+        "prefix": "midfi",
+        "transformGroup": "css",
+        "transforms": ["duration/css"],
+        "buildPath": "theme/",
+        "files": [
+          {
+            "destination": "midfi.tokens.css",
+            "format": "css/variables",
+            "options": {
+              "selector": ":root",
+              "outputReferences": true
+            }
+          }
+        ]
+      }
+    }
+  }
+]

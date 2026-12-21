@@ -1,0 +1,281 @@
+{
+    "description": "A practice order's receipt (B15, device-only: practice orders never reach the server, B15r): built and printed on the tablet, it says TRAINING (training true), shows its own number and has no e-receipt (url null). The shared receipts.json's shape; validate against the shared receipt.schema.json when run (T16).",
+    "cases": [
+        {
+            "name": "a training order's receipt (B15): it says TRAINING, its own number, and no e-receipt",
+            "order": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 1,
+                "display_number": "TR-T1-0001",
+                "business_date": "2026-12-10",
+                "closed_business_date": "2026-12-10",
+                "status": "completed",
+                "note": "",
+                "lines": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b001",
+                        "item_id": "0193a000-0000-7000-8000-000000300001",
+                        "item_code": "COM-002",
+                        "category_id": "0193a000-0000-7000-8000-000000000201",
+                        "name": "Spicy Chicken Combo",
+                        "item_price": 2580,
+                        "unit_price": 2580,
+                        "quantity": 1,
+                        "options": [
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004003",
+                                "option_id": "0193a000-0000-7000-8000-000000400301",
+                                "name": "Regular Fries",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004004",
+                                "option_id": "0193a000-0000-7000-8000-000000400403",
+                                "name": "Iced Lemon Tea",
+                                "price": 0,
+                                "quantity": 1
+                            },
+                            {
+                                "group_id": "0193a000-0000-7000-8000-000000004018",
+                                "option_id": "0193a000-0000-7000-8000-000000401801",
+                                "name": "Mild",
+                                "price": 0,
+                                "quantity": 1
+                            }
+                        ],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000b002",
+                        "item_id": "0193a000-0000-7000-8000-000000300003",
+                        "item_code": "SID-003",
+                        "category_id": "0193a000-0000-7000-8000-000000000203",
+                        "name": "Cheesy Potato Wedges",
+                        "item_price": 1180,
+                        "unit_price": 1180,
+                        "quantity": 1,
+                        "options": [],
+                        "note": "",
+                        "takeaway": false,
+                        "status": "unsent",
+                        "discount_id": null,
+                        "round_id": null,
+                        "void_reason": null
+                    }
+                ],
+                "discounts": [],
+                "payments": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d001",
+                        "tender": "card",
+                        "amount": 2000,
+                        "rounding": 0,
+                        "received": null,
+                        "change": null,
+                        "offline": false,
+                        "reason": null,
+                        "provider": "visa",
+                        "provider_name": "Visa",
+                        "approval_code": "482913",
+                        "trace_number": "000317",
+                        "reference": "634512000317",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:34:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    },
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000d002",
+                        "tender": "cash",
+                        "amount": 1986,
+                        "rounding": -1,
+                        "received": 2000,
+                        "change": 15,
+                        "offline": false,
+                        "reason": null,
+                        "provider": null,
+                        "provider_name": null,
+                        "approval_code": null,
+                        "trace_number": null,
+                        "reference": null,
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "taken_at": "2026-12-10T06:35:05.120Z",
+                        "business_date": "2026-12-10",
+                        "counter_id": "0193a000-0000-7000-8000-000000000011",
+                        "drawer_session_id": null,
+                        "part_id": null,
+                        "receipt_token": null
+                    }
+                ],
+                "bill": {
+                    "gross": 3760,
+                    "discount": 0,
+                    "net": 3760,
+                    "service_charge": 0,
+                    "tax": 226,
+                    "total": 3986
+                },
+                "server_bill": {
+                    "gross": 3760,
+                    "discount": 0,
+                    "net": 3760,
+                    "service_charge": 0,
+                    "tax": 226,
+                    "total": 3986
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b9c0f7a64",
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": "0193b000-0000-7000-8000-0000000f0001",
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.120Z",
+                "held_at": null,
+                "closed_at": "2026-12-10T06:36:05.120Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000101",
+                "changed_at": "2026-12-10T06:36:05.120Z",
+                "revision": 5
+            },
+            "payment_id": null,
+            "context": {
+                "company_name": "Hungry House Sdn Bhd",
+                "sst_registration_no": "W10-1808-32000123",
+                "receipt_header": "Hungry House Mid Valley\nLot G-12, Mid Valley Megamall",
+                "receipt_footer": "Thank you! Come again.",
+                "outlet_name": "Hungry House Mid Valley",
+                "counter_name": "Counter 1",
+                "timezone": "Asia/Kuala_Lumpur",
+                "service_charge_bp": 1000,
+                "tax_bp": 600,
+                "receipt_base_url": "https://pos.genie.test/r/",
+                "staff": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000000101",
+                        "short_name": "Aisyah R."
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000000102",
+                        "short_name": "Daniel T."
+                    }
+                ]
+            },
+            "expected": {
+                "order_id": "0193b000-0000-7000-8000-00000000a001",
+                "order_number": "TR-T1-0001",
+                "type": "takeaway",
+                "status": "completed",
+                "training": true,
+                "issued_at": "2026-12-10T14:36:05+08:00",
+                "merchant": {
+                    "company_name": "Hungry House Sdn Bhd",
+                    "sst_registration_no": "W10-1808-32000123",
+                    "outlet_name": "Hungry House Mid Valley"
+                },
+                "header": "Hungry House Mid Valley\nLot G-12, Mid Valley Megamall",
+                "footer": "Thank you! Come again.",
+                "counter": "Counter 1",
+                "cashier": "Aisyah R.",
+                "part": null,
+                "lines": [
+                    {
+                        "name": "Spicy Chicken Combo",
+                        "quantity": 1,
+                        "unit_price": 2580,
+                        "amount": 2580,
+                        "options": [
+                            {
+                                "name": "Regular Fries",
+                                "quantity": 1,
+                                "price": 0
+                            },
+                            {
+                                "name": "Iced Lemon Tea",
+                                "quantity": 1,
+                                "price": 0
+                            },
+                            {
+                                "name": "Mild",
+                                "quantity": 1,
+                                "price": 0
+                            }
+                        ],
+                        "note": null,
+                        "takeaway": true,
+                        "share": null
+                    },
+                    {
+                        "name": "Cheesy Potato Wedges",
+                        "quantity": 1,
+                        "unit_price": 1180,
+                        "amount": 1180,
+                        "options": [],
+                        "note": null,
+                        "takeaway": true,
+                        "share": null
+                    }
+                ],
+                "subtotal": 3760,
+                "discounts": [],
+                "discount": 0,
+                "service_charge": {
+                    "rate_bp": 1000,
+                    "amount": 0
+                },
+                "tax": {
+                    "rate_bp": 600,
+                    "amount": 226
+                },
+                "total": 3986,
+                "rounding": -1,
+                "paid": 3985,
+                "payments": [
+                    {
+                        "tender": "card",
+                        "provider": "Visa",
+                        "offline": false,
+                        "amount": 2000,
+                        "received": null,
+                        "change": null
+                    },
+                    {
+                        "tender": "cash",
+                        "provider": null,
+                        "offline": false,
+                        "amount": 1985,
+                        "received": 2000,
+                        "change": 15
+                    }
+                ],
+                "change": 15,
+                "url": null,
+                "refunds": [],
+                "refunded": 0
+            }
+        }
+    ]
+}

@@ -1,0 +1,495 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/receipts/receipt.schema.json",
+    "title": "POS receipt document",
+    "description": "What a receipt prints, as data: the printer, the email and the e-receipt page each lay it out. Amounts are sen; a payment's amount is what it collected (its part of the bill and its cash rounding).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "order_number",
+        "type",
+        "status",
+        "training",
+        "issued_at",
+        "merchant",
+        "header",
+        "footer",
+        "counter",
+        "cashier",
+        "part",
+        "lines",
+        "subtotal",
+        "discounts",
+        "discount",
+        "service_charge",
+        "tax",
+        "total",
+        "rounding",
+        "paid",
+        "payments",
+        "change",
+        "url",
+        "refunds",
+        "refunded"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../sync/definitions.schema.json#/$defs/uuid7"
+        },
+        "order_number": {
+            "type": "string",
+            "description": "As the till shows it, T1-0421."
+        },
+        "type": {
+            "enum": [
+                "dine_in",
+                "takeaway",
+                "delivery"
+            ]
+        },
+        "status": {
+            "enum": [
+                "open",
+                "held",
+                "completed",
+                "cancelled",
+                "voided",
+                "partially_refunded",
+                "refunded"
+            ]
+        },
+        "training": {
+            "type": "boolean",
+            "description": "True only for a practice order's receipt, built and printed on the tablet (B15): the device prints TRAINING on it, and url is null. False from the server: practice orders stay on the tablet (B15r)."
+        },
+        "issued_at": {
+            "$ref": "../sync/definitions.schema.json#/$defs/timestamp",
+            "description": "When it was completed, in the outlet's time with its offset."
+        },
+        "merchant": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "company_name",
+                "sst_registration_no",
+                "outlet_name"
+            ],
+            "properties": {
+                "company_name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sst_registration_no": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "outlet_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "header": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "footer": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "counter": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "cashier": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "The short name of who completed it."
+        },
+        "part": {
+            "description": "A payment's receipt on a split bill (B10): which part it pays. Null on the order's own receipt, and on a payment's receipt of an order with no split.",
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "split_id",
+                        "mode",
+                        "number",
+                        "parts",
+                        "amount"
+                    ],
+                    "properties": {
+                        "split_id": {
+                            "$ref": "../sync/definitions.schema.json#/$defs/uuid7"
+                        },
+                        "mode": {
+                            "enum": [
+                                "equal",
+                                "item",
+                                "amount"
+                            ]
+                        },
+                        "number": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "description": "The part's place, from 1 (Guest 1, Check 1); by amount, the payment's place among the order's payments (Payment 1). Null for a payment naming no part (the rest paid as one) or one the split does not have."
+                        },
+                        "parts": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "description": "How many parts the split has; null by amount."
+                        },
+                        "amount": {
+                            "$ref": "../sync/definitions.schema.json#/$defs/sen",
+                            "description": "The part's amount, fixed when the split was set; by amount or with no part, the payment's."
+                        }
+                    }
+                }
+            ]
+        },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "name",
+                    "quantity",
+                    "unit_price",
+                    "amount",
+                    "options",
+                    "note",
+                    "takeaway",
+                    "share"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "unit_price": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                    },
+                    "amount": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "name",
+                                "quantity",
+                                "price"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "quantity": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "price": {
+                                    "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                                }
+                            }
+                        }
+                    },
+                    "note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "takeaway": {
+                        "type": "boolean"
+                    },
+                    "share": {
+                        "description": "On a check's receipt, the check's share of a line another check shares too: its weight of the weights of every check holding the line (½ of 2× is {weight: 1, of: 2}), and amount is the share's gross. Null when the line is the check's whole, and on every other receipt.",
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "weight",
+                                    "of"
+                                ],
+                                "properties": {
+                                    "weight": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "of": {
+                                        "type": "integer",
+                                        "minimum": 2
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "subtotal": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen"
+        },
+        "discounts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "name",
+                    "amount"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                    }
+                }
+            }
+        },
+        "discount": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen"
+        },
+        "service_charge": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "rate_bp",
+                "amount"
+            ],
+            "properties": {
+                "rate_bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                },
+                "amount": {
+                    "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                }
+            }
+        },
+        "tax": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "rate_bp",
+                "amount"
+            ],
+            "properties": {
+                "rate_bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                },
+                "amount": {
+                    "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                }
+            }
+        },
+        "total": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen"
+        },
+        "rounding": {
+            "type": "integer",
+            "description": "The cash payments' 5-sen rounding together."
+        },
+        "paid": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen"
+        },
+        "payments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "tender",
+                    "provider",
+                    "offline",
+                    "amount",
+                    "received",
+                    "change"
+                ],
+                "properties": {
+                    "tender": {
+                        "enum": [
+                            "cash",
+                            "card",
+                            "duitnow",
+                            "ewallet"
+                        ]
+                    },
+                    "provider": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The card type or e-wallet's name as sold (the payment's provider_name: Visa, Touch 'n Go eWallet), so a rename later changes no receipt; null when the till recorded none."
+                    },
+                    "offline": {
+                        "type": "boolean"
+                    },
+                    "amount": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                    },
+                    "received": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                            }
+                        ]
+                    },
+                    "change": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "change": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen"
+        },
+        "url": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "The e-receipt page, for the QR; null when the order has no receipt token, and on the tablet's practice receipts (B15r)."
+        },
+        "refunds": {
+            "type": "array",
+            "description": "The order's refunds, in the order made (B8).",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "refunded_at",
+                    "lines",
+                    "amount",
+                    "rounding",
+                    "refunded",
+                    "payments",
+                    "reason"
+                ],
+                "properties": {
+                    "refunded_at": {
+                        "type": "string",
+                        "description": "When it was made, in the outlet's time (ISO 8601 with offset)."
+                    },
+                    "lines": {
+                        "type": "array",
+                        "description": "The units it took back, at their price as sold; empty for a payment paid back on its own.",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "name",
+                                "quantity",
+                                "amount"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "quantity": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "amount": {
+                                    "$ref": "../sync/definitions.schema.json#/$defs/sen"
+                                }
+                            }
+                        }
+                    },
+                    "amount": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen",
+                        "description": "The sen of the order's money it settles."
+                    },
+                    "rounding": {
+                        "type": "integer",
+                        "description": "Its cash parts' 5-sen rounding."
+                    },
+                    "refunded": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/sen",
+                        "description": "What went back: amount + rounding."
+                    },
+                    "payments": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "tender",
+                                "amount"
+                            ],
+                            "properties": {
+                                "tender": {
+                                    "enum": [
+                                        "cash",
+                                        "card",
+                                        "duitnow",
+                                        "ewallet"
+                                    ]
+                                },
+                                "amount": {
+                                    "$ref": "../sync/definitions.schema.json#/$defs/sen",
+                                    "description": "What went back by it, its cash rounding included."
+                                }
+                            }
+                        }
+                    },
+                    "reason": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "refunded": {
+            "$ref": "../sync/definitions.schema.json#/$defs/sen",
+            "description": "What the refunds paid back, added up."
+        }
+    }
+}

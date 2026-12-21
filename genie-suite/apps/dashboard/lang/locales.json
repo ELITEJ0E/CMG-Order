@@ -1,0 +1,5 @@
+[
+    { "id": "en", "htmlLang": "en", "label": "EN" },
+    { "id": "ms", "htmlLang": "ms", "label": "BM" },
+    { "id": "zh_CN", "htmlLang": "zh-CN", "label": "中文" }
+]

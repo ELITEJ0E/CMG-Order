@@ -1,0 +1,145 @@
+{
+  "description": "The day opens, both staff clock in, the drawer opens with its float, float is added, cash is picked up, the drawer opens with no sale and is counted, and both staff clock out.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000001f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000001f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001004",
+      "sequence": 4,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000001f10002",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001005",
+      "sequence": 5,
+      "type": "FloatAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000001f00001",
+        "amount": 5000,
+        "reason": "Top up change"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001006",
+      "sequence": 6,
+      "type": "CashPickedUp",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "cash_pickup"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000001f00001",
+        "amount": 10000,
+        "reason": "Scheduled pickup"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001007",
+      "sequence": 7,
+      "type": "DrawerOpenedWithoutSale",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_drawer"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000001f00001",
+        "reason": "Change money"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001008",
+      "sequence": 8,
+      "type": "DrawerCounted",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "close_drawer"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000001f00001",
+        "counted": 25000,
+        "reason": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001009",
+      "sequence": 9,
+      "type": "StaffClockedOut",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000001f10002"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000001010",
+      "sequence": 10,
+      "type": "StaffClockedOut",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000001f10001"
+      }
+    }
+  ],
+  "flags": []
+}

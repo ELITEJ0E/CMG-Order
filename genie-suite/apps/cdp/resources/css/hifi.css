@@ -1,0 +1,616 @@
+/*
+ * The Genie design system's tokens, for the CDP (docs/plans/customer-data-platform/hifi-ui-plan.md).
+ *
+ * The design system is the Dashboard app's: the block between the two DESIGN SYSTEM markers below is a copy of
+ * the token block in apps/dashboard/resources/css/hifi.css, and DesignTokensTest fails if the two differ. Change
+ * a token in both files, never here alone. The CDP's own additions go after the end marker.
+ *
+ * app.css imports this file after @genie/ui/theme.css, so the last :root re-points the midfi variables the
+ * shared @genie/ui components read, for the pages not rebuilt yet.
+ */
+
+/* DESIGN SYSTEM: start */
+:root {
+  /* type: ten size steps (11 to 30), nothing smaller; four weights; a line height per step, as a ratio so
+     text that inherits one scales with its own size (11/16, 12/18, 13/18, 14/20, 15/22, 16/24, 18/26,
+     20/28, 24/32, 30/36) */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 20px;
+  --fs-3xl: 24px;
+  --fs-4xl: 30px;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --lh-2xs: 1.4545;
+  --lh-xs: 1.5;
+  --lh-sm: 1.3846;
+  --lh-md: 1.4286;
+  --lh-base: 1.4667;
+  --lh-lg: 1.5;
+  --lh-xl: 1.4444;
+  --lh-2xl: 1.4;
+  --lh-3xl: 1.3333;
+  --lh-4xl: 1.2;
+
+  /* type: roles */
+  --t-body: var(--fs-base);
+  --t-cap: var(--fs-sm);
+  --t-title: var(--fs-xl);
+  /* the top bar's page name, and a slide-in's or tool panel's title, which lines up with its cards */
+  --page-title-fs: var(--fs-base);
+  --page-title-fw: var(--fw-semibold);
+  /* one style for every card title: panels, Today's Brief, Live Updates, a slide-in's sections */
+  --card-title-fs: var(--fs-xl);
+  --card-title-fw: var(--fw-heavy);
+  /* a KPI's name in medium, so the figure under it leads */
+  --kpi-label-fs: var(--fs-md);
+  --kpi-label-fw: var(--fw-medium);
+  --kpi-sub-fs: var(--fs-md);
+  --kpi-val-fs: var(--fs-4xl);
+  /* figures: three sizes at one weight */
+  --fig-lg: var(--fs-4xl);
+  --fig-md: var(--fs-2xl);
+  --fig-sm: var(--fs-xl);
+  --fig-fw: var(--fw-bold);
+
+  /* space: multiples of 4 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --inset-card: var(--sp-4);
+  --pad-panel: var(--sp-4);
+  --pad-kpi: var(--sp-4);
+  --pad-canvas: var(--sp-6);
+  --pad-work: var(--sp-6);
+  --space-related: var(--sp-3);
+  --space-group: var(--sp-6);
+  --gap-grid: var(--sp-4);
+  --gap-card: var(--sp-4);
+  --live-inset: var(--sp-4);
+
+  /* radius */
+  --r-card: 12px;
+  --r-inner: 8px;
+  --r-chip: 6px;
+  --r-pill: 999px;
+
+  /* sizes */
+  --w-rail: 248px;
+  --w-rail-icons: 72px;
+  --w-panel: 400px;
+  --w-work-min: 640px;
+  --h-topbar: 48px;
+  --h-filterbar: 64px;
+  --ctrl-h: 36px;
+  /* the card grid's row, one KPI card high. The prototype sets it on its grid (.bz-dwrap); here a KPI card
+     outside the grid (Inventory) is as tall too. */
+  --dg-row: 236px;
+
+  /* the window: the page sits in a pane, inset from the window's edge, on the ink frame */
+  --pane-inset: 8px;
+  --r-pane: 16px;
+  --pane-line: rgb(255 255 255 / 10%);
+
+  /* colour: the Beely Brand Kit. Every quiet tone is Beely Blue or Ink mixed into white at a stated
+     strength, so each step traces back to the kit. */
+  --brand-ink: #111118;
+  --beely-blue: #0600ec;
+  --beely-yellow: #ffdf68;
+  --beely-wash: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--beely-yellow) 42%, #fff) 0%,
+    color-mix(in srgb, var(--beely-blue) 9%, #fff) 55%,
+    #fff 100%
+  );
+  --beely-outline: linear-gradient(
+    to bottom right,
+    #261fff 0%,
+    #741fff 12%,
+    #c11fff 25%,
+    #ff1fef 38%,
+    #ff1fa2 50%,
+    #ff1f54 62%,
+    #ff371f 75%,
+    #ff851f 88%,
+    #ffd21f 100%
+  );
+
+  /* colour: type, Ink and its tints. --ink4 merged into --ink3 (they differed by about 4% lightness);
+     the name stays as an alias. */
+  --ink: var(--brand-ink);
+  --ink2: color-mix(in srgb, var(--brand-ink) 80%, #fff);
+  --ink3: color-mix(in srgb, var(--brand-ink) 64%, #fff);
+  --ink4: var(--ink3);
+
+  /* colour: grounds and fills, white softened with a little Ink and a trace of Beely Blue */
+  --ground: color-mix(in srgb, var(--beely-blue) 3%, color-mix(in srgb, var(--brand-ink) 3%, #fff));
+  --bg: color-mix(in srgb, var(--beely-blue) 1.5%, color-mix(in srgb, var(--brand-ink) 1.5%, #fff));
+  /* segmented tracks, chips, Show All's hover */
+  --seg-bg: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 2%, #fff));
+  /* row and menu-row hover */
+  --accent-soft: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 3%, #fff));
+  /* tag and count fills */
+  --brand-tint: color-mix(in srgb, var(--beely-blue) 3%, color-mix(in srgb, var(--brand-ink) 5%, #fff));
+
+  /* colour: lines and tracks, mostly Ink with a trace of Beely Blue */
+  --line2: color-mix(in srgb, var(--beely-blue) 1.5%, color-mix(in srgb, var(--brand-ink) 4%, #fff));
+  --line: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 9%, #fff));
+  --grid: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 12%, #fff));
+  --axis: color-mix(in srgb, var(--brand-ink) 22%, #fff);
+
+  /* colour: muted marks. A neutral spark line, the hourly columns at rest. */
+  --spark: color-mix(in srgb, var(--brand-ink) 40%, #fff);
+
+  /* colour: status. Green or red only when a change clears the threshold (1.0%, 1.0pp for a rate) in the
+     good or bad direction, grey within it. The marks (--st-up, --st-down, --st-flat) draw lines, bars and
+     dots; the inks and fills draw change pills, badges and coloured change text. The previous period is a
+     light grey dash. */
+  --st-up: #0fb07a;
+  --st-up-bg: #def7ee;
+  --st-up-ink: #066b49;
+  --st-down: #e11d48;
+  --st-down-bg: #fde3e9;
+  --st-down-ink: #b01238;
+  --st-flat: oklch(0.63 0.03 258);
+  --st-flat-bg: oklch(0.955 0.01 258);
+  --st-flat-ink: oklch(0.48 0.03 258);
+  --st-prev: oklch(0.74 0.025 258);
+  /* "missing" and "watch" states */
+  --st-warn-ink: #9a5b00;
+  --st-warn-bg: #fff4e0;
+  --st-info-ink: var(--beely-blue);
+  --st-info-bg: color-mix(in srgb, var(--beely-blue) 6%, #fff);
+
+  /* colour: the menu's categories (hi-fi v1.2 All Items, CATEGORY_COLORS): dealt out to the categories in
+     alphabetical order (lib/category-colour.ts), for the dot before a name. */
+  --menu-cat-1: #92400e;
+  --menu-cat-2: #dc2626;
+  --menu-cat-3: #7c3aed;
+  --menu-cat-4: #db2777;
+  --menu-cat-5: #2563eb;
+  --menu-cat-6: #ea580c;
+  --menu-cat-7: #059669;
+  --menu-cat-8: #d97706;
+  --menu-cat-9: #475569;
+  --menu-cat-10: #b45309;
+  --menu-cat-11: #16a34a;
+  --menu-cat-12: #e11d48;
+  --menu-cat-13: #c026d3;
+  --menu-cat-14: #4f46e5;
+  --menu-cat-15: #15803d;
+
+  /* colour: judgements, the older names. Never states (loading, empty, unavailable, missing). */
+  --good: var(--st-up-ink);
+  --good-mark: var(--st-up);
+  --good-fill: #10c795;
+  --danger: var(--st-down-ink);
+  --danger-mark: var(--st-down);
+  --danger-fill: #e11d48;
+  --warn: #b25c00;
+  --warn-mark: #e8a50b;
+  --warn-fill: #fbbf24;
+
+  /* colour: data series. Charts that compare several figures (a detail's trend) colour each figure as a
+     series, not by its change: the first takes Beely Blue, so green keeps meaning "up past the threshold".
+     The others are kept clear of the status green and red, and of blue: cyan, magenta, amber, purple, pink.
+     A figure tab is coloured by its place: --series-1, --d1, --d2, --d3 (hi-fi v1.2 slide-ins). */
+  --series-1: var(--beely-blue);
+  --d1: #0891b2;
+  --d2: #c026d3;
+  --d3: #d97706;
+  --d4: #9333ea;
+  --d5: #db2777;
+  --data-1: var(--series-1);
+  /* bars: Beely blue and its pale pair, a second series in cyan (--d1) and its pale pair */
+  --bar: var(--beely-blue);
+  --bar2: #c9c7fb;
+  --barc: var(--d1);
+  --barc2: #a5f3fc;
+
+  /* colour: Menu Engineering's groups, badge ink on its fill, the same in the bubbles' legend, the
+     slide-in and All Items */
+  --grp-star-ink: #0a7a55;
+  --grp-star-bg: #e6f6ef;
+  --grp-plowhorse-ink: #9a5b00;
+  --grp-plowhorse-bg: #fff4e0;
+  --grp-puzzle-ink: #1f56c2;
+  --grp-puzzle-bg: #eaf0fd;
+  --grp-dog-ink: #b4123a;
+  --grp-dog-bg: #fdecef;
+
+  /* elevation: one set of shadows, lit from above. Every shadow sits below its surface (a downward offset
+     with a negative spread), Ink casting it on light grounds and black on the dark frame. Side drawers keep
+     the shadow on their open edge. */
+  --el-xs: 0 1px 1px rgb(17 17 24 / 4%), 0 2px 3px -2px rgb(17 17 24 / 8%);
+  --el-xs-hover: 0 1px 1px rgb(17 17 24 / 5%), 0 4px 6px -4px rgb(17 17 24 / 14%);
+  --el-knob: 0 1px 1px rgb(17 17 24 / 18%), 0 2px 3px -2px rgb(17 17 24 / 16%);
+  --el-card: 0 1px 1px rgb(17 17 24 / 2.5%), 0 3px 6px -3px rgb(17 17 24 / 6%);
+  --el-card-hover: 0 1px 1px rgb(17 17 24 / 3%), 0 8px 16px -8px rgb(17 17 24 / 12%);
+  --el-float:
+    0 1px 2px rgb(17 17 24 / 6%), 0 6px 12px -4px rgb(17 17 24 / 12%), 0 20px 36px -12px rgb(17 17 24 / 26%);
+  --el-tip: 0 2px 4px -2px rgb(17 17 24 / 16%), 0 10px 20px -10px rgb(17 17 24 / 30%);
+  --el-float-dark: 0 2px 4px -2px rgb(0 0 0 / 30%), 0 14px 28px -14px rgb(0 0 0 / 52%);
+  --el-modal: 0 4px 8px -4px rgb(17 17 24 / 10%), 0 28px 48px -20px rgb(17 17 24 / 32%);
+  --el-pane: 0 1px 2px -1px rgb(0 0 0 / 22%), 0 12px 24px -12px rgb(0 0 0 / 32%);
+  /* the older names: cards, menus and popovers, a panel beside the page, the page on the dark frame */
+  --sh-card: var(--el-card);
+  --sh-float: var(--el-float);
+  --sh-pane: 0 0 0 0.5px rgb(17 17 24 / 5%), var(--el-card);
+  --pane-shadow: var(--el-pane);
+
+  /* the one card surface */
+  --card-bg: #fff;
+  --card-line: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 10%, #fff));
+  --card-line-hover: #6259f7;
+  --card-shadow: var(--el-card);
+  --card-radius: var(--r-card);
+
+  /* the rail, on the ink shell: white at three strengths for type, and white washes for its lines, hover and
+     raised fills. The lit row is white at 10% with a Beely yellow mark, written in as the prototype does. */
+  --rail-bg: var(--brand-ink);
+  --rail-ink: color-mix(in srgb, #fff 94%, var(--brand-ink));
+  --rail-ink2: color-mix(in srgb, #fff 76%, var(--brand-ink));
+  --rail-ink3: color-mix(in srgb, #fff 56%, var(--brand-ink));
+  --rail-line: rgb(255 255 255 / 10%);
+  --rail-hover: rgb(255 255 255 / 7%);
+  --rail-fill: rgb(255 255 255 / 6%);
+
+  /* tables */
+  --table-head-fs: var(--fs-xs);
+  --table-head-fw: var(--fw-semibold);
+  --table-head-ls: 0.02em;
+  --table-head-ink: var(--ink3);
+  --table-head-h: 32px;
+  --table-head-line: var(--line);
+  --table-row-h: 40px;
+  --table-row-line: var(--line2);
+  --table-fs: var(--fs-sm);
+  --table-lh: var(--lh-sm);
+  --table-fw: var(--fw-semibold);
+  --table-ink: var(--ink);
+  --table-rank-ink: var(--ink3);
+  --table-gutter: 12px;
+  --table-name-w: 32%;
+  --table-name-min: 180px;
+  --table-bar-h: 28px;
+  /* the bar behind a name (Movers, the mix lists) */
+  --table-bar-bg: color-mix(in srgb, var(--beely-blue) 8%, transparent);
+  --table-bar-r: 4px;
+  --table-bar-max: 420px;
+  --sort-arrow-w: 10px;
+  --sort-arrow-gap: 3px;
+  --sort-idle-opacity: 0.45;
+  --sort-ink: var(--ink);
+
+  /* filter bar pills. Filter and toolbar buttons are controls on the page, not surfaces above it: flat,
+     carried by their border. An open or applied one shows the blue border and tint, with no ring. */
+  --fp-h: 34px;
+  --fp-r: var(--r-pill);
+  --fp-fs: var(--fs-sm);
+  --fp-fw: var(--fw-semibold);
+  --fp-bg: var(--card-bg);
+  --fp-line: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 18%, #fff));
+  --fp-ink: var(--ink);
+  --fp-icon: var(--ink2);
+  --fp-shadow: none;
+  --fp-hover-bg: var(--bg);
+  --fp-hover-line: color-mix(in srgb, var(--beely-blue) 2%, color-mix(in srgb, var(--brand-ink) 36%, #fff));
+  --fp-hover-shadow: none;
+  --fp-on-bg: color-mix(in srgb, var(--beely-blue) 5%, color-mix(in srgb, var(--brand-ink) 2%, #fff));
+  --fp-on-ink: var(--beely-blue);
+  --fp-on-ring: none;
+  --fp-on-hover: rgb(6 0 236 / 8%);
+  --fp-on-divider: rgb(6 0 236 / 25%);
+  --fp-reset-ink: var(--ink3);
+
+  /* filter popovers, one type scale (--fx-*) */
+  --fpop-r: var(--r-card);
+  --fpop-line: var(--card-line);
+  --fpop-shadow: var(--el-float);
+  --fpop-side: var(--card-bg);
+  --fpop-row-hover: var(--accent-soft);
+  --fpop-chk: 17px;
+  --fx-fs: var(--fs-sm);
+  --fx-fs-meta: var(--fs-xs);
+  --fx-fw: var(--fw-medium);
+  --fx-fw-strong: var(--fw-semibold);
+  --fx-row-h: 32px;
+  --fx-row-r: var(--r-chip);
+  --fx-ctl-h: 36px;
+  --fx-ctl-r: var(--r-inner);
+  --fx-ring: 0 0 0 3px rgb(6 0 236 / 12%);
+
+  /* charts: one axis size, weight and ink for every chart */
+  --chart-1: color-mix(in srgb, var(--data-1) 80%, var(--card-bg));
+  --chart-1-soft: color-mix(in srgb, var(--data-1) 20%, var(--card-bg));
+  --chart-grid: var(--line2);
+  --chart-axis-ink: var(--ink3);
+  --chart-axis-fs: var(--fs-xs);
+  --chart-axis-fw: var(--fw-medium);
+  --chart-bar-w: 44%;
+  --chart-bar-r: 4px;
+  /* a comparison line or bar: its series colour at this opacity */
+  --prev-fade: 0.25;
+  --heat-1: color-mix(in srgb, var(--data-1) 5%, var(--card-bg));
+  --heat-2: color-mix(in srgb, var(--data-1) 12%, var(--card-bg));
+  --heat-3: color-mix(in srgb, var(--data-1) 22%, var(--card-bg));
+  --heat-4: color-mix(in srgb, var(--data-1) 36%, var(--card-bg));
+  --heat-5: color-mix(in srgb, var(--data-1) 54%, var(--card-bg));
+
+  /* screen sizes: desktop (1280px and wider) here, then tablet landscape (1024 to 1279), tablet portrait
+     (768 to 1023) and mobile (767 and narrower) below. Components read these, never the widths.
+     The change pill's type, line height and padding; the comparison beside it; the space between them;
+     a ranked list's name column (Outlet Ranking). */
+  --delta-fs: 12.5px;
+  --delta-lh: 16.875px;
+  --delta-pad-y: 2px;
+  --delta-pad-x: 7px;
+  --cmp-fs: var(--fs-sm);
+  --delta-gap: 8px;
+  --rank-name-w: 160px;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --delta-fs: 12px;
+    --delta-lh: 16px;
+    --delta-pad-x: 6px;
+    --cmp-fs: 12.5px;
+    --delta-gap: 6px;
+    --rank-name-w: 140px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --delta-fs: 11.5px;
+    --delta-lh: 15px;
+    --delta-pad-y: 1.5px;
+    --delta-pad-x: 5px;
+    --cmp-fs: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --delta-fs: 11px;
+    --delta-lh: 14.5px;
+    --delta-pad-y: 1px;
+    --cmp-fs: 11.5px;
+    --delta-gap: 5px;
+    --rank-name-w: 34%;
+  }
+}
+
+/* the page's inset closes in on a phone (the kit's --pad-work) */
+@media (max-width: 600px) {
+  :root {
+    --pad-work: var(--sp-4);
+  }
+}
+
+/* a phone reads body text one step up */
+@media (max-width: 480px) {
+  :root {
+    --t-body: var(--fs-lg);
+  }
+}
+
+/* DESIGN SYSTEM: end */
+
+/*
+ * Loyalty Rules' tier swatches, by the tier's place in the ladder (prototype v1.1 `loyalty-settings.html` `TIERCOL`:
+ * Bronze, Silver, Gold, Platinum), and its grey for any tier past them. The CDP's own, kept out of the copied block;
+ * Loyalty Performance keeps the heat ramp.
+ */
+:root {
+  --tier-1: #b07a4a;
+  --tier-2: #9aa0ab;
+  --tier-3: #d9a628;
+  --tier-4: #5b6b86;
+  --tier-other: #9a9aa6;
+}
+
+/*
+ * The CDP's own, outside the copied block so the Dashboard keeps its values: the CDP prototype (v1.0) lights the sidebar's
+ * rows and sub-rows with the design system's --nav-ink and --nav-ink-2, where the Dashboard mixes white into its ink.
+ */
+:root {
+  --rail-ink2: #c6c6c8;
+  --rail-ink3: #8e8e96;
+}
+
+/*
+ * A fifth figure tab's colour, after the design system's --series-1 and --d1 to --d3: the teal of the fifth tile,
+ * Room to Grow (prototype v1.1 `shell.js` `ET_COLORS`; HITL 107). The shared theme has no teal of its own (its
+ * --color-dataviz-teal is --d1's cyan), so it is the CDP's, kept out of the copied block.
+ */
+:root {
+  --series-5: #0f766e;
+}
+
+/*
+ * Identity colours (prototype v1.1 `shell.js` `idTile`, `.k-*`): each kind of record's own ink on its own pale fill, for its
+ * tile and for the icon of a link naming it. Not the data series (--d1 to --d7), which stay for charts: as series a
+ * Voucher and an Automation would share --d1. A Member's link ink and a tier's have no tile of their own (theirs is grey).
+ */
+:root {
+  --id-camp: #5b3fd6;
+  --id-camp-bg: #f1edff;
+  --id-auto: #0891b2;
+  --id-auto-bg: #e6f6fa;
+  --id-vch: #0f766e;
+  --id-vch-bg: #e6f6f4;
+  --id-seg: #a21caf;
+  --id-seg-bg: #fbe9f4;
+  /* v1.1 inks a link naming a Segment a lighter purple than its tile (`shell.js` `.k-seg{--k:#9333ea}`). */
+  --id-seg-link: #9333ea;
+  --id-mem: #4338ca;
+  --id-tier: #946200;
+}
+
+/*
+ * Compare Segments' four cards, in order (prototype v1.1 `compare-segments.html` `PAL`): each card's bars in its own
+ * muted colour. The CDP's own, kept out of the copied block.
+ */
+:root {
+  --sbs-1: #6f78e0;
+  --sbs-2: #3f9c92;
+  --sbs-3: #c0739f;
+  --sbs-4: #b38b45;
+}
+
+/*
+ * Compare with's seventh and eighth colours (prototype v1.1 `shell.js` `COMPARE_COLORS`, brown and olive), after the
+ * design system's --d1 to --d5 and the teal above: every figure on a measure page can be ticked at once, beside four
+ * picked records. The shared theme's series stop at five.
+ */
+:root {
+  --d6: #92400e;
+  --d7: #4d7c0f;
+}
+
+/*
+ * The CDP prototype's own surfaces and inks (`theme-v12.js`), for its pieces the design system has no token for: the
+ * status chip's neutral fill (`--fill`), the fields a switch opens (`--card-2`), Compare Segments' All Members row
+ * (`--fill-2`), a scheduled chip's ink (`--brand-700`), and a primary address's chip (`--brand-50`, `--brand-200`).
+ */
+:root {
+  --fill: #f5f5fa;
+  --fill-2: #fafafd;
+  --card-2: #fafafd;
+  --brand-50: #eef0ff;
+  --brand-200: #c9cdff;
+  --brand-700: #0500c0;
+}
+
+/* Member Contribution's two-tone bar (`contribution.html` `twoTone`): Members' share, then guests'. */
+:root {
+  --contrib-member: color-mix(in srgb, var(--beely-blue) 16%, transparent);
+  --contrib-guest: color-mix(in srgb, var(--ink3) 14%, transparent);
+}
+
+/*
+ * The names the shared @genie/ui (its theme, charts and components) reads, re-pointed to the tokens above, so
+ * the pages not rebuilt yet take the design system's colours, type and radii. The Dashboard's set, and the ones
+ * marked HITL 42: every other name the shared theme reads, by the job the design system or the CDP prototype gives
+ * it. The names left at their midfi value, and why, are `keptMidfi` in tests/ui/specs/parity.spec.ts.
+ */
+:root {
+  /* ink */
+  --midfi-color-text-navy: var(--ink);
+  --midfi-color-text-secondary: var(--ink2);
+  --midfi-color-text-muted: var(--ink3);
+  --midfi-color-text-meta: var(--ink3);
+  --midfi-color-ink-tertiary: var(--ink3);
+
+  /* lines */
+  --midfi-color-outline-visible: var(--line);
+  --midfi-color-outline-subtle: var(--line2);
+
+  /* surfaces */
+  --midfi-color-surface-bg: var(--ground);
+  --midfi-color-surface-white: var(--card-bg);
+
+  /* brand: Beely blue for the primary action and chosen states */
+  --midfi-color-brand-default: var(--beely-blue);
+  --midfi-color-brand-soft: var(--fp-on-bg);
+
+  /* the sidebar */
+  --midfi-color-rail-bg: var(--rail-bg);
+  --midfi-color-rail-on-bg: rgb(255 255 255 / 10%);
+  --midfi-color-rail-ink: var(--rail-ink);
+  --midfi-color-rail-ink2: var(--rail-ink2);
+  --midfi-color-rail-ink3: var(--rail-ink3);
+  --midfi-color-rail-line: var(--rail-line);
+  --midfi-color-rail-hover: var(--rail-hover);
+  --midfi-color-rail-fill: var(--rail-fill);
+
+  /* type */
+  --midfi-typography-font-size-body: var(--t-body);
+  --midfi-typography-font-size-caption: var(--t-cap);
+  --midfi-typography-font-size-title: var(--card-title-fs);
+  --midfi-typography-font-weight-title: var(--card-title-fw);
+  --midfi-typography-font-size-figure: var(--kpi-val-fs);
+
+  /* HITL 42: the type the shared theme's text-* utilities and body read, by the job the design system gives each */
+  --midfi-typography-font-weight-floor: var(--fw-medium);
+  --midfi-typography-font-weight-label: var(--fw-semibold);
+  --midfi-typography-font-weight-figure: var(--fig-fw);
+  --midfi-typography-letter-spacing-eyebrow: var(--table-head-ls);
+  --midfi-typography-line-height-figure: var(--lh-4xl);
+  --midfi-typography-line-height-title: var(--lh-xl);
+  --midfi-typography-line-height-body: var(--lh-base);
+
+  /* controls. Tailwind's rounded-md reads --midfi-dimension-radius-panel, so buttons and inputs take the
+     designer's 8px (--r-inner) while cards take --card-radius below; rounded-lg is a popover's (--r-card). */
+  --midfi-dimension-control-height: var(--ctrl-h);
+  --midfi-dimension-radius-sm: var(--chart-bar-r);
+  --midfi-dimension-radius-panel: var(--r-inner);
+  --midfi-dimension-radius-lg: var(--r-card);
+  --midfi-dimension-radius-pill: var(--r-pill);
+
+  /* HITL 42: the 4px grid */
+  --midfi-dimension-spacing-1: var(--sp-1);
+  --midfi-dimension-spacing-2: var(--sp-2);
+  --midfi-dimension-spacing-4: var(--sp-4);
+  --midfi-dimension-spacing-5: var(--sp-5);
+  --midfi-dimension-spacing-6: var(--sp-6);
+  --midfi-dimension-spacing-8: var(--sp-8);
+
+  /* HITL 42: hover, status and the tooltip, as the CDP prototype draws them: a button's hover is --brand-700,
+     a secondary or ghost one's --fill; the danger, warning and success inks and pills are the design system's;
+     the info tip is the ink with 88% white text (`.es-tip`). */
+  --midfi-color-brand-hover: var(--brand-700);
+  --midfi-color-surface-hover: var(--fill);
+  --midfi-color-error-default: var(--danger);
+  --midfi-color-error-badge-bg: var(--st-down-bg);
+  --midfi-color-warning-default: var(--warn);
+  --midfi-color-warning-badge-bg: var(--st-warn-bg);
+  --midfi-color-success-default: var(--good);
+  --midfi-color-success-badge-bg: var(--st-up-bg);
+  --midfi-color-overlay-tooltip: var(--ink);
+  --midfi-color-overlay-tooltip-text: rgb(255 255 255 / 88%);
+
+  /* elevation */
+  --midfi-shadow-kpi: var(--card-shadow);
+  --midfi-shadow-dropdown: var(--sh-float);
+  --midfi-shadow-modal: var(--el-modal);
+
+  /* shadcn */
+  --accent: var(--accent-soft);
+  --accent-foreground: var(--ink);
+  --radius-card: var(--card-radius);
+
+  /* data colours: the bars and their pale pairs, the series palette --d1 to --d5. */
+  --midfi-color-dataviz-bar: var(--bar);
+  --midfi-color-dataviz-bar2: var(--bar2);
+  --midfi-color-dataviz-barc: var(--barc);
+  --midfi-color-dataviz-barc2: var(--barc2);
+  --midfi-color-dataviz-d1: var(--d1);
+  --midfi-color-dataviz-d2: var(--d2);
+  --midfi-color-dataviz-d3: var(--d3);
+  --midfi-color-dataviz-d4: var(--d4);
+  --midfi-color-dataviz-d5: var(--d5);
+  --midfi-color-dataviz-baseline: var(--line);
+}
+
+/*
+ * The ink ground is the document's, as in the Dashboard (design call F10): with none on `html`, the body's
+ * background paints the whole canvas, so an overscroll bounce shows the sidebar's colour, not white. Only under
+ * the shell: the sign-in and opt-out pages keep their own ground.
+ */
+body:has([data-slot="sidebar-wrapper"]) {
+  background: var(--sidebar);
+}

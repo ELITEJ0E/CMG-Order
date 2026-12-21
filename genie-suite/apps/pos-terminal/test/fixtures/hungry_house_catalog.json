@@ -1,0 +1,4219 @@
+{
+    "version": "13b5ec0ebf8ceaca18441c7a3bdaafbe1839484b3c8998d5082d30d847dba868",
+    "outlet": {
+        "id": "01a2789f-ae68-76a7-9fe3-982a0e0ba888",
+        "code": "MVM",
+        "name": "Mid Valley Megamall",
+        "timezone": "Asia/Kuala_Lumpur"
+    },
+    "settings": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true,
+        "cash_rounding": true,
+        "company_name": "Hungry House",
+        "sst_registration_no": null,
+        "receipt_header": null,
+        "receipt_footer": null,
+        "customer_display_theme": "hungry_house",
+        "order_number_prefix": "T"
+    },
+    "categories": [
+        {
+            "id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "code": "COMBOS",
+            "name": "Combo Meals",
+            "group": "Core menu"
+        },
+        {
+            "id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "code": "BURGERS",
+            "name": "Burgers",
+            "group": "Core menu"
+        },
+        {
+            "id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "code": "PIZZA",
+            "name": "Pizza & Pasta",
+            "group": "Core menu"
+        },
+        {
+            "id": "01a2789f-aedc-76c8-9ac8-b6a6c408869c",
+            "code": "GRILL",
+            "name": "Grill & Salads",
+            "group": "Core menu"
+        },
+        {
+            "id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "code": "BREAKFAST",
+            "name": "Breakfast",
+            "group": "Core menu"
+        },
+        {
+            "id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "code": "SIDES",
+            "name": "Sides & Snacks",
+            "group": "Drinks & extras"
+        },
+        {
+            "id": "01a2789f-aedf-7c8f-ae45-0a8c595cb44e",
+            "code": "COFFEE",
+            "name": "Coffee & Hot",
+            "group": "Drinks & extras"
+        },
+        {
+            "id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "code": "COLD",
+            "name": "Cold Drinks",
+            "group": "Drinks & extras"
+        },
+        {
+            "id": "01a2789f-aee1-7fa9-adab-92eec9e232b4",
+            "code": "DESSERTS",
+            "name": "Desserts",
+            "group": "Drinks & extras"
+        },
+        {
+            "id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "code": "ADDONS",
+            "name": "Add-ons",
+            "group": "Drinks & extras"
+        },
+        {
+            "id": "01a2789f-aee4-732b-9d81-ab5da8276905",
+            "code": "MERCH",
+            "name": "Merchandise",
+            "group": "Drinks & extras"
+        }
+    ],
+    "items": [
+        {
+            "id": "01a2789f-b045-7ec0-b26e-33fe4511f63c",
+            "code": "COM-001",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Classic Burger Combo",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/de1c9dd3e3b1c4e0d98b1e331c4181a339e245a8154952c48749e37a05c06485.jpg",
+            "price": 2470,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Classic Beef Burger",
+                "Regular Fries",
+                "Coca-Cola"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aef1-77d7-beb5-6948ab5ade20",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef2-7568-93b9-5dda629ae0d7",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef8-745e-9597-30c6d3093225",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b04d-7322-a50d-0a80c25397ab",
+            "code": "COM-002",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Spicy Chicken Combo",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/1e4016df7e04d3714098fdfc6b537fa1dc0b9fe4a984ee559ce0793edaf14aa2.jpg",
+            "price": 2580,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Crispy Chicken Burger",
+                "Regular Fries",
+                "Iced Lemon Tea"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aef1-77d7-beb5-6948ab5ade20",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef2-7568-93b9-5dda629ae0d7",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef9-7f37-b50d-bc1639f45dc9",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3a-7a56-a7d3-91bf20e2adbb",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af3b-7dba-941c-d455ae255f13",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b055-7697-92f3-275a7a5a43f0",
+            "code": "COM-003",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Pepperoni Pizza Combo",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/21ed6e538143cfe470836d8731bfc4aedf05a84a69efd85d23e5e5658325e767.jpg",
+            "price": 4850,
+            "size": "Regular",
+            "station": "Pizza Oven",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Pepperoni Pizza",
+                "Garlic Bread",
+                "Iced Lemon Tea"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef9-7f37-b50d-bc1639f45dc9",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af0f-7f64-99a9-d14a9da22066",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af10-7f81-b125-6407fb9f4f5e",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b05a-794b-b5df-f2d83588e9ee",
+            "code": "COM-004",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Chicken Chop Combo",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/0d3a5bc80428264d5868def0189986cc64876d633bda427bb2952886e3973fea.jpg",
+            "price": 3550,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Grilled Chicken Chop",
+                "Soup of the Day",
+                "Iced Lemon Tea"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af4f-76a7-aa26-033241ba80b4",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af50-7818-b402-02bff4e21e85",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef9-7f37-b50d-bc1639f45dc9",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b05f-7aed-885a-cd0d89c5adfd",
+            "code": "COM-005",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Family Feast",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/e410723ace09666cfca0f237059d4438aad31676c0bb4d17f46ccae47d020772.jpg",
+            "price": 9710,
+            "size": "4 Pax",
+            "station": "Multi Station",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Pepperoni Pizza",
+                "Classic Beef Burger",
+                "Large Fries",
+                "Iced Lemon Tea"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af46-79e7-a304-24d2aa844c2b",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af47-7b26-82b5-46c88e6f93d7",
+                            "quantity": 2
+                        },
+                        {
+                            "option_id": "01a2789f-af49-7e7a-b4eb-eb5c01d20f98",
+                            "quantity": 2
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b064-7ae9-ac41-477183044feb",
+            "code": "COM-006",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Big Breakfast Combo",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/a3cd28ba5d470463ffc93acb63aca077937622d4fde45835d8edd1f9e397f0c6.jpg",
+            "price": 2370,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": [
+                "Big Breakfast Set",
+                "Hash Brown",
+                "Americano"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af30-7f33-b623-16501a580820",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af58-7218-bf4f-e5ed1f259594",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af59-7399-9d57-3cd224a61bf0",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aefc-772b-a6e1-e32860a22ea7",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b069-7e66-b7bb-20ae69f205ee",
+            "code": "KID-001",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Kids Burger Meal",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/41e5acacca3ffcc3c49121ce5bf9ea1baccd62e65616c326b2eb2c52a5b56a36.jpg",
+            "price": 1610,
+            "size": "Kids",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Crispy Chicken Burger",
+                "Regular Fries",
+                "Hot Chocolate"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aef1-77d7-beb5-6948ab5ade20",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef2-7568-93b9-5dda629ae0d7",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af36-7666-9350-bf80487b7ddc",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af37-7764-84a2-1f05c0bc2a0c",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b06f-70a3-baa2-4c14e0e34d66",
+            "code": "KID-002",
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "name": "Kids Nuggets Meal",
+            "subcategory": "Combo Meals",
+            "description": null,
+            "image_url": "/catalog-images/items/3/14034c1b94414125ae42461d12058413bd6bc974e3de983e46db444e9bfb861a.jpg",
+            "price": 1610,
+            "size": "Kids",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": [
+                "Chicken Nuggets",
+                "Regular Fries",
+                "Hot Chocolate"
+            ],
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aef1-77d7-beb5-6948ab5ade20",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aef2-7568-93b9-5dda629ae0d7",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af36-7666-9350-bf80487b7ddc",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af37-7764-84a2-1f05c0bc2a0c",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af66-7a20-b3dc-1c74565ac177",
+            "code": "BUR-001",
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "name": "Classic Beef Burger",
+            "subcategory": "Burgers",
+            "description": "Flame-grilled beef patty, cheese, sesame bun",
+            "image_url": "/catalog-images/items/3/667841c8a026a103f12b139bc42a558928d9742429663cfedccc3cabafafa645.jpg",
+            "price": 1720,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-aeed-7ea3-82df-0bdf6a1f0e7b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af6f-793f-a320-a035cae21621",
+            "code": "BUR-002",
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "name": "Smoky BBQ Beef Burger",
+            "subcategory": "Burgers",
+            "description": "Char-grilled beef with smoky BBQ glaze",
+            "image_url": "/catalog-images/items/3/6031af3f1b306151400c24912031324ec3c1806877e3880f9f6ef52fea9ca43f.jpg",
+            "price": 2040,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-aeed-7ea3-82df-0bdf6a1f0e7b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af75-7e56-a316-e801ff97ef09",
+            "code": "BUR-003",
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "name": "Crispy Chicken Burger",
+            "subcategory": "Burgers",
+            "description": "Crisp fried chicken fillet, soft bun",
+            "image_url": "/catalog-images/items/3/365928ff41016747c728bbe29d97ba39ec1ba6535b1909af172fc24d4f7bf1b7.jpg",
+            "price": 1610,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af7b-70f9-b426-f5e78da95ac4",
+            "code": "BUR-004",
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "name": "Spicy Crunch Burger",
+            "subcategory": "Burgers",
+            "description": "Crunchy chicken with a chilli kick — pick your heat",
+            "image_url": "/catalog-images/items/3/7e0eb7fe10a73f31d6efaae0e86028895e851677a5a499f2a547d7d4e1fad656.jpg",
+            "price": 1830,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3a-7a56-a7d3-91bf20e2adbb",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af3b-7dba-941c-d455ae255f13",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af81-779d-bb05-0cad41976420",
+            "code": "BUR-005",
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "name": "Plant-Based Burger",
+            "subcategory": "Burgers",
+            "description": "Plant-based patty, sesame bun",
+            "image_url": "/catalog-images/items/3/718ddad3fe30e6fac1983b38bd95208a87735601794423a30944f4ac43c49dd0.jpg",
+            "price": 2150,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": "new",
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af86-7c28-99fd-68aaf7b236fd",
+            "code": "PIT-001",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Pepperoni Pizza",
+            "subcategory": "Pizza",
+            "description": "Pepperoni and mozzarella, classic crust",
+            "image_url": "/catalog-images/items/3/39d4b861df4a74ec198046a33dc49afd1b60f76220a21c9a842929c8b9cd123b.jpg",
+            "price": 3230,
+            "size": "10\"",
+            "station": "Pizza Oven",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af0f-7f64-99a9-d14a9da22066",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af10-7f81-b125-6407fb9f4f5e",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af14-75d2-9483-7a02372c25ce",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af8b-7fd2-b145-78cf35d8a10e",
+            "code": "PIT-002",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Hawaiian Pizza",
+            "subcategory": "Pizza",
+            "description": "Chicken ham, pineapple and mozzarella",
+            "image_url": "/catalog-images/items/3/fb18e972b5dcfc9c5a751f16d7b33f23c906ea89b25e71860079c48c8535c890.jpg",
+            "price": 3120,
+            "size": "10\"",
+            "station": "Pizza Oven",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af0f-7f64-99a9-d14a9da22066",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af10-7f81-b125-6407fb9f4f5e",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af14-75d2-9483-7a02372c25ce",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af91-7322-ac8d-78e85af361ca",
+            "code": "PIT-003",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Truffle Mushroom Pizza",
+            "subcategory": "Pizza",
+            "description": "Mushrooms and truffle cream, mozzarella",
+            "image_url": "/catalog-images/items/3/464c6525be824f433a2dc5ca08066710eb5fd392dd7a5c5d90c947cca3e18724.jpg",
+            "price": 3770,
+            "size": "10\"",
+            "station": "Pizza Oven",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af0f-7f64-99a9-d14a9da22066",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af10-7f81-b125-6407fb9f4f5e",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af14-75d2-9483-7a02372c25ce",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af96-74f5-9e83-4ab713c55674",
+            "code": "PAS-001",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Creamy Carbonara",
+            "subcategory": "Pasta",
+            "description": "Cream sauce, egg and parmesan",
+            "image_url": "/catalog-images/items/3/09660e7d8e7db2e0f475483528a90dbe6e0ab4c4dbc088fa5d0190f22a34c5d6.jpg",
+            "price": 2470,
+            "size": "Regular",
+            "station": "Pasta",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af1a-7cc4-9c67-32ffbb33cfe9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af9a-775c-8b4e-1debf73b8771",
+            "code": "PAS-002",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Aglio Olio Chicken",
+            "subcategory": "Pasta",
+            "description": "Olive oil, garlic and chilli with grilled chicken",
+            "image_url": "/catalog-images/items/3/f9724c3da52c9713cd888e5db5abe938202438c467caffde1d00d202981e36cb.jpg",
+            "price": 2370,
+            "size": "Regular",
+            "station": "Pasta",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af1a-7cc4-9c67-32ffbb33cfe9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3a-7a56-a7d3-91bf20e2adbb",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af3b-7dba-941c-d455ae255f13",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-af9f-7bfb-8109-b5cfe171e92c",
+            "code": "PAS-003",
+            "category_id": "01a2789f-aedb-7451-ac30-f90d63b75bed",
+            "name": "Seafood Marinara",
+            "subcategory": "Pasta",
+            "description": "Tomato marinara with prawns and mussels",
+            "image_url": "/catalog-images/items/3/4ef3dfa8eacaca9298cdf51e4ffa5a8ec92767dc9310ecda82da7eba6852bc09.jpg",
+            "price": 3010,
+            "size": "Regular",
+            "station": "Pasta",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af1a-7cc4-9c67-32ffbb33cfe9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": false,
+                "kiosk": false,
+                "mini_program": false,
+                "mobile_app": false
+            }
+        },
+        {
+            "id": "01a2789f-afa3-7dc2-b771-63e67fe927f2",
+            "code": "STK-001",
+            "category_id": "01a2789f-aedc-76c8-9ac8-b6a6c408869c",
+            "name": "Grilled Chicken Chop",
+            "subcategory": "Grill",
+            "description": "Marinated chicken chop, house brown sauce",
+            "image_url": "/catalog-images/items/3/11e4dec09b3837dcc914d164e9d335d058819f951ed58a8fa91a4d85596a712b.jpg",
+            "price": 2690,
+            "size": "Regular",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afa8-70ac-a61a-c097e532209a",
+            "code": "STK-002",
+            "category_id": "01a2789f-aedc-76c8-9ac8-b6a6c408869c",
+            "name": "Black Pepper Beef Steak",
+            "subcategory": "Grill",
+            "description": "200g beef with black pepper sauce, cooked to order",
+            "image_url": "/catalog-images/items/3/c1556ee23fcb308d32633a9e31cb4cda0081ac7a9fc0c59b48e082df76b0a65f.jpg",
+            "price": 5390,
+            "size": "200g",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af1e-7f3f-944b-9b707112173e",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af21-7049-9d4e-19d7374aeb25",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afad-7451-994a-076b33ce830b",
+            "code": "SAL-001",
+            "category_id": "01a2789f-aedc-76c8-9ac8-b6a6c408869c",
+            "name": "Caesar Salad",
+            "subcategory": "Salad",
+            "description": "Romaine, parmesan and grilled chicken",
+            "image_url": "/catalog-images/items/3/705067c14657f6d4ec22a038a068b0727e676fbc2e7e3dbb7d0319121fb12ed7.jpg",
+            "price": 1930,
+            "size": "Regular",
+            "station": "Cold Kitchen",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af25-7522-ad55-cad710736082",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af26-75d7-8d72-d817ba2b7be4",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afd2-7e39-99bf-e503e6c1ef95",
+            "code": "SID-007",
+            "category_id": "01a2789f-aedc-76c8-9ac8-b6a6c408869c",
+            "name": "Garden Salad",
+            "subcategory": "Salad",
+            "description": "Mixed leaves and garden vegetables",
+            "image_url": "/catalog-images/items/3/ddd7558644cb7b18fd7132062e3706021863fe10c5fd2fad9850a6902cd7bb23.jpg",
+            "price": 1070,
+            "size": "Regular",
+            "station": "Cold Kitchen",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af25-7522-ad55-cad710736082",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af26-75d7-8d72-d817ba2b7be4",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afd7-71d7-8517-7269d5cee3ec",
+            "code": "BRK-001",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Big Breakfast Set",
+            "subcategory": "Breakfast",
+            "description": "Eggs your way, sausage, hash brown and toast",
+            "image_url": "/catalog-images/items/3/7322e25d3ecd3d02e6a69e1fbc5394d225b69b066f020625287b80784fd19d42.jpg",
+            "price": 2040,
+            "size": "Standard",
+            "station": "Grill",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af30-7f33-b623-16501a580820",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afdc-7683-ace5-4b81338619b9",
+            "code": "BRK-002",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Egg & Cheese Muffin",
+            "subcategory": "Breakfast",
+            "description": "Egg and melting cheese in a toasted muffin",
+            "image_url": "/catalog-images/items/3/437c930212947967b8f2f6c63082165ed23d40d10efdd8cf560d7c399e7664d7.jpg",
+            "price": 960,
+            "size": "Single",
+            "station": "Grill",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af30-7f33-b623-16501a580820",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afe0-7820-b4e3-1ddb7c717a1e",
+            "code": "BRK-003",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Chicken Sausage Muffin",
+            "subcategory": "Breakfast",
+            "description": "Chicken sausage in a toasted muffin",
+            "image_url": "/catalog-images/items/3/30dd0f0027c0f961926ab6c3ffd05918f5b3789739d275a95fbc0bc377904db0.jpg",
+            "price": 1070,
+            "size": "Single",
+            "station": "Grill",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af30-7f33-b623-16501a580820",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afe4-7cd4-a629-987ad04a589e",
+            "code": "BRK-004",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Pancake Stack",
+            "subcategory": "Breakfast",
+            "description": "Three pancakes, butter and syrup",
+            "image_url": "/catalog-images/items/3/766ea9a43cc796cdf4d05d2edb7ba8bfb4c4775366ebc2b9682b4066b386e749.jpg",
+            "price": 1390,
+            "size": "3 pcs",
+            "station": "Griddle",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af29-7964-ad6c-7c50d449e536",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afe9-70fd-b72f-03179e09d267",
+            "code": "BRK-005",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Nasi Lemak",
+            "subcategory": "Breakfast",
+            "description": "Coconut rice, sambal, egg, peanuts and anchovies",
+            "image_url": "/catalog-images/items/3/cbbd840dcf8219eb4144672d5e3e7c687ee779b9ea10e9eb806163bff5c6dd5b.jpg",
+            "price": 1610,
+            "size": "Regular",
+            "station": "Prep",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af30-7f33-b623-16501a580820",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3a-7a56-a7d3-91bf20e2adbb",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af3b-7dba-941c-d455ae255f13",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afee-74e9-8984-9e691abb0ca1",
+            "code": "BRK-006",
+            "category_id": "01a2789f-aedd-792f-a8ec-cb49fcabdc77",
+            "name": "Hash Brown",
+            "subcategory": "Breakfast",
+            "description": "Two golden hash browns",
+            "image_url": "/catalog-images/items/3/7ed4a133127f2966df458ae9d90ccbf0c109cfab7f63e323616098b224b95066.jpg",
+            "price": 640,
+            "size": "2 pcs",
+            "station": "Fryer",
+            "daypart": {
+                "name": "Breakfast",
+                "starts": "07:00",
+                "ends": "11:00"
+            },
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afb1-7a24-85ae-a5623ba3e7c5",
+            "code": "APP-001",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Loaded Fries",
+            "subcategory": "Appetizer",
+            "description": "Fries under melted cheese sauce",
+            "image_url": "/catalog-images/items/3/067604749f0d16798cb9c9eb2839ed4667e94541dd78d0d8129de2473f2bbbce.jpg",
+            "price": 1390,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afb5-7d53-8620-26f41c63acd1",
+            "code": "APP-002",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Onion Rings",
+            "subcategory": "Appetizer",
+            "description": "Golden battered onion rings",
+            "image_url": "/catalog-images/items/3/77dc0218bcfeb0da9be5e3997f322393a0577e38b5846ee7abd58e14590a3c92.jpg",
+            "price": 1070,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afba-72a3-b513-974064f4cfcc",
+            "code": "APP-003",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Mozzarella Sticks",
+            "subcategory": "Appetizer",
+            "description": "Crumbed mozzarella, six to a basket",
+            "image_url": "/catalog-images/items/3/b4c56c60203f33686817a4ac2416b4818921612848b814a8e7229621a081911b.jpg",
+            "price": 1610,
+            "size": "6 pcs",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afbd-7a4d-87c5-647d6527a1b0",
+            "code": "SID-001",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Regular Fries",
+            "subcategory": "Sides",
+            "description": "Salted, straight from the fryer",
+            "image_url": "/catalog-images/items/3/cab27dc2e8815cc5092c262e83ca93746d45f0811d6068120b9f676170049ec2.jpg",
+            "price": 750,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afc1-77be-9c73-4ce55a6ea340",
+            "code": "SID-002",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Large Fries",
+            "subcategory": "Sides",
+            "description": "The same fries, more of them",
+            "image_url": "/catalog-images/items/3/f39e89c7c5131b6489ca19933fdbe2039345a469f62779c776c0bdb928486606.jpg",
+            "price": 1070,
+            "size": "Large",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afc5-79ba-9198-4ceb1a49285c",
+            "code": "SID-003",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Cheesy Potato Wedges",
+            "subcategory": "Sides",
+            "description": "Potato wedges under cheese sauce",
+            "image_url": "/catalog-images/items/3/beffef05312c8bc47f5828afa901885de693b95bbb30b750c53aed090890530f.jpg",
+            "price": 1180,
+            "size": "Regular",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afc9-7b0e-bc3e-9f0a91558c27",
+            "code": "SID-004",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Chicken Nuggets",
+            "subcategory": "Sides",
+            "description": "Six nuggets, sauce on the side",
+            "image_url": "/catalog-images/items/3/3cf269c0d7c8b03f52a35240c255ebeb2217511fda19e3b0649a88c81b0ef368.jpg",
+            "price": 1290,
+            "size": "6 pcs",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afcd-7cb4-82d6-60a60fcf19fa",
+            "code": "SID-005",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Coleslaw",
+            "subcategory": "Sides",
+            "description": "Cool, crunchy, creamy",
+            "image_url": "/catalog-images/items/3/51981d1eadf3ca962c3c925aa2782eb62752b428241697420d15b5d802938a08.jpg",
+            "price": 640,
+            "size": "Regular",
+            "station": "Cold Kitchen",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-afcf-7d47-b9da-60672ecdfec1",
+            "code": "SID-006",
+            "category_id": "01a2789f-aede-7b1e-9cf3-9fd91b2fca8e",
+            "name": "Soup of the Day",
+            "subcategory": "Sides",
+            "description": "Ask the crew what's in the pot today",
+            "image_url": "/catalog-images/items/3/555ec2aa6706b42962a8d362532b726e7b5155556863387fe603586ed1e41feb.jpg",
+            "price": 960,
+            "size": "Bowl",
+            "station": "Prep",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-aff2-7791-8407-1bfd5b466c13",
+            "code": "DRK-001",
+            "category_id": "01a2789f-aedf-7c8f-ae45-0a8c595cb44e",
+            "name": "Americano",
+            "subcategory": "Coffee",
+            "description": "Double shot, hot or iced",
+            "image_url": "/catalog-images/items/3/55ba1086f9e0c954f34d1b96b1b94a41ce0b72cc32ce96f4e0680f76d7d82bd9.jpg",
+            "price": 960,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-aff7-7c66-ba45-89c8fac3e7b7",
+            "code": "DRK-002",
+            "category_id": "01a2789f-aedf-7c8f-ae45-0a8c595cb44e",
+            "name": "Café Latte",
+            "subcategory": "Coffee",
+            "description": "Espresso and steamed milk",
+            "image_url": "/catalog-images/items/3/6337e0c1c6631290bf374cc78b1345fdf6a7fa7b4c7da4b781577f33947e199e.jpg",
+            "price": 1290,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-affc-7e18-8dc5-5bf6d812cd9a",
+            "code": "DRK-009",
+            "category_id": "01a2789f-aedf-7c8f-ae45-0a8c595cb44e",
+            "name": "Cappuccino",
+            "subcategory": "Coffee",
+            "description": "Espresso under a thick milk foam",
+            "image_url": "/catalog-images/items/3/c9292a217d07eb79ab3fd7f400fe59ee825179e52215423d4fb4d3004d8a88ac.jpg",
+            "price": 1390,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b002-72dd-86da-b4b0a0becd1e",
+            "code": "DRK-010",
+            "category_id": "01a2789f-aedf-7c8f-ae45-0a8c595cb44e",
+            "name": "Hot Chocolate",
+            "subcategory": "Hot Beverage",
+            "description": "Rich chocolate, steamed milk",
+            "image_url": "/catalog-images/items/3/4af2ff3ddaa568c939ad59fa2f58398f5ebc885f921452b76211ad81c38a5b51.jpg",
+            "price": 1290,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b007-7547-908f-350b2f1a1589",
+            "code": "DRK-003",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Iced Lemon Tea",
+            "subcategory": "Tea",
+            "description": "Freshly brewed, over ice",
+            "image_url": "/catalog-images/items/3/568bc809faa43d6ee7d7ea0c1ee2035a2271186f55d35e3afaca11e60de11cb5.jpg",
+            "price": 850,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b00d-7799-9d15-e18ef573925d",
+            "code": "DRK-012",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Iced Green Tea",
+            "subcategory": "Tea",
+            "description": "Light and refreshing, over ice",
+            "image_url": "/catalog-images/items/3/7391c7f49b17ad7fdf6a88618c0b768b4ad065a3509906a6cad1465d34f52758.jpg",
+            "price": 850,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af05-7624-9ecc-2574a035e629",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b013-7b43-a4f3-bbcaa994ec12",
+            "code": "DRK-005",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Coca-Cola",
+            "subcategory": "Soft Drinks",
+            "description": "Ice cold",
+            "image_url": "/catalog-images/items/3/5cd6441bb11a99c309018315ef88b0785a2c2fda63aa08a7a5d7c4858cc1aafb.jpg",
+            "price": 750,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b019-727a-a711-0ab174edd05d",
+            "code": "DRK-006",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Sprite",
+            "subcategory": "Soft Drinks",
+            "description": "Ice cold",
+            "image_url": "/catalog-images/items/3/b15b4f70ee8666053172b312d10dd363139616a7a8b56f10d2f7ddddfcef52a0.jpg",
+            "price": 750,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b01e-7a4d-a6bb-d49c99fe2213",
+            "code": "DRK-007",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Mineral Water",
+            "subcategory": "Soft Drinks",
+            "description": "500ml still water",
+            "image_url": "/catalog-images/items/3/ceb780720810407146d9da2a99cf57487b6c74c41562d4eed93fb4635d49eb10.jpg",
+            "price": 490,
+            "size": "500ml",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b020-7e08-a8b7-86a66fb1c630",
+            "code": "DRK-008",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Fresh Orange Juice",
+            "subcategory": "Juice",
+            "description": "Squeezed to order",
+            "image_url": "/catalog-images/items/3/aa1a1074ba32e5d0992ef408febfb552909ec5ad1a951669bc944a49ca17f045.jpg",
+            "price": 1390,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b026-73fb-95b5-f4fb317ac56f",
+            "code": "DRK-004",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Chocolate Milkshake",
+            "subcategory": "Milkshake",
+            "description": "Thick chocolate shake",
+            "image_url": "/catalog-images/items/3/16e559aa009a3d15d0b5d3091042a308f031214b746122a411d651c1e0178c81.jpg",
+            "price": 1500,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3f-735c-9e1c-904eb86eedf9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b02c-7522-9dbc-79455a17cc80",
+            "code": "DRK-011",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Strawberry Milkshake",
+            "subcategory": "Milkshake",
+            "description": "Thick strawberry shake",
+            "image_url": "/catalog-images/items/3/be310a369f50d21e725ff87b819491322f441b710ebca172d12187013a7f0f0a.jpg",
+            "price": 1500,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af01-743d-926e-d85001aa14a2",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3f-735c-9e1c-904eb86eedf9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b033-7c10-8ff3-f1b65ad08504",
+            "code": "DRK-013",
+            "category_id": "01a2789f-aee0-7e6e-88be-37b1017b057d",
+            "name": "Vanilla Milkshake",
+            "subcategory": "Milkshake",
+            "description": "Limited run — while stocks last",
+            "image_url": "/catalog-images/items/3/a43255620634356c3b6bbd0db5fab27e6d4e6eff302607eed701dfe61b73637a.jpg",
+            "price": 1720,
+            "size": "Regular",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": "limited_edition",
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-aefe-7185-921f-a152186aed25",
+                    "required": true,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "modifier_group_id": "01a2789f-af3f-735c-9e1c-904eb86eedf9",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+                    "required": false,
+                    "defaults": [
+                        {
+                            "option_id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": false,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b039-7370-8fef-1c58566a7f78",
+            "code": "DES-001",
+            "category_id": "01a2789f-aee1-7fa9-adab-92eec9e232b4",
+            "name": "New York Cheesecake",
+            "subcategory": "Cake",
+            "description": "Baked cheesecake, graham base",
+            "image_url": "/catalog-images/items/3/96200e3d75933c20f9f6f290f4e3a9deeb86963aaf0a3dbf5949a5a9da133e00.jpg",
+            "price": 1720,
+            "size": "Slice",
+            "station": "Dessert",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af29-7964-ad6c-7c50d449e536",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b03d-767e-a7e2-b5694dbffd63",
+            "code": "DES-002",
+            "category_id": "01a2789f-aee1-7fa9-adab-92eec9e232b4",
+            "name": "Chocolate Lava Cake",
+            "subcategory": "Cake",
+            "description": "Warm cake with a molten centre",
+            "image_url": "/catalog-images/items/3/9bcd5c40c607c6be9e7e39a9a67fb2b0f1b705b1370a864060bbc99e99f652b7.jpg",
+            "price": 1830,
+            "size": "Single",
+            "station": "Dessert",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af29-7964-ad6c-7c50d449e536",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b041-7a83-b302-03df917b4542",
+            "code": "DES-003",
+            "category_id": "01a2789f-aee1-7fa9-adab-92eec9e232b4",
+            "name": "Vanilla Ice Cream Sundae",
+            "subcategory": "Ice Cream",
+            "description": "Vanilla soft serve with your choice of sauce",
+            "image_url": null,
+            "price": 1180,
+            "size": "Regular",
+            "station": "Dessert",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [
+                {
+                    "modifier_group_id": "01a2789f-af29-7964-ad6c-7c50d449e536",
+                    "required": false,
+                    "defaults": []
+                },
+                {
+                    "modifier_group_id": "01a2789f-af2d-7dae-83be-78d37539e717",
+                    "required": false,
+                    "defaults": []
+                }
+            ],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b074-7391-9236-947f1f00c359",
+            "code": "ADD-001",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Add Cheese Slice",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 270,
+            "size": "Standard",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b076-7431-ba24-4e3b50c415e8",
+            "code": "ADD-002",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Add Beef Patty",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 640,
+            "size": "Standard",
+            "station": "Grill",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b078-74c8-9444-751fb692a7f4",
+            "code": "ADD-003",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Upgrade to Large Fries",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 380,
+            "size": "Large",
+            "station": "Fryer",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b07a-753b-a476-ae0e70df6bd5",
+            "code": "ADD-004",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Upgrade to Large Drink",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 220,
+            "size": "Large",
+            "station": "Beverage",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b07c-78c0-a7b8-2d27c8158001",
+            "code": "ADD-005",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Garlic Bread",
+            "subcategory": "Add-ons",
+            "description": "Two pieces, warm from the oven",
+            "image_url": "/catalog-images/items/3/b9726a9aef2f18667d099bc2c9793c0601e7dbcbfccf8c4ccb0c26ac3f96e26b.jpg",
+            "price": 640,
+            "size": "2 pcs",
+            "station": "Oven",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b07e-79ce-9f60-5650549cad3f",
+            "code": "ADD-006",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "BBQ Sauce",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 160,
+            "size": "Cup",
+            "station": "Prep",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b080-79f3-aa87-c57fd5b14e80",
+            "code": "ADD-007",
+            "category_id": "01a2789f-aee3-71a1-8979-726c8e1dbbfa",
+            "name": "Truffle Mayo Dip",
+            "subcategory": "Add-ons",
+            "description": null,
+            "image_url": null,
+            "price": 310,
+            "size": "Cup",
+            "station": "Prep",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b082-7b12-9cd8-27f4e82af356",
+            "code": "MER-001",
+            "category_id": "01a2789f-aee4-732b-9d81-ab5da8276905",
+            "name": "Reusable Tumbler",
+            "subcategory": "Merchandise",
+            "description": "500ml, keeps drinks cold",
+            "image_url": "/catalog-images/items/3/bf040972492570ad905d7a90c6832e1173973b5c3fc40d11108a27d8e75f6c39.jpg",
+            "price": 3230,
+            "size": "500ml",
+            "station": "Retail",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b084-7aac-8791-2cb0840fdada",
+            "code": "MER-002",
+            "category_id": "01a2789f-aee4-732b-9d81-ab5da8276905",
+            "name": "Canvas Tote Bag",
+            "subcategory": "Merchandise",
+            "description": "Sturdy cotton canvas",
+            "image_url": "/catalog-images/items/3/74a4ef5446ad4aa538160d911b962c9414463905921517ae0894fa01883c1b7c.jpg",
+            "price": 2690,
+            "size": "Standard",
+            "station": "Retail",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b086-738d-a173-3a4836e820bf",
+            "code": "MER-003",
+            "category_id": "01a2789f-aee4-732b-9d81-ab5da8276905",
+            "name": "Baseball Cap",
+            "subcategory": "Merchandise",
+            "description": "One size, adjustable",
+            "image_url": "/catalog-images/items/3/0687e3d9a08f8722828c05081cdd85e7921a4676e71021cd2bfcd00b8ac7f352.jpg",
+            "price": 4310,
+            "size": "One size",
+            "station": "Retail",
+            "daypart": null,
+            "badge": "new",
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        },
+        {
+            "id": "01a2789f-b087-7d2f-903e-8ec4e235792f",
+            "code": "MER-004",
+            "category_id": "01a2789f-aee4-732b-9d81-ab5da8276905",
+            "name": "Gift Card RM50",
+            "subcategory": "Merchandise",
+            "description": "Spend it any way you like",
+            "image_url": "/catalog-images/items/3/ab3eaa0dc66b36bf7cdca8a1b3af0567bff1af17098e8492e94aed23a51d6671.jpg",
+            "price": 5000,
+            "size": "RM50",
+            "station": "Retail",
+            "daypart": null,
+            "badge": null,
+            "combo_contents": null,
+            "modifier_groups": [],
+            "availability": {
+                "pos": true,
+                "kiosk": true,
+                "mini_program": true,
+                "mobile_app": true
+            }
+        }
+    ],
+    "modifier_groups": [
+        {
+            "id": "01a2789f-aee6-774b-a3f0-aa4b9001e51b",
+            "code": "MOD-001",
+            "name": "Cheese",
+            "full_name": "Cheese Options",
+            "min": 0,
+            "max": 2,
+            "slot": 4,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-aee7-7e83-84cb-6baf0e3b5608",
+                    "code": "MOD-001-01",
+                    "name": "Add Cheese Slice",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-aeeb-7a9b-8792-74062a056166",
+                    "code": "MOD-001-02",
+                    "name": "Double Cheese",
+                    "price": 400,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-aeec-7c56-af3e-7d6398100754",
+                    "code": "MOD-001-03",
+                    "name": "Vegan Cheese",
+                    "price": 350,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-aeed-7ea3-82df-0bdf6a1f0e7b",
+            "code": "MOD-002",
+            "name": "Extra Protein",
+            "full_name": "Extra Protein",
+            "min": 0,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-aeee-7cd4-8b34-0acb5afa5b70",
+                    "code": "MOD-002-01",
+                    "name": "Add Beef Patty",
+                    "price": 590,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aeef-7b47-b619-f153149e5af0",
+                    "code": "MOD-002-02",
+                    "name": "Add Grilled Chicken",
+                    "price": 550,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef0-794f-bb00-543162fa0777",
+                    "code": "MOD-002-03",
+                    "name": "Add Plant-Based Patty",
+                    "price": 650,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-aef1-77d7-beb5-6948ab5ade20",
+            "code": "MOD-003",
+            "name": "Side",
+            "full_name": "Side Upgrade",
+            "min": 1,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-aef2-7568-93b9-5dda629ae0d7",
+                    "code": "MOD-003-01",
+                    "name": "Regular Fries",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef3-7364-b9d0-495ce750daff",
+                    "code": "MOD-003-02",
+                    "name": "Upgrade to Large Fries",
+                    "price": 350,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef4-70c4-b2df-73fc6e0cc3aa",
+                    "code": "MOD-003-03",
+                    "name": "Onion Rings",
+                    "price": 450,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef4-7e8f-b2df-73fc6ed20d03",
+                    "code": "MOD-003-04",
+                    "name": "Loaded Fries",
+                    "price": 590,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef5-7beb-8bd7-dc71dafb8c25",
+                    "code": "MOD-003-05",
+                    "name": "Cheesy Potato Wedges",
+                    "price": 490,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef6-79ae-9c7f-978c3e998e9f",
+                    "code": "MOD-003-06",
+                    "name": "Garden Salad",
+                    "price": 390,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-aef7-773b-a58b-02e21ff64806",
+            "code": "MOD-004",
+            "name": "Drink",
+            "full_name": "Drink Selection",
+            "min": 1,
+            "max": 1,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-aef8-745e-9597-30c6d3093225",
+                    "code": "MOD-004-01",
+                    "name": "Coca-Cola",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef9-71e7-b50d-bc1639842923",
+                    "code": "MOD-004-02",
+                    "name": "Sprite",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aef9-7f37-b50d-bc1639f45dc9",
+                    "code": "MOD-004-03",
+                    "name": "Iced Lemon Tea",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aefa-7c9f-8c66-904d11032527",
+                    "code": "MOD-004-04",
+                    "name": "Iced Green Tea",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aefb-7a04-9c15-35ca6904586c",
+                    "code": "MOD-004-05",
+                    "name": "Mineral Water",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aefc-772b-a6e1-e32860a22ea7",
+                    "code": "MOD-004-06",
+                    "name": "Americano",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-aefd-745e-821e-71c75fd4ac7e",
+                    "code": "MOD-004-07",
+                    "name": "Café Latte",
+                    "price": 300,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-aefe-7185-921f-a152186aed25",
+            "code": "MOD-005",
+            "name": "Size",
+            "full_name": "Drink Size",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-aeff-7249-976e-3c908e30aa2f",
+                    "code": "MOD-005-01",
+                    "name": "Regular",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af00-7385-90c4-5467ec9120cc",
+                    "code": "MOD-005-02",
+                    "name": "Large",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af01-743d-926e-d85001aa14a2",
+            "code": "MOD-006",
+            "name": "Ice",
+            "full_name": "Ice Level",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af02-74bc-9c1d-6ae631025739",
+                    "code": "MOD-006-01",
+                    "name": "No Ice",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af03-750a-9f49-d4f697a77044",
+                    "code": "MOD-006-02",
+                    "name": "Less Ice",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af04-75b2-8ab3-3df6242e2523",
+                    "code": "MOD-006-03",
+                    "name": "Regular Ice",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af05-7624-9ecc-2574a035e629",
+            "code": "MOD-007",
+            "name": "Sugar",
+            "full_name": "Sugar Level",
+            "min": 1,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af06-7641-9807-98db76e96f6f",
+                    "code": "MOD-007-01",
+                    "name": "No Sugar",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af07-76c4-9d79-162a777df3ef",
+                    "code": "MOD-007-02",
+                    "name": "Less Sugar",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af08-778d-a2d8-a02608e78f16",
+                    "code": "MOD-007-03",
+                    "name": "Regular Sugar",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af09-78c4-99b8-2e4c4a878db1",
+            "code": "MOD-008",
+            "name": "Sauces",
+            "full_name": "Sauce Selection",
+            "min": 0,
+            "max": 3,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af0a-7958-b511-e462994d6581",
+                    "code": "MOD-008-01",
+                    "name": "BBQ Sauce",
+                    "price": 150,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af0b-7a93-bad8-0c12f2e88719",
+                    "code": "MOD-008-02",
+                    "name": "Truffle Mayo",
+                    "price": 290,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af0c-7c08-9eeb-44d370ed9270",
+                    "code": "MOD-008-03",
+                    "name": "Garlic Aioli",
+                    "price": 150,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af0d-7d89-9171-83fdb2986a50",
+                    "code": "MOD-008-04",
+                    "name": "Spicy Mayo",
+                    "price": 150,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af0e-7ef5-8c9d-fdf6961f25d3",
+                    "code": "MOD-008-05",
+                    "name": "Chilli Sauce",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af0f-7f64-99a9-d14a9da22066",
+            "code": "MOD-009",
+            "name": "Crust",
+            "full_name": "Pizza Crust",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af10-7f81-b125-6407fb9f4f5e",
+                    "code": "MOD-009-01",
+                    "name": "Classic Crust",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af12-704d-b00c-6eb765b839ce",
+                    "code": "MOD-009-02",
+                    "name": "Thin Crust",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af13-7170-a9eb-a867ce539439",
+                    "code": "MOD-009-03",
+                    "name": "Cheese Burst Crust",
+                    "price": 500,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af14-75d2-9483-7a02372c25ce",
+            "code": "MOD-010",
+            "name": "Toppings",
+            "full_name": "Pizza Toppings",
+            "min": 0,
+            "max": 5,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af15-767e-9293-5c9405341bd4",
+                    "code": "MOD-010-01",
+                    "name": "Extra Pepperoni",
+                    "price": 490,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af16-7789-b463-9c81a5fae76c",
+                    "code": "MOD-010-02",
+                    "name": "Extra Cheese",
+                    "price": 390,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af17-78e1-a237-24ca761891aa",
+                    "code": "MOD-010-03",
+                    "name": "Mushrooms",
+                    "price": 290,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af18-7a5a-b779-bb13c9bfe97b",
+                    "code": "MOD-010-04",
+                    "name": "Jalapeños",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af19-7b91-832f-6a879e67535a",
+                    "code": "MOD-010-05",
+                    "name": "Pineapple",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af1a-7cc4-9c67-32ffbb33cfe9",
+            "code": "MOD-011",
+            "name": "Add-ons",
+            "full_name": "Pasta Add-ons",
+            "min": 0,
+            "max": 3,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af1b-7cd9-ba54-137dbc8e92aa",
+                    "code": "MOD-011-01",
+                    "name": "Add Grilled Chicken",
+                    "price": 550,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af1c-7d2b-bd08-3efc71a5a5f2",
+                    "code": "MOD-011-02",
+                    "name": "Add Mushrooms",
+                    "price": 290,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af1d-7e24-9af7-1a0f79fba665",
+                    "code": "MOD-011-03",
+                    "name": "Add Parmesan Cheese",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af1e-7f3f-944b-9b707112173e",
+            "code": "MOD-012",
+            "name": "Doneness",
+            "full_name": "Steak Doneness",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af1f-7f43-9af0-a81a2fb69d74",
+                    "code": "MOD-012-01",
+                    "name": "Rare",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af21-7049-9d4e-19d7374aeb25",
+                    "code": "MOD-012-02",
+                    "name": "Medium Rare",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af22-7133-814e-568340debd32",
+                    "code": "MOD-012-03",
+                    "name": "Medium",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af23-71fb-90c2-a0e505d902c5",
+                    "code": "MOD-012-04",
+                    "name": "Medium Well",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af24-73ce-8e7b-03c50ab4ec6a",
+                    "code": "MOD-012-05",
+                    "name": "Well Done",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af25-7522-ad55-cad710736082",
+            "code": "MOD-013",
+            "name": "Dressing",
+            "full_name": "Salad Dressing",
+            "min": 1,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af26-75d7-8d72-d817ba2b7be4",
+                    "code": "MOD-013-01",
+                    "name": "Caesar Dressing",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af27-76b0-bdbc-28652a394fc9",
+                    "code": "MOD-013-02",
+                    "name": "Balsamic Vinaigrette",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af28-7814-841c-6c24887e8c6d",
+                    "code": "MOD-013-03",
+                    "name": "Thousand Island",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af29-7964-ad6c-7c50d449e536",
+            "code": "MOD-014",
+            "name": "Extras",
+            "full_name": "Dessert Extras",
+            "min": 0,
+            "max": 3,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af2a-7a20-b8a0-0a0064304a2f",
+                    "code": "MOD-014-01",
+                    "name": "Vanilla Ice Cream Scoop",
+                    "price": 490,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af2b-7ad9-b5b2-26ba435eb527",
+                    "code": "MOD-014-02",
+                    "name": "Chocolate Sauce",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af2c-7c08-84fc-5b825005d54d",
+                    "code": "MOD-014-03",
+                    "name": "Whipped Cream",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af2d-7dae-83be-78d37539e717",
+            "code": "MOD-015",
+            "name": "Packaging",
+            "full_name": "Packaging",
+            "min": 0,
+            "max": 1,
+            "slot": 4,
+            "takeaway_only": true,
+            "options": [
+                {
+                    "id": "01a2789f-af2e-7e31-8f6c-ce38937c7053",
+                    "code": "MOD-015-01",
+                    "name": "No Cutlery",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af2f-7ec4-a168-4a62f38b9553",
+                    "code": "MOD-015-02",
+                    "name": "Include Cutlery",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af30-7f33-b623-16501a580820",
+            "code": "MOD-016",
+            "name": "Egg",
+            "full_name": "Egg Style",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af32-7153-9a9f-f43e00a0095b",
+                    "code": "MOD-016-01",
+                    "name": "Sunny Side Up",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af33-729f-9fe9-375aa1fa085b",
+                    "code": "MOD-016-02",
+                    "name": "Scrambled",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af34-7424-9444-99eb147d92e7",
+                    "code": "MOD-016-03",
+                    "name": "Omelette",
+                    "price": 100,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af35-7585-852c-965ae5a2a897",
+                    "code": "MOD-016-04",
+                    "name": "No Egg",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af36-7666-9350-bf80487b7ddc",
+            "code": "MOD-017",
+            "name": "Kids Drink",
+            "full_name": "Kids Drink",
+            "min": 1,
+            "max": 1,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af37-7764-84a2-1f05c0bc2a0c",
+                    "code": "MOD-017-01",
+                    "name": "Hot Chocolate",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af38-7810-ad07-0f99446cacb6",
+                    "code": "MOD-017-02",
+                    "name": "Mineral Water",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af39-7926-b42f-31dae9d34895",
+                    "code": "MOD-017-03",
+                    "name": "Iced Lemon Tea",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af3a-7a56-a7d3-91bf20e2adbb",
+            "code": "MOD-018",
+            "name": "Spice Level",
+            "full_name": "Spice Level",
+            "min": 1,
+            "max": 1,
+            "slot": 1,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af3b-7dba-941c-d455ae255f13",
+                    "code": "MOD-018-01",
+                    "name": "Mild",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af3d-70fd-925f-ee7d55c13f00",
+                    "code": "MOD-018-02",
+                    "name": "Medium Spicy",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af3e-7231-b560-04c565a5e032",
+                    "code": "MOD-018-03",
+                    "name": "Extra Spicy",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af3f-735c-9e1c-904eb86eedf9",
+            "code": "MOD-019",
+            "name": "Topping",
+            "full_name": "Milkshake Topping",
+            "min": 0,
+            "max": 2,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af40-73d2-93d6-da7394ea97ac",
+                    "code": "MOD-019-01",
+                    "name": "Oreo Crumble",
+                    "price": 290,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af41-7537-8985-ac0d4efa5c59",
+                    "code": "MOD-019-02",
+                    "name": "Chocolate Chips",
+                    "price": 250,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af42-767a-acce-16f2a404aea1",
+                    "code": "MOD-019-03",
+                    "name": "Whipped Cream",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af43-77be-bb7b-2f09bcdcb7c8",
+            "code": "MOD-020",
+            "name": "Straw",
+            "full_name": "Cutlery & Straw",
+            "min": 0,
+            "max": 1,
+            "slot": 4,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af44-77e3-aca8-a01ce9716cc6",
+                    "code": "MOD-020-01",
+                    "name": "Include Straw",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af45-78dd-ac2b-ec2b502c7bde",
+                    "code": "MOD-020-02",
+                    "name": "No Straw",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af46-79e7-a304-24d2aa844c2b",
+            "code": "MOD-021",
+            "name": "4 drinks included",
+            "full_name": "Family Feast drinks (choose 4)",
+            "min": 4,
+            "max": 4,
+            "slot": 3,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af47-7b26-82b5-46c88e6f93d7",
+                    "code": "MOD-021-01",
+                    "name": "Coca-Cola",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af48-7bba-887a-93a73eea70b6",
+                    "code": "MOD-021-02",
+                    "name": "Sprite",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af49-7e7a-b4eb-eb5c01d20f98",
+                    "code": "MOD-021-03",
+                    "name": "Iced Lemon Tea",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af4a-7fb6-bc78-9a15493ea40d",
+                    "code": "MOD-021-04",
+                    "name": "Iced Green Tea",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af4c-7178-9395-35be16e8719f",
+                    "code": "MOD-021-05",
+                    "name": "Mineral Water",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af4d-72b8-a647-499ce46084cc",
+                    "code": "MOD-021-06",
+                    "name": "Americano",
+                    "price": 200,
+                    "is_default": false,
+                    "takes_quantity": true
+                },
+                {
+                    "id": "01a2789f-af4e-73ca-be51-f042685e28a5",
+                    "code": "MOD-021-07",
+                    "name": "Café Latte",
+                    "price": 300,
+                    "is_default": false,
+                    "takes_quantity": true
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af4f-76a7-aa26-033241ba80b4",
+            "code": "MOD-022",
+            "name": "Side",
+            "full_name": "Chicken Chop Combo side",
+            "min": 1,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af50-7818-b402-02bff4e21e85",
+                    "code": "MOD-022-01",
+                    "name": "Soup of the Day",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af51-78ed-8d43-4378d94efb9d",
+                    "code": "MOD-022-02",
+                    "name": "Regular Fries",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af52-799d-8b42-580ecc913680",
+                    "code": "MOD-022-03",
+                    "name": "Upgrade to Large Fries",
+                    "price": 350,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af53-7a18-b57d-886004ac900e",
+                    "code": "MOD-022-04",
+                    "name": "Onion Rings",
+                    "price": 450,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af54-7b37-8541-3a4eb1d69d0b",
+                    "code": "MOD-022-05",
+                    "name": "Loaded Fries",
+                    "price": 590,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af55-7e0c-b74b-b52b8ed42ad2",
+                    "code": "MOD-022-06",
+                    "name": "Cheesy Potato Wedges",
+                    "price": 490,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af57-709f-b966-215d25ae4846",
+                    "code": "MOD-022-07",
+                    "name": "Garden Salad",
+                    "price": 390,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-af58-7218-bf4f-e5ed1f259594",
+            "code": "MOD-023",
+            "name": "Side",
+            "full_name": "Big Breakfast Combo side",
+            "min": 1,
+            "max": 1,
+            "slot": 2,
+            "takeaway_only": false,
+            "options": [
+                {
+                    "id": "01a2789f-af59-7399-9d57-3cd224a61bf0",
+                    "code": "MOD-023-01",
+                    "name": "Hash Brown",
+                    "price": 0,
+                    "is_default": true,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5a-7506-87dc-c05ab56b53dd",
+                    "code": "MOD-023-02",
+                    "name": "Regular Fries",
+                    "price": 0,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5b-75f3-a829-4401ad4033f0",
+                    "code": "MOD-023-03",
+                    "name": "Upgrade to Large Fries",
+                    "price": 350,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5c-77f7-9c58-5da4353c9b1c",
+                    "code": "MOD-023-04",
+                    "name": "Onion Rings",
+                    "price": 450,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5d-7883-9fa0-2383de3c9545",
+                    "code": "MOD-023-05",
+                    "name": "Loaded Fries",
+                    "price": 590,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5e-79a5-9d09-5eb4e3b6e280",
+                    "code": "MOD-023-06",
+                    "name": "Cheesy Potato Wedges",
+                    "price": 490,
+                    "is_default": false,
+                    "takes_quantity": false
+                },
+                {
+                    "id": "01a2789f-af5f-7a62-983d-532f9c12d2e4",
+                    "code": "MOD-023-07",
+                    "name": "Garden Salad",
+                    "price": 390,
+                    "is_default": false,
+                    "takes_quantity": false
+                }
+            ]
+        }
+    ],
+    "discounts": [
+        {
+            "id": "01a2789f-b08c-766e-ac3e-d71226c80b6a",
+            "code": "SENIOR-10",
+            "name": "Senior Citizen 10%",
+            "description": "For guests aged 60+, check ID at counter",
+            "level": "bill",
+            "percent_bp": 1000,
+            "amount": null,
+            "cap": 2000,
+            "category_id": null,
+            "requires_permission": null,
+            "days": null
+        },
+        {
+            "id": "01a2789f-b08e-7a08-a811-7a1387f651df",
+            "code": "MALL-TENANT-15",
+            "name": "Mall Tenant 15%",
+            "description": "Mid Valley tenant pass required",
+            "level": "bill",
+            "percent_bp": 1500,
+            "amount": null,
+            "cap": 3000,
+            "category_id": null,
+            "requires_permission": null,
+            "days": null
+        },
+        {
+            "id": "01a2789f-b08f-7c41-b492-9f5df1d6cade",
+            "code": "STUDENT-COMBO-5",
+            "name": "Student Combo RM 5",
+            "description": "RM 5 off one combo, check student ID",
+            "level": "item",
+            "percent_bp": null,
+            "amount": 500,
+            "cap": null,
+            "category_id": "01a2789f-aed8-7b2f-96a5-3feec8374a41",
+            "requires_permission": null,
+            "days": null
+        },
+        {
+            "id": "01a2789f-b090-7c97-8ec2-63918de867d3",
+            "code": "BURGER-TUESDAY-20",
+            "name": "Burger Tuesday 20%",
+            "description": "Burgers only, Tuesdays",
+            "level": "item",
+            "percent_bp": 2000,
+            "amount": null,
+            "cap": null,
+            "category_id": "01a2789f-aeda-71f3-826f-eab0e48f1aff",
+            "requires_permission": null,
+            "days": [
+                2
+            ]
+        },
+        {
+            "id": "01a2789f-b091-7b43-9a4f-0cdd581f7488",
+            "code": "SERVICE-RECOVERY-5",
+            "name": "Service Recovery RM 5",
+            "description": "Manager approval needed",
+            "level": "bill",
+            "percent_bp": null,
+            "amount": 500,
+            "cap": null,
+            "category_id": null,
+            "requires_permission": "apply_manager_discount",
+            "days": null
+        }
+    ],
+    "reasons": [
+        {
+            "id": "01a2789f-b0a6-7f68-a423-03cccded6b8e",
+            "kind": "add_float",
+            "text": "Opening float"
+        },
+        {
+            "id": "01a2789f-b0a7-7f89-bda0-34e16be9a3de",
+            "kind": "add_float",
+            "text": "Top up change"
+        },
+        {
+            "id": "01a2789f-b09e-7eb8-8cc0-532d49d84fee",
+            "kind": "cancel",
+            "text": "Customer changed mind"
+        },
+        {
+            "id": "01a2789f-b09f-7f6c-9c10-a8c05e880ff4",
+            "kind": "cancel",
+            "text": "Duplicate order"
+        },
+        {
+            "id": "01a2789f-b0a0-7ef1-a34b-23e3532571b1",
+            "kind": "cancel",
+            "text": "Wrong order type"
+        },
+        {
+            "id": "01a2789f-b0a1-7f1a-8fb7-895d8d053b85",
+            "kind": "cancel",
+            "text": "Other"
+        },
+        {
+            "id": "01a2789f-b0a8-7fb6-b788-60f9112e5ecf",
+            "kind": "cash_pickup",
+            "text": "Scheduled pickup"
+        },
+        {
+            "id": "01a2789f-b0a9-7fe7-8084-8f5fbdf19cb2",
+            "kind": "cash_pickup",
+            "text": "Drawer over limit"
+        },
+        {
+            "id": "01a2789f-b0b5-716c-b370-a4ff7409ed24",
+            "kind": "close_business_day",
+            "text": "Staff will clock out after cleaning"
+        },
+        {
+            "id": "01a2789f-b0b6-7137-be67-2337ac09a516",
+            "kind": "close_business_day",
+            "text": "Unpaid order written off"
+        },
+        {
+            "id": "01a2789f-b0b7-73b6-821a-4cef2b2955af",
+            "kind": "close_business_day",
+            "text": "Other"
+        },
+        {
+            "id": "01a2789f-b0ad-7f60-980b-ea7e8ccb189b",
+            "kind": "offline_payment",
+            "text": "Card terminal offline"
+        },
+        {
+            "id": "01a2789f-b0ae-7f74-aa31-06a1a768bdf7",
+            "kind": "offline_payment",
+            "text": "Terminal not responding"
+        },
+        {
+            "id": "01a2789f-b0af-7feb-b3ab-05d5082e1b07",
+            "kind": "offline_payment",
+            "text": "Network outage"
+        },
+        {
+            "id": "01a2789f-b0b1-7028-89ff-ac96225e65e1",
+            "kind": "online_reject",
+            "text": "Item sold out"
+        },
+        {
+            "id": "01a2789f-b0b2-709b-bae5-962ba1b587b0",
+            "kind": "online_reject",
+            "text": "Too busy to prepare"
+        },
+        {
+            "id": "01a2789f-b0b3-712f-a6ca-ec0394002f29",
+            "kind": "online_reject",
+            "text": "Closing soon"
+        },
+        {
+            "id": "01a2789f-b0b4-70e1-9b8c-38ff4e88d6bc",
+            "kind": "online_reject",
+            "text": "Other"
+        },
+        {
+            "id": "01a2789f-b0a2-7f47-b466-c1881f7c92a7",
+            "kind": "open_drawer",
+            "text": "Change money"
+        },
+        {
+            "id": "01a2789f-b0a3-7ed9-a77d-4b402ecbdc55",
+            "kind": "open_drawer",
+            "text": "Cash count check"
+        },
+        {
+            "id": "01a2789f-b0a4-7f02-9bcb-013af1c1b188",
+            "kind": "open_drawer",
+            "text": "Random check"
+        },
+        {
+            "id": "01a2789f-b0a5-7f4b-8c3a-88876cf82319",
+            "kind": "open_drawer",
+            "text": "Wrong change given"
+        },
+        {
+            "id": "01a2789f-b098-7b85-b27a-3600f16a4091",
+            "kind": "refund",
+            "text": "Wrong item entered"
+        },
+        {
+            "id": "01a2789f-b099-7c4d-949c-9047f1fd6779",
+            "kind": "refund",
+            "text": "Customer cancelled"
+        },
+        {
+            "id": "01a2789f-b09a-7c5a-8c97-3654fea6e3d3",
+            "kind": "refund",
+            "text": "Item out of stock"
+        },
+        {
+            "id": "01a2789f-b09b-7cdd-a106-f1f9031cfb8f",
+            "kind": "refund",
+            "text": "Order prepared wrongly"
+        },
+        {
+            "id": "01a2789f-b09c-7dc6-a571-6780ffe05f6b",
+            "kind": "refund",
+            "text": "Payment issue"
+        },
+        {
+            "id": "01a2789f-b09d-7deb-b687-d7975b0d44d4",
+            "kind": "refund",
+            "text": "Other"
+        },
+        {
+            "id": "01a2789f-b0aa-7fe7-a267-18ff9ddfd57c",
+            "kind": "variance",
+            "text": "Change given wrongly"
+        },
+        {
+            "id": "01a2789f-b0ab-7f91-9be2-cd06bc4dacef",
+            "kind": "variance",
+            "text": "Cash taken out"
+        },
+        {
+            "id": "01a2789f-b0ac-7f47-860f-17dccf0d0dad",
+            "kind": "variance",
+            "text": "Other"
+        },
+        {
+            "id": "01a2789f-b093-7b06-9e24-2c151c94f02a",
+            "kind": "void",
+            "text": "Wrong item entered"
+        },
+        {
+            "id": "01a2789f-b094-791e-b2f8-730421a01112",
+            "kind": "void",
+            "text": "Customer cancelled"
+        },
+        {
+            "id": "01a2789f-b095-759d-90dc-2694475e3e0f",
+            "kind": "void",
+            "text": "Item out of stock"
+        },
+        {
+            "id": "01a2789f-b096-7293-a614-abde27d647bb",
+            "kind": "void",
+            "text": "Order prepared wrongly"
+        },
+        {
+            "id": "01a2789f-b096-7f3f-a614-abde286242a3",
+            "kind": "void",
+            "text": "Payment issue"
+        },
+        {
+            "id": "01a2789f-b097-7b74-95e4-81d26d020082",
+            "kind": "void",
+            "text": "Other"
+        }
+    ],
+    "tender_options": [
+        {
+            "id": "01a2789f-ae6e-7564-b989-67acf2fe7031",
+            "code": "visa",
+            "tender": "card",
+            "name": "Visa"
+        },
+        {
+            "id": "01a2789f-ae6e-758d-b989-67acf3cec2aa",
+            "code": "mastercard",
+            "tender": "card",
+            "name": "Mastercard"
+        },
+        {
+            "id": "01a2789f-ae6e-75ca-b989-67acf448383d",
+            "code": "mydebit",
+            "tender": "card",
+            "name": "MyDebit"
+        },
+        {
+            "id": "01a2789f-ae6e-75d2-b989-67acf4de6868",
+            "code": "amex",
+            "tender": "card",
+            "name": "Amex"
+        },
+        {
+            "id": "01a2789f-ae6e-75db-b989-67acf579f199",
+            "code": "tng_ewallet",
+            "tender": "ewallet",
+            "name": "Touch 'n Go eWallet"
+        },
+        {
+            "id": "01a2789f-ae6e-75df-b989-67acf660c53e",
+            "code": "grabpay",
+            "tender": "ewallet",
+            "name": "GrabPay"
+        },
+        {
+            "id": "01a2789f-ae6e-75e3-b989-67acf692c93c",
+            "code": "boost",
+            "tender": "ewallet",
+            "name": "Boost"
+        },
+        {
+            "id": "01a2789f-ae6e-75e7-b989-67acf7698ca2",
+            "code": "shopeepay",
+            "tender": "ewallet",
+            "name": "ShopeePay"
+        },
+        {
+            "id": "01a2789f-ae6e-75eb-b989-67acf78b2110",
+            "code": "maybank_qr",
+            "tender": "ewallet",
+            "name": "Maybank QR"
+        }
+    ],
+    "floor_version": "2b557eda8b04c9080e411ac941b3a23272fff79780b9d0e73e32af9765ca46a1",
+    "areas": [
+        {
+            "id": "01a2789f-b0c2-74d4-af80-7d6ad1d5b44d",
+            "name": "Main Hall",
+            "tables": [
+                {
+                    "id": "01a2789f-b0c3-77eb-8d5c-bfbaafabffb9",
+                    "name": "T1",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 48,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0c4-7b4b-b02a-536610d4dc19",
+                    "name": "T2",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 192,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0c5-7cf1-8913-a7bce88dfb7a",
+                    "name": "T3",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 336,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0c6-7e5e-809f-bb0d73e1aaa8",
+                    "name": "T4",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 504,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0c7-7f95-a5b6-004d66b72bae",
+                    "name": "T5",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 672,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0c9-7439-833d-3a142e45bfdc",
+                    "name": "T6",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 192,
+                    "y": 216,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0ca-7764-8aab-729151449ce1",
+                    "name": "T7",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 48,
+                    "y": 216,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0cb-783d-9fa0-30412e4fb0ec",
+                    "name": "T8",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 336,
+                    "y": 216,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0cc-79b2-9a82-52e6aedd1c5d",
+                    "name": "T9",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 504,
+                    "y": 216,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0cd-7a76-99b3-93b660f6182a",
+                    "name": "T10",
+                    "seats": 6,
+                    "shape": "long",
+                    "x": 840,
+                    "y": 48,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0ce-7b58-9781-f9b679ac0579",
+                    "name": "T11",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 672,
+                    "y": 216,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0cf-7cf1-b059-9b22e0b93500",
+                    "name": "T12",
+                    "seats": 6,
+                    "shape": "long",
+                    "x": 840,
+                    "y": 216,
+                    "rotation": 0
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-b0d0-7df3-b18c-a87bf061798a",
+            "name": "Outdoor",
+            "tables": [
+                {
+                    "id": "01a2789f-b0d2-710e-8496-1e41cf0d5b23",
+                    "name": "O1",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 96,
+                    "y": 72,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0d3-7353-be4c-29f42f7ef05e",
+                    "name": "O2",
+                    "seats": 2,
+                    "shape": "square",
+                    "x": 264,
+                    "y": 72,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0d4-7476-926a-14d328018d54",
+                    "name": "O3",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 432,
+                    "y": 72,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0d5-75c2-83df-017d105f5d93",
+                    "name": "O4",
+                    "seats": 4,
+                    "shape": "circle",
+                    "x": 624,
+                    "y": 72,
+                    "rotation": 0
+                }
+            ]
+        },
+        {
+            "id": "01a2789f-b0d6-7753-82bc-7206d164a50d",
+            "name": "Private Room",
+            "tables": [
+                {
+                    "id": "01a2789f-b0d7-7866-9e00-dfabb6ccb49f",
+                    "name": "P1",
+                    "seats": 6,
+                    "shape": "long",
+                    "x": 96,
+                    "y": 96,
+                    "rotation": 0
+                },
+                {
+                    "id": "01a2789f-b0d8-78dd-89ac-a8257562f0ab",
+                    "name": "P2",
+                    "seats": 6,
+                    "shape": "long",
+                    "x": 360,
+                    "y": 96,
+                    "rotation": 0
+                }
+            ]
+        }
+    ],
+    "staff": []
+}

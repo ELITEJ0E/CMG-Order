@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/DiscountRemoved.schema.json",
+    "title": "POS sync: DiscountRemoved payload",
+    "description": "A discount taken off before payment, and the bill after.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "discount_id",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "discount_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid"
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

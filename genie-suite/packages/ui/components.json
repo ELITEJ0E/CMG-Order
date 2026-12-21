@@ -1,0 +1,24 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "../../apps/dashboard/resources/css/app.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@genie/ui/components",
+    "composables": "@genie/ui/composables",
+    "utils": "@genie/ui/lib/utils",
+    "ui": "@genie/ui/components",
+    "lib": "@genie/ui/lib"
+  },
+  "iconLibrary": "tabler",
+  "pointer": false,
+  "rtl": false,
+  "font": "inter",
+  "registries": {}
+}

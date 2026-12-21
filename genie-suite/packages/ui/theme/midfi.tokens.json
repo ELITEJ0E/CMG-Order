@@ -1,0 +1,680 @@
+{
+  "color": {
+    "brand": {
+      "DEFAULT": {
+        "$value": "#3A31D8",
+        "$type": "color",
+        "$description": "Deep indigo — interactive only (links, active nav, primary CTA). Midfi --brand / --accent. Never use for data marks."
+      },
+      "bright": {
+        "$value": "#1F4DFF",
+        "$type": "color",
+        "$description": "Bright blue — meters and small emphasis marks. Midfi --brand-bright."
+      },
+      "tint": {
+        "$value": "#E4E7FF",
+        "$type": "color",
+        "$description": "Figma brand tint fills. Midfi --brand-tint."
+      },
+      "soft": {
+        "$value": "#EEF0FF",
+        "$type": "color",
+        "$description": "Focus rings and soft brand fills. Midfi --accent-soft."
+      },
+      "hover": {
+        "$value": "#2E2885",
+        "$type": "color",
+        "$description": "Primary CTA / link hover — brand DARKENED, not a transparent overlay. Midfi .btn.pri:hover / .linkcta:hover."
+      }
+    },
+    "surface": {
+      "bg": {
+        "$value": "#F8FAFF",
+        "$type": "color",
+        "$description": "Page background. Midfi --bg."
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Cards and panels. Midfi --card."
+      },
+      "hover": {
+        "$value": "#F1F4FB",
+        "$type": "color",
+        "$description": "Neutral row / menu-item hover fill — the most-used untokenised value in midfi (8 rules: .profmenu a, .fp-row, .cal-nav, .cal-day)."
+      },
+      "raised": {
+        "$value": "#F5F7FD",
+        "$type": "color",
+        "$description": "Quiet raised panel — settings nav, group-item hover, filter-pill hover. Midfi .set-nav / .grp-item:hover / .fpill:hover."
+      },
+      "chip": {
+        "$value": "#EEF1F8",
+        "$type": "color",
+        "$description": "Chip / KPI icon-well fill. Midfi .kcard .kicon / .tchip."
+      },
+      "sunken": {
+        "$value": "#E9EDF7",
+        "$type": "color",
+        "$description": "Recessed track behind segmented controls. Midfi .tabs."
+      }
+    },
+    "outline": {
+      "visible": {
+        "$value": "#EAEDF6",
+        "$type": "color",
+        "$description": "Panel borders (quiet). Midfi --line."
+      },
+      "subtle": {
+        "$value": "#F2F4FA",
+        "$type": "color",
+        "$description": "Hairlines — table rows, section rules. Midfi --line2."
+      }
+    },
+    "text": {
+      "navy": {
+        "$value": "#111827",
+        "$type": "color",
+        "$description": "Primary text — very high contrast. Midfi --ink."
+      },
+      "secondary": {
+        "$value": "#3F4657",
+        "$type": "color",
+        "$description": "Secondary text — still strong contrast. Midfi --ink2."
+      },
+      "muted": {
+        "$value": "#646B78",
+        "$type": "color",
+        "$description": "Tertiary labels — tuned for tinted surfaces. Midfi --ink3."
+      },
+      "meta": {
+        "$value": "#6D7484",
+        "$type": "color",
+        "$description": "Metadata about a figure (period qualifiers). Floor quietness; ≥11px only on white. Midfi --ink4."
+      },
+      "onBrand": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Text and icon color on brand-filled surfaces."
+      },
+      "compare": {
+        "$value": "#7C84A0",
+        "$type": "color",
+        "$description": "Comparison-period ink inside an active filter field — quieter than meta, still legible. Midfi .pfield.on.cmpon / .pd.cmp."
+      }
+    },
+    "error": {
+      "DEFAULT": {
+        "$value": "#E11D48",
+        "$type": "color",
+        "$description": "Danger text — Figma Error stepped for 5.0:1 on white and hover tints. Midfi --danger."
+      },
+      "mark": {
+        "$value": "#E11D48",
+        "$type": "color",
+        "$description": "Danger marks — dots, rules, small swatches (3:1). Midfi --danger-mark."
+      },
+      "fill": {
+        "$value": "#E11D48",
+        "$type": "color",
+        "$description": "Danger area fill — Figma Error exactly; needs white text on it. Midfi --danger-fill."
+      },
+      "badgeBg": {
+        "$value": "#FDE3E9",
+        "$type": "color",
+        "$description": "Negative pill / badge background. Midfi .dpct.warnv, .pill.bad, .obadge.closed — note midfi's 'warnv' delta class carries ERROR semantics (negative), not warning."
+      },
+      "badgeText": {
+        "$value": "#B01238",
+        "$type": "color",
+        "$description": "Text on error.badgeBg — 5.9:1. Midfi .dpct.warnv / .pill.bad."
+      },
+      "onDark": {
+        "$value": "#FDA4AF",
+        "$type": "color",
+        "$description": "Negative figure on a dark surface (chart tooltip) — the white-tuned error red fails on ink. Midfi .nc-tip .dn."
+      }
+    },
+    "warning": {
+      "DEFAULT": {
+        "$value": "#B25C00",
+        "$type": "color",
+        "$description": "Warning text — Figma Warning darkened to 4.6:1. Midfi --warn."
+      },
+      "mark": {
+        "$value": "#E8A50B",
+        "$type": "color",
+        "$description": "Warning marks — dots and swatches. Midfi --warn-mark."
+      },
+      "fill": {
+        "$value": "#FBBF24",
+        "$type": "color",
+        "$description": "Warning area fill — Figma Warning exactly; needs ink text on it. Midfi --warn-fill."
+      },
+      "badgeBg": {
+        "$value": "#FEF0CE",
+        "$type": "color",
+        "$description": "Watch pill / funnel drop tag background. Midfi .pill.watch / .funnelw .fn-tag."
+      },
+      "badgeText": {
+        "$value": "#8A4A00",
+        "$type": "color",
+        "$description": "Text on warning.badgeBg — 6.4:1. Midfi .pill.watch / .fn-d.hi."
+      }
+    },
+    "success": {
+      "DEFAULT": {
+        "$value": "#0A8259",
+        "$type": "color",
+        "$description": "Success text — Figma Success darkened to 4.8:1. Midfi --good."
+      },
+      "mark": {
+        "$value": "#0FB07A",
+        "$type": "color",
+        "$description": "Success marks — dots and swatches. Midfi --good-mark."
+      },
+      "fill": {
+        "$value": "#10C795",
+        "$type": "color",
+        "$description": "Success area fill — Figma Success exactly; needs ink text on it. Midfi --good-fill."
+      },
+      "badgeBg": {
+        "$value": "#DEF7EE",
+        "$type": "color",
+        "$description": "Positive pill / badge background. DRIFT RESOLVED: midfi shipped two greens for one job — #def7ee (.dpct.goodv, the KPI delta on overview) and #d7f7ec (.pill.good, .obadge.new). Both pair with the same #066b49 text, and they differ by 7/255 in red only. Unified on #def7ee because that is the value the 1440 overview parity gate measures."
+      },
+      "badgeText": {
+        "$value": "#066B49",
+        "$type": "color",
+        "$description": "Text on success.badgeBg — 5.7:1. Midfi .dpct.goodv / .pill.good (already consistent across both)."
+      },
+      "onDark": {
+        "$value": "#6EE7B7",
+        "$type": "color",
+        "$description": "Positive figure on a dark surface (chart tooltip) — the white-tuned success green fails on ink. Midfi .nc-tip .up."
+      }
+    },
+    "dataviz": {
+      "d1": {
+        "$value": "#6D28D9",
+        "$type": "color",
+        "$description": "Categorical slot 1 (first-use). Mirrors widgets.js CAT[0]. Midfi --d1. Never interactive blue."
+      },
+      "d2": {
+        "$value": "#0891B2",
+        "$type": "color",
+        "$description": "Categorical slot 2 — cyan. Midfi --d2."
+      },
+      "d3": {
+        "$value": "#C026D3",
+        "$type": "color",
+        "$description": "Categorical slot 3 — fuchsia. Midfi --d3."
+      },
+      "d4": {
+        "$value": "#155E75",
+        "$type": "color",
+        "$description": "Categorical slot 4 — deep teal. Midfi --d4."
+      },
+      "d5": {
+        "$value": "#64748B",
+        "$type": "color",
+        "$description": "Categorical slot 5 — slate residual. Midfi --d5."
+      },
+      "bar": {
+        "$value": "#7C3AED",
+        "$type": "color",
+        "$description": "Primary series — violet (current period). Midfi --bar."
+      },
+      "bar2": {
+        "$value": "#D8B4FE",
+        "$type": "color",
+        "$description": "Primary series — violet pale (previous period). Midfi --bar2."
+      },
+      "barc": {
+        "$value": "#0891B2",
+        "$type": "color",
+        "$description": "Secondary series — cyan (current). Midfi --barc."
+      },
+      "barc2": {
+        "$value": "#A5F3FC",
+        "$type": "color",
+        "$description": "Secondary series — cyan pale (previous). Midfi --barc2."
+      },
+      "spark": {
+        "$value": "#98A0B8",
+        "$type": "color",
+        "$description": "Neutral sparkline stroke — context, not judgement. Midfi --spark."
+      },
+      "baseline": {
+        "$value": "#C7CAD6",
+        "$type": "color",
+        "$description": "Chart baseline / neutral control borders — never data. Midfi --line-c."
+      },
+      "violet": {
+        "1": { "$value": "#F6F4FB", "$type": "color", "$description": "Violet sequential ramp step 1 (lightest) — intensity heatmaps. Midfi .heat-grid .hc.s1 / .plegend .hs i:nth-child(1)." },
+        "2": { "$value": "#EAE6F4", "$type": "color", "$description": "Violet sequential ramp step 2. Midfi .hc.s2." },
+        "3": { "$value": "#DCD5EC", "$type": "color", "$description": "Violet sequential ramp step 3. Midfi .hc.s3." },
+        "4": { "$value": "#C3B8DD", "$type": "color", "$description": "Violet sequential ramp step 4. Midfi .hc.s4." },
+        "5": { "$value": "#A698C9", "$type": "color", "$description": "Violet sequential ramp step 5 (darkest) — ink text still passes on this step. Midfi .hc.s5." }
+      },
+      "cyan": {
+        "1": { "$value": "#A5F3FC", "$type": "color", "$description": "Cyan sequential ramp step 1 (lightest). DRIFT RESOLVED: midfi hand-built this scale twice — .cohort td.c0-c5 (dark→light) and .hgl0-.hgl5 (light→dark) — which disagreed: cohort omitted #22d3ee, hgl omitted #164e63. Unified here as one 7-step ramp; both usages index into it. Same value as dataviz.barc2." },
+        "2": { "$value": "#67E8F9", "$type": "color", "$description": "Cyan sequential ramp step 2. Midfi .cohort td.c4 / .hgl1." },
+        "3": { "$value": "#22D3EE", "$type": "color", "$description": "Cyan sequential ramp step 3 — present only in .hgl2; the cohort table skipped it." },
+        "4": { "$value": "#06B6D4", "$type": "color", "$description": "Cyan sequential ramp step 4. Midfi .cohort td.c3 / .hgl3." },
+        "5": { "$value": "#0891B2", "$type": "color", "$description": "Cyan sequential ramp step 5 — ink text measures 3.68:1 here, so midfi flips to dark ink at this step. Same value as dataviz.d2 / barc." },
+        "6": { "$value": "#0E7490", "$type": "color", "$description": "Cyan sequential ramp step 6 — white text from here down. Midfi .cohort td.c1 / .hgl5." },
+        "7": { "$value": "#164E63", "$type": "color", "$description": "Cyan sequential ramp step 7 (darkest) — present only in .cohort td.c0. Near dataviz.d4 (#155E75) but distinct." }
+      }
+    },
+    "rail": {
+      "bg": {
+        "$value": "#161C30",
+        "$type": "color",
+        "$description": "Dark left-rail background — inverted chrome. Midfi --rail-bg."
+      },
+      "ink": {
+        "$value": "#F2F4FB",
+        "$type": "color",
+        "$description": "Rail active + primary names. Midfi --rail-ink."
+      },
+      "ink2": {
+        "$value": "#C3C9DC",
+        "$type": "color",
+        "$description": "Rail nav labels at rest. Midfi --rail-ink2."
+      },
+      "ink3": {
+        "$value": "#8E97B0",
+        "$type": "color",
+        "$description": "Rail eyebrows, role line, Genie sign-off. Midfi --rail-ink3."
+      },
+      "line": {
+        "$value": "#FFFFFF1A",
+        "$type": "color",
+        "$description": "Rail edge / divider — rgba(255,255,255,.10). Midfi --rail-line."
+      },
+      "hover": {
+        "$value": "#FFFFFF12",
+        "$type": "color",
+        "$description": "Rail hover fill — rgba(255,255,255,.07). Midfi --rail-hover."
+      },
+      "fill": {
+        "$value": "#FFFFFF0F",
+        "$type": "color",
+        "$description": "Raised surfaces on the rail (profile, tags) — rgba(255,255,255,.06). Midfi --rail-fill."
+      },
+      "onBg": {
+        "$value": "#3A45DB",
+        "$type": "color",
+        "$description": "Active tab / avatar on dark ground — brand indigo lifted. Midfi --rail-on-bg."
+      },
+      "edge": {
+        "$value": "#0F1425",
+        "$type": "color",
+        "$description": "Rail's outer border-right — a solid value DARKER than rail.bg (#161C30), not the translucent rail.line used for internal dividers. Midfi .rail border-right."
+      }
+    },
+    "info": {
+      "DEFAULT": {
+        "$value": "#0284C7",
+        "$type": "color",
+        "$description": "Info text and icon. Carried from genie-v01 — midfi has no info hue, but the app's semantic layer requires one."
+      },
+      "bg": {
+        "$value": "#E0F2FE",
+        "$type": "color",
+        "$description": "Info surface. Carried from genie-v01."
+      }
+    },
+    "sparkle": {
+      "DEFAULT": {
+        "$value": "#F8C020",
+        "$type": "color",
+        "$description": "Genie logo mark only — never a generic icon color. Carried from genie-v01; brand asset, not a midfi palette entry."
+      },
+      "glow": {
+        "$value": "#F8C02059",
+        "$type": "color",
+        "$description": "Hover drop-shadow glow on the sparkle icon (rgba 248,192,32,0.35). Carried from genie-v01."
+      }
+    },
+    "overlay": {
+      "tooltip": {
+        "$value": "#1B1F26",
+        "$type": "color",
+        "$description": "Toast / native tooltip background. Midfi .toast and [data-tip]::after — note the CHART tooltip (.nc-tip) uses text.navy instead, a deliberate two-surface split."
+      },
+      "tooltipText": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Primary text on a dark overlay surface."
+      },
+      "tooltipMuted": {
+        "$value": "#C8CFE2",
+        "$type": "color",
+        "$description": "Label / key column inside a dark chart tooltip. Midfi .nc-tip .t-row .k."
+      }
+    }
+  },
+
+  "typography": {
+    "fontFamily": {
+      "base": {
+        "$value": ["Urbanist", "sans-serif"],
+        "$type": "fontFamily",
+        "$description": "Midfi master face — Google Fonts Urbanist 400–800 loaded in prototype; body weight floor is 500."
+      }
+    },
+    "fontWeight": {
+      "floor": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "Weight floor — midfi rejects 400 body. Body and captions inherit 500."
+      },
+      "label": {
+        "$value": 600,
+        "$type": "fontWeight",
+        "$description": "Labels and table headers at --t-body size."
+      },
+      "title": {
+        "$value": 800,
+        "$type": "fontWeight",
+        "$description": "Component titles at --t-title; sub-block h4 at --t-body + 800."
+      },
+      "figure": {
+        "$value": 800,
+        "$type": "fontWeight",
+        "$description": "KPI values and hero figures (outside the three-step type scale)."
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "Delta badges and .dprev figures — a fourth weight step between label(600) and title/figure(800) that midfi's own bridge already hardcodes 7 times (.midfi-delta, .midfi-dpct, .midfi-dprev b) without a token to point at."
+      }
+    },
+    "fontSize": {
+      "title": {
+        "$value": { "value": 16, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Component title — largest in its component, weight 800. Midfi --t-title."
+      },
+      "body": {
+        "$value": { "value": 13.5, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Labels (600), table headers (600), body (500) — one size, weight separates roles. Midfi --t-body."
+      },
+      "caption": {
+        "$value": { "value": 12, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Captions, footnotes, sub-labels — always dimmed ink. Midfi --t-cap."
+      },
+      "figure": {
+        "$value": { "value": 24, "unit": "px" },
+        "$type": "dimension",
+        "$description": "KPI .val figure size — outside the three-step type scale; data prominence."
+      }
+    },
+    "letterSpacing": {
+      "normal": {
+        "$value": { "value": 0, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Default — Urbanist is spaced correctly at 0 and midfi uses it for all body copy (most common value in the prototype)."
+      },
+      "tight": {
+        "$value": { "value": -0.01, "unit": "em" },
+        "$type": "dimension",
+        "$description": "Titles and panel headings — pulls Urbanist 800 together at 16px+."
+      },
+      "figure": {
+        "$value": { "value": -0.025, "unit": "em" },
+        "$type": "dimension",
+        "$description": "KPI hero figures only — the tightest step in the prototype."
+      },
+      "eyebrow": {
+        "$value": { "value": 0.03, "unit": "em" },
+        "$type": "dimension",
+        "$description": "Uppercase eyebrows and small caps labels — opens the tracking that uppercase closes."
+      }
+    },
+    "lineHeight": {
+      "figure": {
+        "$value": 1,
+        "$type": "number",
+        "$description": "KPI values and single-line figures — no leading. Most common line-height in the prototype (15 rules)."
+      },
+      "title": {
+        "$value": 1.25,
+        "$type": "number",
+        "$description": "Component titles and panel headings."
+      },
+      "body": {
+        "$value": 1.5,
+        "$type": "number",
+        "$description": "Body copy, table cells, labels."
+      },
+      "relaxed": {
+        "$value": 1.55,
+        "$type": "number",
+        "$description": "Multi-line prose — insight bodies, empty-state messages."
+      }
+    }
+  },
+
+  "dimension": {
+    "radius": {
+      "sm": {
+        "$value": { "value": 4, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Small controls — progress-bar tracks, tiny chart swatches, bar-chart top corners (.rb, .dbt, .bk, .hc). Midfi's own smallest radius step (20 uses); nearest available role to genie-v01's radius.sm(6px), which midfi has no equivalent of."
+      },
+      "panel": {
+        "$value": { "value": 8, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Panel / card radius intent. Midfi --r (8px on 4px grid)."
+      },
+      "chip": {
+        "$value": { "value": 8, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Chip-inside-panel radius intent. Midfi --r2 (same value as --r today)."
+      },
+      "lg": {
+        "$value": { "value": 12, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Dropdowns, menus, filter popovers (hardcoded 12px in midfi)."
+      },
+      "xl": {
+        "$value": { "value": 16, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Modals and confirm boxes (hardcoded 16px in midfi)."
+      },
+      "pill": {
+        "$value": { "value": 999, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Pill / fully rounded controls."
+      }
+    },
+    "chart": {
+      "lineWidth": {
+        "$value": { "value": 2, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Data series stroke width. Midfi --ln-w."
+      },
+      "gridWidth": {
+        "$value": { "value": 1, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Gridlines, baseline, crosshair. Midfi --gr-w."
+      },
+      "dotStroke": {
+        "$value": { "value": 2, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Ring around a data point. Midfi --dot-sw."
+      },
+      "axisFontSize": {
+        "$value": { "value": 12, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Axis tick labels (= caption). Midfi --ax-fs; read by W.chartAbs()."
+      },
+      "dotRadius": {
+        "$value": { "value": 2, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Data point radius. Midfi --dot-r."
+      },
+      "dotLastRadius": {
+        "$value": { "value": 3, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Emphasised last point. Midfi --dot-lr."
+      },
+      "hotRadius": {
+        "$value": { "value": 4, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Crosshair hover dot. Midfi --hot-r."
+      }
+    },
+    "control": {
+      "height": {
+        "$value": { "value": 34, "unit": "px" },
+        "$type": "dimension",
+        "$description": "Filter pills, icon buttons, ask button height. Midfi .fpill / .iconbtn / .askbtn."
+      }
+    },
+    "spacing": {
+      "1": { "$value": { "value": 4, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 1" },
+      "2": { "$value": { "value": 8, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 2" },
+      "3": { "$value": { "value": 12, "unit": "px" }, "$type": "dimension", "$description": "Component gap (.two, .kpis, .rowgap)" },
+      "4": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "Panel/card padding" },
+      "5": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 5" },
+      "6": { "$value": { "value": 24, "unit": "px" }, "$type": "dimension", "$description": "Content area padding (.content)" },
+      "7": { "$value": { "value": 28, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 7 — intermediate. Carried from genie-v01; midfi's prototype tops out at step 6." },
+      "8": { "$value": { "value": 32, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 8 — wide content padding. Carried from genie-v01." },
+      "9": { "$value": { "value": 36, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 9 — intermediate. Carried from genie-v01." },
+      "10": { "$value": { "value": 40, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 10 — section gaps, empty-state padding. Carried from genie-v01." },
+      "11": { "$value": { "value": 44, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 11 — minimum touch target on mobile. Carried from genie-v01." },
+      "12": { "$value": { "value": 48, "unit": "px" }, "$type": "dimension", "$description": "4px grid step 12 — page bottom padding, major section breaks. Carried from genie-v01." }
+    }
+  },
+
+  "motion": {
+    "fast": {
+      "$value": { "value": 100, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Tightest state change — opacity-only fades (tooltips, crosshair). Mined from midfi's inline .1s (10 rules)."
+    },
+    "base": {
+      "$value": { "value": 120, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Default for every interactive state change — nav, pills, buttons, hovers. Mined from midfi's inline .12s, which dominates the prototype at 27 rules. Note midfi is snappier than genie-v01, whose base was 150ms."
+    },
+    "slow": {
+      "$value": { "value": 300, "unit": "ms" },
+      "$type": "duration",
+      "$description": "Deliberate transitions — drawers, gauge fills, progress. Mined from midfi's inline .3s."
+    },
+    "easing": {
+      "$value": [0.25, 0.1, 0.25, 1],
+      "$type": "cubicBezier",
+      "$description": "Default easing for all transitions — CSS 'ease'. Carried from genie-v01; midfi never names one and relies on the same default."
+    }
+  },
+
+  "icon": {
+    "strokeWidth": {
+      "$value": 2,
+      "$type": "number",
+      "$description": "Global stroke width for all Tabler icons. Carried from genie-v01 — structural, not brand-bearing. Midfi inlines SVG and has no icon system; per TODO.md the Vue app uses @tabler/icons-vue regardless."
+    },
+    "size": {
+      "sm": { "$value": { "value": 16, "unit": "px" }, "$type": "dimension", "$description": "Small — inline text icons, badges. Carried from genie-v01." },
+      "md": { "$value": { "value": 20, "unit": "px" }, "$type": "dimension", "$description": "Default — nav, filter bar, buttons, KPI labels. Carried from genie-v01." },
+      "lg": { "$value": { "value": 24, "unit": "px" }, "$type": "dimension", "$description": "Large — empty state, prominent UI moments. Carried from genie-v01." },
+      "xl": { "$value": { "value": 32, "unit": "px" }, "$type": "dimension", "$description": "XL — empty state hero icon container. Carried from genie-v01." }
+    }
+  },
+
+  "opacity": {
+    "disabled": {
+      "$value": 0.5,
+      "$type": "number",
+      "$description": "Interactive elements in disabled/syncing state — pills, checkboxes, menu items. Carried from genie-v01."
+    }
+  },
+
+  "shadow": {
+    "none": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 0, "unit": "px" },
+        "blur": { "value": 0, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Zero shadow — shadcn's flat-button role. Structural, not a midfi-specific value: fully transparent has no palette to source from."
+    },
+    "kpi": {
+      "$value": {
+        "color": "#1418280A",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 2, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "KPI card hairline lift — rgba(20,24,40,.04). Midfi .kcard."
+    },
+    "dropdown": {
+      "$value": {
+        "color": "#00000024",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 10, "unit": "px" },
+        "blur": { "value": 28, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Menus / column popovers — rgba(0,0,0,.14). Midfi dropdown menus."
+    },
+    "filterPop": {
+      "$value": {
+        "color": "#0000002E",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 14, "unit": "px" },
+        "blur": { "value": 40, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Filter popover — rgba(0,0,0,.18). Midfi .filterpop."
+    },
+    "modal": {
+      "$value": {
+        "color": "#00000047",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 24, "unit": "px" },
+        "blur": { "value": 60, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Modals / confirm — rgba(0,0,0,.28). Midfi .omodal / .setmodal / .confirmbox."
+    },
+    "drawer": {
+      "$value": {
+        "color": "#0000001A",
+        "offsetX": { "value": -10, "unit": "px" },
+        "offsetY": { "value": 0, "unit": "px" },
+        "blur": { "value": 34, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Insights / notif drawer — rgba(0,0,0,.10). Midfi .hdrawer / .notif-drawer."
+    },
+    "toast": {
+      "$value": {
+        "color": "#0000004D",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 14, "unit": "px" },
+        "blur": { "value": 38, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$type": "shadow",
+      "$description": "Toast — rgba(0,0,0,.30). Midfi .toast."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/pipeline/item.schema.json",
+    "title": "POS pipeline: item",
+    "description": "A menu item of the Tenant as the data pipeline loads it (B13), at one price at every outlet. Its modifiers, discounts and dayparts are not served. Never deleted, only deactivated.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "item_id",
+        "code",
+        "name",
+        "category_id",
+        "subcategory",
+        "price",
+        "size",
+        "station",
+        "combo",
+        "active"
+    ],
+    "properties": {
+        "item_id": {
+            "$ref": "#/$defs/uuid"
+        },
+        "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "category_id": {
+            "$ref": "#/$defs/uuid"
+        },
+        "subcategory": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 50,
+            "description": "\"Pasta\" inside \"Pizza & Pasta\"."
+        },
+        "price": {
+            "$ref": "#/$defs/sen",
+            "description": "Its price before options."
+        },
+        "size": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 30
+        },
+        "station": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 50,
+            "description": "The kitchen station its tickets go to."
+        },
+        "combo": {
+            "type": "boolean",
+            "description": "Whether it is a combo of other items."
+        },
+        "active": {
+            "type": "boolean"
+        }
+    },
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "A UUID in lowercase: the POS's own ID, the same the CDP receives. Opaque."
+        },
+        "sen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "An amount in sen (RM 12.90 is 1290)."
+        },
+        "utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+            "description": "UTC with milliseconds."
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in the outlet's own time zone."
+        }
+    }
+}

@@ -1,0 +1,20 @@
+# The client for the pinned openapi.json (README.md says how to update both).
+# Why swagger_parser and these options: docs/plans/pos/notes-T3.md, "The API client".
+swagger_parser:
+  schema_path: openapi.json
+  output_directory: lib/src/generated
+  parse:
+    # A field the document doesn't know is an error in the document, not something to carry along.
+    unknown_fields: reject
+  generation:
+    root_api_class_name: TerminalApi
+    # Concrete Dio methods and plain codecs: no build_runner step for the client.
+    http_client: dio
+    serializer: plain
+    # The 2xx payload; every other status reaches the caller as Dio's error, which the app's
+    # ApiErrorInterceptor turns into an ApiProblem (the problem+json document) or another ApiFailure.
+    response_mode: first_success
+    # Response<T>, so callers read headers (ETag) too.
+    original_http_response: true
+    # A value a newer backend adds (a permission, a role) reads as an unknown value, not a crash.
+    unknown_enum_values: preserve

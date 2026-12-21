@@ -1,0 +1,645 @@
+{
+    "description": "Every role against every permission (the actions the prototype sends through a manager's approval): expected.allowed is whether the role does it on its own and may approve it for someone else. The managers can do all of them; a cashier or kitchen crew needs a manager's PIN for each.",
+    "cases": [
+        {
+            "name": "cashier: void_sent_line",
+            "input": {
+                "role": "cashier",
+                "permission": "void_sent_line"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: void_unpaid_order",
+            "input": {
+                "role": "cashier",
+                "permission": "void_unpaid_order"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: refund",
+            "input": {
+                "role": "cashier",
+                "permission": "refund"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: change_part_paid_order",
+            "input": {
+                "role": "cashier",
+                "permission": "change_part_paid_order"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: open_drawer",
+            "input": {
+                "role": "cashier",
+                "permission": "open_drawer"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: cash_pickup",
+            "input": {
+                "role": "cashier",
+                "permission": "cash_pickup"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: add_float",
+            "input": {
+                "role": "cashier",
+                "permission": "add_float"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: close_drawer",
+            "input": {
+                "role": "cashier",
+                "permission": "close_drawer"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: apply_manager_discount",
+            "input": {
+                "role": "cashier",
+                "permission": "apply_manager_discount"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: staff_meal",
+            "input": {
+                "role": "cashier",
+                "permission": "staff_meal"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: issue_tax_invoice",
+            "input": {
+                "role": "cashier",
+                "permission": "issue_tax_invoice"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: start_training_mode",
+            "input": {
+                "role": "cashier",
+                "permission": "start_training_mode"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: open_counter_settings",
+            "input": {
+                "role": "cashier",
+                "permission": "open_counter_settings"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: edit_floor_plan",
+            "input": {
+                "role": "cashier",
+                "permission": "edit_floor_plan"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: open_business_day",
+            "input": {
+                "role": "cashier",
+                "permission": "open_business_day"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "cashier: close_business_day",
+            "input": {
+                "role": "cashier",
+                "permission": "close_business_day"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: void_sent_line",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "void_sent_line"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: void_unpaid_order",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "void_unpaid_order"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: refund",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "refund"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: change_part_paid_order",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "change_part_paid_order"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: open_drawer",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "open_drawer"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: cash_pickup",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "cash_pickup"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: add_float",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "add_float"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: close_drawer",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "close_drawer"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: apply_manager_discount",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "apply_manager_discount"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: staff_meal",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "staff_meal"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: issue_tax_invoice",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "issue_tax_invoice"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: start_training_mode",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "start_training_mode"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: open_counter_settings",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "open_counter_settings"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: edit_floor_plan",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "edit_floor_plan"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: open_business_day",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "open_business_day"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "kitchen_crew: close_business_day",
+            "input": {
+                "role": "kitchen_crew",
+                "permission": "close_business_day"
+            },
+            "expected": {
+                "allowed": false
+            }
+        },
+        {
+            "name": "assistant_manager: void_sent_line",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "void_sent_line"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: void_unpaid_order",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "void_unpaid_order"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: refund",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "refund"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: change_part_paid_order",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "change_part_paid_order"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: open_drawer",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "open_drawer"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: cash_pickup",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "cash_pickup"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: add_float",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "add_float"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: close_drawer",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "close_drawer"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: apply_manager_discount",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "apply_manager_discount"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: staff_meal",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "staff_meal"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: issue_tax_invoice",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "issue_tax_invoice"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: start_training_mode",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "start_training_mode"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: open_counter_settings",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "open_counter_settings"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: edit_floor_plan",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "edit_floor_plan"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: open_business_day",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "open_business_day"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "assistant_manager: close_business_day",
+            "input": {
+                "role": "assistant_manager",
+                "permission": "close_business_day"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: void_sent_line",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "void_sent_line"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: void_unpaid_order",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "void_unpaid_order"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: refund",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "refund"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: change_part_paid_order",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "change_part_paid_order"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: open_drawer",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "open_drawer"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: cash_pickup",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "cash_pickup"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: add_float",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "add_float"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: close_drawer",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "close_drawer"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: apply_manager_discount",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "apply_manager_discount"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: staff_meal",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "staff_meal"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: issue_tax_invoice",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "issue_tax_invoice"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: start_training_mode",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "start_training_mode"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: open_counter_settings",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "open_counter_settings"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: edit_floor_plan",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "edit_floor_plan"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: open_business_day",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "open_business_day"
+            },
+            "expected": {
+                "allowed": true
+            }
+        },
+        {
+            "name": "outlet_manager: close_business_day",
+            "input": {
+                "role": "outlet_manager",
+                "permission": "close_business_day"
+            },
+            "expected": {
+                "allowed": true
+            }
+        }
+    ]
+}

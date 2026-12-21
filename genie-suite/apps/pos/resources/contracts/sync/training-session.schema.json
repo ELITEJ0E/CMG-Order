@@ -1,0 +1,83 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/training-session.schema.json",
+    "title": "POS sync: training session",
+    "description": "A device's training session (B15), from TrainingStarted to TrainingEnded, as the change feed carries it to that device only (record type training_session) and the reducer answers it. While it is open (ended_at null), the device's orders are training orders.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "outlet_id",
+        "counter_id",
+        "device_id",
+        "started_at",
+        "started_by",
+        "approved_by",
+        "ended_at",
+        "ended_by",
+        "flags",
+        "changed_at",
+        "revision"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7"
+        },
+        "outlet_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "counter_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "device_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "started_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "started_by": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "approved_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ],
+            "description": "The manager whose approval the start carried; null when there was none (a manager's own start, or flagged approval_missing)."
+        },
+        "ended_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "ended_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "flags": {
+            "$ref": "definitions.schema.json#/$defs/flags"
+        },
+        "changed_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

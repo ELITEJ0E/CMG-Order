@@ -1,0 +1,834 @@
+{
+  "description": "Merging an added line into an existing one. Unsent lines merge when the item, unit price, options with their quantities (in any order), note (trimmed, any case), takeaway flag and pinned discount all match; expected.quantity is the merged quantity. Sent, served and voided lines never merge (error lines_cannot_merge). An order stops merging once a split or a payment has started: that is the order's rule, not in these cases.",
+  "cases": [
+    {
+      "name": "the same unsent item and options merge, quantities added",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 2,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 3
+      }
+    },
+    {
+      "name": "options in another order are the same options",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 2
+      }
+    },
+    {
+      "name": "option IDs that look like numbers sort as strings: the same options in any order merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-099",
+              "option": "10",
+              "qty": 1
+            },
+            {
+              "group": "MOD-099",
+              "option": "9",
+              "qty": 1
+            },
+            {
+              "group": "MOD-099",
+              "option": "1a",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-099",
+              "option": "1a",
+              "qty": 1
+            },
+            {
+              "group": "MOD-099",
+              "option": "10",
+              "qty": 1
+            },
+            {
+              "group": "MOD-099",
+              "option": "9",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 2
+      }
+    },
+    {
+      "name": "a quantity typed as repeats is the same as the quantity",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 3160,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            },
+            {
+              "group": "MOD-008",
+              "option": "Truffle Mayo",
+              "qty": 2
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 3160,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            },
+            {
+              "group": "MOD-008",
+              "option": "Truffle Mayo",
+              "qty": 1
+            },
+            {
+              "group": "MOD-008",
+              "option": "Truffle Mayo",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 2
+      }
+    },
+    {
+      "name": "notes match trimmed and in any case",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "Sauce on the side",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "  sauce ON the side ",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 2
+      }
+    },
+    {
+      "name": "notes match in any case of the ASCII letters only: ÉCLAIR and éclair are different notes",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "ÉCLAIR",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "éclair",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "both takeaway merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": true,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": true,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "expected": {
+        "quantity": 2
+      }
+    },
+    {
+      "name": "another item does not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-001",
+          "category": "combos",
+          "unit_price": 2470,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "other options do not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2930,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Upgrade to Large Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "another option quantity does not merge: 1× and 2× Truffle Mayo",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 3160,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            },
+            {
+              "group": "MOD-008",
+              "option": "Truffle Mayo",
+              "qty": 2
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2870,
+          "qty": 1,
+          "options": [
+            {
+              "group": "MOD-003",
+              "option": "Regular Fries",
+              "qty": 1
+            },
+            {
+              "group": "MOD-004",
+              "option": "Iced Lemon Tea",
+              "qty": 1
+            },
+            {
+              "group": "MOD-018",
+              "option": "Mild",
+              "qty": 1
+            },
+            {
+              "group": "MOD-008",
+              "option": "Truffle Mayo",
+              "qty": 1
+            }
+          ],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "another note does not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "No ice",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "Extra napkins",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "a note against none does not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "No ice",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "a takeaway line does not merge with a dine-in one",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": true,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "another pinned discount does not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": "d3",
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "another unit price does not merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2380,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "a sent line takes no more: new items are a new line",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "sent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "two sent lines never merge",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "sent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "sent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "a served line never merges",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "served"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "a voided line never merges",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "voided"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    },
+    {
+      "name": "an unsent line does not merge into a sent one",
+      "input": {
+        "into": {
+          "id": "a",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "unsent"
+        },
+        "other": {
+          "id": "b",
+          "item": "COM-002",
+          "category": "combos",
+          "unit_price": 2580,
+          "qty": 1,
+          "options": [],
+          "note": "",
+          "takeaway": false,
+          "discount": null,
+          "status": "sent"
+        }
+      },
+      "error": "lines_cannot_merge"
+    }
+  ]
+}

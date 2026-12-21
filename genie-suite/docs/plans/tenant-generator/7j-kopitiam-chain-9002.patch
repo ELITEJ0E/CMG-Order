@@ -1,0 +1,163 @@
+Slice 7j's starting point: kopitiam-chain (Thong Kee Kopitiam, Tenant 9002, 25 Outlets, about 10,000 orders a day)
+as a second Demo Tenant. It left chore/tenant-date-indexes before that branch merged (docs/plans/warehouse-indexes/notes.md,
+2026-12-10), and was rebuilt here on main's files of 2026-12-14:
+
+- demo-tenants.yaml: the kopitiam-chain entry (90 days, anchor today, seed 42)
+- data-pipeline/tenants/kopitiam_chain.toml: its genie source (pool_1, raw_kopitiam_chain_genie, .demo-tenants/kopitiam-chain)
+- data-pipeline/tests/test_tenant_config.py: 9002 among the genie Tenants (21 passed with these files present)
+- tools/tenant-generator/core/resources/archetypes/kopitiam-chain.yaml: its header says it is a Demo Tenant
+- infra/keycloak/realm-genie.json, README.md: Organization tenant-9002 and login demo-kopitiam-chain@genie.test
+  (dashboard/admin, cdp/admin), beside 9001's
+
+Apply from the repo root: git apply docs/plans/tenant-generator/7j-kopitiam-chain-9002.patch
+Before staging, see 7j: its first build took 29 min 35 s on dev's shared pool at 1 dbt thread, near the runner's
+1800 s limit (warehouse-indexes notes, "kopitiam-chain's first pool_1 build").
+
+diff --git a/data-pipeline/tenants/kopitiam_chain.toml b/data-pipeline/tenants/kopitiam_chain.toml
+new file mode 100644
+index 00000000..bf061f98
+--- /dev/null
++++ b/data-pipeline/tenants/kopitiam_chain.toml
+@@ -0,0 +1,11 @@
++# A Demo Tenant (demo-tenants.yaml at the repo root; docs/plans/tenant-generator): its orders and outlets come from the
++# files tools/tenant-generator writes into .demo-tenants/kopitiam-chain/, through the genie source (genie/). The runner loads
++# it only on request in dev, where the nightly is off; staging loads only the Tenants PIPELINE_TENANTS lists.
++[tenant]
++tenant_id = 9002
++warehouse = "pool_1"
++
++[sources.genie]
++data_source_id = 9002          # a Demo's genie source uses its Tenant ID: clear of 101–301
++dataset_name = "raw_kopitiam_chain_genie"
++demo_directory = ".demo-tenants/kopitiam-chain"
+diff --git a/data-pipeline/tests/test_tenant_config.py b/data-pipeline/tests/test_tenant_config.py
+index 817e1414..ddd7e297 100644
+--- a/data-pipeline/tests/test_tenant_config.py
++++ b/data-pipeline/tests/test_tenant_config.py
+@@ -150,6 +150,7 @@ def test_every_tenant_today_is_in_the_first_pool() -> None:
+         ("sb", 2, "pool_1"),
+         ("hh", 3, "pool_1"),
+         ("kopitiam", 9001, "pool_1"),
++        ("kopitiam_chain", 9002, "pool_1"),
+     ]
+     assert tenant_warehouse("hh") == "pool_1"
+ 
+@@ -285,7 +286,7 @@ def test_each_genie_tenant_file_is_a_demo_tenant_of_the_registry() -> None:
+     by_tenant_id = {entry["tenant_id"]: name for name, entry in registry.items()}
+     genie_tenants = [tenant for tenant in read_tenants() if "genie" in tenant.datasets]
+ 
+-    assert [tenant.slug for tenant in genie_tenants] == ["kopitiam"]
++    assert [tenant.slug for tenant in genie_tenants] == ["kopitiam", "kopitiam_chain"]
+     for tenant in genie_tenants:
+         assert tenant.tenant_id in by_tenant_id, (
+             f"tenants/{tenant.slug}.toml has a genie source, but Tenant {tenant.tenant_id} is no entry of "
+diff --git a/demo-tenants.yaml b/demo-tenants.yaml
+index 6d9028f2..4e87517f 100644
+--- a/demo-tenants.yaml
++++ b/demo-tenants.yaml
+@@ -5,3 +5,9 @@ kopitiam:
+   anchor: today            # the Demo runs through today; or yesterday, or a quoted date, "YYYY-MM-DD"
+   days: 182                # two 91-day periods, so the CDP's "before" comparison has data
+   tenant_id: 9001          # reserved: Demo Tenants use 9001 and up
++kopitiam-chain:
++  archetype: kopitiam-chain  # Thong Kee Kopitiam: 25 Outlets, about 10,000 orders a day
++  random_seed: 42
++  anchor: today
++  days: 90
++  tenant_id: 9002
+diff --git a/infra/keycloak/README.md b/infra/keycloak/README.md
+index 3696eece..8a7c9d90 100644
+--- a/infra/keycloak/README.md
++++ b/infra/keycloak/README.md
+@@ -26,7 +26,7 @@ Re-importing gives every user a new subject. Apps refuse an email that is alread
+ |---|---|
+ | Clients | <ul><li>`dashboard` (:8000) and `cdp` (:8002) sign users in with the code flow and PKCE S256.</li><li>`cdp` also accepts the CDP's UI test server (:8012, `pnpm test:ui` in `apps/cdp`).</li><li>Both clients map Organization attributes into the `genie_organization` claim.</li><li>Each has a back-channel logout URL on `host.docker.internal`.</li><li>`cdp-admin` is the CDP's service account for the Admin API. Its only role is `view-organizations`: the CDP reads a Tenant's Organization (name, entitlements) when POS calls it. `query-organizations` alone finds no Organizations.</li><li>`genie-pos` is the POS backend. It gets access tokens by the client credentials grant (secret `dev-genie-pos-secret`), and an audience mapper adds `cdp-api` to them. The CDP's POS API accepts only those tokens.</li><li>`genie-mini-program` is the mini program's backend, set up the same way (secret `dev-genie-mini-program-secret`).</li><li>`genie-mobile-app` is the mobile app's backend, set up the same way (secret `dev-genie-mobile-app-secret`). The CDP's consumer API accepts only these two clients' tokens; only the mobile app may use its Vouchers endpoints.</li><li>The three service clients list `http://localhost:8002` in their web origins, so the CDP's API docs pages can fetch their tokens from the browser (Authorize). Their tokens last an hour (`access.token.lifespan`), so testing from those pages rarely needs Authorize again; staging keeps Keycloak's 5 minutes.</li></ul> |
+ | Client roles | The catalogue in `genie-auth` (`Genie\Auth\Access\Role`):<ul><li>`dashboard`: `admin`, `viewer`</li><li>`cdp`: `admin`, `marketer`, `support`, `analyst`</li></ul> |
+-| Organizations | One per Tenant. Attributes: `tenant_id`, `tenant_name`, `entitlements`. `genie` (Tenant 1000) is the Operator Tenant, with no users yet. `tenant-9001`, "Kopi Lane (#9001)", is the kopitiam Demo Tenant's (`demo-tenants.yaml`), named by the realm's convention for a Tenant's Organization, `Name (#id)`, which keeps two Tenants of the same name apart. |
++| Organizations | One per Tenant. Attributes: `tenant_id`, `tenant_name`, `entitlements`. `genie` (Tenant 1000) is the Operator Tenant, with no users yet. `tenant-9001`, "Kopi Lane (#9001)", and `tenant-9002`, "Thong Kee Kopitiam (#9002)", are the kopitiam and kopitiam-chain Demo Tenants' (`demo-tenants.yaml`), each named by the realm's convention for a Tenant's Organization, `Name (#id)`, which keeps two Tenants of the same name apart. |
+ | Email | SMTP goes to Mailpit; read the inbox at http://localhost:8025. |
+ 
+ ### Dev users
+@@ -38,6 +38,7 @@ Every dev user's password is `password`.
+ | `owner@genie.test` | Hungry House (3): `dashboard`, `cdp` | `dashboard/admin`, `cdp/admin` |
+ | `analyst@spaceburger.test` | Space Burger (2): `cdp` only | `cdp/analyst`. The Dashboard refuses this user. |
+ | `demo-kopitiam@genie.test` | Kopi Lane (9001), the kopitiam Demo Tenant: `dashboard`, `cdp`, `mobile_app` | `dashboard/admin`, `cdp/admin` |
++| `demo-kopitiam-chain@genie.test` | Thong Kee Kopitiam (9002), the kopitiam-chain Demo Tenant: `dashboard`, `cdp`, `mobile_app` | `dashboard/admin`, `cdp/admin` |
+ 
+ The Demo login reaches a machine only when it imports the realm: one whose realm was imported before the login was added doesn't have it. `bin/demo-tenant up` reports it missing; re-import the realm as above to get it.
+ 
+diff --git a/infra/keycloak/realm-genie.json b/infra/keycloak/realm-genie.json
+index 08bae65e..a3e7927e 100644
+--- a/infra/keycloak/realm-genie.json
++++ b/infra/keycloak/realm-genie.json
+@@ -316,6 +316,29 @@
+         ]
+       }
+     },
++    {
++      "username": "demo-kopitiam-chain@genie.test",
++      "email": "demo-kopitiam-chain@genie.test",
++      "emailVerified": true,
++      "firstName": "Thong Kee Kopitiam",
++      "lastName": "Demo",
++      "enabled": true,
++      "credentials": [
++        {
++          "type": "password",
++          "value": "password",
++          "temporary": false
++        }
++      ],
++      "clientRoles": {
++        "dashboard": [
++          "admin"
++        ],
++        "cdp": [
++          "admin"
++        ]
++      }
++    },
+     {
+       "username": "service-account-cdp-admin",
+       "enabled": true,
+@@ -434,6 +457,29 @@
+           "username": "demo-kopitiam@genie.test"
+         }
+       ]
++    },
++    {
++      "name": "Thong Kee Kopitiam (#9002)",
++      "alias": "tenant-9002",
++      "enabled": true,
++      "attributes": {
++        "tenant_id": [
++          "9002"
++        ],
++        "tenant_name": [
++          "Thong Kee Kopitiam"
++        ],
++        "entitlements": [
++          "dashboard",
++          "cdp",
++          "mobile_app"
++        ]
++      },
++      "members": [
++        {
++          "username": "demo-kopitiam-chain@genie.test"
++        }
++      ]
+     }
+   ],
+   "registrationEmailAsUsername": true,
+diff --git a/tools/tenant-generator/core/resources/archetypes/kopitiam-chain.yaml b/tools/tenant-generator/core/resources/archetypes/kopitiam-chain.yaml
+index a46cb387..929da009 100644
+--- a/tools/tenant-generator/core/resources/archetypes/kopitiam-chain.yaml
++++ b/tools/tenant-generator/core/resources/archetypes/kopitiam-chain.yaml
+@@ -1,5 +1,5 @@
+ # Kopitiam at about 10,000 orders a day: 25 Outlets of about 400 orders a day each, at kopitiam's ticket and day shape.
+-# A profile, not a Demo Tenant (demo-tenants.yaml has none): the warehouse index benchmark ran it as kopitiam-10k.
++# The Demo Tenant kopitiam-chain (demo-tenants.yaml); the warehouse index benchmark ran the same profile as kopitiam-10k.
+ archetype: kopitiam-chain
+ business:
+   brand_name: Thong Kee Kopitiam

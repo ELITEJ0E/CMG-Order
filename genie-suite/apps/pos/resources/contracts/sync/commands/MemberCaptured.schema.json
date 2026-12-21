@@ -1,0 +1,63 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/MemberCaptured.schema.json",
+    "title": "POS sync: MemberCaptured payload",
+    "description": "A customer's mobile number, and their name, email and consent, taken on the order with no CDP to hand (B11; the CDP's contract §8): the CDP finds or signs up the member from the completed order. Replaces any member or capture; the same window as MemberLinked. Personal data: the server keeps the phone, name and email apart, encrypted, until the CDP has the order, and keeps the command without them; the order's document only says it was captured.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "phone",
+        "first_name",
+        "email",
+        "consent"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{7,14}$",
+            "description": "E.164, as +60123456789. Whether it is a Malaysian mobile is the CDP's call: one that is not makes the order a walk-in."
+        },
+        "first_name": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "email": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 3,
+            "maxLength": 255,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "consent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "sms",
+                "email",
+                "whatsapp"
+            ],
+            "properties": {
+                "sms": {
+                    "type": "boolean"
+                },
+                "email": {
+                    "type": "boolean"
+                },
+                "whatsapp": {
+                    "type": "boolean"
+                }
+            },
+            "description": "What the customer agreed to be messaged by, as asked at the till."
+        }
+    }
+}

@@ -1,0 +1,72 @@
+version: 2
+
+sources:
+  - name: cdp
+    description: >
+      The CDP's Members, their consent history, POS Orders and their lines' items, points ledger, tier changes and open point lots, for every CDP
+      Tenant, the Segment membership history, and what Campaign Results need: Offer Issues, Voucher copies and uses,
+      whom a points offer reached, SMS costs, pushes and the Members' active phones, Broadcasts, Automation runs and the Food Cost %
+      (data-pipeline/cdp/source.py). No names, phone, email, gender or notes (ADR-022): whether a profile is complete is
+      the Customer API's computed `members.profile_complete`.
+    database: "{{ target.database }}"
+    schema: "{{ var('cdp_raw_schema', 'raw_cdp') }}"
+    tables:
+      - name: members
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: member_consents
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: pos_orders
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: pos_order_lines
+        description: >
+          Every line an order version sent, its item only (HITL 3 group A, A4). A newer version's lines replace the
+          order's in the CDP; here the earlier ones stay, and stg_cdp__pos_order_lines keeps the current version's.
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      # How each order version was paid (CDP v1.1 gaps W6). Created by the first load that has payments, so read
+      # through cdp_optional_source and tested in staging, like the Segment history.
+      - name: pos_order_payments
+      - name: point_entries
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: member_tier_changes
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      - name: point_lots
+        description: Only the lots with points left, replaced at each load.
+        columns:
+          - name: id
+            tests: [not_null, unique]
+      # From the CDP's own database (CDP slice 8c). Created by the first load after a Segment's first run, so they
+      # carry no source tests: their staging models are tested instead (_cdp__staging.yml).
+      - name: segment_runs
+      - name: segment_memberships
+      # Campaign Results (CDP slices 11 and 13g). Created by the first load that has rows for them, so, like the
+      # Segment history, they are read through cdp_optional_source and tested in staging.
+      - name: offer_issues
+      - name: member_vouchers
+      - name: offer_members
+      - name: reservations
+      - name: sms_messages
+      - name: sms_deliveries
+      # Push (CDP slice 9c): devices without their tokens, and what each Broadcast's push reached.
+      - name: push_devices
+      - name: push_messages
+      - name: push_deliveries
+      # WhatsApp (CDP K3).
+      - name: whatsapp_messages
+      - name: whatsapp_deliveries
+      - name: broadcasts
+      - name: automation_runs
+      - name: cost_settings
+      # App Users (CDP HITL 14, group D2): the days a Member used the mobile app or the mini program.
+      - name: member_app_days

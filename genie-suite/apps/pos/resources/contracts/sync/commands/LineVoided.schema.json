@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/LineVoided.schema.json",
+    "title": "POS sync: LineVoided payload",
+    "description": "A sent or served line voided, with a void reason's text and the manager's void_sent_line; the bill the device showed after. An unsent line is removed instead (LinesRemoved).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "line_id",
+        "reason",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "line_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "reason": {
+            "$ref": "../definitions.schema.json#/$defs/reason"
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

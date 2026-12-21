@@ -1,0 +1,47 @@
+# GitLab CI for genie-suite (self-hosted: genie-group/genie-suite)
+#
+# One job: every commit on main deploys to staging. It runs on the staging host's own runner (tag
+# staging-deploy, Protected, so only protected branches reach it), which mounts the host's checkout and Docker
+# socket at their own paths. Runner setup, and the steps the job leaves to you: infra/staging/README.md
+# ("Deploy" and "The deploy runner"). Lint and tests come later, on a runner without those mounts.
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - deploy
+
+deploy:staging:
+  stage: deploy
+  tags: [staging-deploy]
+  image: docker:27-cli
+  variables:
+    GIT_STRATEGY: none # no clone: the job moves the host's checkout, which the runner mounts at this path
+    APP_DIR: /opt/docker/genie-suite
+  resource_group: staging # one deploy at a time
+  environment:
+    name: staging
+  script:
+    - apk add --no-cache git su-exec
+    # git runs as the checkout's owner, so what it writes keeps that owner and a `git pull` by hand still works.
+    - owner=$(stat -c '%u:%g' "$APP_DIR")
+    - as_owner() { su-exec "$owner" env HOME=/tmp git -C "$APP_DIR" "$@"; }
+    - as_owner fetch "$CI_REPOSITORY_URL" "+refs/heads/$CI_DEFAULT_BRANCH:refs/remotes/origin/$CI_DEFAULT_BRANCH"
+    # Refuses, and deploys nothing, if the host's checkout has local edits in the files this commit changes.
+    # An older commit (a retried or re-deployed job) is "Already up to date" and rebuilds what is checked out.
+    - as_owner merge --ff-only "$CI_COMMIT_SHA"
+    - cd "$APP_DIR/infra/docker"
+    # Fails, with the old containers still running, when .env lacks a key the compose file now needs.
+    - docker compose config --quiet
+    # One image at a time, each build its own command: two vite builds at once (the CDP's and the Dashboard's)
+    # ran the 3.8 GiB VM out of memory on 2026-12-10. `docker compose --parallel 1` does not stop that: Compose
+    # hands every image to BuildKit in one request. A failed build stops the job with the old containers running.
+    # A new service with `build:` goes on one of these lines, or `up` builds it unthrottled.
+    - docker compose build runner
+    - docker compose build cdp
+    - docker compose build pos
+    - docker compose build php
+    - docker compose up -d
+    # cdp_source_reader's column grants run in compose's one-shot `cdp-source-grants`, after the CDP's migrations.
+    - docker compose ps

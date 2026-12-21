@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/MemberLinked.schema.json",
+    "title": "POS sync: MemberLinked payload",
+    "description": "A member linked to the order (B11): one the CDP found by mobile number or signed up at the till, by the CDP's member ID. Replaces any member or capture. Allowed on an open, held or sold order until its closing business day closes (member_window_closed); refused members_not_offered when the Tenant has no CDP.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "member_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "member_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid",
+            "description": "The CDP's member ID."
+        }
+    }
+}

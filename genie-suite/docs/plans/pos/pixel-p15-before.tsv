@@ -1,0 +1,6 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+d01_find_member	d01-find-member.png	79	18	2022	76	18
+d02_member_not_found	d02-member-not-found.png	79	20	2834	71	12
+d03_member_linked	d03-member-linked.png	89	31	3832	67	19
+t11_sheet_member	b27-table-t3-member-benefits.png	190	24	5983	93	61
+t11_sheet_member	d06-member-benefits-discounts.png	143	32	5561	79	43

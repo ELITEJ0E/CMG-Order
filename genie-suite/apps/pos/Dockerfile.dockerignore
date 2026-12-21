@@ -1,0 +1,21 @@
+# Used when building apps/pos/Dockerfile with the repo root as context.
+*
+!packages
+!apps/pos
+
+packages/*/vendor
+packages/*/composer.lock
+apps/pos/vendor
+apps/pos/.env
+apps/pos/.env.*
+!apps/pos/.env.example
+apps/pos/storage/logs/*
+apps/pos/storage/framework/cache/data/*
+apps/pos/storage/framework/sessions/*
+apps/pos/storage/framework/views/*
+apps/pos/tests
+apps/pos/.phpunit.result.cache
+**/.idea
+**/.vscode
+**/.cursor
+**/.DS_Store

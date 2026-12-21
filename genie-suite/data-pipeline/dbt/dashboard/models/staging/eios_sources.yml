@@ -1,0 +1,103 @@
+version: 2
+
+sources:
+  - name: eios_source
+    database: "{{ target.database }}"
+    schema: "{{ var('eios_raw_schema', 'raw_mk_eios') }}"
+    quoting:
+      database: false
+      schema: false
+      identifier: true
+    tables:
+      - name: ort_odr_order
+        quoting:
+          identifier: true
+        columns:
+          - name: ORT_ORDER_ID
+            quote: true
+            tests:
+              - not_null
+#          - name: data_source_id
+#            tests:
+#              - not_null
+#          - name: ingested_at
+#            tests:
+#              - not_null
+      - name: ort_odt_orderdtl
+        quoting:
+          identifier: true
+        columns:
+          - name: ODT_ORDERID
+            quote: true
+            tests:
+              - not_null
+#          - name: data_source_id
+#            tests:
+#              - not_null
+#          - name: ingested_at
+#            tests:
+#              - not_null
+      - name: MasterStore
+        quoting:
+          identifier: true
+        columns:
+          - name: StoreID
+            quote: true
+            tests:
+              - not_null
+      - name: ORT_PRODUCT
+        quoting:
+          identifier: true
+        columns:
+          - name: PRODUCT_ID
+            quote: true
+            tests:
+              - not_null
+      - name: MasterStoreRegion1
+        quoting:
+          identifier: true
+        columns:
+          - name: StoreRegionID
+            quote: true
+            tests:
+              - not_null
+      - name: MasterInventory
+        quoting:
+          identifier: true
+        columns:
+          - name: MasterInventoryID
+            quote: true
+            tests:
+              - not_null
+      - name: StoreInventoryEndingFinal
+        quoting:
+          identifier: true
+        columns:
+          - name: StoreInventoryEndingFinalID
+            quote: true
+            tests:
+              - not_null
+      - name: SupplierInventory
+        quoting:
+          identifier: true
+        columns:
+          - name: SupplierInventoryID
+            quote: true
+            tests:
+              - not_null
+      - name: MasterRecipe
+        quoting:
+          identifier: true
+        columns:
+          - name: MasterRecipeID
+            quote: true
+            tests:
+              - not_null
+      - name: MasterRecipeDetail
+        quoting:
+          identifier: true
+        columns:
+          - name: MasterRecipeDetailID
+            quote: true
+            tests:
+              - not_null

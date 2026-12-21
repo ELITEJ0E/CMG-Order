@@ -1,0 +1,592 @@
+version: 2
+
+# The genie source (Genie POS): raw_<slug>_genie per Tenant, every such schema
+# read by discovery (macros/genie_raw.sql). Loaded by data-pipeline/genie/.
+models:
+  - name: stg_genie_raw_orders
+    description: >
+      Every genie Tenant's raw orders (raw_%_genie.orders), union all; typed and
+      empty when there is none. Ephemeral, so each run finds the schemas again.
+  - name: stg_genie_raw_outlets
+    description: Every genie Tenant's raw outlets (raw_%_genie.outlets), union all; typed and empty when there is none.
+  - name: stg_genie_orders
+    description: >
+      Genie POS orders, one per order, in ringgit, with the hour of the placed
+      time (else the completed time) on the order's business_date. Feeds
+      int_orders_canonical's genie branch.
+  - name: stg_genie_outlets
+    description: Genie POS outlets in the outlet staging contract. Feeds int_outlets_canonical.
+  - name: stg_genie_raw_items
+    description: Every genie Tenant's raw items (raw_%_genie.items), union all; typed and empty when there is none.
+  - name: stg_genie_raw_categories
+    description: Every genie Tenant's raw categories (raw_%_genie.categories), union all; typed and empty when there is none.
+  - name: stg_genie_categories
+    description: Genie POS categories by id, for the item and line staging's category name.
+  - name: stg_genie_items
+    description: >
+      Genie POS items in the product staging contract (stg_eios_hh_products), with
+      the category's name. Feeds int_products_canonical.
+  - name: stg_genie_order_items
+    description: >
+      Genie POS order lines of orders not voided, in the line staging contract
+      (stg_eios_hh_order_items), in ringgit. Feeds int_order_items_canonical.
+
+  - name: stg_genie_raw_refunds
+    description: Every genie Tenant's raw refunds (raw_%_genie.refunds), union all; typed and empty when there is none.
+  - name: stg_genie_refunds
+    description: >
+      Genie POS refunds of sale lines, one per refund, in ringgit, with the
+      refund's own business_date. Summed per order in stg_genie_orders.
+
+unit_tests:
+  - name: genie_orders_ringgit_aliases_payment
+    description: >
+      Sen ÷ 100; the discount is the promotion and voucher discounts; dine_in is
+      the alias dinein; the payment method is the largest payment's; the outlet's
+      name comes from stg_genie_outlets.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id,
+              9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              'ord-1'::text as pos_order_id,
+              '2026-11-28'::date as business_date,
+              '{
+                "pos_order_id": "ord-1", "outlet_id": "KOPI-LANE-BANGSAR", "business_date": "2026-11-28",
+                "placed_at": "2026-11-28T08:02:33+08:00", "completed_at": "2026-11-28T08:10:07+08:00",
+                "voided_at": null, "channel": "pos", "order_type": "dine_in",
+                "totals": {"gross": 4050, "promotion_discount": 300, "voucher_discount": 200,
+                           "service_charge": 405, "tax": 243, "collected": 4198, "currency": "MYR"},
+                "payments": [{"method": "cash", "provider": null, "amount": 1000},
+                             {"method": "card", "provider": null, "amount": 3198}]
+              }'::jsonb as payload
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select null::bigint as data_source_id, null::text as source_order_id,
+                 null::numeric as refund_net_amount, null::numeric as refund_paid_back_amount, null::timestamptz as ingested_at
+          where false
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select
+              9001::bigint as data_source_id,
+              'KOPI-LANE-BANGSAR'::text as source_outlet_id,
+              'Kopi Lane Bangsar'::text as outlet_name
+    expect:
+      rows:
+        - source_order_id: ord-1
+          source_outlet_id: KOPI-LANE-BANGSAR
+          source_outlet_name: Kopi Lane Bangsar
+          gross_amount: '40.50'
+          discount_amount: '5.00'
+          service_charge_amount: '4.05'
+          tax_amount: '2.43'
+          total_amount: '41.98'
+          total_before_rounding_amount: null
+          rounding_amount: null
+          currency: MYR
+          order_status: completed
+          channel: pos
+          order_type: dinein
+          source_order_type: dine_in
+          payment_method: card
+          customer_phone: null
+          source_user_id: null
+
+  - name: genie_orders_unknown_values_and_voids
+    description: >
+      An order type or channel the map lacks is 'unknown', as for EIOS, so it
+      never counts; an order with voided_at is voided. No payments, no method.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              'ord-2'::text as pos_order_id, '2026-11-28'::date as business_date,
+              '{"outlet_id": "KOPI-LANE-BANGSAR", "placed_at": "2026-11-28T12:14:52+08:00",
+                "completed_at": "2026-11-28T12:57:00+08:00", "voided_at": "2026-11-28T13:17:00+08:00",
+                "channel": "whatsapp", "order_type": "drive_in",
+                "totals": {"gross": 5040, "promotion_discount": 0, "voucher_discount": 0,
+                           "service_charge": 504, "tax": 333, "collected": 5877, "currency": "MYR"},
+                "payments": []}'::jsonb as payload
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select null::bigint as data_source_id, null::text as source_order_id,
+                 null::numeric as refund_net_amount, null::numeric as refund_paid_back_amount, null::timestamptz as ingested_at
+          where false
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'x'::text as source_outlet_id, 'x'::text as outlet_name
+    expect:
+      rows:
+        - source_order_id: ord-2
+          order_status: voided
+          channel: unknown
+          order_type: unknown
+          source_channel: whatsapp
+          payment_method: null
+          source_outlet_name: null
+
+  - name: genie_orders_channels
+    description: >
+      Genie's channels as the Dashboard's aliases: the Mini Program
+      (mini_program) is mobile_web, as Hungry House's (EIOS's own stays
+      mobile); the others keep their names, QR orders (qr) and the delivery
+      platforms among them. A platform's order is a delivery.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              orders.pos_order_id::text as pos_order_id, '2026-11-28'::date as business_date,
+              jsonb_build_object(
+                  'outlet_id', 'KOPI-LANE-BANGSAR', 'placed_at', '2026-11-28T12:00:00+08:00',
+                  'completed_at', '2026-11-28T12:20:00+08:00', 'voided_at', null, 'channel', orders.channel,
+                  'order_type', orders.order_type, 'payments', '[]'::jsonb,
+                  'totals', '{"gross": 900, "collected": 990, "currency": "MYR"}'::jsonb
+              ) as payload
+          from (values
+              ('ord-pos', 'pos', 'takeaway'), ('ord-mp', 'mini_program', 'takeaway'), ('ord-app', 'app', 'takeaway'),
+              ('ord-qr', 'qr', 'dine_in'), ('ord-kiosk', 'kiosk', 'dine_in'), ('ord-grab', 'grabfood', 'delivery'),
+              ('ord-shopee', 'shopeefood', 'delivery'), ('ord-panda', 'foodpanda', 'delivery')
+          ) as orders (pos_order_id, channel, order_type)
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select null::bigint as data_source_id, null::text as source_order_id,
+                 null::numeric as refund_net_amount, null::numeric as refund_paid_back_amount, null::timestamptz as ingested_at
+          where false
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'KOPI-LANE-BANGSAR'::text as source_outlet_id,
+              'Kopi Lane Bangsar'::text as outlet_name
+    expect:
+      rows:
+        - {source_order_id: ord-pos, channel: pos, source_channel: pos, order_type: takeaway}
+        - {source_order_id: ord-mp, channel: mobile_web, source_channel: mini_program, order_type: takeaway}
+        - {source_order_id: ord-app, channel: app, source_channel: app, order_type: takeaway}
+        - {source_order_id: ord-qr, channel: qr, source_channel: qr, order_type: dinein}
+        - {source_order_id: ord-kiosk, channel: kiosk, source_channel: kiosk, order_type: dinein}
+        - {source_order_id: ord-grab, channel: grabfood, source_channel: grabfood, order_type: delivery}
+        - {source_order_id: ord-shopee, channel: shopeefood, source_channel: shopeefood, order_type: delivery}
+        - {source_order_id: ord-panda, channel: foodpanda, source_channel: foodpanda, order_type: delivery}
+
+  - name: genie_orders_hour_placed_else_completed
+    description: >
+      ordered_at is business_date + the local time of coalesce(placed_at,
+      completed_at), in business_timezone(): from placed_at (ord-a, given in
+      UTC); from completed_at when placed_at is null (ord-b); an order placed at
+      23:50 and completed at 00:20 stays on its business_date (ord-c), and so
+      does one placed after midnight in a trading day past it (ord-d, hour 0).
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              orders.pos_order_id::text as pos_order_id, orders.business_date::date as business_date,
+              jsonb_build_object(
+                  'outlet_id', 'KOPI-LANE-BANGSAR', 'placed_at', orders.placed_at,
+                  'completed_at', orders.completed_at, 'voided_at', null, 'channel', 'pos',
+                  'order_type', 'takeaway', 'payments', '[]'::jsonb,
+                  'totals', '{"gross": 900, "collected": 990, "currency": "MYR"}'::jsonb
+              ) as payload
+          from (values
+              ('ord-a', '2026-11-28', '2026-11-28T00:02:33Z', '2026-11-28T08:10:07+08:00'),
+              ('ord-b', '2026-11-28', null, '2026-11-28T09:41:00+08:00'),
+              ('ord-c', '2026-11-28', '2026-11-28T23:50:00+08:00', '2026-11-29T00:20:00+08:00'),
+              ('ord-d', '2026-11-28', '2026-11-29T00:30:00+08:00', '2026-11-29T00:52:00+08:00')
+          ) as orders (pos_order_id, business_date, placed_at, completed_at)
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select null::bigint as data_source_id, null::text as source_order_id,
+                 null::numeric as refund_net_amount, null::numeric as refund_paid_back_amount, null::timestamptz as ingested_at
+          where false
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'KOPI-LANE-BANGSAR'::text as source_outlet_id,
+              'Kopi Lane Bangsar'::text as outlet_name
+    expect:
+      rows:
+        - source_order_id: ord-a
+          business_date: '2026-11-28'
+          ordered_at: '2026-11-28 08:02:33'
+          submitted_at: '2026-11-28 08:02:33'
+          completed_at: '2026-11-28 08:10:07'
+          kitchen_at: null
+          ready_at: null
+        - source_order_id: ord-b
+          business_date: '2026-11-28'
+          ordered_at: '2026-11-28 09:41:00'
+          submitted_at: null
+          completed_at: '2026-11-28 09:41:00'
+          kitchen_at: null
+          ready_at: null
+        - source_order_id: ord-c
+          business_date: '2026-11-28'
+          ordered_at: '2026-11-28 23:50:00'
+          submitted_at: '2026-11-28 23:50:00'
+          completed_at: '2026-11-29 00:20:00'
+          kitchen_at: null
+          ready_at: null
+        - source_order_id: ord-d
+          business_date: '2026-11-28'
+          ordered_at: '2026-11-28 00:30:00'
+          submitted_at: '2026-11-29 00:30:00'
+          completed_at: '2026-11-29 00:52:00'
+          kitchen_at: null
+          ready_at: null
+
+  - name: genie_outlets_staging_contract
+    model: stg_genie_outlets
+    given:
+      - input: ref('stg_genie_raw_outlets')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              'KOPI-LANE-TAMAN-TUN-DR-ISMAIL'::text as outlet_id,
+              '{"outlet_id": "KOPI-LANE-TAMAN-TUN-DR-ISMAIL", "name": "Kopi Lane Taman Tun Dr Ismail",
+                "code": "TTD", "address": "No. 200, Jalan 7/3", "city": "Kuala Lumpur",
+                "state": "Wilayah Persekutuan Kuala Lumpur", "postcode": "60000", "country": "MY",
+                "phone": "+60322939953", "timezone": "Asia/Kuala_Lumpur", "opened_on": "2018-11-16",
+                "closed_on": null}'::jsonb as payload
+    expect:
+      rows:
+        - tenant_id: 9001
+          data_source_id: 9001
+          source_outlet_id: KOPI-LANE-TAMAN-TUN-DR-ISMAIL
+          outlet_name: Kopi Lane Taman Tun Dr Ismail
+          outlet_code: TTD
+          outlet_address: No. 200, Jalan 7/3
+          outlet_city: Kuala Lumpur
+          outlet_state: Wilayah Persekutuan Kuala Lumpur
+          outlet_zip: '60000'
+          outlet_country: MY
+          outlet_phone: '+60322939953'
+          outlet_email: null
+          timezone: Asia/Kuala_Lumpur
+          source_region_id: null
+          outlet_status: ACTIVE
+          start_operation_date: '2018-11-16'
+          stop_operation_date: null
+
+  - name: genie_order_items_from_lines
+    description: >
+      One row per line, numbered by its place in the order; sen to ringgit; the
+      code and the category name from the item and its category; a line whose
+      item is not landed keeps its item_id as its code and has no category; a
+      Demo line (combo_id, voucher_discount) and a POS line (neither) give the
+      same columns; a voided order's lines are left out.
+    model: stg_genie_order_items
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              o.pos_order_id, '2026-11-28'::date as business_date, o.payload
+          from (values
+              ('ord-1'::text, '{"outlet_id": "OUT-1", "voided_at": null, "lines": [
+                  {"line_id": "l1", "item_id": "item-1", "category_id": "cat-x", "qty": 2, "unit_price": 1250,
+                   "promotion_discount": 100, "net": 2400},
+                  {"line_id": "l2", "item_id": "item-gone", "category_id": "cat-gone", "qty": 1, "unit_price": 500,
+                   "promotion_discount": 0, "net": 500, "combo_id": null, "voucher_discount": 0}]}'::jsonb),
+              ('ord-v', '{"outlet_id": "OUT-1", "voided_at": "2026-11-28T13:17:00+08:00", "lines": [
+                  {"line_id": "l9", "item_id": "item-1", "category_id": "cat-1", "qty": 1, "unit_price": 1250,
+                   "promotion_discount": 0, "net": 1250}]}'::jsonb)
+          ) as o (pos_order_id, payload)
+      - input: ref('stg_genie_raw_items')
+        format: sql
+        rows: |
+          select 9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at, 'item-1'::text as item_id,
+              '{"item_id": "item-1", "code": "LATTE", "category_id": "cat-1"}'::jsonb as payload
+      - input: ref('stg_genie_categories')
+        format: sql
+        rows: |
+          select 9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              'cat-1'::text as source_category_id, 'Coffee'::text as category_name
+    expect:
+      rows:
+        - source_order_id: ord-1
+          source_outlet_id: OUT-1
+          business_date: '2026-11-28'
+          source_line_seq: 1
+          source_line_sub_seq: null
+          source_product_code: LATTE
+          source_item_status: ACTIVE
+          category_name: Coffee
+          quantity: 2
+          unit_price: '12.50'
+          gross_amount: '24.00'
+          line_total_amount: '24.00'
+          data_stamp: null
+        - source_order_id: ord-1
+          source_outlet_id: OUT-1
+          business_date: '2026-11-28'
+          source_line_seq: 2
+          source_line_sub_seq: null
+          source_product_code: item-gone
+          source_item_status: ACTIVE
+          category_name: null
+          quantity: 1
+          unit_price: '5.00'
+          gross_amount: '5.00'
+          line_total_amount: '5.00'
+          data_stamp: null
+
+  - name: genie_items_staging_contract
+    description: >
+      An item in the product contract: code, name, station as the type, the
+      category's name, ACTIVE or INACTIVE from active (a missing active is active).
+    model: stg_genie_items
+    given:
+      - input: ref('stg_genie_raw_items')
+        format: sql
+        rows: |
+          select 9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at, i.item_id, i.payload
+          from (values
+              ('item-1'::text, '{"item_id": "item-1", "code": "LATTE", "name": "Latte", "category_id": "cat-1",
+                  "subcategory": "Hot", "station": "bar", "active": true}'::jsonb),
+              ('item-2', '{"item_id": "item-2", "code": "OLD", "name": "Old", "category_id": "cat-1",
+                  "subcategory": null, "station": null, "active": false}'::jsonb)
+          ) as i (item_id, payload)
+      - input: ref('stg_genie_categories')
+        format: sql
+        rows: |
+          select 9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              'cat-1'::text as source_category_id, 'Coffee'::text as category_name
+    expect:
+      rows:
+        - source_product_id: item-1
+          source_product_code: LATTE
+          source_product_type: bar
+          source_product_subcategory: Hot
+          source_product_name: Latte
+          source_product_category: Coffee
+          product_name: Latte
+          category_name: Coffee
+          description: null
+          image_url: null
+          product_status: ACTIVE
+          source_data_stamp: null
+          source_updated_at: null
+          item_class: null
+        - source_product_id: item-2
+          source_product_code: OLD
+          source_product_type: null
+          source_product_subcategory: null
+          source_product_name: Old
+          source_product_category: Coffee
+          product_name: Old
+          category_name: Coffee
+          description: null
+          image_url: null
+          product_status: INACTIVE
+          source_data_stamp: null
+          source_updated_at: null
+          item_class: null
+
+  - name: genie_orders_void_value
+    description: >
+      A void that collected nothing counts at its bill (gross less the promotion
+      discount, plus service charge and tax); a void that collected keeps it; a
+      completed order keeps its collected.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at,
+              o.pos_order_id, '2026-11-28'::date as business_date, o.payload
+          from (values
+              ('void-0'::text, '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00",
+                  "voided_at": "2026-11-28T13:17:00+08:00", "channel": "pos", "order_type": "dine_in",
+                  "totals": {"gross": 5000, "promotion_discount": 500, "voucher_discount": 0,
+                             "service_charge": 450, "tax": 270, "collected": 0, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('void-paid', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00",
+                  "voided_at": "2026-11-28T13:17:00+08:00", "channel": "pos", "order_type": "dine_in",
+                  "totals": {"gross": 5000, "promotion_discount": 0, "voucher_discount": 0,
+                             "service_charge": 0, "tax": 0, "collected": 1000, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('done', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00",
+                  "voided_at": null, "channel": "pos", "order_type": "dine_in",
+                  "totals": {"gross": 5000, "promotion_discount": 0, "voucher_discount": 0,
+                             "service_charge": 0, "tax": 0, "collected": 5000, "currency": "MYR"},
+                  "payments": []}'::jsonb)
+          ) as o (pos_order_id, payload)
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select null::bigint as data_source_id, null::text as source_order_id,
+                 null::numeric as refund_net_amount, null::numeric as refund_paid_back_amount, null::timestamptz as ingested_at
+          where false
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'x'::text as source_outlet_id, 'x'::text as outlet_name
+    expect:
+      rows:
+        - {source_order_id: void-0, order_status: voided, total_amount: '52.20', gross_amount: '50.00'}
+        - {source_order_id: void-paid, order_status: voided, total_amount: '10.00', gross_amount: '50.00'}
+        - {source_order_id: done, order_status: completed, total_amount: '50.00', gross_amount: '50.00'}
+
+  - name: genie_outlets_inactive
+    description: >
+      An outlet with active false is INACTIVE; one with no active (the Demo's) is
+      ACTIVE; closed_on set is INACTIVE whatever active says.
+    model: stg_genie_outlets
+    given:
+      - input: ref('stg_genie_raw_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-01T02:00:00Z'::timestamptz as ingested_at, o.outlet_id, o.payload
+          from (values
+              ('inactive'::text, '{"name": "Off", "active": false, "closed_on": null}'::jsonb),
+              ('demo', '{"name": "Demo", "closed_on": null}'::jsonb),
+              ('closed', '{"name": "Closed", "active": true, "closed_on": "2026-01-01"}'::jsonb)
+          ) as o (outlet_id, payload)
+    expect:
+      rows:
+        - {source_outlet_id: inactive, outlet_status: INACTIVE}
+        - {source_outlet_id: demo, outlet_status: ACTIVE}
+        - {source_outlet_id: closed, outlet_status: INACTIVE}
+
+  - name: genie_refunds_staging
+    description: >
+      A refund in ringgit with its own business day and the method of its
+      largest part; a POS refund and one without line detail read alike.
+    model: stg_genie_refunds
+    given:
+      - input: ref('stg_genie_raw_refunds')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-12-02T02:00:00Z'::timestamptz as ingested_at,
+              r.pos_order_id, r.refund_id, '2026-12-02'::date as business_date, r.payload
+          from (values
+              ('o1'::text, 'r1'::text, '{"outlet_id": "x", "refunded_at": "2026-12-02T01:30:00Z",
+                  "lines": [{"line_id": "l1", "qty": 1, "amount": 1251}], "refund_total": 1251, "net": 1100,
+                  "payments": [{"method": "cash", "amount": 300}, {"method": "card", "amount": 951}]}'::jsonb),
+              ('o2', 'r2', '{"outlet_id": "x", "refunded_at": "2026-12-02T01:31:00Z",
+                  "lines": [], "refund_total": 500, "net": 500, "payments": [{"method": "cash", "amount": 500}]}'::jsonb)
+          ) as r (pos_order_id, refund_id, payload)
+    expect:
+      rows:
+        - {source_order_id: o1, refund_id: r1, source_outlet_id: x, business_date: 2026-12-02, refund_net_amount: '11.00', refund_paid_back_amount: '12.51', payment_method: card}
+        - {source_order_id: o2, refund_id: r2, source_outlet_id: x, business_date: 2026-12-02, refund_net_amount: '5.00', refund_paid_back_amount: '5.00', payment_method: cash}
+
+  - name: genie_orders_refunded_status
+    description: >
+      A part refund leaves the order completed with its refund_net_amount (gross 50.00,
+      promotion 5.00, collected 45.00: 12.00 net, 12.51 paid back); refunds paying back
+      what it collected (12.51 + 32.49 = 45.00) make it refunded, though their nets (12.00 + 32.00)
+      are less; a refund paying back 10.60 with a net of 10.00 lowers net sales by 10.00; no refund is 0.00; a void
+      stays voided.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-11-28T15:00:00Z'::timestamptz as ingested_at,
+              o.pos_order_id, '2026-11-28'::date as business_date, o.payload
+          from (values
+              ('part'::text, '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00", "voided_at": null,
+                  "channel": "pos", "order_type": "dine_in", "totals": {"gross": 5000, "promotion_discount": 500,
+                  "voucher_discount": 0, "service_charge": 0, "tax": 0, "collected": 4500, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('full', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00", "voided_at": null,
+                  "channel": "pos", "order_type": "dine_in", "totals": {"gross": 5000, "promotion_discount": 500,
+                  "voucher_discount": 0, "service_charge": 0, "tax": 0, "collected": 4500, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('none', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00", "voided_at": null,
+                  "channel": "pos", "order_type": "dine_in", "totals": {"gross": 5000, "promotion_discount": 500,
+                  "voucher_discount": 0, "service_charge": 0, "tax": 0, "collected": 4500, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('taxed', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00", "voided_at": null,
+                  "channel": "pos", "order_type": "dine_in", "totals": {"gross": 2000, "promotion_discount": 0,
+                  "voucher_discount": 0, "service_charge": 100, "tax": 60, "collected": 2160, "currency": "MYR"},
+                  "payments": []}'::jsonb),
+              ('void', '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00",
+                  "voided_at": "2026-11-28T13:17:00+08:00", "channel": "pos", "order_type": "dine_in",
+                  "totals": {"gross": 5000, "promotion_discount": 500, "voucher_discount": 0,
+                  "service_charge": 0, "tax": 0, "collected": 0, "currency": "MYR"}, "payments": []}'::jsonb)
+          ) as o (pos_order_id, payload)
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, r.source_order_id, r.refund_net_amount, r.refund_paid_back_amount,
+                 '2026-11-28T16:00:00Z'::timestamptz as ingested_at
+          from (values ('part'::text, 12.00::numeric, 12.51::numeric), ('full', 12.00, 12.51), ('full', 32.00, 32.49), ('void', 1.00, 1.00),
+                       ('taxed', 10.00, 10.60)) as r (source_order_id, refund_net_amount, refund_paid_back_amount)
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'x'::text as source_outlet_id, 'x'::text as outlet_name
+    expect:
+      rows:
+        - {source_order_id: part, order_status: completed, refund_net_amount: '12.00', total_amount: '45.00'}
+        - {source_order_id: full, order_status: refunded, refund_net_amount: '44.00', total_amount: '45.00'}
+        - {source_order_id: none, order_status: completed, refund_net_amount: '0', total_amount: '45.00'}
+        - {source_order_id: void, order_status: voided, refund_net_amount: '1.00', total_amount: '45.00'}
+        - {source_order_id: taxed, order_status: completed, refund_net_amount: '10.00', total_amount: '21.60'}
+
+  - name: genie_orders_refund_lands_on_orders_day
+    description: >
+      A refund made on 2026-12-02 of an order of 2026-11-28 stays on the order's
+      day, and its ingested_at moves to the refund's, so the closed day is read again.
+    model: stg_genie_orders
+    given:
+      - input: ref('stg_genie_raw_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 9001::bigint as data_source_id,
+              '2026-11-28T15:00:00Z'::timestamptz as ingested_at,
+              'late'::text as pos_order_id, '2026-11-28'::date as business_date,
+              '{"outlet_id": "x", "placed_at": "2026-11-28T12:14:52+08:00", "voided_at": null,
+                "channel": "pos", "order_type": "dine_in", "totals": {"gross": 5000, "promotion_discount": 0,
+                "voucher_discount": 0, "service_charge": 0, "tax": 0, "collected": 5000, "currency": "MYR"},
+                "payments": []}'::jsonb as payload
+      - input: ref('stg_genie_refunds')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'late'::text as source_order_id, 12.00::numeric as refund_net_amount,
+                 12.51::numeric as refund_paid_back_amount,
+                 '2026-12-02T02:00:00Z'::timestamptz as ingested_at
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select 9001::bigint as data_source_id, 'x'::text as source_outlet_id, 'x'::text as outlet_name
+    expect:
+      rows:
+        - {source_order_id: late, business_date: 2026-11-28, refund_net_amount: '12.00', order_status: completed, ingested_at: '2026-12-02 02:00:00+00'}

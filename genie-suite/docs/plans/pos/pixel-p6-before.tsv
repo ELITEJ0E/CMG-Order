@@ -1,0 +1,6 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+c03_item_options_combo	c03-item-options-combo.png	20	7	1964	95	6
+c04_item_options_drink	c04-item-options-drink.png	12	6	1365	87	1
+c05_item_options_required_missing	c05-item-options-required-choice-missing.png	12	4	1354	78	1
+c06_item_options_pizza	c06-item-options-pizza.png	12	5	1552	63	1
+e13_cancel_order	e13-cancel-order.png	18	1	6727	0	0

@@ -1,0 +1,80 @@
+# The Dashboard's dbt project: the Tenants' POS, loyalty and app sources into
+# the `staging`, `core` and `marts` schemas the Dashboard reads. The CDP's is
+# ../cdp; the macros and packages both use are ../shared (packages.yml).
+name: 'dashboard'
+version: '1.0.0'
+config-version: 2
+
+# Its profile in ../profiles.yml (--profiles-dir ..): a target per warehouse it builds.
+profile: 'dashboard'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Eager (dbt default) also selects tests that merely *reference* a selected
+# model. Cautious only runs a test when every parent model is selected.
+flags:
+  indirect_selection: cautious
+
+# Business dates are calendar days in shared.business_timezone(); the member
+# marts' as-of date is shared.cdp_as_of_date() (var cdp_as_of_date pins it).
+vars:
+  isolated_tenants: []
+  eios_raw_schema: raw_mk_eios
+  eios_hh_raw_schema: raw_hh_eios
+  mp_api_raw_schema: raw_mk_mp_api
+
+models:
+  dashboard:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    # Each build leaves the planner statistics current: Postgres only analyzes
+    # a table once autovacuum counts enough changes, and those counts are lost
+    # on a crash or a restore, leaving a mart with none. Without them a date
+    # range is guessed at a row or two, and a join plans as a nested loop
+    # (Members' breakdown took 10 s, 47 ms once analyzed).
+    #
+    # Who reads them: the Dashboard (`dashboard_reader`, its `analytics`
+    # connection) reads all of core and marts; the AI Engine reads through the
+    # Dashboard (ADR-042). dbt grants this at each build and revokes any other,
+    # so a reader's grants live here only. Their `usage` on the schemas is granted
+    # once by infra/postgres/grants/warehouse.sql: models granting it in
+    # parallel collide ("tuple concurrently updated").
+    core:
+      +materialized: incremental
+      +schema: core
+      +on_schema_change: append_new_columns
+      +post-hook: "analyze {{ this }}"
+      +grants:
+        select: [dashboard_reader]
+    marts:
+      +materialized: incremental
+      +schema: marts
+      +on_schema_change: append_new_columns
+      +post-hook: "analyze {{ this }}"
+      +grants:
+        select: [dashboard_reader]
+
+seeds:
+  dashboard:
+    +schema: staging
+
+# The Demo data tests (tests/demo/): each Demo Tenant's raw orders against the
+# marts, and its last Closed Day. The runner's build excludes them and runs them
+# after it, as the run's own step `demo data` (data-pipeline/sync/transform.py,
+# DEMO_SELECTOR; runner/work.py), so a failure never holds back the build.
+data_tests:
+  dashboard:
+    demo:
+      +tags: ['demo']

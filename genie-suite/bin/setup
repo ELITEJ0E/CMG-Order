@@ -1,0 +1,374 @@
+#!/usr/bin/env bash
+# Sets up the local dev stack in one go: dependencies, Keycloak, Postgres, the apps' databases and logins, the CDP's
+# and the POS's .env files, migrations, the data pipeline's runner and its run queues, and the frontend builds. Safe to
+# re-run: every step skips what is done.
+#
+# Usage: bin/setup   (or `pnpm run setup`; plain `pnpm setup` is a pnpm built-in)
+#
+# The Dashboard (apps/dashboard) gets its database (genie_dashboard), its logins, its dependencies and build. Its .env
+# is yours (see README.md): it is migrated only when that .env signs in as dashboard_app.
+#
+# The POS backend (apps/pos, API only) gets its database (genie_pos), its logins, its dependencies and its .env, and is
+# migrated. bin/dev starts it only when asked: bin/dev pos.
+#
+# Each app signs in as a runtime login that reads and writes rows only, and migrates as an owner login
+# (infra/postgres/). An .env that still signs in as postgres keeps working, and migrates as postgres.
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT"
+
+DATABASES=(genie_cdp genie_cdp_testing genie_cdp_customer genie_cdp_customer_testing
+    genie_cdp_warehouse genie_cdp_warehouse_testing genie_dashboard genie_analytics genie_pos genie_pos_testing)
+# The data pipeline's database from before its runs moved into each warehouse (schema pipeline), and its test database.
+OLD_DATABASES=(genie_pipeline genie_pipeline_testing)
+# The CDP's warehouse, where the data pipeline loads the CDP's tables and dbt builds its marts (CDP slice 8a).
+CDP_WAREHOUSE=genie_cdp_warehouse
+# The Dashboard's warehouse, where the data pipeline loads the Tenants' sources and dbt builds its marts: the warehouse
+# named pool_1, which every Tenant's file names (data-pipeline/tenants/*.toml).
+WAREHOUSE=genie_analytics
+PIPELINE_SECRETS=data-pipeline/.dlt/secrets.toml
+# The dbt projects' settings (data-pipeline/dbt/profiles.yml).
+DBT_ENV=data-pipeline/dbt/.env
+REALM_URL=http://localhost:8180/realms/genie/.well-known/openid-configuration
+
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+fail() { printf '\033[1;31m%s\033[0m\n' "$1" >&2; exit 1; }
+
+# Runs psql in the Postgres container against the postgres database.
+psql_postgres() { docker exec genie-postgres psql -U postgres -d postgres -tAc "$1"; }
+
+# Runs the SQL file $2 in database $1, in one transaction, with the psql options that follow (-v name=value).
+psql_file() {
+    local db=$1 file=$2
+    shift 2
+    docker exec -i genie-postgres psql -U postgres -d "$db" -1 -v ON_ERROR_STOP=1 -q "$@" < "$file"
+}
+
+# Each app's own database: the owner login owns its schema and everything in it, the runtime login reads and writes
+# rows. Run before the migrations, so the owner can migrate, and after, so whatever a migration run as postgres made
+# moves to the owner.
+grant_apps() {
+    psql_file genie_dashboard infra/postgres/grants/app.sql -v owner=dashboard_owner -v runtime=dashboard_app -v schema=genie
+    psql_file genie_cdp infra/postgres/grants/app.sql -v owner=cdp_owner -v runtime=cdp_app -v schema=cdp_app
+    psql_file genie_cdp_customer infra/postgres/grants/app.sql -v owner=cdp_owner -v runtime=cdp_app -v schema=cdp_customer
+    psql_file genie_pos infra/postgres/grants/app.sql -v owner=pos_owner -v runtime=pos_app -v schema=pos
+    psql_file keycloak infra/postgres/grants/app.sql -v owner=keycloak -v schema=public
+}
+
+# Each warehouse: the loader loads it, the transform builds it and keeps its run queue (schema pipeline), the readers
+# read it, and dashboard_reader queues the Dashboard's Syncs. Run again after anything loaded, built or migrated there as
+# postgres, so the logins own it again.
+grant_warehouses() {
+    psql_file "$CDP_WAREHOUSE" infra/postgres/grants/warehouse.sql -v product=cdp
+    psql_file "$WAREHOUSE" infra/postgres/grants/warehouse.sql -v product=dashboard
+}
+
+# The login $1 (the dashboard, cdp or pos) migrates as: its owner, when the .env in this folder signs in as its
+# runtime login, so that login, which can't change the schema, never has to; otherwise the .env's own login.
+migrate_as() {
+    if [[ $(grep -E '^DB_USERNAME=' .env | cut -d= -f2-) == "$1_app" ]]; then
+        echo "DB_USERNAME=$1_owner" "DB_PASSWORD=dev-$1-owner"
+    fi
+}
+
+# Waits up to $2 seconds for the command $1 to succeed.
+wait_for() {
+    local deadline=$((SECONDS + $2))
+    until eval "$1" >/dev/null 2>&1; do
+        ((SECONDS < deadline)) || return 1
+        sleep 2
+    done
+}
+
+step "Checking tools"
+for tool in docker php composer node corepack python3 uv; do
+    command -v "$tool" >/dev/null || fail "Missing $tool. Install it, then run bin/setup again."
+done
+docker info >/dev/null 2>&1 || fail "Docker is not running. Start it, then run bin/setup again."
+
+step "Installing JavaScript dependencies"
+corepack enable
+pnpm install --frozen-lockfile
+
+step "Starting Postgres, Keycloak and Mailpit"
+docker compose -f infra/docker/docker-compose.dev.yml up -d postgres keycloak
+wait_for "docker exec genie-postgres pg_isready -U postgres" 60 || fail "Postgres did not become ready."
+
+step "Creating databases"
+for db in "${DATABASES[@]}"; do
+    if [[ $(psql_postgres "SELECT 1 FROM pg_database WHERE datname = '$db'") == 1 ]]; then
+        echo "$db exists"
+    else
+        psql_postgres "CREATE DATABASE $db" >/dev/null
+        echo "$db created"
+    fi
+done
+
+for db in "${OLD_DATABASES[@]}"; do
+    if [[ $(psql_postgres "SELECT 1 FROM pg_database WHERE datname = '$db'") == 1 ]]; then
+        psql_postgres "DROP DATABASE $db" >/dev/null \
+            || fail "Could not drop $db: stop whatever is connected to it (a runner from before: pgrep -fl 'python -m runner')."
+        echo "$db dropped: the runs are in each warehouse now (schema pipeline)"
+    fi
+done
+
+step "Setting up the logins"
+# One dev Postgres holds what staging splits over two servers, so both servers' logins go here. Dev passwords only.
+# This also renames the data pipeline's old login, cdp_loader, to cdp_source_reader, and drops its pipeline_runner and
+# pipeline_requester.
+psql_file postgres infra/postgres/roles/genie-postgres.sql \
+    -v dashboard_owner_password=dev-dashboard-owner -v dashboard_app_password=dev-dashboard-app \
+    -v dashboard_raw_loader_password=dev-dashboard-raw-loader -v dashboard_transform_password=dev-dashboard-transform \
+    -v dashboard_reader_password=dev-dashboard-reader \
+    -v cdp_raw_loader_password=dev-cdp-raw-loader -v cdp_transform_password=dev-cdp-transform \
+    -v cdp_reader_password=dev-cdp-reader \
+    -v pos_owner_password=dev-pos-owner -v pos_app_password=dev-pos-app
+psql_file postgres infra/postgres/roles/cdp-postgres.sql \
+    -v cdp_owner_password=dev-cdp-owner -v cdp_app_password=dev-cdp-app \
+    -v cdp_source_reader_password=dev-cdp-source-reader -v keycloak_password=dev-keycloak
+grant_apps
+echo "Each app's database belongs to its owner login, and its runtime login reads and writes rows"
+
+step "Setting up the CDP"
+(
+    cd apps/cdp
+    composer install --no-interaction
+    [[ -f .env ]] || cp .env.example .env
+    # The CDP's warehouse was the Dashboard's until it got its own database.
+    if grep -q '^WAREHOUSE_DATABASE=genie_analytics$' .env; then
+        sed -i.bak 's/^WAREHOUSE_DATABASE=genie_analytics$/WAREHOUSE_DATABASE=genie_cdp_warehouse/' .env
+        rm .env.bak
+        echo "apps/cdp/.env: the CDP's warehouse is now genie_cdp_warehouse"
+    fi
+    # An .env written before .env.example gained a setting gets it, with the example's dev value.
+    while IFS= read -r line; do
+        key=${line%%=*}
+        grep -q "^$key=" .env || { echo "$line" >> .env; echo "Added $key to apps/cdp/.env"; }
+    done < <(grep -E '^[A-Z_]+=' .env.example)
+    grep -q '^APP_KEY=.\+' .env || php artisan key:generate --no-interaction
+    # The CDP's key for Member Tokens (ADR-030), written once.
+    php artisan member-tokens:key --no-interaction
+    # Banners' and pop-ups' images (D6), on the public disk, served at /storage.
+    php artisan storage:link --no-interaction >/dev/null
+    read -ra as_owner <<< "$(migrate_as cdp)"
+    # The CDP has more than one database (ADR-025): its `migrate` script migrates each.
+    env ${as_owner[@]+"${as_owner[@]}"} composer run migrate --no-interaction
+)
+
+step "Setting up the POS"
+(
+    cd apps/pos
+    composer install --no-interaction
+    [[ -f .env ]] || cp .env.example .env
+    # An .env written before .env.example gained a setting gets it, with the example's dev value.
+    while IFS= read -r line; do
+        key=${line%%=*}
+        grep -q "^$key=" .env || { echo "$line" >> .env; echo "Added $key to apps/pos/.env"; }
+    done < <(grep -E '^[A-Z_]+=' .env.example)
+    grep -q '^APP_KEY=.\+' .env || php artisan key:generate --no-interaction
+    read -ra as_owner <<< "$(migrate_as pos)"
+    # Gives genie_pos its schema pos, then migrates it.
+    env ${as_owner[@]+"${as_owner[@]}"} composer run migrate --no-interaction
+)
+
+step "Setting up the Dashboard's dependencies and database"
+(
+    cd apps/dashboard
+    composer install --no-interaction
+    # The warehouse has a name now (pool_1): an .env from before names its settings ADB_*, which become
+    # WAREHOUSE_POOL_1_*, with WAREHOUSES listing the names.
+    if [[ -f .env ]] && grep -q '^ADB_' .env; then
+        if grep -q '^WAREHOUSE_POOL_1_' .env; then
+            echo "apps/dashboard/.env has WAREHOUSE_POOL_1_* and the ADB_* from before, which nothing reads now: delete them."
+        else
+            sed -i.bak -E -e 's/^ADB_(HOST|PORT|DATABASE|USERNAME|PASSWORD|SSLMODE)=/WAREHOUSE_POOL_1_\1=/' \
+                -e '/^ADB_(URL|CHARSET|CONNECTION)=/d' .env
+            rm .env.bak
+            echo "apps/dashboard/.env: ADB_* are now WAREHOUSE_POOL_1_*"
+        fi
+    fi
+    if [[ -f .env ]] && grep -q '^PIPELINE_DB_' .env; then
+        echo "apps/dashboard/.env has PIPELINE_DB_* from before, which nothing reads now: the Sync goes over the warehouse's connection. Delete them."
+    fi
+    if [[ -f .env ]] && ! grep -q '^WAREHOUSES=' .env; then
+        printf '\n# The warehouses the Dashboard reads, by name; each has WAREHOUSE_<NAME>_* (written by bin/setup).\nWAREHOUSES=pool_1\n' >> .env
+        echo "Added WAREHOUSES=pool_1 to apps/dashboard/.env"
+    fi
+    if [[ ! -f .env ]]; then
+        echo "No apps/dashboard/.env: create one before running the Dashboard (see README.md)."
+    elif [[ -n $(migrate_as dashboard) ]]; then
+        read -ra as_owner <<< "$(migrate_as dashboard)"
+        env "${as_owner[@]}" php artisan migrate --force --no-interaction
+    else
+        echo "apps/dashboard/.env does not sign in as dashboard_app: its database is yours to migrate."
+    fi
+)
+
+step "Setting up the data pipeline's runner"
+(
+    cd data-pipeline
+    uv sync --frozen
+    [[ -f .env ]] || { cp .env.example .env; echo "Created data-pipeline/.env"; }
+    # An .env written before .env.example gained a setting gets it, with the example's dev value.
+    while IFS= read -r line; do
+        key=${line%%=*}
+        grep -q "^$key=" .env || { echo "$line" >> .env; echo "Added $key to data-pipeline/.env"; }
+    done < <(grep -E '^[A-Z_]+=' .env.example)
+    if grep -q '^PIPELINE_DB_' .env; then
+        echo "data-pipeline/.env has PIPELINE_DB_* from before, which nothing reads now: the runner signs in by dbt's targets. Delete them."
+    fi
+    for project in dashboard cdp; do
+        uv run --no-sync dbt deps --project-dir "dbt/$project" --profiles-dir dbt --quiet
+    done
+)
+
+step "Granting each login its tables"
+grant_apps
+
+# cdp_source_reader reads the CDP's tables for the data pipeline, column by column. In the CDP's warehouse,
+# cdp_raw_loader loads, cdp_transform builds and cdp_reader, the CDP's read-only login, reads the marts
+# (infra/postgres/grants/).
+psql_file genie_cdp_customer infra/postgres/grants/cdp-customer.sql
+psql_file genie_cdp infra/postgres/grants/cdp.sql
+echo "cdp_source_reader can read genie_cdp_customer's and genie_cdp's listed columns"
+grant_warehouses
+echo "$CDP_WAREHOUSE: cdp_raw_loader loads it, cdp_transform builds it, cdp_reader reads its schema cdp"
+echo "$WAREHOUSE: dashboard_raw_loader loads it, dashboard_transform builds it, dashboard_reader reads it"
+# Adds [sources.cdp.$1.credentials] for database $2 to the pipeline's secrets, unless it is there.
+add_cdp_credentials() {
+    if grep -q "^\[sources.cdp.$1.credentials\]" "$PIPELINE_SECRETS"; then
+        echo "$PIPELINE_SECRETS has the credentials of $2"
+        return
+    fi
+    cat >> "$PIPELINE_SECRETS" <<TOML
+
+# $2, read by the cdp source as cdp_source_reader (CDP slices 8a and 8c; written by bin/setup).
+[sources.cdp.$1.credentials]
+drivername = "postgresql"
+host = "127.0.0.1"
+port = 54321
+database = "$2"
+username = "cdp_source_reader"
+password = "dev-cdp-source-reader"
+TOML
+    echo "Added the credentials of $2 to $PIPELINE_SECRETS"
+}
+if [[ -f $PIPELINE_SECRETS ]]; then
+    # The Dashboard's warehouse has a name now: secrets from before give its credentials as dlt's default destination.
+    if grep -q '^\[destination.postgres.credentials\]' "$PIPELINE_SECRETS"; then
+        if grep -q '^\[destination.pool_1.credentials\]' "$PIPELINE_SECRETS"; then
+            echo "$PIPELINE_SECRETS has [destination.pool_1.credentials] and [destination.postgres.credentials] from before, which nothing reads now: delete it."
+        else
+            sed -i.bak -e 's/^\[destination\.postgres\.credentials\]/[destination.pool_1.credentials]/' "$PIPELINE_SECRETS"
+            rm "$PIPELINE_SECRETS.bak"
+            echo "$PIPELINE_SECRETS: [destination.postgres.credentials] is now [destination.pool_1.credentials]"
+        fi
+    fi
+    # Credentials an older bin/setup wrote name the login before its rename, with its old dev password.
+    if grep -q '^username = "cdp_loader"$' "$PIPELINE_SECRETS"; then
+        sed -i.bak -e 's/^username = "cdp_loader"$/username = "cdp_source_reader"/' \
+            -e 's/^password = "dev-cdp-loader"$/password = "dev-cdp-source-reader"/' "$PIPELINE_SECRETS"
+        rm "$PIPELINE_SECRETS.bak"
+        echo "$PIPELINE_SECRETS: cdp_loader is now cdp_source_reader"
+    fi
+    add_cdp_credentials customer genie_cdp_customer
+    add_cdp_credentials cdp genie_cdp
+    if grep -q '^\[destination.cdp_warehouse.credentials\]' "$PIPELINE_SECRETS"; then
+        echo "$PIPELINE_SECRETS has the credentials of $CDP_WAREHOUSE"
+    else
+        cat >> "$PIPELINE_SECRETS" <<TOML
+
+# The CDP's warehouse, where the cdp source lands, as cdp_raw_loader (written by bin/setup).
+[destination.cdp_warehouse.credentials]
+host = "127.0.0.1"
+port = 54321
+database = "$CDP_WAREHOUSE"
+username = "cdp_raw_loader"
+password = "dev-cdp-raw-loader"
+TOML
+        echo "Added the credentials of $CDP_WAREHOUSE to $PIPELINE_SECRETS"
+    fi
+    if grep -q '^\[sources.genie.pos\]' "$PIPELINE_SECRETS"; then
+        echo "$PIPELINE_SECRETS has the POS's data-pipeline client"
+    else
+        cat >> "$PIPELINE_SECRETS" <<TOML
+
+# The Genie POS's read API, as the Keycloak client data-pipeline (infra/keycloak/realm-genie.json; written by bin/setup).
+[sources.genie.pos]
+client_id = "data-pipeline"
+client_secret = "dev-data-pipeline-secret"
+TOML
+        echo "Added the POS's data-pipeline client to $PIPELINE_SECRETS"
+    fi
+else
+    echo "No $PIPELINE_SECRETS: the CDP's build fails at its load until it has [sources.cdp.customer.credentials] and [sources.cdp.cdp.credentials]."
+fi
+# dbt builds each project in its warehouse, a target per name: the Dashboard's pool_1 as dashboard_transform, unless
+# .env already names a login (one from before signs in as postgres), and the CDP's as cdp_transform (target
+# cdp_warehouse). An .env from before gives pool_1's settings as DBT_*, which become DBT_POOL_1_*.
+if grep -qs -E '^DBT_(HOST|PORT|DATABASE|USER|PASSWORD)=' "$DBT_ENV"; then
+    if grep -qs '^DBT_POOL_1_' "$DBT_ENV"; then
+        echo "$DBT_ENV has DBT_POOL_1_* and DBT_HOST, DBT_USER and the rest from before, which nothing reads now: delete them."
+    else
+        sed -i.bak -E 's/^DBT_(HOST|PORT|DATABASE|USER|PASSWORD)=/DBT_POOL_1_\1=/' "$DBT_ENV"
+        rm "$DBT_ENV.bak"
+        echo "$DBT_ENV: DBT_* are now DBT_POOL_1_*"
+    fi
+fi
+if grep -qs '^DBT_POOL_1_USER=' "$DBT_ENV"; then
+    echo "$DBT_ENV has the settings of $WAREHOUSE (pool_1)"
+else
+    cat >> "$DBT_ENV" <<ENV
+
+# The Dashboard's warehouse pool_1, where the Dashboard's dbt project builds, as dashboard_transform (written by
+# bin/setup).
+DBT_POOL_1_HOST=127.0.0.1
+DBT_POOL_1_PORT=54321
+DBT_POOL_1_DATABASE=$WAREHOUSE
+DBT_POOL_1_USER=dashboard_transform
+DBT_POOL_1_PASSWORD=dev-dashboard-transform
+ENV
+    echo "Added the settings of $WAREHOUSE (pool_1) to $DBT_ENV"
+fi
+if grep -qs '^DBT_CDP_WAREHOUSE_' "$DBT_ENV"; then
+    echo "$DBT_ENV has the settings of $CDP_WAREHOUSE"
+else
+    cat >> "$DBT_ENV" <<ENV
+
+# The CDP's warehouse, where the CDP's dbt project builds, as cdp_transform (written by bin/setup).
+DBT_CDP_WAREHOUSE_HOST=127.0.0.1
+DBT_CDP_WAREHOUSE_PORT=54321
+DBT_CDP_WAREHOUSE_DATABASE=$CDP_WAREHOUSE
+DBT_CDP_WAREHOUSE_USER=cdp_transform
+DBT_CDP_WAREHOUSE_PASSWORD=dev-cdp-transform
+ENV
+    echo "Added the settings of $CDP_WAREHOUSE to $DBT_ENV"
+fi
+
+step "Migrating the run queues"
+# Each warehouse's, schema pipeline, as its transform (by dbt's targets, above). The runner migrates them whenever it
+# starts; migrating now lets the Dashboard queue a Sync before that.
+(cd data-pipeline && uv run --no-sync python -m runner migrate)
+grant_warehouses
+
+step "Adding the dev realm's new clients to Keycloak"
+wait_for "curl -fs $REALM_URL" 180 || fail "Keycloak did not become ready at $REALM_URL (docker compose -f infra/docker/docker-compose.dev.yml logs keycloak)."
+python3 infra/keycloak/ensure_clients.py
+
+step "Building the frontends"
+for app in apps/cdp apps/dashboard; do
+    if [[ -f $app/.env ]]; then
+        (cd "$app" && pnpm run build)
+    else
+        echo "$app: no .env, build skipped."
+    fi
+done
+
+step "Done"
+cat <<'EOF'
+Start the CDP and the Dashboard:  bin/dev   (or pnpm dev)
+Start the POS backend:            bin/dev pos   (its API docs: http://localhost:8004/docs/api)
+Then sign in to the CDP at http://localhost:8002 as a dev user from infra/keycloak/README.md (password "password").
+Keycloak admin: http://localhost:8180 (admin / admin). Mail: http://localhost:8025.
+EOF

@@ -1,0 +1,39 @@
+unit_tests:
+  - name: loyalty_members_canonical_normalizes_malaysian_phone_formats
+    description: Strips punctuation and canonicalizes local 0-prefix and 60-prefix numbers.
+    model: int_loyalty_members_canonical
+    given:
+      - input: ref('stg_mp_api_loyalty_members')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              201::bigint as data_source_id,
+              '2026-01-01T00:00:00Z'::timestamptz as ingested_at,
+              'acct-local'::text as source_account_id,
+              '0126342527'::text as contact_no,
+              cast(null as timestamptz) as enrolled_at
+          union all
+          select
+              1,
+              201,
+              '2026-01-01T00:00:00Z'::timestamptz,
+              'acct-intl',
+              '+60-12-634-2527',
+              cast(null as timestamptz)
+          union all
+          select
+              1,
+              201,
+              '2026-01-01T00:00:00Z'::timestamptz,
+              'acct-blank',
+              '   ',
+              cast(null as timestamptz)
+    expect:
+      rows:
+        - source_account_id: acct-local
+          normalized_contact_no: '60126342527'
+        - source_account_id: acct-intl
+          normalized_contact_no: '60126342527'
+        - source_account_id: acct-blank
+          normalized_contact_no: null

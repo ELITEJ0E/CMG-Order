@@ -1,0 +1,27 @@
+unit_tests:
+  - name: member_retention_counts_active_a_year_ago_and_still_active
+    description: >
+      Two Members Active on 14 and 15 Jan 2025; a year on, both are in each day's cohort by the outlet they had then,
+      and only the one Active again on 15 Jan 2026 counts as still active that day.
+    model: mart_daily_member_retention_by_outlet
+    overrides:
+      vars:
+        cdp_as_of_date: '2026-01-15'
+    given:
+      - input: ref('mart_member_stages')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id, 'm-1'::text as member_key, 'active'::text as stage,
+              '2025-01-14'::date as started_on, '2025-01-15'::date as ended_on,
+              'store-1'::text as outlet_id, 'Outlet A'::text as outlet_name, 'POS'::text as joined_through
+          union all
+          select 3::bigint, 'm-2'::text, 'active'::text, '2025-01-14'::date, '2025-01-15'::date,
+              'store-1'::text, 'Outlet A'::text, 'POS'::text
+          union all
+          select 3::bigint, 'm-1'::text, 'active'::text, '2026-01-15'::date, cast(null as date),
+              'store-2'::text, 'Outlet B'::text, 'POS'::text
+    expect:
+      rows:
+        - {business_date: '2026-01-14', outlet_id: store-1, joined_through: POS, members_year_ago: 2, still_active: 0}
+        - {business_date: '2026-01-15', outlet_id: store-1, joined_through: POS, members_year_ago: 2, still_active: 1}

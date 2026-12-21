@@ -1,0 +1,3851 @@
+{
+    "description": "The bill in ADR-041's order, in sen: gross = Σ unit price × qty (voided lines excluded); item discounts off one unit of their line, then the one bill discount (a percentage on what is left, capped; or a flat amount) shared over the lines by what each has left, largest remainder; service charge = rate × the net of table-service lines that are not takeaway; tax (SST) = rate × (the net of taxed lines + the service charge); total = net + service charge + tax; cash = the total rounded to 5 sen. Each percentage is rounded half-up once, at bill level. Rates are basis points. order_type is dine_in (at a table, the only one with service charge), takeaway or delivery (both: every line takeaway), the values of the CDP's OrderCompleted.v1 order_type. A discount has percent_bp (and an optional cap) or amount; an item discount names its category. A line's discount field pins an item discount to it.",
+    "cases": [
+        {
+            "name": "T3 at checkout: RM 151.58, cash RM 151.60 (e34)",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 0,
+                "net": 13000,
+                "service_charge": 1300,
+                "tax": 858,
+                "total": 15158,
+                "cash": {
+                    "amount": 15160,
+                    "adjustment": 2
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 0,
+                        "net": 1720,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "T3 with the Classic Burger Combo flipped to takeaway: no service charge on it, SST still (e21)",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": true,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 0,
+                "net": 16410,
+                "service_charge": 1394,
+                "tax": 1068,
+                "total": 18872,
+                "cash": {
+                    "amount": 18870,
+                    "adjustment": -2
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "T3 all dine-in: RM 191.34 (e24)",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 0,
+                "net": 16410,
+                "service_charge": 1641,
+                "tax": 1083,
+                "total": 19134,
+                "cash": {
+                    "amount": 19135,
+                    "adjustment": 1
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "takeaway with Senior Citizen 10%: SST only, RM 96.54 (e01)",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3510,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 10120,
+                "discount": 1012,
+                "net": 9108,
+                "service_charge": 0,
+                "tax": 546,
+                "total": 9654,
+                "cash": {
+                    "amount": 9655,
+                    "adjustment": 1
+                },
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "amount": 1012,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 3510,
+                        "discount": 351,
+                        "net": 3159,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 3940,
+                        "discount": 394,
+                        "net": 3546,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 118,
+                        "net": 1062,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 149,
+                        "net": 1341,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "takeaway with no discount: SST only",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3510,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 10120,
+                "discount": 0,
+                "net": 10120,
+                "service_charge": 0,
+                "tax": 607,
+                "total": 10727,
+                "cash": {
+                    "amount": 10725,
+                    "adjustment": -2
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 3510,
+                        "discount": 0,
+                        "net": 3510,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 3940,
+                        "discount": 0,
+                        "net": 3940,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 0,
+                        "net": 1490,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a delivery order is eaten elsewhere: no service charge, SST as on takeaway",
+            "input": {
+                "order_type": "delivery",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3510,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 10120,
+                "discount": 0,
+                "net": 10120,
+                "service_charge": 0,
+                "tax": 607,
+                "total": 10727,
+                "cash": {
+                    "amount": 10725,
+                    "adjustment": -2
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 3510,
+                        "discount": 0,
+                        "net": 3510,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 3940,
+                        "discount": 0,
+                        "net": 3940,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 0,
+                        "net": 1490,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a delivery order at an outlet that charges no SST on takeaway lines",
+            "input": {
+                "order_type": "delivery",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": false
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3510,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 10120,
+                "discount": 0,
+                "net": 10120,
+                "service_charge": 0,
+                "tax": 0,
+                "total": 10120,
+                "cash": {
+                    "amount": 10120,
+                    "adjustment": 0
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 3510,
+                        "discount": 0,
+                        "net": 3510,
+                        "service_charged": false,
+                        "taxed": false
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 3940,
+                        "discount": 0,
+                        "net": 3940,
+                        "service_charged": false,
+                        "taxed": false
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": false,
+                        "taxed": false
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 0,
+                        "net": 1490,
+                        "service_charged": false,
+                        "taxed": false
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Senior Citizen 10% capped at RM 20.00",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l7",
+                        "item": "COM-005",
+                        "category": "combos",
+                        "unit_price": 9710,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 26120,
+                "discount": 2000,
+                "net": 24120,
+                "service_charge": 2412,
+                "tax": 1592,
+                "total": 28124,
+                "cash": {
+                    "amount": 28125,
+                    "adjustment": 1
+                },
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "amount": 2000,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 395,
+                        "net": 4765,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 189,
+                        "net": 2281,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 189,
+                        "net": 2281,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 90,
+                        "net": 1090,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 242,
+                        "net": 2918,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 151,
+                        "net": 1819,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l7",
+                        "gross": 9710,
+                        "discount": 744,
+                        "net": 8966,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Mall Tenant 15% under its RM 30.00 cap lands on a half sen and rounds up: RM 24.615 is RM 24.62",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d2",
+                        "level": "bill",
+                        "percent_bp": 1500,
+                        "cap": 3000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 2462,
+                "net": 13948,
+                "service_charge": 1395,
+                "tax": 921,
+                "total": 16264,
+                "cash": {
+                    "amount": 16265,
+                    "adjustment": 1
+                },
+                "discounts": [
+                    {
+                        "id": "d2",
+                        "amount": 2462,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 774,
+                        "net": 4386,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 371,
+                        "net": 2099,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 371,
+                        "net": 2099,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 177,
+                        "net": 1003,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 474,
+                        "net": 2686,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 295,
+                        "net": 1675,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Mall Tenant 15% capped at RM 30.00",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l7",
+                        "item": "COM-005",
+                        "category": "combos",
+                        "unit_price": 9710,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d2",
+                        "level": "bill",
+                        "percent_bp": 1500,
+                        "cap": 3000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 26120,
+                "discount": 3000,
+                "net": 23120,
+                "service_charge": 2312,
+                "tax": 1526,
+                "total": 26958,
+                "cash": {
+                    "amount": 26960,
+                    "adjustment": 2
+                },
+                "discounts": [
+                    {
+                        "id": "d2",
+                        "amount": 3000,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 593,
+                        "net": 4567,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 284,
+                        "net": 2186,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 284,
+                        "net": 2186,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 135,
+                        "net": 1045,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 363,
+                        "net": 2797,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 226,
+                        "net": 1744,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l7",
+                        "gross": 9710,
+                        "discount": 1115,
+                        "net": 8595,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Service Recovery RM 5 off the bill, shared over the lines by what each has",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d5",
+                        "level": "bill",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 500,
+                "net": 12500,
+                "service_charge": 1250,
+                "tax": 825,
+                "total": 14575,
+                "cash": {
+                    "amount": 14575,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d5",
+                        "amount": 500,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 199,
+                        "net": 4961,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 95,
+                        "net": 2375,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 95,
+                        "net": 2375,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 45,
+                        "net": 1135,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 66,
+                        "net": 1654,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Student Combo RM 5 off one unit of the first combo line",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 500,
+                "net": 12500,
+                "service_charge": 1250,
+                "tax": 825,
+                "total": 14575,
+                "cash": {
+                    "amount": 14575,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 500,
+                        "line": "l1"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 500,
+                        "net": 4660,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 0,
+                        "net": 1720,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Burger Tuesday 20% off one burger, with its option: 20% of RM 19.70",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d4",
+                        "level": "item",
+                        "category": "burgers",
+                        "percent_bp": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 394,
+                "net": 16016,
+                "service_charge": 1602,
+                "tax": 1057,
+                "total": 18675,
+                "cash": {
+                    "amount": 18675,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d4",
+                        "amount": 394,
+                        "line": "l6"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 394,
+                        "net": 1576,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount and the bill discount: the bill discount is on what the item discount left",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3510,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    },
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 10120,
+                "discount": 1462,
+                "net": 8658,
+                "service_charge": 0,
+                "tax": 519,
+                "total": 9177,
+                "cash": {
+                    "amount": 9175,
+                    "adjustment": -2
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 500,
+                        "line": "l1"
+                    },
+                    {
+                        "id": "d1",
+                        "amount": 962,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 3510,
+                        "discount": 801,
+                        "net": 2709,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 3940,
+                        "discount": 394,
+                        "net": 3546,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 118,
+                        "net": 1062,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 149,
+                        "net": 1341,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount pinned to a line comes off that line, not the first of its category",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": "d3",
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 500,
+                "net": 15910,
+                "service_charge": 1591,
+                "tax": 1050,
+                "total": 18551,
+                "cash": {
+                    "amount": 18550,
+                    "adjustment": -1
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 500,
+                        "line": "l5"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 500,
+                        "net": 2660,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount with no line of its category takes nothing",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l3",
+                        "item": "DES-003",
+                        "category": "desserts",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "DRK-002",
+                        "category": "coffee",
+                        "unit_price": 1490,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 2670,
+                "discount": 0,
+                "net": 2670,
+                "service_charge": 0,
+                "tax": 160,
+                "total": 2830,
+                "cash": {
+                    "amount": 2830,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 0,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l3",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1490,
+                        "discount": 0,
+                        "net": 1490,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount skips a line pinned to another of the order's discounts",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": "d6",
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    },
+                    {
+                        "id": "d6",
+                        "level": "item",
+                        "category": "combos",
+                        "percent_bp": 1000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 758,
+                "net": 12242,
+                "service_charge": 1224,
+                "tax": 808,
+                "total": 14274,
+                "cash": {
+                    "amount": 14275,
+                    "adjustment": 1
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 500,
+                        "line": "l2"
+                    },
+                    {
+                        "id": "d6",
+                        "amount": 258,
+                        "line": "l1"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 258,
+                        "net": 4902,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 500,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 0,
+                        "net": 1720,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an item discount is never more than one unit of its line",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 300,
+                        "qty": 3,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d7",
+                        "level": "item",
+                        "category": "sides",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 900,
+                "discount": 300,
+                "net": 600,
+                "service_charge": 0,
+                "tax": 36,
+                "total": 636,
+                "cash": {
+                    "amount": 635,
+                    "adjustment": -1
+                },
+                "discounts": [
+                    {
+                        "id": "d7",
+                        "amount": 300,
+                        "line": "l1"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 900,
+                        "discount": 300,
+                        "net": 600,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "two item discounts of one category go to two lines of it",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    },
+                    {
+                        "id": "d8",
+                        "level": "item",
+                        "category": "combos",
+                        "percent_bp": 5000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 1735,
+                "net": 14675,
+                "service_charge": 1468,
+                "tax": 969,
+                "total": 17112,
+                "cash": {
+                    "amount": 17110,
+                    "adjustment": -2
+                },
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "amount": 500,
+                        "line": "l1"
+                    },
+                    {
+                        "id": "d8",
+                        "amount": 1235,
+                        "line": "l2"
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 500,
+                        "net": 4660,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 1235,
+                        "net": 1235,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a second item discount with no other line of its category takes nothing",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d7",
+                        "level": "item",
+                        "category": "burgers",
+                        "amount": 300
+                    },
+                    {
+                        "id": "d4",
+                        "level": "item",
+                        "category": "burgers",
+                        "percent_bp": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 300,
+                "net": 16110,
+                "service_charge": 1611,
+                "tax": 1063,
+                "total": 18784,
+                "cash": {
+                    "amount": 18785,
+                    "adjustment": 1
+                },
+                "discounts": [
+                    {
+                        "id": "d7",
+                        "amount": 300,
+                        "line": "l6"
+                    },
+                    {
+                        "id": "d4",
+                        "amount": 0,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 300,
+                        "net": 1670,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a flat bill discount larger than the bill takes the bill to zero, no further",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 300,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d5",
+                        "level": "bill",
+                        "amount": 500
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 300,
+                "discount": 300,
+                "net": 0,
+                "service_charge": 0,
+                "tax": 0,
+                "total": 0,
+                "cash": {
+                    "amount": 0,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d5",
+                        "amount": 300,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 300,
+                        "discount": 300,
+                        "net": 0,
+                        "service_charged": false,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a dine-in bill discount with a takeaway line: service charge on the dine-in lines' net",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": true,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 1641,
+                "net": 14769,
+                "service_charge": 1255,
+                "tax": 961,
+                "total": 16985,
+                "cash": {
+                    "amount": 16985,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "amount": 1641,
+                        "line": null
+                    }
+                ],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 516,
+                        "net": 4644,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 247,
+                        "net": 2223,
+                        "service_charged": false,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 247,
+                        "net": 2223,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 118,
+                        "net": 1062,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 316,
+                        "net": 2844,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 197,
+                        "net": 1773,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "a voided line is not on the bill",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l9",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "voided"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 0,
+                "net": 13000,
+                "service_charge": 1300,
+                "tax": 858,
+                "total": 15158,
+                "cash": {
+                    "amount": 15160,
+                    "adjustment": 2
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 0,
+                        "net": 1720,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "dine-in RM 122.50: SST lands on a half sen and rounds up, RM 8.085 is RM 8.09",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 3,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "BUR-002",
+                        "category": "burgers",
+                        "unit_price": 2040,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 12250,
+                "discount": 0,
+                "net": 12250,
+                "service_charge": 1225,
+                "tax": 809,
+                "total": 14284,
+                "cash": {
+                    "amount": 14285,
+                    "adjustment": 1
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 7740,
+                        "discount": 0,
+                        "net": 7740,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2040,
+                        "discount": 0,
+                        "net": 2040,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an outlet that charges service on takeaway lines too",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": true,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": true,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 0,
+                "net": 16410,
+                "service_charge": 1641,
+                "tax": 1083,
+                "total": 19134,
+                "cash": {
+                    "amount": 19135,
+                    "adjustment": 1
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an outlet that charges no SST on takeaway lines",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": false
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": true,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 3160,
+                        "qty": 1,
+                        "note": "Sauce on the side, extra napkins",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    },
+                    {
+                        "id": "l6",
+                        "item": "BUR-001",
+                        "category": "burgers",
+                        "unit_price": 1970,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 16410,
+                "discount": 0,
+                "net": 16410,
+                "service_charge": 1394,
+                "tax": 920,
+                "total": 18724,
+                "cash": {
+                    "amount": 18725,
+                    "adjustment": 1
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": false,
+                        "taxed": false
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 3160,
+                        "discount": 0,
+                        "net": 3160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l6",
+                        "gross": 1970,
+                        "discount": 0,
+                        "net": 1970,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "an outlet with no service charge and 8% SST",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 0,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 800,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": []
+            },
+            "expected": {
+                "gross": 13000,
+                "discount": 0,
+                "net": 13000,
+                "service_charge": 0,
+                "tax": 1040,
+                "total": 14040,
+                "cash": {
+                    "amount": 14040,
+                    "adjustment": 0
+                },
+                "discounts": [],
+                "lines": [
+                    {
+                        "id": "l1",
+                        "gross": 5160,
+                        "discount": 0,
+                        "net": 5160,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l2",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l3",
+                        "gross": 2470,
+                        "discount": 0,
+                        "net": 2470,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l4",
+                        "gross": 1180,
+                        "discount": 0,
+                        "net": 1180,
+                        "service_charged": true,
+                        "taxed": true
+                    },
+                    {
+                        "id": "l5",
+                        "gross": 1720,
+                        "discount": 0,
+                        "net": 1720,
+                        "service_charged": true,
+                        "taxed": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "no lines: everything is zero",
+            "input": {
+                "order_type": "takeaway",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [],
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    }
+                ]
+            },
+            "expected": {
+                "gross": 0,
+                "discount": 0,
+                "net": 0,
+                "service_charge": 0,
+                "tax": 0,
+                "total": 0,
+                "cash": {
+                    "amount": 0,
+                    "adjustment": 0
+                },
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "amount": 0,
+                        "line": null
+                    }
+                ],
+                "lines": []
+            }
+        },
+        {
+            "name": "two bill discounts are refused: one per order",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d1",
+                        "level": "bill",
+                        "percent_bp": 1000,
+                        "cap": 2000
+                    },
+                    {
+                        "id": "d5",
+                        "level": "bill",
+                        "amount": 500
+                    }
+                ]
+            },
+            "error": "one_bill_discount_per_order"
+        },
+        {
+            "name": "the same discount twice is refused",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    },
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    }
+                ]
+            },
+            "error": "discount_applied_twice"
+        },
+        {
+            "name": "an item discount pinned to a line of another category is refused",
+            "input": {
+                "order_type": "dine_in",
+                "charges": {
+                    "service_charge_bp": 1000,
+                    "service_charge_on_takeaway": false,
+                    "tax_bp": 600,
+                    "tax_on_takeaway": true
+                },
+                "lines": [
+                    {
+                        "id": "l1",
+                        "item": "COM-002",
+                        "category": "combos",
+                        "unit_price": 2580,
+                        "qty": 2,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l2",
+                        "item": "COM-001",
+                        "category": "combos",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "served"
+                    },
+                    {
+                        "id": "l3",
+                        "item": "PAS-001",
+                        "category": "pizza",
+                        "unit_price": 2470,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": "d3",
+                        "status": "served"
+                    },
+                    {
+                        "id": "l4",
+                        "item": "SID-003",
+                        "category": "sides",
+                        "unit_price": 1180,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "sent"
+                    },
+                    {
+                        "id": "l5",
+                        "item": "DES-001",
+                        "category": "desserts",
+                        "unit_price": 1720,
+                        "qty": 1,
+                        "note": "",
+                        "takeaway": false,
+                        "discount": null,
+                        "status": "unsent"
+                    }
+                ],
+                "discounts": [
+                    {
+                        "id": "d3",
+                        "level": "item",
+                        "category": "combos",
+                        "amount": 500
+                    }
+                ]
+            },
+            "error": "discount_not_eligible"
+        }
+    ]
+}

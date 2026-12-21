@@ -1,0 +1,7 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+b01_tables_floor	b01-tables-floor-plan.png	4	4	693	83	0
+b21_banquet_hall	b21-tables-floor-plan-banquet-hall-32-tables.png	2	0	593	47	0
+b23_tables_key	b23-tables-floor-plan-key-open.png	5	5	796	108	3
+b24_banquet_far	b24-tables-floor-plan-banquet-hall-at-35-names-only.png	2	0	371	27	0
+b28_sign_in_tables	b28-full-service-sign-in-lands-on-tables.png	4	4	693	83	0
+b36_tables_more	b36-tables-more-menu-table-display.png	4	7	763	99	0

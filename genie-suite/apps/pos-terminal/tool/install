@@ -1,0 +1,250 @@
+#!/usr/bin/env bash
+# Builds the app on this Mac and installs it on a tablet on the same Wi-Fi, or plugged in (docs/plans/pos/plan.md, D4).
+#
+#   tool/install staging [--device SERIAL]
+#   tool/install dev     [--device SERIAL] [--skip-checks]
+#
+# staging  From a commit: refuses uncommitted changes in apps/pos-terminal. Analyze and every test, then a release AAB
+#          signed with the staging key (tool/create-signing-keys), on config/staging.json. The AAB is kept.
+# dev      The working tree as it is: a debug AAB on config/dev-usb.json, whose localhost:8004 is forwarded to this
+#          Mac's backend (bin/dev pos) with adb reverse, over Wi-Fi as over USB. --skip-checks leaves out the checks.
+#
+# The tablet is the one adb can reach: paired once for wireless debugging and on this Mac's network, or plugged in
+# (README, "Install on a tablet"). With no tablet, the one running emulator. With more than one, name it with --device
+# (a serial from `adb devices`). Each install adds a line to build/releases/installs.tsv.
+set -euo pipefail
+# shellcheck source=lib.sh
+source "$(dirname "$0")/lib.sh"
+cd "$APP_DIR"
+
+BUNDLETOOL_VERSION=1.18.3
+BUNDLETOOL_SHA256=a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29 # GitHub's digest for the jar
+VERSION_EPOCH=1767225600 # 2026-01-01T00:00:00Z. versionCode counts minutes from it: always higher, on any branch
+DEV_BACKEND_PORT=8004    # the port in config/dev-usb.json, forwarded to this Mac
+RELEASES_DIR=build/releases
+
+usage() {
+    sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+    exit 2
+}
+
+flavour=${1:-}
+[[ $flavour == dev || $flavour == staging ]] || usage
+shift
+device=""
+skip_checks=false
+while (($#)); do
+    case $1 in
+    --device)
+        [[ -n ${2:-} ]] || usage
+        device=$2
+        shift 2
+        ;;
+    --skip-checks)
+        skip_checks=true
+        shift
+        ;;
+    *) usage ;;
+    esac
+done
+[[ $flavour == dev || $skip_checks == false ]] || die "a staging build always runs the checks"
+
+# What each flavour builds. The application IDs are android/app/build.gradle.kts's.
+case $flavour in
+staging)
+    mode=release variant=stagingRelease config=staging app_id=app.genie.pos.terminal.staging
+    ;;
+dev)
+    mode=debug variant=devDebug config=dev-usb app_id=app.genie.pos.terminal.dev
+    ;;
+esac
+
+JAVA="$(java_home)/bin/java"
+[[ -x $ADB ]] || die "no adb at $ADB: set ANDROID_HOME to the Android SDK"
+
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+
+# --- The tablet --------------------------------------------------------------------------------------------------------
+
+# Connects to each paired tablet that wireless debugging advertises on this network (mDNS). adb mostly does this on
+# its own; this covers a server started without it. One already connected is skipped, so it isn't listed twice.
+connect_wireless() {
+    local connected name type address
+    connected=$("$ADB" devices)
+    while read -r name type address; do
+        [[ $type == _adb-tls-connect* && -n $address ]] || continue
+        [[ $connected == *"$name"* || $connected == *"$address"* ]] && continue
+        "$ADB" connect "$address" >/dev/null 2>&1 || true
+    done < <("$ADB" mdns services 2>/dev/null)
+}
+
+# Sets $device to the one tablet adb can reach; with no tablet, to the one running emulator; else stops with what to do.
+find_tablet() {
+    local attempt listed="" serial state hardware seen=" " ready=() emulators=()
+    # mDNS takes a few seconds to see a tablet after adb's server starts; a running emulator doesn't cut that short.
+    for attempt in 1 2 3 4; do
+        connect_wireless
+        listed=$("$ADB" devices | awk 'NR > 1 && NF >= 2 { print $1, $2 }')
+        [[ -n $(awk '$1 !~ /^emulator-/' <<<"$listed") ]] && break
+        if ((attempt < 4)); then sleep 2; fi
+    done
+    while read -r serial state; do
+        [[ -n $serial ]] || continue
+        case $state in
+        device)
+            if [[ $serial == emulator-* ]]; then
+                emulators+=("$serial")
+                continue
+            fi
+            # The same tablet over USB and over Wi-Fi is listed twice; take it once.
+            hardware=$("$ADB" -s "$serial" shell getprop ro.serialno 2>/dev/null | tr -d '\r')
+            [[ $seen == *" $hardware "* ]] && continue
+            seen+="$hardware "
+            ready+=("$serial")
+            ;;
+        unauthorized) note "$serial: accept \"Allow debugging\" on the tablet, then run this again" ;;
+        *) note "$serial is $state" ;;
+        esac
+    done <<<"$listed"
+    if ((${#ready[@]} == 0 && ${#emulators[@]} == 1)); then
+        device=${emulators[0]}
+        note "no tablet found, so installing on the emulator $device"
+        return
+    fi
+    case ${#ready[@]} in
+    1) device=${ready[0]} ;;
+    0)
+        ((${#emulators[@]} == 0)) || die "no tablet, and several emulators: ${emulators[*]}. Name one with --device."
+        die "no tablet or emulator found. Turn on wireless debugging on the tablet (pair it once first), on the same
+       Wi-Fi as this Mac, or plug it in; or start the emulator (README, \"Install on a tablet\")."
+        ;;
+    *) die "more than one tablet: ${ready[*]}. Name one with --device." ;;
+    esac
+}
+
+step "The tablet"
+"$ADB" start-server >/dev/null 2>&1
+if [[ -n $device ]]; then
+    [[ $("$ADB" -s "$device" get-state 2>/dev/null) == device ]] || die "$device isn't connected (adb devices)"
+else
+    find_tablet
+fi
+echo "$device: $("$ADB" -s "$device" shell getprop ro.product.model | tr -d '\r'), Android" \
+    "$("$ADB" -s "$device" shell getprop ro.build.version.release | tr -d '\r')"
+
+# --- The signing key ---------------------------------------------------------------------------------------------------
+
+# bundletool signs the APKs it cuts from the AAB, so it takes the key Gradle signed the AAB with: the staging key, or
+# for dev the debug key that every dev build on this Mac has.
+if [[ $flavour == staging ]]; then
+    [[ -f $SIGNING_DIR/key.properties ]] ||
+        die "no signing keys in $SIGNING_DIR: run tool/create-signing-keys once, or restore them from the backup"
+    keystore=$SIGNING_DIR/$(signing_property staging.storeFile)
+    key_alias=$(signing_property staging.keyAlias)
+    printf '%s' "$(signing_property staging.storePassword)" >"$scratch/store.pass"
+    printf '%s' "$(signing_property staging.keyPassword)" >"$scratch/key.pass"
+else
+    keystore=$HOME/.android/debug.keystore
+    key_alias=androiddebugkey
+    printf 'android' >"$scratch/store.pass"
+    printf 'android' >"$scratch/key.pass"
+    [[ -f $keystore ]] || die "no debug key at $keystore: build any debug app once (fvm flutter build apk --debug ...)"
+fi
+
+# --- The version ---------------------------------------------------------------------------------------------------------
+
+commit=$(git rev-parse --short=8 HEAD)
+if [[ -n $(git status --porcelain -- .) ]]; then
+    [[ $flavour == dev ]] ||
+        die "apps/pos-terminal has uncommitted changes (git status -- .): a staging build is made from a commit"
+    commit+=.dirty
+fi
+version_code=$((($(date -u +%s) - VERSION_EPOCH) / 60))
+version_name="$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)-$commit"
+echo "$flavour $version_name (versionCode $version_code)"
+
+# --- bundletool, pinned --------------------------------------------------------------------------------------------------
+
+bundletool_jar() {
+    local dir=${XDG_CACHE_HOME:-$HOME/.cache}/genie/bundletool
+    local jar=$dir/bundletool-all-$BUNDLETOOL_VERSION.jar
+    if [[ ! -f $jar ]]; then
+        mkdir -p "$dir"
+        curl -fsSL -o "$jar.part" \
+            "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+        mv "$jar.part" "$jar"
+    fi
+    if [[ $(shasum -a 256 "$jar" | cut -d ' ' -f 1) != "$BUNDLETOOL_SHA256" ]]; then
+        rm -f "$jar"
+        die "bundletool $BUNDLETOOL_VERSION didn't match its checksum, so it was deleted; run again to download it again"
+    fi
+    printf '%s\n' "$jar"
+}
+bundletool=$(bundletool_jar)
+
+# --- Checks and build ----------------------------------------------------------------------------------------------------
+
+if [[ $skip_checks == false ]]; then
+    step "Checks: analyze, then the app's and the packages' tests"
+    fvm flutter analyze
+    fvm flutter test
+    if [[ $flavour == staging ]]; then
+        step "Checks: the saved release is what the app sends"
+        fvm flutter test test/release/save_release_test.dart --dart-define=CHECK_RELEASE=true ||
+            die "the saved release differs from what the app sends: tool/save-release, after bumping the version in pubspec.yaml if the version is saved already"
+    fi
+    (cd packages/pos_rules && fvm dart test)
+    (cd packages/terminal_api && fvm dart test)
+fi
+
+step "Build: $variant"
+fvm flutter build appbundle --flavor "$flavour" --"$mode" --dart-define-from-file="config/$config.json" \
+    --build-number="$version_code" --build-name="$version_name"
+aab=build/app/outputs/bundle/$variant/app-$flavour-$mode.aab
+[[ -f $aab ]] || die "the build made no $aab"
+
+# --- Install ---------------------------------------------------------------------------------------------------------------
+
+step "Install on $device"
+# --connected-device cuts only the APKs this tablet needs (its ABI, density and language), as Play would.
+"$JAVA" -jar "$bundletool" build-apks --bundle="$aab" --output="$scratch/app.apks" \
+    --connected-device --device-id="$device" --adb="$ADB" \
+    --ks="$keystore" --ks-key-alias="$key_alias" --ks-pass="file:$scratch/store.pass" --key-pass="file:$scratch/key.pass"
+if ! output=$("$JAVA" -jar "$bundletool" install-apks --apks="$scratch/app.apks" --device-id="$device" --adb="$ADB" 2>&1); then
+    printf '%s\n' "$output" >&2
+    case $output in
+    *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
+        die "the $flavour app on $device is signed with another key, so Android refuses the update. Uninstalling it
+       ($ADB -s $device uninstall $app_id) deletes its data, unsent sales included: check its outbox first." ;;
+    *INSTALL_FAILED_VERSION_DOWNGRADE*)
+        die "$device has a newer $flavour build (a higher versionCode). Check this Mac's clock." ;;
+    *) die "the install failed" ;;
+    esac
+fi
+
+if [[ $flavour == dev ]]; then
+    # Lasts as long as adb's connection to the tablet; run this script, or the command, again after a reconnect.
+    "$ADB" -s "$device" reverse "tcp:$DEV_BACKEND_PORT" "tcp:$DEV_BACKEND_PORT" >/dev/null
+    echo "The tablet's localhost:$DEV_BACKEND_PORT goes to this Mac's :$DEV_BACKEND_PORT."
+    lsof -nP -iTCP:"$DEV_BACKEND_PORT" -sTCP:LISTEN >/dev/null 2>&1 ||
+        note "nothing listens on :$DEV_BACKEND_PORT here yet: start the backend with bin/dev pos (from the repo root)"
+fi
+
+# The launcher intent, not `am start -n`, which Flutter 3.50's release builds ignore from outside the app (README, "Run").
+"$ADB" -s "$device" shell monkey -p "$app_id" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 ||
+    note "installed, but it didn't start: open it from the tablet's launcher"
+
+# --- Record ----------------------------------------------------------------------------------------------------------------
+
+mkdir -p "$RELEASES_DIR"
+if [[ $flavour == staging ]]; then
+    cp "$aab" "$RELEASES_DIR/pos-terminal-$version_name-$version_code-$flavour.aab"
+fi
+if [[ ! -f $RELEASES_DIR/installs.tsv ]]; then
+    printf 'installed_at\tflavour\tversion_name\tversion_code\tcommit\tdevice\n' >"$RELEASES_DIR/installs.tsv"
+fi
+printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$flavour" "$version_name" "$version_code" \
+    "$commit" "$device" >>"$RELEASES_DIR/installs.tsv"
+
+step "Installed $app_id $version_name on $device"

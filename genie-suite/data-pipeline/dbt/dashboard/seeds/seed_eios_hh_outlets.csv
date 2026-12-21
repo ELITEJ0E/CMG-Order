@@ -1,0 +1,79 @@
+outlet_name,display_name,region_name,postcode,opening_time,closing_time
+Suria KLCC,Suria KLCC,Central,50088,10:00,22:30
+Pavilion Bukit Bintang,Pavilion Bukit Bintang,Central,55100,10:00,22:30
+Mid Valley Megamall,Mid Valley Megamall,Central,59200,10:00,22:00
+The Gardens Mall,The Gardens Mall,Central,59200,10:00,22:30
+One Utama,One Utama,Central,47800,10:00,22:00
+Sunway Pyramid,Sunway Pyramid,Central,47500,10:00,22:00
+IOI City Mall,IOI City Mall,Central,62502,10:00,22:00
+AEON Bukit Tinggi,AEON Bukit Tinggi,Central,41200,10:00,22:00
+Setia Alam Mall,Setia Alam Mall,Central,40170,10:00,22:00
+1 Utama New Wing,1 Utama New Wing,Central,47800,10:00,22:00
+JB City Square,JB City Square,South,80000,10:00,22:00
+Mid Valley Southkey,Mid Valley Southkey,South,80150,10:00,22:00
+AEON Tebrau,AEON Tebrau,South,81100,10:00,22:00
+Genting Premium Outlets,Genting Premium Outlets,East Coast,69000,10:00,23:00
+Queensbay Mall,Queensbay Mall,North,11900,10:00,22:00
+Gurney Plaza,Gurney Plaza,North,10250,10:00,22:00
+Komtar,Komtar,North,10000,10:00,22:00
+Ipoh Parade,Ipoh Parade,North,30450,10:00,22:00
+AEON Melaka,AEON Melaka,South,75450,10:00,22:00
+Dataran Pahlawan,Dataran Pahlawan,South,75000,10:00,22:00
+Vivacity Megamall,Vivacity Megamall,East Malaysia,93350,10:00,22:00
+AEON Kuching Central,AEON Kuching Central,East Malaysia,93350,10:00,22:00
+Imago KK,Imago KK,East Malaysia,88000,10:00,22:00
+Suria Sabah,Suria Sabah,East Malaysia,88000,10:00,23:00
+MyTOWN Shopping Centre,MyTOWN Shopping Centre,Central,55100,10:00,22:00
+The Exchange TRX,The Exchange TRX,Central,55188,10:00,22:30
+Elmina Lakeside Mall,Elmina Lakeside Mall,Central,40160,10:00,22:00
+Toppen Shopping Centre,Toppen Shopping Centre,South,81100,10:00,22:00
+AEON Seremban 2,AEON Seremban 2,Central,70300,10:00,22:00
+East Coast Mall,East Coast Mall,East Coast,25200,10:00,22:00
+Bangsar Village,Bangsar Village,Central,59100,10:00,22:30
+Wangsa Walk Mall,Wangsa Walk Mall,Central,53300,10:00,22:00
+Cheras LeisureMall,Cheras LeisureMall,Central,56100,10:00,22:00
+Ampang Point,Ampang Point,Central,68000,10:00,22:30
+Damansara Town Centre,Damansara Town Centre,Central,50490,10:00,22:30
+SS2 Petaling Jaya,SS2 Petaling Jaya,Central,47300,10:00,22:30
+PJ Section 13,PJ Section 13,Central,46200,10:00,23:00
+USJ Taipan,USJ Taipan,Central,47620,10:00,22:30
+Puchong IOI,Puchong IOI,Central,47170,10:00,23:00
+Cyberjaya,Cyberjaya,Central,63000,08:00,20:00
+University Malaya,University Malaya,Central,50603,08:00,20:00
+Taylor's University,Taylor's University,Central,47500,08:00,20:00
+KLCC Food Court,KLCC Food Court,Central,50088,10:00,22:00
+TRX Food Hall,TRX Food Hall,Central,55188,10:00,22:00
+Mid Valley Food Court,Mid Valley Food Court,Central,59200,10:00,22:00
+Sunway Food Court,Sunway Food Court,Central,47500,10:00,22:00
+IOI Food Court,IOI Food Court,Central,62502,10:00,22:00
+JB Food Court,JB Food Court,South,80000,10:00,22:00
+Penang Food Court,Penang Food Court,North,10000,10:00,22:00
+Kuching Food Court,Kuching Food Court,East Malaysia,93000,10:00,22:00
+Shah Alam Drive Thru,Shah Alam Drive Thru,Central,40000,07:00,01:00
+Putrajaya Drive Thru,Putrajaya Drive Thru,Central,62000,07:00,01:00
+Bangi Drive Thru,Bangi Drive Thru,Central,43650,07:00,01:00
+Seremban Drive Thru,Seremban Drive Thru,Central,70000,07:00,01:00
+Johor Drive Thru,Johor Drive Thru,South,80000,07:00,01:00
+Kulai Drive Thru,Kulai Drive Thru,South,81000,07:00,01:00
+Kuantan Drive Thru,Kuantan Drive Thru,East Coast,25000,07:00,01:00
+Ipoh Drive Thru,Ipoh Drive Thru,North,30000,07:00,01:00
+Melaka Drive Thru,Melaka Drive Thru,South,75000,07:00,01:00
+Kota Kinabalu Drive Thru,Kota Kinabalu Drive Thru,East Malaysia,88000,07:00,01:00
+KLIA Terminal 1,KLIA Terminal 1,Central,64000,05:00,00:00
+KLIA Terminal 2,KLIA Terminal 2,Central,64000,05:00,00:00
+Bandar Tasik Selatan,Bandar Tasik Selatan,Central,57000,06:00,23:00
+KL Sentral,KL Sentral,Central,50470,06:00,23:00
+Penang Sentral,Penang Sentral,North,12000,06:00,23:00
+MidTown Shoplot,MidTown Shoplot,Central,50000,10:00,22:30
+Balakong,Balakong,Central,43300,10:00,23:00
+Rawang,Rawang,Central,48000,10:00,23:00
+Nilai,Nilai,Central,71800,10:00,23:00
+Batu Pahat,Batu Pahat,South,83000,10:00,23:00
+Miri,Miri,East Malaysia,98000,10:00,23:00
+Sibu,Sibu,East Malaysia,96000,10:00,23:00
+Kota Kinabalu Shoplot,Kota Kinabalu Shoplot,East Malaysia,88000,10:00,22:30
+Kuching Shoplot,Kuching Shoplot,East Malaysia,93000,10:00,22:30
+Melaka Heritage,Melaka Heritage,South,75000,10:00,23:00
+Langkawi,Langkawi,North,07000,10:00,23:00
+Port Dickson,Port Dickson,Central,71000,10:00,23:00
+Kitchen Hub Cheras,Kitchen Hub Cheras,Central,56000,10:00,02:00

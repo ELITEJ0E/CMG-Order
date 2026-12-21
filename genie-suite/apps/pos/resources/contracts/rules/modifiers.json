@@ -1,0 +1,3185 @@
+{
+    "description": "Modifier validation and line pricing. A group has a min and a max (counting quantities) and may be required by the item (then it needs one choice even with min 0); an option that takes a quantity can be chosen more than once. expected.violations lists what is wrong (empty when valid): codes required_group_missing, under_min, over_max, unknown_group, unknown_option, quantity_not_allowed. expected.unit_price is the item price plus each option price times its quantity, in sen (null when there are violations). The groups are the prototype's.",
+    "cases": [
+        {
+            "name": "Spicy Chicken Combo with its defaults: RM 25.80 (T3)",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 2580
+            }
+        },
+        {
+            "name": "Spicy Chicken Combo, Large Fries and 2× Truffle Mayo: RM 35.10 (e01)",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Upgrade to Large Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 2
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 3510
+            }
+        },
+        {
+            "name": "Spicy Chicken Combo with 2× Truffle Mayo: RM 31.60 (e21)",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 2
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 3160
+            }
+        },
+        {
+            "name": "a quantity typed as repeats adds up: Truffle Mayo twice is 2× Truffle Mayo",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 3160
+            }
+        },
+        {
+            "name": "Classic Beef Burger with Add Cheese Slice: RM 19.70 (e01)",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-002",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Beef Patty",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Grilled Chicken",
+                                "price": 550,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Plant-Based Patty",
+                                "price": 650,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-001",
+                        "option": "Add Cheese Slice",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 1970
+            }
+        },
+        {
+            "name": "Classic Beef Burger with no options: optional groups may stay empty",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-002",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Beef Patty",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Grilled Chicken",
+                                "price": 550,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Plant-Based Patty",
+                                "price": 650,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": []
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 1720
+            }
+        },
+        {
+            "name": "Café Latte, Large: RM 14.90 (e01)",
+            "input": {
+                "item_price": 1290,
+                "groups": [
+                    {
+                        "id": "MOD-005",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Large",
+                                "price": 200,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-007",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "No Sugar",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Less Sugar",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Regular Sugar",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-020",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Include Straw",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "No Straw",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-005",
+                        "option": "Large",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-007",
+                        "option": "Regular Sugar",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-020",
+                        "option": "Include Straw",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 1490
+            }
+        },
+        {
+            "name": "Family Feast, 2× Coca-Cola and 2× Iced Lemon Tea fills its 4 drinks",
+            "input": {
+                "item_price": 9710,
+                "groups": [
+                    {
+                        "id": "MOD-021",
+                        "min": 4,
+                        "max": 4,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-021",
+                        "option": "Coca-Cola",
+                        "qty": 2
+                    },
+                    {
+                        "group": "MOD-021",
+                        "option": "Iced Lemon Tea",
+                        "qty": 2
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 9710
+            }
+        },
+        {
+            "name": "Family Feast, 3× Café Latte and 1 Americano adds RM 11.00",
+            "input": {
+                "item_price": 9710,
+                "groups": [
+                    {
+                        "id": "MOD-021",
+                        "min": 4,
+                        "max": 4,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-021",
+                        "option": "Café Latte",
+                        "qty": 3
+                    },
+                    {
+                        "group": "MOD-021",
+                        "option": "Americano",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 10810
+            }
+        },
+        {
+            "name": "a free option at RM 0.00 counts toward the group but adds nothing",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-002",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Beef Patty",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Grilled Chicken",
+                                "price": 550,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Plant-Based Patty",
+                                "price": 650,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-008",
+                        "option": "Chilli Sauce",
+                        "qty": 3
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [],
+                "unit_price": 1720
+            }
+        },
+        {
+            "name": "a required group with nothing chosen",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "required_group_missing",
+                        "group": "MOD-004",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "a group with min 0 that the item makes required still needs one choice",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-002",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Beef Patty",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Grilled Chicken",
+                                "price": 550,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Plant-Based Patty",
+                                "price": 650,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": []
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "required_group_missing",
+                        "group": "MOD-001",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "under its min: Family Feast with 3 of its 4 drinks",
+            "input": {
+                "item_price": 9710,
+                "groups": [
+                    {
+                        "id": "MOD-021",
+                        "min": 4,
+                        "max": 4,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-021",
+                        "option": "Coca-Cola",
+                        "qty": 3
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "under_min",
+                        "group": "MOD-021",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "over its max: 4 sauces where 3 is the most",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 2
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "BBQ Sauce",
+                        "qty": 2
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "over_max",
+                        "group": "MOD-008",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "over its max: two sides where one is the most",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-003",
+                        "option": "Onion Rings",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "over_max",
+                        "group": "MOD-003",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "over its max: Family Feast with 5 drinks",
+            "input": {
+                "item_price": 9710,
+                "groups": [
+                    {
+                        "id": "MOD-021",
+                        "min": 4,
+                        "max": 4,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-021",
+                        "option": "Coca-Cola",
+                        "qty": 3
+                    },
+                    {
+                        "group": "MOD-021",
+                        "option": "Sprite",
+                        "qty": 2
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "over_max",
+                        "group": "MOD-021",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "an option the group does not have",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Ketchup",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "unknown_option",
+                        "group": "MOD-008",
+                        "option": "Ketchup"
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "a group the item does not offer",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-002",
+                        "min": 0,
+                        "max": 1,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Beef Patty",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Grilled Chicken",
+                                "price": 550,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Add Plant-Based Patty",
+                                "price": 650,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "unknown_group",
+                        "group": "MOD-018",
+                        "option": "Mild"
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "a quantity on an option that takes none",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 2
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "quantity_not_allowed",
+                        "group": "MOD-003",
+                        "option": "Regular Fries"
+                    },
+                    {
+                        "code": "over_max",
+                        "group": "MOD-003",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "several at once: options first, in the order chosen, then groups in the item's order",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-008",
+                        "option": "Ketchup",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-009",
+                        "option": "Extra Napkins",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    }
+                ]
+            },
+            "expected": {
+                "violations": [
+                    {
+                        "code": "unknown_option",
+                        "group": "MOD-008",
+                        "option": "Ketchup"
+                    },
+                    {
+                        "code": "unknown_group",
+                        "group": "MOD-009",
+                        "option": "Extra Napkins"
+                    },
+                    {
+                        "code": "required_group_missing",
+                        "group": "MOD-003",
+                        "option": null
+                    },
+                    {
+                        "code": "required_group_missing",
+                        "group": "MOD-004",
+                        "option": null
+                    }
+                ],
+                "unit_price": null
+            }
+        },
+        {
+            "name": "a quantity below 1 is refused",
+            "input": {
+                "item_price": 2580,
+                "groups": [
+                    {
+                        "id": "MOD-003",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Regular Fries",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Upgrade to Large Fries",
+                                "price": 350,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Onion Rings",
+                                "price": 450,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Loaded Fries",
+                                "price": 590,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Cheesy Potato Wedges",
+                                "price": 490,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Garden Salad",
+                                "price": 390,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-004",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Coca-Cola",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Sprite",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Lemon Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Iced Green Tea",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Mineral Water",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Americano",
+                                "price": 200,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Café Latte",
+                                "price": 300,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-018",
+                        "min": 1,
+                        "max": 1,
+                        "required": true,
+                        "options": [
+                            {
+                                "id": "Mild",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Medium Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            },
+                            {
+                                "id": "Extra Spicy",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-001",
+                        "min": 0,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "Add Cheese Slice",
+                                "price": 250,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Double Cheese",
+                                "price": 400,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Vegan Cheese",
+                                "price": 350,
+                                "takes_quantity": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "MOD-008",
+                        "min": 0,
+                        "max": 3,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "BBQ Sauce",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Truffle Mayo",
+                                "price": 290,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Garlic Aioli",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Spicy Mayo",
+                                "price": 150,
+                                "takes_quantity": true
+                            },
+                            {
+                                "id": "Chilli Sauce",
+                                "price": 0,
+                                "takes_quantity": true
+                            }
+                        ]
+                    }
+                ],
+                "selection": [
+                    {
+                        "group": "MOD-003",
+                        "option": "Regular Fries",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-004",
+                        "option": "Iced Lemon Tea",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-018",
+                        "option": "Mild",
+                        "qty": 1
+                    },
+                    {
+                        "group": "MOD-008",
+                        "option": "Truffle Mayo",
+                        "qty": 0
+                    }
+                ]
+            },
+            "error": "invalid_quantity"
+        },
+        {
+            "name": "a group whose min is above its max is refused",
+            "input": {
+                "item_price": 1720,
+                "groups": [
+                    {
+                        "id": "MOD-099",
+                        "min": 3,
+                        "max": 2,
+                        "required": false,
+                        "options": [
+                            {
+                                "id": "A",
+                                "price": 0,
+                                "takes_quantity": false
+                            }
+                        ]
+                    }
+                ],
+                "selection": []
+            },
+            "error": "invalid_modifier_group"
+        }
+    ]
+}

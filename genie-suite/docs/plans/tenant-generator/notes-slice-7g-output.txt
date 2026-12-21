@@ -1,0 +1,144 @@
+## 1. CLI suite: cd tools/tenant-generator && vendor/bin/pest (2026-12-10 10:53:43, after the build)
+   PASS  Tests\Feature\ArchetypesCommandTest
+   PASS  Tests\Feature\GenerateCommandTest
+   PASS  Tests\Feature\RegistryCommandTest
+   PASS  Tests\Feature\RegistryRealmTest
+  ✓ it has every Registry entry's login and Organization in the realm with dataset "staging"
+   PASS  Tests\Feature\VerifyCommandTest
+  Tests:    21 passed (37 assertions)
+
+## 2. RegistryRealmTest mutations, in a scratch copy (/private/tmp/claude-502/s/710157051063/scratchpad/7g/root), never the worktree's realm files
+### mutation: none in (none)
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.07s  
+  ✓ it has every Registry entry's login and Organization in the realm with dataset "staging"
+  Tests:    2 passed (2 assertions)
+### mutation: no-user in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: no user demo-kopitiam@genie.test.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: password in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: its password credential is not the one above, or is temporary.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: dashboard-role in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm with dataset "staging"
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: its clientRoles are {"cdp":["admin"],"dashboard":["admin"]}.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: temporary in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: its password credential is not the one above, or is temporary.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: no-org in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: no Organization with tenant_id ["9001"].
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: not-member in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: demo-kopitiam@genie.test is not a member of the Organization.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: alias in infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: the Organization's alias or name differs.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: no-dashboard-role in infra/keycloak/realm-genie.json
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password `password` (every dev login's), clientRoles dashboard/admin and cdp/admin, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: its clientRoles are {"cdp":["admin"]}.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: dev-password in infra/keycloak/realm-genie.json
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password `password` (every dev login's), clientRoles dashboard/admin and cdp/admin, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: its password credential is not the one above, or is temporary.
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: not-member in infra/keycloak/realm-genie.json
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+   FAILED  Tests\Feature\RegistryRealmTest > it has ev…  AssertionFailedError   
+  Add to infra/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password `password` (every dev login's), clientRoles dashboard/admin and cdp/admin, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: demo-kopitiam@genie.test is not a member of the Organization.
+  Tests:    1 failed, 1 passed (2 assertions)
+### staging realm as at HEAD (before this slice)
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard and cdp, and demo-kopitiam@genie.test as a member. Found: no user demo-kopitiam@genie.test; no Organization with tenant_id ["9001"].
+  Tests:    1 failed, 1 passed (2 assertions)
+
+## 3. Realm files parse
+ok infra/keycloak/realm-genie.json
+ok infra/staging/keycloak/realm-genie.json
+
+## 4. docker compose config (reads only; --no-env-resolution: the services' env_files exist only on the host)
+required variables:       28; DEMO_TENANT_PASSWORD among them: 1
+config --quiet with every variable set: exit 0
+keycloak environment: 14:      DEMO_TENANT_PASSWORD: dummy
+error while interpolating services.keycloak.environment.DEMO_TENANT_PASSWORD: required variable DEMO_TENANT_PASSWORD is missing a value
+without DEMO_TENANT_PASSWORD: exit 1
+
+## 5. Units: systemd-analyze in a throwaway container (docker run --rm --network none, registry.access.redhat.com/ubi9/ubi-init: systemd without network installs; units and the checkout mounted read-only)
+systemd 252 (252-79.el9_9.1)
+tzdata: Asia/Kuala_Lumpur present
+--- systemd-analyze verify (the units as shipped, User=genie-checkout-owner)
+exit 0
+--- systemd-analyze verify, User= set to an existing user (as the runbook's sed installs it)
+exit 0
+User=deployer
+--- systemd-analyze calendar
+Normalized form: *-*-* 02:30:00 Asia/Kuala_Lumpur
+    Next elapse: Thu 2026-12-10 18:30:00 UTC
+       From now: 15h left
+       Iter. #2: Fri 2026-12-11 18:30:00 UTC
+       From now: 1 day 15h left
+exit 0
+
+## 6. Runbook (Demo Tenants): every sh block parses (bash -n); the tinker PHP, rendered with a dummy password, lints
+bash -n ok: block0.sh: kc() { docker compose exec -T keycloak bash -c '/opt/keycloak/bin/kcad
+bash -n ok: block1.sh: export DEMO_TENANT_PASSWORD=$(sed -n 's/^DEMO_TENANT_PASSWORD=//p' .en
+bash -n ok: block2.sh: user=$(kc get users -r genie -q email=demo-kopitiam@genie.test -q exac
+bash -n ok: block3.sh: pw64=$(sed -n 's/^DEMO_TENANT_PASSWORD=//p' .env | tr -d '
+' | base64
+bash -n ok: block4.sh: cd /opt/docker/genie-suite
+bash -n ok: block5.sh: while sleep 1; do docker stats --no-stream --format '{{.Name}} {{.MemU
+bash -n ok: block6.sh: cd /opt/docker/genie-suite
+No syntax errors detected in tinker-lint.php
+dummy-p@ss <- the password round-trips
+user JSON ok, password: a"b'c\$d
+bash -n:        7 blocks checked again after the last edit
+
+## 7. Runbook fix: the Demo's password read through Compose's own config (demo_password), for each way .env may write it
+DEMO_TENANT_PASSWORD=plainhex123                   -> [plainhex123]   base64 round trip: [plainhex123]
+DEMO_TENANT_PASSWORD="quoted pass#1"               -> [quoted pass#1]   base64 round trip: [quoted pass#1]
+DEMO_TENANT_PASSWORD='single q'                    -> [single q]   base64 round trip: [single q]
+export DEMO_TENANT_PASSWORD=exported # comment     -> [exported]   base64 round trip: [exported]
+
+## 8. RegistryRealmTest after the entitlements fix (full list dashboard, cdp, mobile_app)
+  Tests:    21 passed (37 assertions)
+### mutation: none 
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.07s  
+  ✓ it has every Registry entry's login and Organization in the realm with dataset "staging"
+  Tests:    2 passed (2 assertions)
+### mutation: no-mobile-app infra/staging/keycloak/realm-genie.json
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  Add to infra/staging/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password "${DEMO_TENANT_PASSWORD}" (its host fills it), clientRoles cdp/admin only: staging has no dashboard client, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard, cdp and mobile_app (ev
+  Tests:    1 failed, 1 passed (2 assertions)
+### mutation: no-mobile-app infra/keycloak/realm-genie.json
+  ⨯ it has every Registry entry's login and Organization in the realm w… 0.03s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  Add to infra/keycloak/realm-genie.json for Demo Tenant 'kopitiam': the user demo-kopitiam@genie.test (password `password` (every dev login's), clientRoles dashboard/admin and cdp/admin, emailVerified, enabled) and the Organization tenant-9001, "Kopi Lane (#9001)", with attributes tenant_id ["9001"], tenant_name ["Kopi Lane"] and entitlements dashboard, cdp and mobile_app (every app a Demo shows), and demo-kopitiam@
+  Tests:    1 failed, 1 passed (2 assertions)
+bash -n: runbook blocks ok after the fixes

@@ -1,0 +1,31 @@
+# Trading areas in the Klang Valley. Each Outlet takes one area, so this list caps an Archetype's outlets.
+# code: three capital letters, unique; postcode: a real postcode of the area.
+areas: klang-valley
+country: MY
+list:
+  - { name: Bangsar,             code: BSR, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "59100" }
+  - { name: Mont Kiara,          code: MKR, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "50480" }
+  - { name: Bukit Bintang,       code: BBT, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "55100" }
+  - { name: Taman Tun Dr Ismail, code: TTD, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "60000" }
+  - { name: Cheras,              code: CHR, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "56000" }
+  - { name: Kepong,              code: KPG, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "52100" }
+  - { name: Setapak,             code: STP, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "53300" }
+  - { name: Sri Petaling,        code: SPT, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "57000" }
+  - { name: Desa ParkCity,       code: DPC, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "52200" }
+  - { name: Wangsa Maju,         code: WMJ, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "53300" }
+  - { name: Old Klang Road,      code: OKR, city: Kuala Lumpur,      state: Wilayah Persekutuan Kuala Lumpur, postcode: "58000" }
+  - { name: Damansara Utama,     code: DMU, city: Petaling Jaya,     state: Selangor, postcode: "47400" }
+  - { name: SS2,                 code: SST, city: Petaling Jaya,     state: Selangor, postcode: "47300" }
+  - { name: Bandar Utama,        code: BDU, city: Petaling Jaya,     state: Selangor, postcode: "47800" }
+  - { name: Kota Damansara,      code: KDM, city: Petaling Jaya,     state: Selangor, postcode: "47810" }
+  - { name: Subang Jaya,         code: SBJ, city: Subang Jaya,       state: Selangor, postcode: "47500" }
+  - { name: Bandar Sunway,       code: SNW, city: Subang Jaya,       state: Selangor, postcode: "47500" }
+  - { name: Puchong,             code: PCG, city: Puchong,           state: Selangor, postcode: "47100" }
+  - { name: Shah Alam,           code: SHA, city: Shah Alam,         state: Selangor, postcode: "40100" }
+  - { name: Klang,               code: KLG, city: Klang,             state: Selangor, postcode: "41050" }
+  - { name: Seri Kembangan,      code: SKB, city: Seri Kembangan,    state: Selangor, postcode: "43300" }
+  - { name: Kajang,              code: KJG, city: Kajang,            state: Selangor, postcode: "43000" }
+  - { name: Bangi,               code: BNG, city: Bandar Baru Bangi, state: Selangor, postcode: "43650" }
+  - { name: Ampang,              code: AMP, city: Ampang,            state: Selangor, postcode: "68000" }
+  - { name: Cyberjaya,           code: CYB, city: Cyberjaya,         state: Selangor, postcode: "63000" }
+  - { name: Putrajaya,           code: PTJ, city: Putrajaya,         state: Wilayah Persekutuan Putrajaya, postcode: "62000" }

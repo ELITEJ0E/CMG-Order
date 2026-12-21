@@ -1,0 +1,20 @@
+select
+    tenant_id,
+    data_source_id,
+    ingested_at,
+    store_id as source_outlet_id,
+    store_name as outlet_name,
+    store_code as outlet_code,
+    cast(null as character varying) as outlet_address,
+    cast(city as text) as outlet_city,
+    state as outlet_state,
+    cast(null as character varying) as outlet_zip,
+    cast(country as text) as outlet_country,
+    cast(null as character varying) as outlet_phone,
+    cast(null as character varying) as outlet_email,
+    cast(timezone as text) as timezone,
+    cast(null as bigint) as source_region_id,
+    case when is_active then 'ACTIVE' else 'INACTIVE' end as outlet_status,
+    cast(null as date) as start_operation_date,
+    cast(null as date) as stop_operation_date
+from {{ source('eios_hh_source', 'mst_store') }}

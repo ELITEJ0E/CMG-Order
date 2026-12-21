@@ -1,0 +1,52 @@
+{
+    "format": "genie.demo-tenant",
+    "format_version": "0.1",
+    "generator": {
+        "name": "tenant-generator",
+        "version": "0.2.0"
+    },
+    "archetype": {
+        "name": "cafe",
+        "sha256": "5c0c019fa0f29b4862fdf553ef710762149a5976dc650b20c05231f0c66dc792"
+    },
+    "random_seed": 42,
+    "anchor_date": "2026-11-30",
+    "period": {
+        "from": "2026-11-24",
+        "to": "2026-11-30",
+        "days": 7
+    },
+    "tenant": {
+        "tenant_ref": "cafe",
+        "brand_name": "Tiga Daun Coffee",
+        "restaurant_type": "cafe",
+        "currency": "MYR",
+        "timezone": "Asia/Kuala_Lumpur"
+    },
+    "files": {
+        "outlets": {
+            "path": "outlets.jsonl",
+            "rows": 1,
+            "sha256": "d2c6d5780421e23b57d05cdaaedf0dc3f72912bc9108f975797fad677d32a055"
+        },
+        "menu_items": {
+            "path": "menu_items.jsonl",
+            "rows": 20,
+            "sha256": "a5681a5ccb0c86449042289eb5ab09798231b33d80e5a60c3504d56e17510139"
+        },
+        "customers": {
+            "path": "customers.jsonl",
+            "rows": 300,
+            "sha256": "eebed62f7525650853d50555f169ae6a5de0d312d0c0c566a1cf150675cfbdf3"
+        },
+        "orders": {
+            "path": "orders.jsonl",
+            "rows": 617,
+            "sha256": "2dee427fe9d64dc2ed5e3b3260dfa80056fb7905cd07769bd115cc375b2dd313"
+        },
+        "expected": {
+            "path": "expected.json",
+            "sha256": "be51a1518909913825fb8b0ac633bcc987df9a29e5f3405c1fe8bd9179021349"
+        }
+    }
+}

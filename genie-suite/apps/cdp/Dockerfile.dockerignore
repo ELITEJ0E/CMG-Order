@@ -1,0 +1,36 @@
+# Used when building apps/cdp/Dockerfile with the repo root as context.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!packages
+!apps/cdp
+# The Demo image only (the `demo` stages); the build and runtime stages copy neither.
+!tools/tenant-generator
+!demo-tenants.yaml
+
+**/node_modules
+packages/*/vendor
+packages/*/composer.lock
+apps/cdp/vendor
+apps/cdp/public/build
+apps/cdp/public/hot
+apps/cdp/.env
+apps/cdp/.env.*
+!apps/cdp/.env.example
+apps/cdp/storage/logs/*
+apps/cdp/storage/framework/cache/data/*
+apps/cdp/storage/framework/sessions/*
+apps/cdp/storage/framework/views/*
+apps/cdp/tests
+apps/cdp/.phpunit.result.cache
+apps/cdp/coverage
+tools/tenant-generator/vendor
+tools/tenant-generator/core/vendor
+tools/tenant-generator/tests
+tools/tenant-generator/core/tests
+.demo-tenants
+**/.idea
+**/.vscode
+**/.cursor
+**/.DS_Store

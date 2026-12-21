@@ -1,0 +1,50 @@
+# A Klang Valley kopitiam / casual-dining menu. Prices are MYR, major units, in multiples of 10 sen;
+# the generator draws each item's price in sen within its band and rounds it to 10 sen.
+# Each category holds more items than any Archetype asks for, so the menu varies with the seed.
+catalogue: malaysian-kopitiam
+currency: MYR
+categories:
+  Mains:
+    - { name: Nasi Lemak Ayam Goreng,    price_min: 15.90, price_max: 19.90 }
+    - { name: Nasi Lemak Rendang Daging, price_min: 17.90, price_max: 21.90 }
+    - { name: Nasi Lemak Biasa,          price_min: 7.90,  price_max: 9.90 }
+    - { name: Mee Goreng Mamak,          price_min: 11.90, price_max: 14.90 }
+    - { name: Char Kuey Teow,            price_min: 13.90, price_max: 16.90 }
+    - { name: Nasi Goreng Kampung,       price_min: 12.90, price_max: 15.90 }
+    - { name: Kari Mee,                  price_min: 13.90, price_max: 16.90 }
+    - { name: Laksa Penang,              price_min: 13.90, price_max: 16.90 }
+    - { name: Nasi Ayam Hainan,          price_min: 13.90, price_max: 16.90 }
+    - { name: Kuey Teow Kungfu,          price_min: 13.90, price_max: 16.90 }
+    - { name: Mee Hailam,                price_min: 13.90, price_max: 16.90 }
+    - { name: Nasi Kerabu,               price_min: 14.90, price_max: 17.90 }
+    - { name: Lontong,                   price_min: 11.90, price_max: 14.90 }
+    - { name: Maggi Goreng,              price_min: 10.90, price_max: 13.90 }
+  Sides:
+    - { name: Roti Bakar Kaya Butter,    price_min: 4.50,  price_max: 5.90 }
+    - { name: Roti Kukus Kaya,           price_min: 4.90,  price_max: 6.50 }
+    - { name: Telur Separuh Masak,       price_min: 3.90,  price_max: 4.90 }
+    - { name: Roti Canai,                price_min: 2.50,  price_max: 3.50 }
+    - { name: Roti Telur,                price_min: 3.90,  price_max: 4.90 }
+    - { name: Popiah Goreng,             price_min: 6.90,  price_max: 8.90 }
+    - { name: Satay Ayam 5 Cucuk,        price_min: 9.90,  price_max: 12.90 }
+    - { name: Keropok Lekor,             price_min: 6.90,  price_max: 8.90 }
+  Drinks:
+    - { name: Kopi O,                    price_min: 2.80,  price_max: 3.80 }
+    - { name: Kopi Susu,                 price_min: 3.50,  price_max: 4.50 }
+    - { name: Kopi Ais,                  price_min: 4.20,  price_max: 5.20 }
+    - { name: Teh Tarik,                 price_min: 3.50,  price_max: 4.50 }
+    - { name: Teh Ais,                   price_min: 4.20,  price_max: 5.20 }
+    - { name: Teh O Ais Limau,           price_min: 3.80,  price_max: 4.80 }
+    - { name: Milo Ais,                  price_min: 4.90,  price_max: 5.90 }
+    - { name: Milo Dinosaur,             price_min: 7.90,  price_max: 9.50 }
+    - { name: Sirap Bandung,             price_min: 3.90,  price_max: 4.90 }
+    - { name: Limau Ais,                 price_min: 3.50,  price_max: 4.50 }
+    - { name: Cham Ais,                  price_min: 4.50,  price_max: 5.50 }
+    - { name: Air Mata Kucing,           price_min: 3.90,  price_max: 4.90 }
+  Desserts:
+    - { name: Cendol,                    price_min: 6.90,  price_max: 8.90 }
+    - { name: Ais Kacang,                price_min: 7.90,  price_max: 9.90 }
+    - { name: Pulut Hitam,               price_min: 5.90,  price_max: 7.50 }
+    - { name: Pisang Goreng,             price_min: 5.50,  price_max: 6.90 }
+    - { name: Kuih Seri Muka,            price_min: 3.50,  price_max: 4.50 }
+    - { name: Bubur Cha Cha,             price_min: 5.90,  price_max: 7.50 }

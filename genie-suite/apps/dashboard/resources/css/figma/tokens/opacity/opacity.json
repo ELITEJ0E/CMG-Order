@@ -1,0 +1,13 @@
+{
+  "disabled": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 0.5,
+    "$description": "Interactive elements in disabled/syncing state — pills, checkboxes, menu items. Bind to Figma layer Opacity, not a color."
+  }
+}

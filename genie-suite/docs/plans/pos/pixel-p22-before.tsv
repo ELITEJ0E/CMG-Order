@@ -1,0 +1,5 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+g14_training_on	g14-counter-modes.png	81	16	2248	25	16
+h02_training_offline	h02-offline.png	89	42	4033	85	45
+h03_back_online	h03-back-to-normal.png	89	31	3769	65	19
+h03_back_online_toast	h03-back-to-normal.png	89	31	3995	66	20

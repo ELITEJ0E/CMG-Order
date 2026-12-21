@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c2410c">
+    <title>Hungry House</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+    <header class="top">
+        <div>
+            <h1>Hungry House</h1>
+            <p class="muted" id="outlet"></p>
+        </div>
+    </header>
+
+    <main>
+        <section id="menu-view">
+            <nav class="chips" id="categories" aria-label="Categories"></nav>
+            <div id="menu"></div>
+        </section>
+
+        <section id="rewards-view" hidden>
+            <form id="join" class="panel" hidden>
+                <h2>Join Hungry House Rewards</h2>
+                <p class="muted">Earn points on every order and keep your card in Apple Wallet or Google Wallet.</p>
+                <label for="phone">Mobile number</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required>
+                <p class="error" id="join-error" role="alert"></p>
+                <button type="submit" class="primary">Join</button>
+                <p class="fine">We use your number to find your rewards. This is a test build: no messages are sent.</p>
+            </form>
+
+            <div id="card-view" hidden>
+                <div class="card">
+                    <div class="card-head">
+                        <span>Hungry House</span>
+                        <span><small>POINTS</small> <strong id="points"></strong></span>
+                    </div>
+                    <p class="card-tier"><small>TIER</small><br><strong id="tier"></strong></p>
+                    <div class="card-foot">
+                        <span><small>MEMBER NO</small><br><span id="number"></span></span>
+                        <span><small>NEXT TIER</small><br><span id="next"></span></span>
+                    </div>
+                </div>
+
+                <div id="wallet" class="wallet"></div>
+                <p class="error" id="wallet-error" role="alert"></p>
+
+                <p class="fine">Show the card's QR code at the counter to earn points. Your wallet card updates itself when your points change.</p>
+                <button type="button" class="link" id="sign-out">Not you? Use another number</button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="tabs" aria-label="Sections">
+        <button type="button" data-view="menu-view" aria-current="page">Menu</button>
+        <button type="button" data-view="rewards-view">Rewards</button>
+    </nav>
+
+    <script type="module" src="/menu.js"></script>
+</body>
+</html>

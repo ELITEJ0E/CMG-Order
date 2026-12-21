@@ -1,0 +1,1323 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "POS pipeline API",
+        "version": "0.1.0",
+        "description": "The POS backend's API for the data pipeline: each Tenant's outlets and menu, and each outlet's sold and\nvoided orders and refunds, read only, for the warehouse.\n\nEvery request carries the data pipeline's service token from Keycloak (client credentials as\n`data-pipeline`, audience `pos-api`), one client for every Tenant, and names its Tenant in\n`Genie-Tenant-Id`. The Tenant must be active with the `pos` entitlement. Every request may carry a\n`Genie-Request-Id` (a UUID), which is echoed on the response. Errors are `application/problem+json`\n(RFC 9457) with a stable `code`.\n\nOrders and refunds are read per outlet after a cursor over the outlet's change numbers: exact, with no\norder missed or read twice, an order written again served again at a higher `order_version`. Store each\nanswer's `cursor` and send it next time. `cursor_ahead` (409) means the POS was restored behind it: read\nthat outlet again without a cursor. Nothing is ever deleted.\n\nNo personal data is served: no member, phone, name or email, no staff, notes, tables or receipt addresses.\nThe documents are the same mapping the POS sends the CDP; their JSON Schemas and example pages are beside\nthis file (`resources/contracts/pipeline`, its README).\n\nThe plan is `docs/plans/pos/plan.md`; this document is generated from the code\n(`php artisan scramble:export --api=pipeline`)."
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8004/api/pipeline/v1",
+            "description": "Local"
+        }
+    ],
+    "security": [
+        {
+            "serviceToken": []
+        }
+    ],
+    "paths": {
+        "/categories": {
+            "get": {
+                "operationId": "pipeline.categories.index",
+                "description": "Every category of the Tenant's menu, deactivated ones too (`active: false`), by ID: resources/contracts/pipeline/\ncategory.schema.json. Read on with `cursor` while `has_more`.",
+                "summary": "Menu categories",
+                "tags": [
+                    "Category"
+                ],
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "The `cursor` of the page before; none to start.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Categories per page.",
+                        "schema": {
+                            "type": "integer",
+                            "default": 100,
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. The data pipeline is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request, the same on each retry of it. Echoed on the response; made up when absent or not a UUID.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "categories": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "category_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "code": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "group": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "sort": {
+                                                        "type": "integer"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "category_id",
+                                                    "code",
+                                                    "name",
+                                                    "group",
+                                                    "sort",
+                                                    "active"
+                                                ]
+                                            }
+                                        },
+                                        "cursor": {
+                                            "type": "string"
+                                        },
+                                        "has_more": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "categories",
+                                        "cursor",
+                                        "has_more"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The `Genie-Tenant-Id` header is missing or not a Tenant ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `invalid_token`: No service token, or one that is expired, not for `pos-api`, or not from the data pipeline.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `pos_not_entitled`: The Tenant does not exist, is disabled, or does not have the POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `validation_failed`: The body or query fails validation: `errors` says how, by field.\n- `invalid_cursor`: The cursor is not one this read gave: another resource's, or malformed.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `too_many_requests`: Too many requests. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the caller may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "- `server_error`: Something went wrong in the POS. Quote `request_id` to support.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The POS cannot check the token or the Tenant with Keycloak just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/items": {
+            "get": {
+                "operationId": "pipeline.items.index",
+                "description": "Every item of the Tenant's menu, deactivated ones too (`active: false`), by ID: resources/contracts/pipeline/\nitem.schema.json. `price` is the one price at every outlet, in sen; `combo` says the item is a combo. Read on\nwith `cursor` while `has_more`.",
+                "summary": "Menu items",
+                "tags": [
+                    "Item"
+                ],
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "The `cursor` of the page before; none to start.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Items per page.",
+                        "schema": {
+                            "type": "integer",
+                            "default": 100,
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. The data pipeline is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request, the same on each retry of it. Echoed on the response; made up when absent or not a UUID.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "items": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "item_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "code": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "category_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "subcategory": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "price": {
+                                                        "type": "integer"
+                                                    },
+                                                    "size": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "station": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "combo": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "item_id",
+                                                    "code",
+                                                    "name",
+                                                    "category_id",
+                                                    "subcategory",
+                                                    "price",
+                                                    "size",
+                                                    "station",
+                                                    "combo",
+                                                    "active"
+                                                ]
+                                            }
+                                        },
+                                        "cursor": {
+                                            "type": "string"
+                                        },
+                                        "has_more": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "items",
+                                        "cursor",
+                                        "has_more"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The `Genie-Tenant-Id` header is missing or not a Tenant ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `invalid_token`: No service token, or one that is expired, not for `pos-api`, or not from the data pipeline.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `pos_not_entitled`: The Tenant does not exist, is disabled, or does not have the POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `validation_failed`: The body or query fails validation: `errors` says how, by field.\n- `invalid_cursor`: The cursor is not one this read gave: another resource's, or malformed.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `too_many_requests`: Too many requests. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the caller may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "- `server_error`: Something went wrong in the POS. Quote `request_id` to support.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The POS cannot check the token or the Tenant with Keycloak just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/outlets/{outlet}/orders": {
+            "get": {
+                "operationId": "pipeline.orders.index",
+                "description": "The outlet's sold and voided orders written after the cursor, oldest write first: resources/contracts/pipeline/\norder.schema.json. Without a cursor, from the outlet's first. An order comes again whenever it is written again\n(a refund, a payment paid back, a member linked, a kitchen move), at a higher `order_version`: keep the highest.\nOpen, held, cancelled and merged-away orders are never served. Store the answer's `cursor` and send it next time,\neven when the page is empty; read on while `has_more`.",
+                "summary": "An outlet's orders",
+                "tags": [
+                    "Order"
+                ],
+                "parameters": [
+                    {
+                        "name": "outlet",
+                        "in": "path",
+                        "required": true,
+                        "description": "The outlet ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "The `cursor` of the outlet's last page; none to start from its first order.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Orders per page.",
+                        "schema": {
+                            "type": "integer",
+                            "default": 100,
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. The data pipeline is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request, the same on each retry of it. Echoed on the response; made up when absent or not a UUID.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "orders": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "pos_order_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "order_version": {
+                                                        "type": "integer"
+                                                    },
+                                                    "outlet_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "business_date": {
+                                                        "type": "string"
+                                                    },
+                                                    "placed_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "completed_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "voided_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "captured_offline": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "channel": {
+                                                        "type": "string"
+                                                    },
+                                                    "order_type": {
+                                                        "type": "string"
+                                                    },
+                                                    "lines": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "line_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "item_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "category_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "qty": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "unit_price": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "promotion_discount": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "net": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "line_id",
+                                                                "item_id",
+                                                                "category_id",
+                                                                "qty",
+                                                                "unit_price",
+                                                                "promotion_discount",
+                                                                "net"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "totals": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "gross": {
+                                                                "type": "integer"
+                                                            },
+                                                            "promotion_discount": {
+                                                                "type": "integer"
+                                                            },
+                                                            "service_charge": {
+                                                                "type": "integer"
+                                                            },
+                                                            "tax": {
+                                                                "type": "integer"
+                                                            },
+                                                            "collected": {
+                                                                "type": "integer"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "gross",
+                                                            "promotion_discount",
+                                                            "service_charge",
+                                                            "tax",
+                                                            "collected",
+                                                            "currency"
+                                                        ]
+                                                    },
+                                                    "payments": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "method": {
+                                                                    "type": "string"
+                                                                },
+                                                                "provider": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "amount": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "method",
+                                                                "provider",
+                                                                "amount"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "pos_order_id",
+                                                    "order_version",
+                                                    "outlet_id",
+                                                    "business_date",
+                                                    "placed_at",
+                                                    "completed_at",
+                                                    "voided_at",
+                                                    "captured_offline",
+                                                    "channel",
+                                                    "order_type",
+                                                    "lines",
+                                                    "totals",
+                                                    "payments"
+                                                ]
+                                            }
+                                        },
+                                        "cursor": {
+                                            "type": "string"
+                                        },
+                                        "has_more": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "orders",
+                                        "cursor",
+                                        "has_more"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The `Genie-Tenant-Id` header is missing or not a Tenant ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `invalid_token`: No service token, or one that is expired, not for `pos-api`, or not from the data pipeline.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `pos_not_entitled`: The Tenant does not exist, is disabled, or does not have the POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "- `not_found`: The Tenant has no outlet with the ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "- `cursor_ahead`: The cursor is past the outlet's last change, as after a restore of the POS: read the outlet again without a cursor.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `validation_failed`: The body or query fails validation: `errors` says how, by field.\n- `invalid_cursor`: The cursor is not one this read gave: another resource's, another outlet's, or malformed.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `too_many_requests`: Too many requests. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the caller may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "- `server_error`: Something went wrong in the POS. Quote `request_id` to support.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The POS cannot check the token or the Tenant with Keycloak just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/outlets": {
+            "get": {
+                "operationId": "pipeline.outlets.index",
+                "description": "Every outlet of the Tenant, deactivated ones too (`active: false`), by ID: resources/contracts/pipeline/\noutlet.schema.json. Read on with `cursor` while `has_more`. The POS keeps no address or phone yet: those are\nnull. `opened_on` is the outlet's first business day, null before it.",
+                "summary": "Outlets",
+                "tags": [
+                    "Outlet"
+                ],
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "The `cursor` of the page before; none to start.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Outlets per page.",
+                        "schema": {
+                            "type": "integer",
+                            "default": 100,
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. The data pipeline is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request, the same on each retry of it. Echoed on the response; made up when absent or not a UUID.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "outlets": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "outlet_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "code": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "address": {
+                                                        "type": "null"
+                                                    },
+                                                    "city": {
+                                                        "type": "null"
+                                                    },
+                                                    "state": {
+                                                        "type": "null"
+                                                    },
+                                                    "postcode": {
+                                                        "type": "null"
+                                                    },
+                                                    "country": {
+                                                        "type": "null"
+                                                    },
+                                                    "phone": {
+                                                        "type": "null"
+                                                    },
+                                                    "timezone": {
+                                                        "type": "string"
+                                                    },
+                                                    "opened_on": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "closed_on": {
+                                                        "type": "null"
+                                                    },
+                                                    "active": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "outlet_id",
+                                                    "code",
+                                                    "name",
+                                                    "address",
+                                                    "city",
+                                                    "state",
+                                                    "postcode",
+                                                    "country",
+                                                    "phone",
+                                                    "timezone",
+                                                    "opened_on",
+                                                    "closed_on",
+                                                    "active"
+                                                ]
+                                            }
+                                        },
+                                        "cursor": {
+                                            "type": "string"
+                                        },
+                                        "has_more": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "outlets",
+                                        "cursor",
+                                        "has_more"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The `Genie-Tenant-Id` header is missing or not a Tenant ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `invalid_token`: No service token, or one that is expired, not for `pos-api`, or not from the data pipeline.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `pos_not_entitled`: The Tenant does not exist, is disabled, or does not have the POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `validation_failed`: The body or query fails validation: `errors` says how, by field.\n- `invalid_cursor`: The cursor is not one this read gave: another resource's, or malformed.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `too_many_requests`: Too many requests. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the caller may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "- `server_error`: Something went wrong in the POS. Quote `request_id` to support.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The POS cannot check the token or the Tenant with Keycloak just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/outlets/{outlet}/refunds": {
+            "get": {
+                "operationId": "pipeline.refunds.index",
+                "description": "The outlet's refunds of order lines made after the cursor, oldest first: resources/contracts/pipeline/\nrefund.schema.json. Each is filed under the business day it was made on, not the sale's, and never changes. A\npayment paid back (an overpayment, a split part) is not a refund here: it shows in its order's `payments` and\n`collected`. Store the answer's `cursor` and send it next time, even when the page is empty; read on while\n`has_more`.",
+                "summary": "An outlet's refunds",
+                "tags": [
+                    "Refund"
+                ],
+                "parameters": [
+                    {
+                        "name": "outlet",
+                        "in": "path",
+                        "required": true,
+                        "description": "The outlet ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "The `cursor` of the outlet's last page; none to start from its first refund.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Refunds per page.",
+                        "schema": {
+                            "type": "integer",
+                            "default": 100,
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "Genie-Tenant-Id",
+                        "in": "header",
+                        "required": true,
+                        "description": "The Tenant the request is for. The data pipeline is one client acting for every Tenant.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]{0,17}$"
+                        },
+                        "example": "3"
+                    },
+                    {
+                        "name": "Genie-Request-Id",
+                        "in": "header",
+                        "description": "A UUID tracing the request, the same on each retry of it. Echoed on the response; made up when absent or not a UUID.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "refunds": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "pos_order_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "refund_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "outlet_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "business_date": {
+                                                        "type": "string"
+                                                    },
+                                                    "refunded_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "lines": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "line_id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "qty": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "amount": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "line_id",
+                                                                "qty",
+                                                                "amount"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "refund_total": {
+                                                        "type": "integer"
+                                                    },
+                                                    "net": {
+                                                        "type": "integer"
+                                                    },
+                                                    "payments": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "method": {
+                                                                    "type": "string"
+                                                                },
+                                                                "amount": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "method",
+                                                                "amount"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "pos_order_id",
+                                                    "refund_id",
+                                                    "outlet_id",
+                                                    "business_date",
+                                                    "refunded_at",
+                                                    "lines",
+                                                    "refund_total",
+                                                    "net",
+                                                    "payments"
+                                                ]
+                                            }
+                                        },
+                                        "cursor": {
+                                            "type": "string"
+                                        },
+                                        "has_more": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "refunds",
+                                        "cursor",
+                                        "has_more"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "- `invalid_request`: The `Genie-Tenant-Id` header is missing or not a Tenant ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "- `invalid_token`: No service token, or one that is expired, not for `pos-api`, or not from the data pipeline.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "- `pos_not_entitled`: The Tenant does not exist, is disabled, or does not have the POS.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "- `not_found`: The Tenant has no outlet with the ID.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "- `cursor_ahead`: The cursor is past the outlet's last change, as after a restore of the POS: read the outlet again without a cursor.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "- `validation_failed`: The body or query fails validation: `errors` says how, by field.\n- `invalid_cursor`: The cursor is not one this read gave: another resource's, another outlet's, or malformed.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "- `too_many_requests`: Too many requests. Wait for `Retry-After` seconds.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the caller may send again.",
+                                "required": true,
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "- `server_error`: Something went wrong in the POS. Quote `request_id` to support.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "- `service_unavailable`: The POS cannot check the token or the Tenant with Keycloak just now. Retry with backoff.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "serviceToken": {
+                "type": "oauth2",
+                "description": "The data pipeline's service token from Keycloak, by the client credentials grant as `data-pipeline`. Keycloak adds the audience `pos-api`.",
+                "flows": {
+                    "clientCredentials": {
+                        "tokenUrl": "http://localhost:8180/realms/genie/protocol/openid-connect/token",
+                        "scopes": {}
+                    }
+                }
+            }
+        },
+        "schemas": {
+            "Problem": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "Always `about:blank`: `code` says what went wrong."
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The HTTP status phrase."
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "detail": {
+                        "type": "string",
+                        "description": "For people: what went wrong, in English."
+                    },
+                    "code": {
+                        "type": "string",
+                        "description": "For code: what went wrong. Stable."
+                    },
+                    "request_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "The `Genie-Request-Id` of the request, for support."
+                    },
+                    "minimum_version": {
+                        "type": "string",
+                        "description": "For `app_update_required`: the oldest app version the service serves."
+                    },
+                    "errors": {
+                        "type": "object",
+                        "description": "For `validation_failed`: what is wrong, by field.",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "detail",
+                    "code",
+                    "request_id"
+                ],
+                "title": "Problem"
+            }
+        }
+    }
+}

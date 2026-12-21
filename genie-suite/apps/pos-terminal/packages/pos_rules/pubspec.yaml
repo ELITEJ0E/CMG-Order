@@ -1,0 +1,25 @@
+name: pos_rules
+description: >-
+  The POS's money and order rules in pure Dart: a copy of the backend's
+  App\Domain that passes the same shared cases.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  bcrypt: ^1.2.2
+  meta: ^1.19.0
+  timezone: ^0.11.2
+  uuid: ^4.7.0
+
+dev_dependencies:
+  # Checks the sync documents and envelopes against the contracts' JSON
+  # Schemas (draft 2020-12, $ref across files): test/sync/schemas_test.dart.
+  json_schema: ^5.2.2
+  # 1.32 is the newest whose test_api the Flutter SDK's flutter_test allows
+  # (Flutter 3.50.2 pins test_api 0.7.14); the workspace resolves them together.
+  test: ^1.32.0

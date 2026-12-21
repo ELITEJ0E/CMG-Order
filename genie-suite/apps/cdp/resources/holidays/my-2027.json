@@ -1,0 +1,551 @@
+[
+  {
+    "date": "2027-01-01",
+    "name": "New Year's Day",
+    "states": [
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-01-06",
+    "name": "Israk and Mikraj",
+    "states": [
+      "Kedah",
+      "Negeri Sembilan",
+      "Perlis",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-01-14",
+    "name": "Yang di-Pertuan Besar of Negeri Sembilan's Birthday",
+    "states": [
+      "Negeri Sembilan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-01-22",
+    "name": "Thaipusam",
+    "states": [
+      "Johor",
+      "Negeri Sembilan",
+      "Perak",
+      "Pulau Pinang",
+      "Selangor",
+      "Kuala Lumpur",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-02-01",
+    "name": "Federal Territory Day",
+    "states": [
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-02-06",
+    "name": "Chinese New Year",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-02-07",
+    "name": "Chinese New Year (second day)",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-02-08",
+    "name": "Awal Ramadan",
+    "states": [
+      "Johor",
+      "Kedah"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-02-08",
+    "name": "Chinese New Year (replacement)",
+    "states": [
+      "Kelantan",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-02-09",
+    "name": "Chinese New Year (replacement)",
+    "states": [
+      "Johor"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-02-20",
+    "name": "Declaration of Independence Day",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-02-24",
+    "name": "Nuzul Al-Quran",
+    "states": [
+      "Kelantan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-03-04",
+    "name": "Anniversary of the Installation of the Sultan of Terengganu",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-03-10",
+    "name": "Hari Raya Aidilfitri",
+    "states": [],
+    "provisional": true
+  },
+  {
+    "date": "2027-03-11",
+    "name": "Hari Raya Aidilfitri (second day)",
+    "states": [],
+    "provisional": true
+  },
+  {
+    "date": "2027-03-12",
+    "name": "Hari Raya Aidilfitri (third day)",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-03-23",
+    "name": "Sultan of Johor's Birthday",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-03-26",
+    "name": "Good Friday",
+    "states": [
+      "Sabah",
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-03-30",
+    "name": "Sabah Governor's Birthday",
+    "states": [
+      "Sabah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-04-26",
+    "name": "Sultan of Terengganu's Birthday",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-01",
+    "name": "Labour Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-02",
+    "name": "Labour Day (replacement)",
+    "states": [
+      "Kelantan",
+      "Terengganu"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-05-16",
+    "name": "Arafah Day",
+    "states": [
+      "Kelantan",
+      "Terengganu"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-05-17",
+    "name": "Hari Raya Haji",
+    "states": [],
+    "provisional": true
+  },
+  {
+    "date": "2027-05-17",
+    "name": "Raja of Perlis' Birthday",
+    "states": [
+      "Perlis"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-18",
+    "name": "Hari Raya Haji (second day)",
+    "states": [
+      "Kedah",
+      "Kelantan",
+      "Perlis",
+      "Terengganu"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-05-20",
+    "name": "Wesak Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-22",
+    "name": "Hari Hol of Almarhum Sultan Ahmad Shah",
+    "states": [
+      "Pahang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-30",
+    "name": "Pesta Kaamatan",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-05-31",
+    "name": "Pesta Kaamatan (second day)",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-06-01",
+    "name": "Hari Gawai",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-06-01",
+    "name": "Pesta Kaamatan (replacement)",
+    "states": [
+      "Sabah",
+      "Labuan"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-06-02",
+    "name": "Hari Gawai (second day)",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-06-06",
+    "name": "Awal Muharram",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-06-07",
+    "name": "Agong's Birthday",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-06-08",
+    "name": "Awal Muharram (replacement)",
+    "states": [
+      "Johor",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-06-20",
+    "name": "Sultan of Kedah's Birthday",
+    "states": [
+      "Kedah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-07-07",
+    "name": "George Town World Heritage City Day",
+    "states": [
+      "Pulau Pinang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-07-10",
+    "name": "Penang Governor's Birthday",
+    "states": [
+      "Pulau Pinang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-07-11",
+    "name": "Hari Hol of Almarhum Sultan Iskandar",
+    "states": [
+      "Johor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-07-12",
+    "name": "Hari Hol of Almarhum Sultan Iskandar (replacement)",
+    "states": [
+      "Johor"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-07-22",
+    "name": "Sarawak Day",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-07-30",
+    "name": "Sultan of Pahang's Birthday",
+    "states": [
+      "Pahang"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-08-15",
+    "name": "Maulidur Rasul",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-08-16",
+    "name": "Maulidur Rasul (replacement)",
+    "states": [
+      "Johor",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-08-24",
+    "name": "Melaka Governor's Birthday",
+    "states": [
+      "Melaka"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-08-31",
+    "name": "Merdeka Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-09-16",
+    "name": "Malaysia Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-09-29",
+    "name": "Sultan of Kelantan's Birthday",
+    "states": [
+      "Kelantan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-09-30",
+    "name": "Sultan of Kelantan's Birthday (second day)",
+    "states": [
+      "Kelantan"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-10-09",
+    "name": "Sarawak Governor's Birthday",
+    "states": [
+      "Sarawak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-10-28",
+    "name": "Deepavali",
+    "states": [
+      "Johor",
+      "Kedah",
+      "Kelantan",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Perlis",
+      "Pulau Pinang",
+      "Sabah",
+      "Selangor",
+      "Terengganu",
+      "Kuala Lumpur",
+      "Labuan",
+      "Putrajaya"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-11-05",
+    "name": "Sultan of Perak's Birthday",
+    "states": [
+      "Perak"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-12-11",
+    "name": "Sultan of Selangor's Birthday",
+    "states": [
+      "Selangor"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-12-24",
+    "name": "Christmas Eve",
+    "states": [
+      "Sabah"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-12-25",
+    "name": "Christmas Day",
+    "states": [],
+    "provisional": false
+  },
+  {
+    "date": "2027-12-26",
+    "name": "Christmas Day (replacement)",
+    "states": [
+      "Kelantan"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-12-26",
+    "name": "Israk and Mikraj",
+    "states": [
+      "Kedah",
+      "Negeri Sembilan",
+      "Perlis",
+      "Terengganu"
+    ],
+    "provisional": false
+  },
+  {
+    "date": "2027-12-27",
+    "name": "Christmas Day (replacement)",
+    "states": [
+      "Terengganu"
+    ],
+    "provisional": true
+  },
+  {
+    "date": "2027-12-27",
+    "name": "Israk and Mikraj (replacement)",
+    "states": [
+      "Negeri Sembilan",
+      "Perlis"
+    ],
+    "provisional": true
+  }
+]

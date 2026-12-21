@@ -1,0 +1,133 @@
+# The dev stack: Postgres, Keycloak and Mailpit for the apps on your machine. bin/dev and bin/setup start it; by hand,
+# from the repo root: docker compose -f infra/docker/docker-compose.dev.yml <command>. docker-compose.yml beside it is
+# the staging stack.
+# Fixed project name, so a checkout in any directory (or a worktree) reuses the same containers and volumes.
+name: genie-suite
+
+services:
+  # php:
+  #   container_name: genie-php
+  #   build:
+  #     context: ../..
+  #     dockerfile: apps/dashboard/Dockerfile
+  #   working_dir: /app
+  #   entrypoint: php artisan octane:frankenphp --workers=1 --max-requests=1
+  #   ports:
+  #     - '8000:8000'
+  #   volumes:
+  #     - ../../apps/dashboard:/app
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.5
+    container_name: genie-keycloak
+    # Dev only: start-dev, HTTP. Data lives in the `keycloak` database of genie-postgres, so it survives restarts and
+    # recreates. Realm genie is imported from infra/keycloak only while it does not exist yet (see infra/keycloak/README.md).
+    command: start-dev --import-realm
+    ports:
+      - "8180:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      # Its own login, which owns its database (keycloak-db below).
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: dev-keycloak
+    volumes:
+      - ../keycloak:/opt/keycloak/data/import:ro
+    # Back-channel logout: Keycloak calls the apps running on the host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      keycloak-db:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+
+  # Before Keycloak starts: creates the keycloak database and login if they do not exist (the postgres volume is shared
+  # and already initialised, so init scripts never run), then hands the database and everything in it to that login
+  # (infra/postgres/grants/app.sql). bin/setup sets the same login up too (infra/postgres/roles/cdp-postgres.sql); this
+  # keeps Keycloak starting on a database bin/setup has not seen since Keycloak got its own login.
+  keycloak-db:
+    image: postgres:18-alpine
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    volumes:
+      - ../postgres:/postgres:ro
+    command:
+      - sh
+      - -c
+      - >-
+        { psql -tAc "SELECT 1 FROM pg_database WHERE datname = 'keycloak'" | grep -q 1
+        || psql -qc "CREATE DATABASE keycloak"; }
+        && { psql -tAc "SELECT 1 FROM pg_roles WHERE rolname = 'keycloak'" | grep -q 1
+        || psql -qc "CREATE ROLE keycloak LOGIN PASSWORD 'dev-keycloak'"; }
+        && psql -1 -v ON_ERROR_STOP=1 -q -d keycloak -f /postgres/grants/app.sql -v owner=keycloak -v schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Dev SMTP for Keycloak's emails (invitations, password resets). Inbox at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.27.11
+    container_name: genie-mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  postgres:
+    image: postgres:18-alpine
+    container_name: genie-postgres
+    restart: unless-stopped
+    shm_size: '256mb'
+    ports:
+      - "54321:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      # PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Local stand-in for Hungry House's EIOS POS (eios_menu, eios_transaction), so Sync can be demoed against an
+  # operational database without writing to the shared one. Opt-in: `docker compose -f docker-compose.dev.yml --profile hh-eios up -d hh-eios` (from this folder).
+  # SQL Server ships amd64 only: on Apple Silicon, Colima needs Rosetta (`colima start --vz-rosetta`).
+  # See data-pipeline/docs/HH_EIOS_STANDIN.md.
+  hh-eios:
+    image: mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04
+    platform: linux/amd64
+    container_name: genie-hh-eios
+    profiles: [hh-eios]
+    restart: unless-stopped
+    ports:
+      - "14330:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: Genie_dev_2026
+    volumes:
+      - hh_eios_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  postgres_data:
+    external: true
+    name: genie-elt_postgres_data
+  hh_eios_data:
+
+networks:
+  genie:
+    driver: bridge

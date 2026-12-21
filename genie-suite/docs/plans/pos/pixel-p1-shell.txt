@@ -1,0 +1,12 @@
+== top bar vs b01 (bar, y 0-100)
+differing cells 204, regions 19, worst gap 2 px, regions over 2 px: 0, one-sided regions: 2, ink mismatches: 4
+== side rail vs j01 (rail, x 0-116; the active tile is Tables here, Takeaway in j01)
+differing cells 248, regions 12, worst gap 9 px, regions over 2 px: 1, one-sided regions: 0, ink mismatches: 3
+== side rail with banner vs j01 (rail)
+differing cells 249, regions 12, worst gap 9 px, regions over 2 px: 1, one-sided regions: 0, ink mismatches: 4
+== offline banner vs a06 (banner strip)
+differing cells 180, regions 8, worst gap 2 px, regions over 2 px: 0, one-sided regions: 0, ink mismatches: 1
+== training banner vs h01 (y 56-116)
+differing cells 227, regions 11, worst gap 2 px, regions over 2 px: 0, one-sided regions: 0, ink mismatches: 3
+== training and offline banner vs h02 (y 56-116)
+differing cells 196, regions 13, worst gap 2 px, regions over 2 px: 0, one-sided regions: 0, ink mismatches: 3

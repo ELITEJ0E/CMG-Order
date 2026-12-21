@@ -1,0 +1,117 @@
+unit_tests:
+  - name: customer_visits_counts_walk_in_per_order
+    description: Walk-in orders (customer_id 0) count as one Customer per order_key.
+    model: mart_daily_customer_visits_by_outlet
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              cast(null as bigint) as data_source_id,
+              cast(null as text) as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              cast(null as text) as member_key,
+              cast(null as text) as link_type
+          where false
+      - input: ref('dim_outlets')
+        format: sql
+        rows: |
+          select
+              'ok-1'::text as outlet_key,
+              'Outlet A'::text as display_name
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'order-walk-1'::text as order_key,
+              'ok-1'::text as outlet_key,
+              '0'::text as source_user_id,
+              cast(null as text) as customer_phone,
+              'store-1'::text as source_outlet_id,
+              'Outlet A'::text as source_outlet_name,
+              'pos'::text as channel,
+              'POS'::text as channel_display,
+              'dinein'::text as order_type,
+              'Dine in'::text as order_type_display,
+              'completed'::text as order_status,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00Z'::timestamptz as ingested_at
+          union all
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'order-walk-2'::text as order_key,
+              'ok-1'::text as outlet_key,
+              '0'::text as source_user_id,
+              cast(null as text) as customer_phone,
+              'store-1'::text as source_outlet_id,
+              'Outlet A'::text as source_outlet_name,
+              'pos'::text as channel,
+              'POS'::text as channel_display,
+              'dinein'::text as order_type,
+              'Dine in'::text as order_type_display,
+              'completed'::text as order_status,
+              '2026-05-11'::date as business_date,
+              '2026-05-11T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - business_date: '2026-05-10'
+          tenant_id: 3
+          customer_key: order-walk-1
+        - business_date: '2026-05-11'
+          tenant_id: 3
+          customer_key: order-walk-2
+
+  - name: customer_visits_counts_member_by_fk
+    description: Identified Members use member_key as customer_key.
+    model: mart_daily_customer_visits_by_outlet
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('int_member_identity_links')
+        format: sql
+        rows: |
+          select
+              103::bigint as data_source_id,
+              'c-100'::text as source_customer_id,
+              cast(null as bigint) as tenant_id,
+              cast(null as text) as normalized_phone,
+              'member-1'::text as member_key,
+              'source_fk'::text as link_type
+      - input: ref('dim_outlets')
+        format: sql
+        rows: |
+          select
+              'ok-1'::text as outlet_key,
+              'Outlet A'::text as display_name
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'order-1'::text as order_key,
+              'ok-1'::text as outlet_key,
+              'c-100'::text as source_user_id,
+              cast(null as text) as customer_phone,
+              'store-1'::text as source_outlet_id,
+              'Outlet A'::text as source_outlet_name,
+              'pos'::text as channel,
+              'POS'::text as channel_display,
+              'dinein'::text as order_type,
+              'Dine in'::text as order_type_display,
+              'completed'::text as order_status,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - business_date: '2026-05-10'
+          tenant_id: 3
+          customer_key: member-1

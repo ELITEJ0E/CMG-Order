@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/DrawerCounted.schema.json",
+    "title": "POS sync: DrawerCounted payload",
+    "description": "The drawer counted and closed (close_drawer): the variance is counted minus expected. A variance with no reason is flagged variance_unexplained.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "drawer_session_id",
+        "counted",
+        "reason"
+    ],
+    "properties": {
+        "drawer_session_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "counted": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "The cash counted, in sen."
+        },
+        "reason": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/reason"
+                }
+            ],
+            "description": "Why the count is off; null when it is not, or not given."
+        }
+    }
+}

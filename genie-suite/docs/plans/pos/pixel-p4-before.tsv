@@ -1,0 +1,11 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+e11_approval_discount	e11-manager-approval.png	47	14	1734	74	34
+f07_cash_pickup	f07-cash-pickup.png	2	0	839	49	0
+f08_open_drawer	f08-open-drawer.png	2	0	882	31	0
+g12_count_close_drawer	g12-count-close-drawer.png	3	2	928	59	0
+g16_approval_three_reasons	g16-manager-approval-3-reasons-one-column.png	91	9	1166	60	1
+g16_close_day_approval	g16-manager-approval-3-reasons-one-column.png	46	11	1234	67	8
+g17_approval_six_reasons	g17-manager-approval-6-reasons-pin-half-entered.png	317	7	3377	54	21
+g18_add_float_approval	g18-manager-approval-no-reason-step-add-float.png	65	11	1773	44	11
+g18_approval_solo	g18-manager-approval-no-reason-step-add-float.png	65	8	1736	46	15
+g19_open_day_approval	g19-day-closed-open-business-day-approval.png	36	1	626	15	0

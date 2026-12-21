@@ -1,0 +1,168 @@
+unit_tests:
+  - name: synthetic_member_tier_history_collapses_quiet_days
+    description: >
+      Quiet days do not get their own row. Spend from 10 May still holds
+      through 11 May (gap) and 12 May as one BRONZE interval. The current
+      band has null valid_to (still in force; no span-end sentinel).
+    model: int_hh_synthetic_member_tier_history
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2026-05-10T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: BRONZE
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: '2026-01-01'
+            last_visit: '2026-05-10'
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'BRONZE'::text as tier_name, 1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm
+          union all
+          select 3, 'SILVER', 2, 500
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_user_id,
+              '2026-05-10'::date as business_date,
+              80::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+          union all
+          select
+              3, 103, '99', '2026-05-12', 10, 0, 'completed'
+    expect:
+      rows:
+        - source_customer_id: '42'
+          valid_from: '2026-05-10'
+          valid_to: null
+          trailing_12m_spend: 80
+          tier: BRONZE
+
+  - name: synthetic_member_tier_history_promotes_on_trailing_12m_spend
+    description: >
+      A second order that crosses the SILVER threshold opens a new interval;
+      days that stay on the same band are not logged.
+    model: int_hh_synthetic_member_tier_history
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2025-06-10T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: BRONZE
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: '2025-01-01'
+            last_visit: '2025-06-20'
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'BRONZE'::text as tier_name, 1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm
+          union all
+          select 3, 'SILVER', 2, 500
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_user_id,
+              '2025-06-10'::date as business_date,
+              400::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+          union all
+          select
+              3, 103, '42', '2025-06-20', 150, 0, 'completed'
+    expect:
+      rows:
+        - source_customer_id: '42'
+          valid_from: '2025-06-10'
+          valid_to: '2025-06-20'
+          trailing_12m_spend: 400
+          tier: BRONZE
+        - source_customer_id: '42'
+          valid_from: '2025-06-20'
+          valid_to: null
+          trailing_12m_spend: 550
+          tier: SILVER
+
+  - name: synthetic_member_tier_history_demotes_when_spend_ages_out
+    description: >
+      An order's 365-day anniversary is a candidate even with no visit that
+      day. 600 RM on 10 Jun 2025 is SILVER; on 10 Jun 2026 the spend drops out
+      and the band returns to BRONZE.
+    model: int_hh_synthetic_member_tier_history
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2025-06-10T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: SILVER
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: '2025-01-01'
+            last_visit: '2025-06-10'
+      - input: ref('dim_hh_loyalty_tiers')
+        format: sql
+        rows: |
+          select 3::bigint as tenant_id, 'BRONZE'::text as tier_name, 1::int as tier_rank,
+              0::numeric as equivalent_annual_spend_rm
+          union all
+          select 3, 'SILVER', 2, 500
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_user_id,
+              '2025-06-10'::date as business_date,
+              600::numeric as gross_amount,
+              0::numeric as discount_amount,
+              'completed'::text as order_status
+          union all
+          select
+              3, 103, '99', '2026-06-12', 10, 0, 'completed'
+    expect:
+      rows:
+        - source_customer_id: '42'
+          valid_from: '2025-06-10'
+          valid_to: '2026-06-10'
+          trailing_12m_spend: 600
+          tier: SILVER
+        - source_customer_id: '42'
+          valid_from: '2026-06-10'
+          valid_to: null
+          trailing_12m_spend: 0
+          tier: BRONZE

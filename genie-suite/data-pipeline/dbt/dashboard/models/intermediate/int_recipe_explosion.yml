@@ -1,0 +1,36 @@
+unit_tests:
+  - name: recipe_explosion_expands_nested_recipe
+    description: >
+      Parent recipe uses 2× of a child recipe; child uses 0.5 inventory.
+      Parent explodes to one leaf with qty 1.0 (2 × 0.5).
+    model: int_recipe_explosion
+    given:
+      - input: ref('dim_recipe_components')
+        format: sql
+        rows: |
+          select 'parent'::text as recipe_key, cast(null as text) as inventory_item_key,
+                 'child'::text as child_recipe_key, 2::numeric as recipe_value, 'A'::text as component_status
+          union all
+          select 'child', 'milk', cast(null as text), 0.5::numeric, 'A'
+    expect:
+      format: sql
+      rows: |
+        select 'parent'::text as recipe_key, 'milk'::text as inventory_item_key,
+               1.0::numeric as exploded_recipe_value, false as is_incomplete
+        union all
+        select 'child', 'milk', 0.5::numeric, false
+
+  - name: recipe_explosion_marks_incomplete_when_nested_unresolved
+    description: Parent BOM points to a child recipe with no active components.
+    model: int_recipe_explosion
+    given:
+      - input: ref('dim_recipe_components')
+        format: sql
+        rows: |
+          select 'parent'::text as recipe_key, cast(null as text) as inventory_item_key,
+                 'child'::text as child_recipe_key, 1::numeric as recipe_value, 'A'::text as component_status
+    expect:
+      format: sql
+      rows: |
+        select 'parent'::text as recipe_key, cast(null as text) as inventory_item_key,
+               1::numeric as exploded_recipe_value, true as is_incomplete

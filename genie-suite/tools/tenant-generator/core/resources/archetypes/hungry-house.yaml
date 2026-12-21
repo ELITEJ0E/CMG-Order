@@ -1,0 +1,143 @@
+# Hungry House, a burger chain: the suite's demo company, from its EIOS data (raw_hh_eios as loaded on
+# 2026-11-30), written by data-pipeline/scripts/hh_eios_archetype.py: rerun it rather than edit this file.
+# Measured over EIOS's completed orders before 2026-09-01 with a food or drink line: average_ticket,
+# channel_mix, order_type_mix, payment_mix, void_rate (all orders), charges, and the whole menu (catalogue
+# hungry-house).
+# From EIOS's mst_store: outlets, but for postcode (data-pipeline's seed_eios_hh_outlets.csv) and volume.
+# By hand: brand_name, restaurant_type, timezone, each outlet's volume (from its store type),
+# monthly_revenue_per_outlet, customers, trading (EIOS's hours and weekdays are flat, mock: a burger chain's
+# day instead), popularity.
+archetype: hungry-house
+business:
+  brand_name: Hungry House
+  restaurant_type: family_restaurant
+  currency: MYR
+  timezone: Asia/Kuala_Lumpur
+  outlets:                             # volume: a store's orders against the mean store's
+    - { code: "140001", name: Suria KLCC,               store_type: Premium Flagship,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50088", volume: 1.39 }
+    - { code: "140002", name: Pavilion Bukit Bintang,   store_type: Premium Flagship,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "55100", volume: 1.68 }
+    - { code: "140003", name: Mid Valley Megamall,      store_type: Mall Inline,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "59200", volume: 1.00 }
+    - { code: "140004", name: The Gardens Mall,         store_type: Premium Flagship,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "59200", volume: 1.70 }
+    - { code: "140005", name: One Utama,                store_type: Mall Inline,           city: Petaling Jaya,     state: Selangor,        postcode: "47800", volume: 1.03 }
+    - { code: "140006", name: Sunway Pyramid,           store_type: Mall Inline,           city: Subang Jaya,       state: Selangor,        postcode: "47500", volume: 0.98 }
+    - { code: "140007", name: IOI City Mall,            store_type: Mall Inline,           city: Putrajaya,         state: Putrajaya,       postcode: "62502", volume: 0.83 }
+    - { code: "140008", name: AEON Bukit Tinggi,        store_type: Mall Inline,           city: Klang,             state: Selangor,        postcode: "41200", volume: 1.01 }
+    - { code: "140009", name: Setia Alam Mall,          store_type: Mall Inline,           city: Shah Alam,         state: Selangor,        postcode: "40170", volume: 0.89 }
+    - { code: "140010", name: 1 Utama New Wing,         store_type: Mall Inline,           city: Petaling Jaya,     state: Selangor,        postcode: "47800", volume: 0.92 }
+    - { code: "140011", name: JB City Square,           store_type: Mall Inline,           city: Johor Bahru,       state: Johor,           postcode: "80000", volume: 0.92 }
+    - { code: "140012", name: Mid Valley Southkey,      store_type: Mall Inline,           city: Johor Bahru,       state: Johor,           postcode: "80150", volume: 0.83 }
+    - { code: "140013", name: AEON Tebrau,              store_type: Mall Inline,           city: Johor Bahru,       state: Johor,           postcode: "81100", volume: 0.99 }
+    - { code: "140014", name: Genting Premium Outlets,  store_type: Tourist / Resort,      city: Genting Highlands, state: Pahang,          postcode: "69000", volume: 1.02 }
+    - { code: "140015", name: Queensbay Mall,           store_type: Mall Inline,           city: Bayan Lepas,       state: Penang,          postcode: "11900", volume: 1.01 }
+    - { code: "140016", name: Gurney Plaza,             store_type: Mall Inline,           city: George Town,       state: Penang,          postcode: "10250", volume: 0.95 }
+    - { code: "140017", name: Komtar,                   store_type: Mall Inline,           city: George Town,       state: Penang,          postcode: "10000", volume: 0.85 }
+    - { code: "140018", name: Ipoh Parade,              store_type: Mall Inline,           city: Ipoh,              state: Perak,           postcode: "30450", volume: 0.83 }
+    - { code: "140019", name: AEON Melaka,              store_type: Mall Inline,           city: Melaka,            state: Melaka,          postcode: "75450", volume: 1.08 }
+    - { code: "140020", name: Dataran Pahlawan,         store_type: Mall Inline,           city: Melaka,            state: Melaka,          postcode: "75000", volume: 1.01 }
+    - { code: "140021", name: Vivacity Megamall,        store_type: Mall Inline,           city: Kuching,           state: Sarawak,         postcode: "93350", volume: 1.08 }
+    - { code: "140022", name: AEON Kuching Central,     store_type: Mall Inline,           city: Kuching,           state: Sarawak,         postcode: "93350", volume: 0.96 }
+    - { code: "140023", name: Imago KK,                 store_type: Mall Inline,           city: Kota Kinabalu,     state: Sabah,           postcode: "88000", volume: 1.05 }
+    - { code: "140024", name: Suria Sabah,              store_type: Tourist / Resort,      city: Kota Kinabalu,     state: Sabah,           postcode: "88000", volume: 0.90 }
+    - { code: "140025", name: MyTOWN Shopping Centre,   store_type: Mall Inline,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "55100", volume: 1.08 }
+    - { code: "140026", name: The Exchange TRX,         store_type: Premium Flagship,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "55188", volume: 1.62 }
+    - { code: "140027", name: Elmina Lakeside Mall,     store_type: Mall Inline,           city: Shah Alam,         state: Selangor,        postcode: "40160", volume: 1.06 }
+    - { code: "140028", name: Toppen Shopping Centre,   store_type: Mall Inline,           city: Johor Bahru,       state: Johor,           postcode: "81100", volume: 0.86 }
+    - { code: "140029", name: AEON Seremban 2,          store_type: Mall Inline,           city: Seremban,          state: Negeri Sembilan, postcode: "70300", volume: 1.11 }
+    - { code: "140030", name: East Coast Mall,          store_type: Mall Inline,           city: Kuantan,           state: Pahang,          postcode: "25200", volume: 0.97 }
+    - { code: "140031", name: Bangsar Village,          store_type: Premium Flagship,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "59100", volume: 1.62 }
+    - { code: "140032", name: Wangsa Walk Mall,         store_type: Mall Inline,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "53300", volume: 0.96 }
+    - { code: "140033", name: Cheras LeisureMall,       store_type: Mall Inline,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "56100", volume: 0.97 }
+    - { code: "140034", name: Ampang Point,             store_type: Shoplot,               city: Ampang,            state: Selangor,        postcode: "68000", volume: 0.78 }
+    - { code: "140035", name: Damansara Town Centre,    store_type: Shoplot,               city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50490", volume: 0.87 }
+    - { code: "140036", name: SS2 Petaling Jaya,        store_type: Shoplot,               city: Petaling Jaya,     state: Selangor,        postcode: "47300", volume: 0.76 }
+    - { code: "140037", name: PJ Section 13,            store_type: Standalone Restaurant, city: Petaling Jaya,     state: Selangor,        postcode: "46200", volume: 0.84 }
+    - { code: "140038", name: USJ Taipan,               store_type: Shoplot,               city: Subang Jaya,       state: Selangor,        postcode: "47620", volume: 0.86 }
+    - { code: "140039", name: Puchong IOI,              store_type: Standalone Restaurant, city: Puchong,           state: Selangor,        postcode: "47170", volume: 0.90 }
+    - { code: "140040", name: Cyberjaya,                store_type: Office Tower,          city: Cyberjaya,         state: Selangor,        postcode: "63000", volume: 0.63 }
+    - { code: "140041", name: University Malaya,        store_type: Campus Outlet,         city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50603", volume: 0.77 }
+    - { code: "140042", name: Taylor's University,      store_type: Campus Outlet,         city: Subang Jaya,       state: Selangor,        postcode: "47500", volume: 0.76 }
+    - { code: "140043", name: KLCC Food Court,          store_type: Food Court Kiosk,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50088", volume: 0.72 }
+    - { code: "140044", name: TRX Food Hall,            store_type: Food Court Kiosk,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "55188", volume: 0.68 }
+    - { code: "140045", name: Mid Valley Food Court,    store_type: Food Court Kiosk,      city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "59200", volume: 0.69 }
+    - { code: "140046", name: Sunway Food Court,        store_type: Food Court Kiosk,      city: Subang Jaya,       state: Selangor,        postcode: "47500", volume: 0.75 }
+    - { code: "140047", name: IOI Food Court,           store_type: Food Court Kiosk,      city: Putrajaya,         state: Putrajaya,       postcode: "62502", volume: 0.68 }
+    - { code: "140048", name: JB Food Court,            store_type: Food Court Kiosk,      city: Johor Bahru,       state: Johor,           postcode: "80000", volume: 0.62 }
+    - { code: "140049", name: Penang Food Court,        store_type: Food Court Kiosk,      city: George Town,       state: Penang,          postcode: "10000", volume: 0.71 }
+    - { code: "140050", name: Kuching Food Court,       store_type: Food Court Kiosk,      city: Kuching,           state: Sarawak,         postcode: "93000", volume: 0.77 }
+    - { code: "140051", name: Shah Alam Drive Thru,     store_type: Drive-Thru,            city: Shah Alam,         state: Selangor,        postcode: "40000", volume: 1.23 }
+    - { code: "140052", name: Putrajaya Drive Thru,     store_type: Drive-Thru,            city: Putrajaya,         state: Putrajaya,       postcode: "62000", volume: 1.33 }
+    - { code: "140053", name: Bangi Drive Thru,         store_type: Drive-Thru,            city: Bandar Baru Bangi, state: Selangor,        postcode: "43650", volume: 1.27 }
+    - { code: "140054", name: Seremban Drive Thru,      store_type: Drive-Thru,            city: Seremban,          state: Negeri Sembilan, postcode: "70000", volume: 1.28 }
+    - { code: "140055", name: Johor Drive Thru,         store_type: Drive-Thru,            city: Johor Bahru,       state: Johor,           postcode: "80000", volume: 1.24 }
+    - { code: "140056", name: Kulai Drive Thru,         store_type: Drive-Thru,            city: Kulai,             state: Johor,           postcode: "81000", volume: 1.24 }
+    - { code: "140057", name: Kuantan Drive Thru,       store_type: Drive-Thru,            city: Kuantan,           state: Pahang,          postcode: "25000", volume: 1.15 }
+    - { code: "140058", name: Ipoh Drive Thru,          store_type: Drive-Thru,            city: Ipoh,              state: Perak,           postcode: "30000", volume: 1.28 }
+    - { code: "140059", name: Melaka Drive Thru,        store_type: Drive-Thru,            city: Melaka,            state: Melaka,          postcode: "75000", volume: 1.29 }
+    - { code: "140060", name: Kota Kinabalu Drive Thru, store_type: Drive-Thru,            city: Kota Kinabalu,     state: Sabah,           postcode: "88000", volume: 1.22 }
+    - { code: "140061", name: KLIA Terminal 1,          store_type: Airport Terminal,      city: Sepang,            state: Selangor,        postcode: "64000", volume: 1.35 }
+    - { code: "140062", name: KLIA Terminal 2,          store_type: Airport Terminal,      city: Sepang,            state: Selangor,        postcode: "64000", volume: 1.66 }
+    - { code: "140063", name: Bandar Tasik Selatan,     store_type: Transit Hub,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "57000", volume: 1.09 }
+    - { code: "140064", name: KL Sentral,               store_type: Transit Hub,           city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50470", volume: 1.06 }
+    - { code: "140065", name: Penang Sentral,           store_type: Transit Hub,           city: Butterworth,       state: Penang,          postcode: "12000", volume: 1.06 }
+    - { code: "140066", name: MidTown Shoplot,          store_type: Shoplot,               city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "50000", volume: 0.85 }
+    - { code: "140067", name: Balakong,                 store_type: Standalone Restaurant, city: Seri Kembangan,    state: Selangor,        postcode: "43300", volume: 0.99 }
+    - { code: "140068", name: Rawang,                   store_type: Standalone Restaurant, city: Rawang,            state: Selangor,        postcode: "48000", volume: 0.74 }
+    - { code: "140069", name: Nilai,                    store_type: Standalone Restaurant, city: Nilai,             state: Negeri Sembilan, postcode: "71800", volume: 0.85 }
+    - { code: "140070", name: Batu Pahat,               store_type: Standalone Restaurant, city: Batu Pahat,        state: Johor,           postcode: "83000", volume: 0.85 }
+    - { code: "140071", name: Miri,                     store_type: Standalone Restaurant, city: Miri,              state: Sarawak,         postcode: "98000", volume: 0.81 }
+    - { code: "140072", name: Sibu,                     store_type: Standalone Restaurant, city: Sibu,              state: Sarawak,         postcode: "96000", volume: 0.88 }
+    - { code: "140073", name: Kota Kinabalu Shoplot,    store_type: Shoplot,               city: Kota Kinabalu,     state: Sabah,           postcode: "88000", volume: 0.84 }
+    - { code: "140074", name: Kuching Shoplot,          store_type: Shoplot,               city: Kuching,           state: Sarawak,         postcode: "93000", volume: 0.77 }
+    - { code: "140075", name: Melaka Heritage,          store_type: Tourist / Resort,      city: Melaka,            state: Melaka,          postcode: "75000", volume: 0.93 }
+    - { code: "140076", name: Langkawi,                 store_type: Tourist / Resort,      city: Langkawi,          state: Kedah,           postcode: "07000", volume: 1.11 }
+    - { code: "140077", name: Port Dickson,             store_type: Tourist / Resort,      city: Port Dickson,      state: Negeri Sembilan, postcode: "71000", volume: 1.07 }
+    - { code: "140078", name: Kitchen Hub Cheras,       store_type: Cloud Kitchen,         city: Kuala Lumpur,      state: Kuala Lumpur,    postcode: "56000", volume: 0.57 }
+  monthly_revenue_per_outlet: 320000   # the mean store's, collected, major units: ~128 orders a day at 82.13
+  average_ticket: 82.13                # collected, major units: food and drink lines only
+  channel_mix:                         # by order type: a delivery platform only delivers; mini_program is EIOS's MOBILE
+    dine_in: { pos: 0.64, mini_program: 0.11, qr: 0.17, kiosk: 0.08 }
+    takeaway: { pos: 0.64, mini_program: 0.11, qr: 0.17, kiosk: 0.08 }
+    delivery: { grabfood: 0.38, shopeefood: 0.41, foodpanda: 0.21 }
+  order_type_mix: { dine_in: 0.53, takeaway: 0.13, delivery: 0.34 }
+  payment_mix:                         # by order type
+    dine_in: { card: 0.40, ewallet: 0.40, cash: 0.20 }
+    takeaway: { card: 0.39, ewallet: 0.42, cash: 0.19 }
+    delivery: { ewallet: 1.00 }
+  void_rate: 0.01
+customers:
+  count: 40000                         # by hand: EIOS's 500 is mock
+  order_share: 0.30                    # by hand, of orders not on a delivery platform: EIOS's 98% is mock
+charges:
+  service_charge: { percent: 10, order_types: [dine_in] }
+  tax: { percent: 8 }                  # on net + service charge
+trading:
+  hours: { opens: "08:00", closes: "22:00" } # EIOS trades 08–21
+  peaks:
+    - { at: "08:45", spread_minutes: 45, weight: 0.30 }
+    - { at: "12:30", spread_minutes: 60, weight: 1.00 }
+    - { at: "19:00", spread_minutes: 75, weight: 1.20 }
+  base: 0.08
+  weekday_weights: { mon: 0.85, tue: 0.85, wed: 0.90, thu: 0.90, fri: 1.10, sat: 1.35, sun: 1.35 }
+menu:
+  catalogue: hungry-house
+  items: 61                            # the whole catalogue
+  categories:
+    Burgers: 5
+    Pizza: 3
+    Pasta: 3
+    Grill: 2
+    Salad: 2
+    Appetizer: 3
+    Sides: 6
+    Breakfast: 6
+    Combo Meals: 8
+    Add-ons: 7
+    Coffee: 3
+    Tea: 2
+    Soft Drinks: 3
+    Juice: 1
+    Hot Beverage: 1
+    Milkshake: 3
+    Cake: 2
+    Ice Cream: 1
+  popularity: { zipf_s: 1.0 }

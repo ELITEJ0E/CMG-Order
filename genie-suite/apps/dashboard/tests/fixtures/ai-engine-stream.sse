@@ -1,0 +1,14 @@
+event: message_start
+data: {"conversation_id":"conv-fixture-1"}
+
+event: token
+data: {"content":"Sales are "}
+
+event: token
+data: {"content":"up 12%."}
+
+event: message_end
+data: {"conversation_id":"conv-fixture-1","status":"answer"}
+
+data: [DONE]
+

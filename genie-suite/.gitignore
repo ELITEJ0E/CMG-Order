@@ -1,0 +1,28 @@
+references/
+.env
+.cursor/mcp.json
+.cursorrules
+.lavish/
+.secrets/
+docs/prototype
+/tools/*
+!/tools/tenant-generator/
+docs/project-planning/
+docs/project-progress/
+.agents/skills
+.claude/skills
+node_modules
+.playwright-mcp/
+.audit/
+
+# Staging secrets live only on the staging host (infra/staging/README.md).
+.env.staging
+docs/**/reference
+# Sources of the published claude.ai pages: kept local, not committed.
+.claude/artifacts/
+test-results/
+
+# Demo Tenants built by tools/tenant-generator (reproducible, not committed)
+/.demo-tenants/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

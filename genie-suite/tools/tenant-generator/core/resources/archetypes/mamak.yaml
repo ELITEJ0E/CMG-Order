@@ -1,0 +1,33 @@
+archetype: mamak
+business:
+  brand_name: Restoran Sri Lampu
+  restaurant_type: mamak
+  currency: MYR
+  timezone: Asia/Kuala_Lumpur
+  outlets: 1
+  monthly_revenue_per_outlet: 250000   # collected, major units
+  average_ticket: 22.00                # collected, major units
+  channel_mix: { pos: 1.0 }
+  order_type_mix: { dine_in: 0.75, takeaway: 0.25 }
+  payment_mix: { cash: 0.45, ewallet: 0.35, card: 0.20 }
+  void_rate: 0.02
+customers:
+  count: 500                           # how many customers the Tenant has, across its outlets
+  order_share: 0.15                    # the share of completed orders that carry a customer_ref
+charges:
+  service_charge: { percent: 0, order_types: [] }
+  tax: { percent: 6 }
+trading:
+  hours: { opens: "06:00", closes: "06:00" }   # around the clock: closes equal to opens
+  peaks:                                       # an "at" before opens is after midnight, on the next calendar day
+    - { at: "07:30", spread_minutes: 50, weight: 0.60 }
+    - { at: "13:00", spread_minutes: 60, weight: 0.90 }
+    - { at: "20:30", spread_minutes: 80, weight: 1.00 }
+    - { at: "00:30", spread_minutes: 80, weight: 1.00 }
+  base: 0.15
+  weekday_weights: { mon: 0.95, tue: 0.95, wed: 0.95, thu: 1.00, fri: 1.20, sat: 1.30, sun: 1.10 }
+menu:
+  catalogue: mamak
+  items: 24
+  categories: { Roti: 6, Rice: 5, Noodles: 4, Tandoori: 2, Drinks: 7 }
+  popularity: { zipf_s: 1.2 }

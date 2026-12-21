@@ -1,0 +1,52 @@
+{
+    "format": "genie.demo-tenant",
+    "format_version": "0.1",
+    "generator": {
+        "name": "tenant-generator",
+        "version": "0.2.0"
+    },
+    "archetype": {
+        "name": "family-restaurant",
+        "sha256": "5b23bc1290a2e2af4f318aeabc1001043d03418dcf0fc761f0256bbf2226de67"
+    },
+    "random_seed": 42,
+    "anchor_date": "2026-11-30",
+    "period": {
+        "from": "2026-11-24",
+        "to": "2026-11-30",
+        "days": 7
+    },
+    "tenant": {
+        "tenant_ref": "family-restaurant",
+        "brand_name": "Meja Panjang",
+        "restaurant_type": "family_restaurant",
+        "currency": "MYR",
+        "timezone": "Asia/Kuala_Lumpur"
+    },
+    "files": {
+        "outlets": {
+            "path": "outlets.jsonl",
+            "rows": 5,
+            "sha256": "a182b5b98230868cb83d0ff4a9236d3d8da7dc56aebdff22c0cd348957d9bfa8"
+        },
+        "menu_items": {
+            "path": "menu_items.jsonl",
+            "rows": 30,
+            "sha256": "616dfca632ee083d5441ced5579bfe2c4229c8e10e3d0649bb5e6686274b5f44"
+        },
+        "customers": {
+            "path": "customers.jsonl",
+            "rows": 1500,
+            "sha256": "44a0c7c0a3c2e3a3ae29afb08b80cd0cfadcb39e5fb3fcba1699e2d3b4b2f7f3"
+        },
+        "orders": {
+            "path": "orders.jsonl",
+            "rows": 4851,
+            "sha256": "de041afef432bbbf7ec5441531368b1eb3128add94216db1e08243bad6173125"
+        },
+        "expected": {
+            "path": "expected.json",
+            "sha256": "802be00eb22bfbf36a5220a189f86ce57c0e597b18568d5446d116cd90596237"
+        }
+    }
+}

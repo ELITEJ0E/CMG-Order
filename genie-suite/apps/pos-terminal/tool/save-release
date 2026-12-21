@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Saves what this version of the app sends, for the backend to replay (docs/plans/pos/plan.md, D6).
+#
+#   tool/save-release
+#
+# Runs the release scenarios (test/release) and writes apps/pos/resources/contracts/terminal/releases/<version>/, the
+# version being pubspec.yaml's. A saved version never changes: when it is saved already and what the app sends differs,
+# this stops and says to bump the version. Run on a commit; the commit is written to the manifest.
+set -euo pipefail
+source "$(dirname "$0")/lib.sh"
+cd "$APP_DIR"
+
+[[ -z $(git status --porcelain -- . | head -n 1) ]] || note "apps/pos-terminal has uncommitted changes: the build in the manifest is the last commit"
+
+step "Saving the release"
+fvm flutter test test/release/save_release_test.dart \
+    --dart-define=SAVE_RELEASE=true \
+    --dart-define="RELEASE_BUILD=$(git rev-parse --short HEAD)" \
+    --dart-define="RELEASE_DATE=$(date -u +%F)"

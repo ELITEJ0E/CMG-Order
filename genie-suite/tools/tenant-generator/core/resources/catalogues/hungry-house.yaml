@@ -1,0 +1,88 @@
+# Hungry House's menu, from its EIOS data (raw_hh_eios as loaded on 2026-11-30),
+# written by data-pipeline/scripts/hh_eios_archetype.py: rerun it rather than edit this file.
+# Every food and drink item EIOS sells, at its lowest price in item_variant_price (price_min = price_max),
+# under its top-level category, in EIOS's display order; combos and add-ons are items, as EIOS sells them.
+# Left out, not food or drink: Reusable Tumbler, Canvas Tote Bag, Baseball Cap, Gift Card RM50.
+# Prices are MYR, major units, in multiples of 10 sen.
+catalogue: hungry-house
+currency: MYR
+categories:
+  Burgers:
+    - { name: Classic Beef Burger,      price_min: 15.90, price_max: 15.90 }
+    - { name: Smoky BBQ Beef Burger,    price_min: 18.90, price_max: 18.90 }
+    - { name: Crispy Chicken Burger,    price_min: 14.90, price_max: 14.90 }
+    - { name: Spicy Crunch Burger,      price_min: 16.90, price_max: 16.90 }
+    - { name: Plant-Based Burger,       price_min: 19.90, price_max: 19.90 }
+  Pizza:
+    - { name: Pepperoni Pizza,          price_min: 29.90, price_max: 29.90 }
+    - { name: Hawaiian Pizza,           price_min: 28.90, price_max: 28.90 }
+    - { name: Truffle Mushroom Pizza,   price_min: 34.90, price_max: 34.90 }
+  Pasta:
+    - { name: Creamy Carbonara,         price_min: 22.90, price_max: 22.90 }
+    - { name: Aglio Olio Chicken,       price_min: 21.90, price_max: 21.90 }
+    - { name: Seafood Marinara,         price_min: 27.90, price_max: 27.90 }
+  Grill:
+    - { name: Grilled Chicken Chop,     price_min: 24.90, price_max: 24.90 }
+    - { name: Black Pepper Beef Steak,  price_min: 49.90, price_max: 49.90 }
+  Salad:
+    - { name: Caesar Salad,             price_min: 17.90, price_max: 17.90 }
+    - { name: Garden Salad,             price_min: 9.90,  price_max: 9.90 }
+  Appetizer:
+    - { name: Loaded Fries,             price_min: 12.90, price_max: 12.90 }
+    - { name: Onion Rings,              price_min: 9.90,  price_max: 9.90 }
+    - { name: Mozzarella Sticks,        price_min: 14.90, price_max: 14.90 }
+  Sides:
+    - { name: Regular Fries,            price_min: 6.90,  price_max: 6.90 }
+    - { name: Large Fries,              price_min: 9.90,  price_max: 9.90 }
+    - { name: Cheesy Potato Wedges,     price_min: 10.90, price_max: 10.90 }
+    - { name: Chicken Nuggets,          price_min: 11.90, price_max: 11.90 }
+    - { name: Coleslaw,                 price_min: 5.90,  price_max: 5.90 }
+    - { name: Soup of the Day,          price_min: 8.90,  price_max: 8.90 }
+  Breakfast:
+    - { name: Big Breakfast Set,        price_min: 18.90, price_max: 18.90 }
+    - { name: Egg & Cheese Muffin,      price_min: 8.90,  price_max: 8.90 }
+    - { name: Chicken Sausage Muffin,   price_min: 9.90,  price_max: 9.90 }
+    - { name: Pancake Stack,            price_min: 12.90, price_max: 12.90 }
+    - { name: Nasi Lemak,               price_min: 14.90, price_max: 14.90 }
+    - { name: Hash Brown,               price_min: 5.90,  price_max: 5.90 }
+  Combo Meals:
+    - { name: Classic Burger Combo,     price_min: 22.90, price_max: 22.90 }
+    - { name: Spicy Chicken Combo,      price_min: 23.90, price_max: 23.90 }
+    - { name: Pepperoni Pizza Combo,    price_min: 44.90, price_max: 44.90 }
+    - { name: Chicken Chop Combo,       price_min: 32.90, price_max: 32.90 }
+    - { name: Family Feast,             price_min: 89.90, price_max: 89.90 }
+    - { name: Big Breakfast Combo,      price_min: 21.90, price_max: 21.90 }
+    - { name: Kids Burger Meal,         price_min: 14.90, price_max: 14.90 }
+    - { name: Kids Nuggets Meal,        price_min: 14.90, price_max: 14.90 }
+  Add-ons:
+    - { name: Add Cheese Slice,         price_min: 2.50,  price_max: 2.50 }
+    - { name: Add Beef Patty,           price_min: 5.90,  price_max: 5.90 }
+    - { name: Upgrade to Large Fries,   price_min: 3.50,  price_max: 3.50 }
+    - { name: Upgrade to Large Drink,   price_min: 2.00,  price_max: 2.00 }
+    - { name: Garlic Bread,             price_min: 5.90,  price_max: 5.90 }
+    - { name: BBQ Sauce,                price_min: 1.50,  price_max: 1.50 }
+    - { name: Truffle Mayo Dip,         price_min: 2.90,  price_max: 2.90 }
+  Coffee:
+    - { name: Americano,                price_min: 8.90,  price_max: 8.90 }
+    - { name: Café Latte,               price_min: 11.90, price_max: 11.90 }
+    - { name: Cappuccino,               price_min: 12.90, price_max: 12.90 }
+  Tea:
+    - { name: Iced Lemon Tea,           price_min: 7.90,  price_max: 7.90 }
+    - { name: Iced Green Tea,           price_min: 7.90,  price_max: 7.90 }
+  Soft Drinks:
+    - { name: Coca-Cola,                price_min: 6.90,  price_max: 6.90 }
+    - { name: Sprite,                   price_min: 6.90,  price_max: 6.90 }
+    - { name: Mineral Water,            price_min: 4.50,  price_max: 4.50 }
+  Juice:
+    - { name: Fresh Orange Juice,       price_min: 12.90, price_max: 12.90 }
+  Hot Beverage:
+    - { name: Hot Chocolate,            price_min: 11.90, price_max: 11.90 }
+  Milkshake:
+    - { name: Chocolate Milkshake,      price_min: 13.90, price_max: 13.90 }
+    - { name: Strawberry Milkshake,     price_min: 13.90, price_max: 13.90 }
+    - { name: Vanilla Milkshake,        price_min: 15.90, price_max: 15.90 }
+  Cake:
+    - { name: New York Cheesecake,      price_min: 15.90, price_max: 15.90 }
+    - { name: Chocolate Lava Cake,      price_min: 16.90, price_max: 16.90 }
+  Ice Cream:
+    - { name: Vanilla Ice Cream Sundae, price_min: 10.90, price_max: 10.90 }

@@ -1,0 +1,46 @@
+{
+    "name": "genie/auth",
+    "version": "0.1.0",
+    "description": "Genie staff sign-in: OIDC against Genie's Keycloak, Tenant and entitlement claims.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "firebase/php-jwt": "^7.0",
+        "illuminate/database": "^13.0",
+        "illuminate/support": "^13.0",
+        "laravel/socialite": "^5.31"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^4.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Genie\\Auth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Genie\\Auth\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Genie\\Auth\\GenieAuthServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

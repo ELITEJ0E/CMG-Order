@@ -1,0 +1,12 @@
+# A Demo Tenant (demo-tenants.yaml at the repo root; docs/plans/tenant-generator): its orders and outlets come from the
+# files tools/tenant-generator writes into .demo-tenants/hungry-house/, through the genie source (genie/). The runner
+# loads it only on request in dev, where the nightly is off; staging loads only the Tenants PIPELINE_TENANTS lists. The
+# real Hungry House is Tenant 3 (hh.toml).
+[tenant]
+tenant_id = 9003
+warehouse = "pool_1"
+
+[sources.genie]
+data_source_id = 9003          # a Demo's genie source uses its Tenant ID: clear of 101–301
+dataset_name = "raw_hungry_house_genie"
+demo_directory = ".demo-tenants/hungry-house"

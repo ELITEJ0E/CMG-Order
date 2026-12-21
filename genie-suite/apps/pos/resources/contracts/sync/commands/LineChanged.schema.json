@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/LineChanged.schema.json",
+    "title": "POS sync: LineChanged payload",
+    "description": "An unsent line edited, every field given; the item and its price stay as first sold.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "line_id",
+        "quantity",
+        "options",
+        "note",
+        "takeaway",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "line_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+        },
+        "options": {
+            "$ref": "../definitions.schema.json#/$defs/sold_options"
+        },
+        "note": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "takeaway": {
+            "type": "boolean"
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

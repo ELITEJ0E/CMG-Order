@@ -1,0 +1,7 @@
+packages:
+  - local: ../shared
+    name: shared
+  - name: dbt_utils
+    package: dbt-labs/dbt_utils
+    version: 1.4.1
+sha1_hash: 53460d18ca8def45b75ffa63372a22024e7a53b6

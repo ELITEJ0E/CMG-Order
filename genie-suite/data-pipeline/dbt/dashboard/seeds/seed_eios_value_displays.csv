@@ -1,0 +1,23 @@
+map_type,alias,display_value
+channel,store,In-store
+channel,grab,GrabFood
+channel,mobile,Mini Program
+channel,mobile_web,Mini Program
+channel,app,Mobile App
+order_type,delivery,Delivery
+order_type,dinein,Dine-in
+order_type,pickup,Pickup
+order_type,takeaway,Takeaway
+channel,beep,Beep Delivery
+channel,call_centre,Call Centre
+channel,drive_thru,Drive-Thru Lane
+channel,foodpanda,FoodPanda
+channel,grabfood,GrabFood
+channel,kiosk,Kiosk
+channel,pos,POS
+channel,qr,BYOD
+channel,shopeefood,ShopeeFood
+channel,web,Website
+order_type,drive_thru,Drive-Thru
+order_type,curbside,Curbside
+order_type,catering,Catering

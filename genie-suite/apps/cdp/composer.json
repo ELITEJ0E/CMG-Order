@@ -1,0 +1,133 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "genie/cdp",
+    "type": "project",
+    "description": "Customer Data Platform: Members, consent, segments, campaigns and loyalty (ADR-018 to 021).",
+    "keywords": [],
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/genie-auth"
+        },
+        {
+            "type": "path",
+            "url": "../../packages/genie-export"
+        },
+        {
+            "type": "path",
+            "url": "../../packages/genie-period"
+        },
+        {
+            "type": "path",
+            "url": "../../tools/tenant-generator/core"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "dedoc/scramble": "^0.13.49",
+        "firebase/php-jwt": "^7.0",
+        "genie/auth": "^0.1",
+        "genie/export": "^0.1",
+        "genie/period": "^0.1",
+        "inertiajs/inertia-laravel": "^3.5",
+        "laravel/framework": "^13.17",
+        "laravel/octane": "^2.28",
+        "laravel/tinker": "^3.0",
+        "opis/json-schema": "^2.6"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "genie/tenant-generator-core": "^0.1",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.6",
+        "pestphp/pest": "^4.7",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "symfony/yaml": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Genie\\Testing\\": "../../packages/testing/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@composer run migrate",
+            "pnpm install",
+            "pnpm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#86efac,#fde68a,#f9a8d4,#fdba74\" \"php artisan serve --host=localhost --port=8002\" \"php artisan queue:listen --tries=1\" \"php artisan queue:listen customer --tries=1\" \"php artisan queue:listen exports --timeout=0\" \"php artisan schedule:work\" \"pnpm run dev\" --names=server,queue,customer-queue,export,scheduler,vite --kill-others"
+        ],
+        "migrate": [
+            "@php artisan schemas:prepare --no-interaction",
+            "@php artisan migrate --force --no-interaction",
+            "@php artisan schemas:prepare --database=customer --no-interaction",
+            "@php artisan migrate --database=customer --path=database/migrations/customer --force --no-interaction",
+            "@php artisan segments:sync-prebuilt --no-interaction",
+            "@php artisan whatsapp:provide-starters --no-interaction"
+        ],
+        "migrate-fresh": [
+            "@php artisan schemas:prepare --no-interaction",
+            "@php artisan migrate:fresh --force --no-interaction",
+            "@php artisan schemas:prepare --database=customer --no-interaction",
+            "@php artisan migrate:fresh --database=customer --path=database/migrations/customer --force --no-interaction"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi @no_additional_args",
+            "@php artisan test --parallel"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        },
+        "pest": {
+            "plugins": [
+                "Genie\\Testing\\ParallelProcesses"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

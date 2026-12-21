@@ -1,0 +1,52 @@
+{
+    "name": "@genie/ui",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./components/*": "./src/components/*/index.ts",
+        "./fonts": "./theme/fonts.js",
+        "./lib/charts": "./src/lib/charts/index.ts",
+        "./lib/data-sync": "./src/lib/data-sync.ts",
+        "./lib/date-text": "./src/lib/date-text.ts",
+        "./lib/page-export": "./src/lib/page-export/index.ts",
+        "./lib/period": "./src/lib/period/index.ts",
+        "./lib/utils": "./src/lib/utils.ts",
+        "./theme.css": "./theme/theme.css"
+    },
+    "scripts": {
+        "lint": "eslint . --fix",
+        "lint:check": "eslint .",
+        "tokens:build": "node theme/style-dictionary.build.mjs",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@lucide/vue": "^1.25.0",
+        "@tabler/icons-vue": "^3.46.0",
+        "@unovis/ts": "^1.6.6",
+        "@unovis/vue": "^1.6.6",
+        "@vueuse/core": "^12.8.2",
+        "@zumer/snapdom": "^2.23.1",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "reka-ui": "^2.10.3",
+        "tailwind-merge": "^3.6.0",
+        "vue-sonner": "^2.0.9"
+    },
+    "peerDependencies": {
+        "@inertiajs/vue3": "^3.0.0",
+        "laravel-vite-plugin": "^3.1",
+        "vue": "^3.5.13"
+    },
+    "devDependencies": {
+        "@genie/eslint-config": "workspace:*",
+        "@inertiajs/vue3": "^3.0.0",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "@vue/test-utils": "^2.6.0",
+        "eslint": "^9.17.0",
+        "jsdom": "^30.0.1",
+        "laravel-vite-plugin": "^3.1",
+        "style-dictionary": "^5.5.0",
+        "typescript": "^5.2.2",
+        "vitest": "^3.2.4"
+    }
+}

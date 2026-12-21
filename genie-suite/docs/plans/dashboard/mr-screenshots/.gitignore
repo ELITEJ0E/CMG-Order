@@ -1,0 +1,6 @@
+# Screenshots are uploaded to the MR, not committed.
+*.png
+before/
+after/
+compare.md
+gallery.html

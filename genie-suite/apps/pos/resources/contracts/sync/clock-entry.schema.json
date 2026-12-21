@@ -1,0 +1,71 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/clock-entry.schema.json",
+    "title": "POS sync: clock entry",
+    "description": "A staff member's clock-in at a counter and its clock-out, as the change feed carries it (record type clock_entry) and the reducer answers it.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "outlet_id",
+        "counter_id",
+        "staff_id",
+        "business_date",
+        "clocked_in_at",
+        "clocked_out_at",
+        "clocked_out_by",
+        "flags",
+        "changed_at",
+        "revision"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7"
+        },
+        "outlet_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "counter_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "staff_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "business_date": {
+            "$ref": "definitions.schema.json#/$defs/business_date"
+        },
+        "clocked_in_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "clocked_out_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "clocked_out_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "flags": {
+            "$ref": "definitions.schema.json#/$defs/flags"
+        },
+        "changed_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

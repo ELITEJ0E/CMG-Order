@@ -1,0 +1,3 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+f03_queue	f03-pickup-control.png	45	34	1572	15	2
+f14_item_availability	f14-item-availability-86-dialog.png	50	25	2479	109	14

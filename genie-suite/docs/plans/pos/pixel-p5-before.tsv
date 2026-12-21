@@ -1,0 +1,10 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+c01_order_empty	c01-order-empty.png	78	24	3135	46	4
+c02_order_with_items	c02-order-with-items.png	89	32	4042	56	14
+c07_item_added_undo	c07-item-added-undo.png	86	37	4364	70	18
+c08_search_no_results	c08-search-no-results.png	52	15	1481	31	2
+c09_sold_out_and_breakfast	c09-sold-out-and-breakfast-items.png	52	25	2342	86	1
+c10_held_orders	c10-takeaway-an-order-on-hold.png	79	33	2647	94	5
+c11_order_menu	c11-takeaway-order-menu.png	79	37	3196	83	12
+c12_dining_option	c12-takeaway-dining-option-menu.png	79	37	3204	83	12
+j01_side_rail_order	j01-layout-side-rail-order.png	78	23	3398	75	25

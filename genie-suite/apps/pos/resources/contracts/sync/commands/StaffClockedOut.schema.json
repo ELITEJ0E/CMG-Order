@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/StaffClockedOut.schema.json",
+    "title": "POS sync: StaffClockedOut payload",
+    "description": "A clock entry ended, by its staff member or anyone signed in at the outlet (the envelope's staff_id). An entry ended already is left as it is.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "clock_entry_id"
+    ],
+    "properties": {
+        "clock_entry_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

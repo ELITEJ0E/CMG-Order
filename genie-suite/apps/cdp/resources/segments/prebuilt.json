@@ -1,0 +1,32 @@
+[
+    { "key": "weekly_regulars", "family": "rhythm", "rules": { "all": [{ "fact": "visit_cadence", "operator": "in", "value": ["weekly"] }] } },
+    { "key": "fortnightly_regulars", "family": "rhythm", "rules": { "all": [{ "fact": "visit_cadence", "operator": "in", "value": ["fortnightly"] }] } },
+    { "key": "monthly_regulars", "family": "rhythm", "rules": { "all": [{ "fact": "visit_cadence", "operator": "in", "value": ["monthly"] }] } },
+    { "key": "occasional_visitors", "family": "rhythm", "rules": { "all": [{ "fact": "visit_cadence", "operator": "in", "value": ["occasional"] }] } },
+    {
+        "key": "new_joiners", "family": "lifecycle",
+        "rules": { "all": [{ "fact": "joined", "operator": "within", "days": 90 }, { "fact": "visits", "operator": "lte", "value": 3 }] }
+    },
+    { "key": "lapsing", "family": "lifecycle", "rules": { "all": [{ "fact": "lifecycle_stage", "operator": "in", "value": ["lapsing"] }] } },
+    { "key": "dormant", "family": "lifecycle", "rules": { "all": [{ "fact": "lifecycle_stage", "operator": "in", "value": ["dormant"] }] } },
+    { "key": "single_outlet_loyalists", "family": "location", "rules": { "all": [{ "fact": "top_outlet_share", "operator": "gte", "value": 90 }] } },
+    { "key": "birthday_this_month", "family": "loyalty", "rules": { "all": [{ "fact": "birthday_month", "operator": "current_month" }] } },
+    { "key": "incomplete_profile", "family": "data_quality", "rules": { "all": [{ "fact": "profile_complete", "operator": "no" }] } },
+    {
+        "key": "active_members", "family": "lifecycle",
+        "rules": { "all": [{ "fact": "lifecycle_stage", "operator": "in", "value": ["active"] }, { "fact": "visits", "operator": "gte", "value": 2, "days": 90 }] }
+    },
+    {
+        "key": "all_consented_members", "family": "lifecycle",
+        "rules": { "all": [{ "any": [
+            { "fact": "consent", "operator": "granted", "value": "whatsapp" },
+            { "fact": "consent", "operator": "granted", "value": "sms" },
+            { "fact": "consent", "operator": "granted", "value": "push" }
+        ] }] }
+    },
+    { "key": "orders_at_tea", "family": "value", "rules": { "all": [{ "fact": "main_day_part", "operator": "in", "value": ["tea"] }] } },
+    {
+        "key": "new_members_one_order", "family": "lifecycle",
+        "rules": { "all": [{ "fact": "joined", "operator": "within", "days": 90 }, { "fact": "visits", "operator": "lte", "value": 1 }] }
+    }
+]

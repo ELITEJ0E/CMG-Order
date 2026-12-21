@@ -1,0 +1,31 @@
+archetype: family-restaurant
+business:
+  brand_name: Meja Panjang
+  restaurant_type: family_restaurant
+  currency: MYR
+  timezone: Asia/Kuala_Lumpur
+  outlets: 5
+  monthly_revenue_per_outlet: 350000   # collected, major units
+  average_ticket: 85.00                # collected, major units
+  channel_mix: { pos: 1.0 }
+  order_type_mix: { dine_in: 0.85, takeaway: 0.15 }
+  payment_mix: { card: 0.55, ewallet: 0.30, cash: 0.15 }
+  void_rate: 0.02
+customers:
+  count: 1500                          # how many customers the Tenant has, across its outlets
+  order_share: 0.35                    # the share of completed orders that carry a customer_ref
+charges:
+  service_charge: { percent: 10, order_types: [dine_in] }
+  tax: { percent: 6 }                  # on net + service charge
+trading:
+  hours: { opens: "10:00", closes: "22:00" }
+  peaks:
+    - { at: "12:30", spread_minutes: 60, weight: 0.90 }
+    - { at: "19:30", spread_minutes: 75, weight: 1.30 }
+  base: 0.08
+  weekday_weights: { mon: 0.85, tue: 0.85, wed: 0.90, thu: 0.90, fri: 1.10, sat: 1.35, sun: 1.35 }
+menu:
+  catalogue: family-restaurant
+  items: 30
+  categories: { Rice: 7, Noodles: 6, Western: 5, Sides: 5, Drinks: 5, Desserts: 2 }
+  popularity: { zipf_s: 0.9 }

@@ -1,0 +1,30 @@
+# Verify P3 (lock, sign-in, clock; PIN pad lip and placement)
+
+Verdict: FAIL on the 2 px bar for the lock's clock and date width; everything else passes.
+Method: scratch golden run (GOLDEN_OUT=/tmp/p3v/g, 208 goldens), `pixeldiff.py --all --dir /tmp/p3v/g --out /tmp/p3v/now.tsv` (repo baseline untouched), own row/column ink scripts in /tmp/p3v/s/m.py. The run equals pixel-p3-after.tsv row for row.
+
+## Blocking
+1. Clock 5 px too wide (a01, a04, a06, a03; same code). "2:31 pm" ink x 50-198 (149 wide) against R 51-194 (144). Digits "2:31" 70 against 68; "pm" starts 136 against 134, "p" 25 against 24, "m" 36 against 35, so the whole run is wider, glyph by glyph. Height and y match (270-312 both).
+   Cause (confirmed from the prototype's CSS, suspected on the arithmetic): `#app.v4 .k-lk-clock{font-size:var(--t-xl);font-weight:900;line-height:1;letter-spacing:-0.8px}` and the element is `class="k-lk-clock num k40-clock"`, so R has tabular figures (`.num`) AND -0.8 px letter-spacing. lock_page.dart sets neither letterSpacing (token xl is 0) and the builder dropped `.tabular`, the opposite of R. 7 glyphs x 0.8 = 5.6 px, which is the 5 px gap. The notes' "119 vs 115" is a 4 px figure of the same cause; "tabular was not the cause" is right, but the letter-spacing was never tried.
+   Fixable in this slice: `letterSpacing: -0.8` on that style, and put `.tabular` back (R uses it). Both in `_LockBrand`, lock_page.dart.
+2. Date line 6 px wide (a01): "Monday, 30 November 2026" ink x 49-231 (183) against R 50-226 (177); y 240-254 both. The CSS has no letter-spacing for `.k40-date`; cause not found (suspected: weight 700 advance or digit width). Not touched by this diff; was there before (notes-P3 only counts the 2 px y shift). Over the bar; list it or fix.
+
+## Passes
+- Lock right panel a01/a04/a06 (PIN card, staff chip, dots box, message, all 12 key tops and lips): worst gap 1 px, 0 regions over 2 px. Key tops 339/403/467/531, lip bottoms 397/461/525/589 identical to R (lip colours d5ddea / c4cee0 exact, 3 rows). G draws an extra inner eaeef4 hairline at the key face's top and bottom (colour only, not a size gap).
+- Chip (day pill) y 48-62 against 49-63, outlet name y 97 against R text at 99 (the tile is missing: logo not drawn, accepted, notes-P3 gap 4). Clock and date y now equal R (date 240-254, clock 270-312).
+- f07 worst gap 2 (was 4), 0 regions over 2 (was 11); g12 worst 3 (was 4), 2 over (was 13), both leftovers are backdrop items (x 1017 and x 460, inverted ink, outside the keypad); g05 worst 4 (was 5), 5 over (was 23), leftovers are backdrop avatars at x 299-332 and the dialog height (keypad lips 1 px high, the P2 dialog-height gap). Keypad lip rows in f07/g12 equal R exactly (354/414/474/534 and 343/403/463/523), g05 is 353.. against 354..
+- Whole run against pixel-p3-before.tsv, 121 goldens: no worst_gap rise, no more regions over 2. Rows with a higher count: a01, a04, a06 ink_mismatches 39->44, 39->48, 40->45 (regions over 2 fell 11->9, cells fell; the ink figure is the clock's glyph shift and the extra hairline, noise-level); g03_summary_report ink 73->75 (worst 22 unchanged, regions 15->13, cells fell): noise. Everything else equal or better. Checkout and approval keypads (e11, g16 to g19, c-series) show no change in worst gap.
+- Close X tests: both really tap `DialogCloseButton` inside the dialog. Test 1 asserts the dialog is gone and `repository.calls` empty (as Cancel). Test 2 starts a save (pending Completer), checks one call, taps the X with warnIfMissed:false, asserts the dialog is still there, then completes the save and asserts it closes by itself. The inertness comes from `IgnorePointer(ignoring: _saving)`; the test would fail if the X popped. Limit: it checks the pointer path only.
+- `--exclude-tags golden` through the gate: 1709 passed, 1 skipped, all passed.
+- Code: `lipDepth` is nullable on PosButton and defaults to `keycapTravel` (4): every other keycap button unchanged. Only `KeypadDigitKey` passes 3. Note the keypad's non-digit keys: both `PinKeypad` and `MoneyKeypad` build every key through `KeypadDigitKey` (same 3), so no mixed-depth rows. Row gap now 8-3 and a trailing 1 px spacer keep the grid height right.
+
+## Review notes (not blocking)
+- `OverflowBox(maxHeight: infinity)` inside `SizedBox(height: 4*56+3*8 = 248)`: the keypad is about 4 px taller than the box (lip hangs below, as the CSS). Nothing clips (OverflowBox does not) and the Column is `mainAxisSize.min`, so no overflow error, and key height is a fixed 56, so large text scale does not change it (digits are fixed-height keycaps; a very large text scale could clip the glyph inside the key, as before). On a shorter window the SizedBox keeps 248 and the page's own Column decides, same as before. Side effect: the last row's bottom ~4 px of lip lies outside the box's hit area, so a tap on the lip alone misses; the faces (56 px) are fully hittable. Cosmetic.
+- `Transform.translate(0, 2)` on the date/clock group paints it 2 px down but leaves layout, so a taller "Next business day" line below shifts visually, not in layout. Fine at R's sizes; a hack rather than the space-between cause.
+- `SizedBox(height: x2 + 1)` date-to-clock: a magic +1 (the date's 20 px line plus clock line 44 should give R's 270 on its own; once letterSpacing is fixed, re-measure).
+- Left panel gaps that are not P3's, seen in a01: logo tile missing (R 81-129), device-warnings card at y 711-759 missing in G (R shows it); both predate this diff.
+- a05 dialog (not changed by this diff, figures identical before/after): title and time within 1 px; the dialog is shorter than R by decision.
+
+## Not checked
+- t7_clock_who: no reference in the set, so only its pad (same PinKeypad) is covered by the lip numbers above. pairing and t9c_lock_occupied: no figures (no reference / stale). g15 not measured. Dots in the PIN field: the unfilled dots show no gap in the card's region; filled-dot states not separately measured.
+- Did not rerun the golden tests with a clock fix (no edits allowed), so the letter-spacing remedy is arithmetic, not proven.

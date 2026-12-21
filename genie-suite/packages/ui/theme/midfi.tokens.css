@@ -1,0 +1,142 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --midfi-color-brand-default: #3a31d8; /** Deep indigo — interactive only (links, active nav, primary CTA). Midfi --brand / --accent. Never use for data marks. */
+  --midfi-color-brand-bright: #1f4dff; /** Bright blue — meters and small emphasis marks. Midfi --brand-bright. */
+  --midfi-color-brand-tint: #e4e7ff; /** Figma brand tint fills. Midfi --brand-tint. */
+  --midfi-color-brand-soft: #eef0ff; /** Focus rings and soft brand fills. Midfi --accent-soft. */
+  --midfi-color-brand-hover: #2e2885; /** Primary CTA / link hover — brand DARKENED, not a transparent overlay. Midfi .btn.pri:hover / .linkcta:hover. */
+  --midfi-color-surface-bg: #f8faff; /** Page background. Midfi --bg. */
+  --midfi-color-surface-white: #ffffff; /** Cards and panels. Midfi --card. */
+  --midfi-color-surface-hover: #f1f4fb; /** Neutral row / menu-item hover fill — the most-used untokenised value in midfi (8 rules: .profmenu a, .fp-row, .cal-nav, .cal-day). */
+  --midfi-color-surface-raised: #f5f7fd; /** Quiet raised panel — settings nav, group-item hover, filter-pill hover. Midfi .set-nav / .grp-item:hover / .fpill:hover. */
+  --midfi-color-surface-chip: #eef1f8; /** Chip / KPI icon-well fill. Midfi .kcard .kicon / .tchip. */
+  --midfi-color-surface-sunken: #e9edf7; /** Recessed track behind segmented controls. Midfi .tabs. */
+  --midfi-color-outline-visible: #eaedf6; /** Panel borders (quiet). Midfi --line. */
+  --midfi-color-outline-subtle: #f2f4fa; /** Hairlines — table rows, section rules. Midfi --line2. */
+  --midfi-color-text-navy: #111827; /** Primary text — very high contrast. Midfi --ink. */
+  --midfi-color-text-secondary: #3f4657; /** Secondary text — still strong contrast. Midfi --ink2. */
+  --midfi-color-text-muted: #646b78; /** Tertiary labels — tuned for tinted surfaces. Midfi --ink3. */
+  --midfi-color-text-meta: #6d7484; /** Metadata about a figure (period qualifiers). Floor quietness; ≥11px only on white. Midfi --ink4. */
+  --midfi-color-text-on-brand: #ffffff; /** Text and icon color on brand-filled surfaces. */
+  --midfi-color-text-compare: #7c84a0; /** Comparison-period ink inside an active filter field — quieter than meta, still legible. Midfi .pfield.on.cmpon / .pd.cmp. */
+  --midfi-color-error-default: #e11d48; /** Danger text — Figma Error stepped for 5.0:1 on white and hover tints. Midfi --danger. */
+  --midfi-color-error-mark: #e11d48; /** Danger marks — dots, rules, small swatches (3:1). Midfi --danger-mark. */
+  --midfi-color-error-fill: #e11d48; /** Danger area fill — Figma Error exactly; needs white text on it. Midfi --danger-fill. */
+  --midfi-color-error-badge-bg: #fde3e9; /** Negative pill / badge background. Midfi .dpct.warnv, .pill.bad, .obadge.closed — note midfi's 'warnv' delta class carries ERROR semantics (negative), not warning. */
+  --midfi-color-error-badge-text: #b01238; /** Text on error.badgeBg — 5.9:1. Midfi .dpct.warnv / .pill.bad. */
+  --midfi-color-error-on-dark: #fda4af; /** Negative figure on a dark surface (chart tooltip) — the white-tuned error red fails on ink. Midfi .nc-tip .dn. */
+  --midfi-color-warning-default: #b25c00; /** Warning text — Figma Warning darkened to 4.6:1. Midfi --warn. */
+  --midfi-color-warning-mark: #e8a50b; /** Warning marks — dots and swatches. Midfi --warn-mark. */
+  --midfi-color-warning-fill: #fbbf24; /** Warning area fill — Figma Warning exactly; needs ink text on it. Midfi --warn-fill. */
+  --midfi-color-warning-badge-bg: #fef0ce; /** Watch pill / funnel drop tag background. Midfi .pill.watch / .funnelw .fn-tag. */
+  --midfi-color-warning-badge-text: #8a4a00; /** Text on warning.badgeBg — 6.4:1. Midfi .pill.watch / .fn-d.hi. */
+  --midfi-color-success-default: #0a8259; /** Success text — Figma Success darkened to 4.8:1. Midfi --good. */
+  --midfi-color-success-mark: #0fb07a; /** Success marks — dots and swatches. Midfi --good-mark. */
+  --midfi-color-success-fill: #10c795; /** Success area fill — Figma Success exactly; needs ink text on it. Midfi --good-fill. */
+  --midfi-color-success-badge-bg: #def7ee; /** Positive pill / badge background. DRIFT RESOLVED: midfi shipped two greens for one job — #def7ee (.dpct.goodv, the KPI delta on overview) and #d7f7ec (.pill.good, .obadge.new). Both pair with the same #066b49 text, and they differ by 7/255 in red only. Unified on #def7ee because that is the value the 1440 overview parity gate measures. */
+  --midfi-color-success-badge-text: #066b49; /** Text on success.badgeBg — 5.7:1. Midfi .dpct.goodv / .pill.good (already consistent across both). */
+  --midfi-color-success-on-dark: #6ee7b7; /** Positive figure on a dark surface (chart tooltip) — the white-tuned success green fails on ink. Midfi .nc-tip .up. */
+  --midfi-color-dataviz-d1: #6d28d9; /** Categorical slot 1 (first-use). Mirrors widgets.js CAT[0]. Midfi --d1. Never interactive blue. */
+  --midfi-color-dataviz-d2: #0891b2; /** Categorical slot 2 — cyan. Midfi --d2. */
+  --midfi-color-dataviz-d3: #c026d3; /** Categorical slot 3 — fuchsia. Midfi --d3. */
+  --midfi-color-dataviz-d4: #155e75; /** Categorical slot 4 — deep teal. Midfi --d4. */
+  --midfi-color-dataviz-d5: #64748b; /** Categorical slot 5 — slate residual. Midfi --d5. */
+  --midfi-color-dataviz-bar: #7c3aed; /** Primary series — violet (current period). Midfi --bar. */
+  --midfi-color-dataviz-bar2: #d8b4fe; /** Primary series — violet pale (previous period). Midfi --bar2. */
+  --midfi-color-dataviz-barc: #0891b2; /** Secondary series — cyan (current). Midfi --barc. */
+  --midfi-color-dataviz-barc2: #a5f3fc; /** Secondary series — cyan pale (previous). Midfi --barc2. */
+  --midfi-color-dataviz-spark: #98a0b8; /** Neutral sparkline stroke — context, not judgement. Midfi --spark. */
+  --midfi-color-dataviz-baseline: #c7cad6; /** Chart baseline / neutral control borders — never data. Midfi --line-c. */
+  --midfi-color-dataviz-violet-1: #f6f4fb; /** Violet sequential ramp step 1 (lightest) — intensity heatmaps. Midfi .heat-grid .hc.s1 / .plegend .hs i:nth-child(1). */
+  --midfi-color-dataviz-violet-2: #eae6f4; /** Violet sequential ramp step 2. Midfi .hc.s2. */
+  --midfi-color-dataviz-violet-3: #dcd5ec; /** Violet sequential ramp step 3. Midfi .hc.s3. */
+  --midfi-color-dataviz-violet-4: #c3b8dd; /** Violet sequential ramp step 4. Midfi .hc.s4. */
+  --midfi-color-dataviz-violet-5: #a698c9; /** Violet sequential ramp step 5 (darkest) — ink text still passes on this step. Midfi .hc.s5. */
+  --midfi-color-dataviz-cyan-1: #a5f3fc; /** Cyan sequential ramp step 1 (lightest). DRIFT RESOLVED: midfi hand-built this scale twice — .cohort td.c0-c5 (dark→light) and .hgl0-.hgl5 (light→dark) — which disagreed: cohort omitted #22d3ee, hgl omitted #164e63. Unified here as one 7-step ramp; both usages index into it. Same value as dataviz.barc2. */
+  --midfi-color-dataviz-cyan-2: #67e8f9; /** Cyan sequential ramp step 2. Midfi .cohort td.c4 / .hgl1. */
+  --midfi-color-dataviz-cyan-3: #22d3ee; /** Cyan sequential ramp step 3 — present only in .hgl2; the cohort table skipped it. */
+  --midfi-color-dataviz-cyan-4: #06b6d4; /** Cyan sequential ramp step 4. Midfi .cohort td.c3 / .hgl3. */
+  --midfi-color-dataviz-cyan-5: #0891b2; /** Cyan sequential ramp step 5 — ink text measures 3.68:1 here, so midfi flips to dark ink at this step. Same value as dataviz.d2 / barc. */
+  --midfi-color-dataviz-cyan-6: #0e7490; /** Cyan sequential ramp step 6 — white text from here down. Midfi .cohort td.c1 / .hgl5. */
+  --midfi-color-dataviz-cyan-7: #164e63; /** Cyan sequential ramp step 7 (darkest) — present only in .cohort td.c0. Near dataviz.d4 (#155E75) but distinct. */
+  --midfi-color-rail-bg: #161c30; /** Dark left-rail background — inverted chrome. Midfi --rail-bg. */
+  --midfi-color-rail-ink: #f2f4fb; /** Rail active + primary names. Midfi --rail-ink. */
+  --midfi-color-rail-ink2: #c3c9dc; /** Rail nav labels at rest. Midfi --rail-ink2. */
+  --midfi-color-rail-ink3: #8e97b0; /** Rail eyebrows, role line, Genie sign-off. Midfi --rail-ink3. */
+  --midfi-color-rail-line: rgba(255, 255, 255, 0.1); /** Rail edge / divider — rgba(255,255,255,.10). Midfi --rail-line. */
+  --midfi-color-rail-hover: rgba(255, 255, 255, 0.07); /** Rail hover fill — rgba(255,255,255,.07). Midfi --rail-hover. */
+  --midfi-color-rail-fill: rgba(255, 255, 255, 0.06); /** Raised surfaces on the rail (profile, tags) — rgba(255,255,255,.06). Midfi --rail-fill. */
+  --midfi-color-rail-on-bg: #3a45db; /** Active tab / avatar on dark ground — brand indigo lifted. Midfi --rail-on-bg. */
+  --midfi-color-rail-edge: #0f1425; /** Rail's outer border-right — a solid value DARKER than rail.bg (#161C30), not the translucent rail.line used for internal dividers. Midfi .rail border-right. */
+  --midfi-color-info-default: #0284c7; /** Info text and icon. Carried from genie-v01 — midfi has no info hue, but the app's semantic layer requires one. */
+  --midfi-color-info-bg: #e0f2fe; /** Info surface. Carried from genie-v01. */
+  --midfi-color-sparkle-default: #f8c020; /** Genie logo mark only — never a generic icon color. Carried from genie-v01; brand asset, not a midfi palette entry. */
+  --midfi-color-sparkle-glow: rgba(248, 192, 32, 0.35); /** Hover drop-shadow glow on the sparkle icon (rgba 248,192,32,0.35). Carried from genie-v01. */
+  --midfi-color-overlay-tooltip: #1b1f26; /** Toast / native tooltip background. Midfi .toast and [data-tip]::after — note the CHART tooltip (.nc-tip) uses text.navy instead, a deliberate two-surface split. */
+  --midfi-color-overlay-tooltip-text: #ffffff; /** Primary text on a dark overlay surface. */
+  --midfi-color-overlay-tooltip-muted: #c8cfe2; /** Label / key column inside a dark chart tooltip. Midfi .nc-tip .t-row .k. */
+  --midfi-typography-font-family-base: Urbanist, sans-serif; /** Midfi master face — Google Fonts Urbanist 400–800 loaded in prototype; body weight floor is 500. */
+  --midfi-typography-font-weight-floor: 500; /** Weight floor — midfi rejects 400 body. Body and captions inherit 500. */
+  --midfi-typography-font-weight-label: 600; /** Labels and table headers at --t-body size. */
+  --midfi-typography-font-weight-title: 800; /** Component titles at --t-title; sub-block h4 at --t-body + 800. */
+  --midfi-typography-font-weight-figure: 800; /** KPI values and hero figures (outside the three-step type scale). */
+  --midfi-typography-font-weight-bold: 700; /** Delta badges and .dprev figures — a fourth weight step between label(600) and title/figure(800) that midfi's own bridge already hardcodes 7 times (.midfi-delta, .midfi-dpct, .midfi-dprev b) without a token to point at. */
+  --midfi-typography-font-size-title: 16px; /** Component title — largest in its component, weight 800. Midfi --t-title. */
+  --midfi-typography-font-size-body: 13.5px; /** Labels (600), table headers (600), body (500) — one size, weight separates roles. Midfi --t-body. */
+  --midfi-typography-font-size-caption: 12px; /** Captions, footnotes, sub-labels — always dimmed ink. Midfi --t-cap. */
+  --midfi-typography-font-size-figure: 24px; /** KPI .val figure size — outside the three-step type scale; data prominence. */
+  --midfi-typography-letter-spacing-normal: 0px; /** Default — Urbanist is spaced correctly at 0 and midfi uses it for all body copy (most common value in the prototype). */
+  --midfi-typography-letter-spacing-tight: -0.01em; /** Titles and panel headings — pulls Urbanist 800 together at 16px+. */
+  --midfi-typography-letter-spacing-figure: -0.025em; /** KPI hero figures only — the tightest step in the prototype. */
+  --midfi-typography-letter-spacing-eyebrow: 0.03em; /** Uppercase eyebrows and small caps labels — opens the tracking that uppercase closes. */
+  --midfi-typography-line-height-figure: 1; /** KPI values and single-line figures — no leading. Most common line-height in the prototype (15 rules). */
+  --midfi-typography-line-height-title: 1.25; /** Component titles and panel headings. */
+  --midfi-typography-line-height-body: 1.5; /** Body copy, table cells, labels. */
+  --midfi-typography-line-height-relaxed: 1.55; /** Multi-line prose — insight bodies, empty-state messages. */
+  --midfi-dimension-radius-sm: 4px; /** Small controls — progress-bar tracks, tiny chart swatches, bar-chart top corners (.rb, .dbt, .bk, .hc). Midfi's own smallest radius step (20 uses); nearest available role to genie-v01's radius.sm(6px), which midfi has no equivalent of. */
+  --midfi-dimension-radius-panel: 8px; /** Panel / card radius intent. Midfi --r (8px on 4px grid). */
+  --midfi-dimension-radius-chip: 8px; /** Chip-inside-panel radius intent. Midfi --r2 (same value as --r today). */
+  --midfi-dimension-radius-lg: 12px; /** Dropdowns, menus, filter popovers (hardcoded 12px in midfi). */
+  --midfi-dimension-radius-xl: 16px; /** Modals and confirm boxes (hardcoded 16px in midfi). */
+  --midfi-dimension-radius-pill: 999px; /** Pill / fully rounded controls. */
+  --midfi-dimension-chart-line-width: 2px; /** Data series stroke width. Midfi --ln-w. */
+  --midfi-dimension-chart-grid-width: 1px; /** Gridlines, baseline, crosshair. Midfi --gr-w. */
+  --midfi-dimension-chart-dot-stroke: 2px; /** Ring around a data point. Midfi --dot-sw. */
+  --midfi-dimension-chart-axis-font-size: 12px; /** Axis tick labels (= caption). Midfi --ax-fs; read by W.chartAbs(). */
+  --midfi-dimension-chart-dot-radius: 2px; /** Data point radius. Midfi --dot-r. */
+  --midfi-dimension-chart-dot-last-radius: 3px; /** Emphasised last point. Midfi --dot-lr. */
+  --midfi-dimension-chart-hot-radius: 4px; /** Crosshair hover dot. Midfi --hot-r. */
+  --midfi-dimension-control-height: 34px; /** Filter pills, icon buttons, ask button height. Midfi .fpill / .iconbtn / .askbtn. */
+  --midfi-dimension-spacing-1: 4px; /** 4px grid step 1 */
+  --midfi-dimension-spacing-2: 8px; /** 4px grid step 2 */
+  --midfi-dimension-spacing-3: 12px; /** Component gap (.two, .kpis, .rowgap) */
+  --midfi-dimension-spacing-4: 16px; /** Panel/card padding */
+  --midfi-dimension-spacing-5: 20px; /** 4px grid step 5 */
+  --midfi-dimension-spacing-6: 24px; /** Content area padding (.content) */
+  --midfi-dimension-spacing-7: 28px; /** 4px grid step 7 — intermediate. Carried from genie-v01; midfi's prototype tops out at step 6. */
+  --midfi-dimension-spacing-8: 32px; /** 4px grid step 8 — wide content padding. Carried from genie-v01. */
+  --midfi-dimension-spacing-9: 36px; /** 4px grid step 9 — intermediate. Carried from genie-v01. */
+  --midfi-dimension-spacing-10: 40px; /** 4px grid step 10 — section gaps, empty-state padding. Carried from genie-v01. */
+  --midfi-dimension-spacing-11: 44px; /** 4px grid step 11 — minimum touch target on mobile. Carried from genie-v01. */
+  --midfi-dimension-spacing-12: 48px; /** 4px grid step 12 — page bottom padding, major section breaks. Carried from genie-v01. */
+  --midfi-motion-fast: 100ms; /** Tightest state change — opacity-only fades (tooltips, crosshair). Mined from midfi's inline .1s (10 rules). */
+  --midfi-motion-base: 120ms; /** Default for every interactive state change — nav, pills, buttons, hovers. Mined from midfi's inline .12s, which dominates the prototype at 27 rules. Note midfi is snappier than genie-v01, whose base was 150ms. */
+  --midfi-motion-slow: 300ms; /** Deliberate transitions — drawers, gauge fills, progress. Mined from midfi's inline .3s. */
+  --midfi-motion-easing: cubic-bezier(0.25, 0.1, 0.25, 1); /** Default easing for all transitions — CSS 'ease'. Carried from genie-v01; midfi never names one and relies on the same default. */
+  --midfi-icon-stroke-width: 2; /** Global stroke width for all Tabler icons. Carried from genie-v01 — structural, not brand-bearing. Midfi inlines SVG and has no icon system; per TODO.md the Vue app uses @tabler/icons-vue regardless. */
+  --midfi-icon-size-sm: 16px; /** Small — inline text icons, badges. Carried from genie-v01. */
+  --midfi-icon-size-md: 20px; /** Default — nav, filter bar, buttons, KPI labels. Carried from genie-v01. */
+  --midfi-icon-size-lg: 24px; /** Large — empty state, prominent UI moments. Carried from genie-v01. */
+  --midfi-icon-size-xl: 32px; /** XL — empty state hero icon container. Carried from genie-v01. */
+  --midfi-opacity-disabled: 0.5; /** Interactive elements in disabled/syncing state — pills, checkboxes, menu items. Carried from genie-v01. */
+  --midfi-shadow-none: 0px 0px 0px 0px #00000000; /** Zero shadow — shadcn's flat-button role. Structural, not a midfi-specific value: fully transparent has no palette to source from. */
+  --midfi-shadow-kpi: 0px 1px 2px 0px #1418280A; /** KPI card hairline lift — rgba(20,24,40,.04). Midfi .kcard. */
+  --midfi-shadow-dropdown: 0px 10px 28px 0px #00000024; /** Menus / column popovers — rgba(0,0,0,.14). Midfi dropdown menus. */
+  --midfi-shadow-filter-pop: 0px 14px 40px 0px #0000002E; /** Filter popover — rgba(0,0,0,.18). Midfi .filterpop. */
+  --midfi-shadow-modal: 0px 24px 60px 0px #00000047; /** Modals / confirm — rgba(0,0,0,.28). Midfi .omodal / .setmodal / .confirmbox. */
+  --midfi-shadow-drawer: -10px 0px 34px 0px #0000001A; /** Insights / notif drawer — rgba(0,0,0,.10). Midfi .hdrawer / .notif-drawer. */
+  --midfi-shadow-toast: 0px 14px 38px 0px #0000004D; /** Toast — rgba(0,0,0,.30). Midfi .toast. */
+}

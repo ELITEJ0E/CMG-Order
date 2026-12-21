@@ -1,0 +1,87 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/envelope.schema.json",
+    "title": "POS sync: command envelope",
+    "description": "One change a device made, as POST /api/terminal/v1/sync/commands takes it (ADR-050).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "command_id",
+        "sequence",
+        "type",
+        "occurred_at",
+        "staff_id",
+        "approval",
+        "payload"
+    ],
+    "properties": {
+        "command_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7",
+            "description": "Made by the device; the command's idempotency key."
+        },
+        "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807,
+            "description": "The device's count of its commands, from 1, with no gaps."
+        },
+        "type": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z]{1,49}$",
+            "description": "The command, as LinesAdded: its payload is commands/<type>.schema.json."
+        },
+        "occurred_at": {
+            "$ref": "definitions.schema.json#/$defs/timestamp",
+            "description": "The device's clock when it happened."
+        },
+        "staff_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid",
+            "description": "Who did it, signed in on the device by PIN."
+        },
+        "approval": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "staff_id",
+                        "permission"
+                    ],
+                    "properties": {
+                        "staff_id": {
+                            "$ref": "definitions.schema.json#/$defs/uuid"
+                        },
+                        "permission": {
+                            "enum": [
+                                "void_sent_line",
+                                "void_unpaid_order",
+                                "refund",
+                                "change_part_paid_order",
+                                "open_drawer",
+                                "cash_pickup",
+                                "add_float",
+                                "close_drawer",
+                                "apply_manager_discount",
+                                "staff_meal",
+                                "issue_tax_invoice",
+                                "start_training_mode",
+                                "open_counter_settings",
+                                "edit_floor_plan",
+                                "open_business_day",
+                                "close_business_day"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "description": "A manager's approval of a gated action (PIN checked on the device), or null."
+        },
+        "payload": {
+            "type": "object",
+            "description": "The command's own fields."
+        }
+    }
+}

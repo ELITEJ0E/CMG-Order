@@ -1,0 +1,38 @@
+{
+    "categories": [
+        {
+            "category_id": "0193a000-0000-7000-8000-000000000201",
+            "code": "COMBOS",
+            "name": "Combo Meals",
+            "group": "Core menu",
+            "sort": 0,
+            "active": true
+        },
+        {
+            "category_id": "0193a000-0000-7000-8000-000000000203",
+            "code": "PIZZA",
+            "name": "Pizza & Pasta",
+            "group": "Core menu",
+            "sort": 2,
+            "active": true
+        },
+        {
+            "category_id": "0193a000-0000-7000-8000-000000000206",
+            "code": "SIDES",
+            "name": "Sides & Snacks",
+            "group": "Drinks & extras",
+            "sort": 5,
+            "active": true
+        },
+        {
+            "category_id": "0193a000-0000-7000-8000-000000000208",
+            "code": "COLD",
+            "name": "Cold Drinks",
+            "group": "Drinks & extras",
+            "sort": 7,
+            "active": true
+        }
+    ],
+    "cursor": "djE6Y2F0ZWdvcmllczotOjAxOTNhMDAwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDIwOA",
+    "has_more": false
+}

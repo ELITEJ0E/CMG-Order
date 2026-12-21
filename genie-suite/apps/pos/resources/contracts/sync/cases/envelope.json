@@ -1,0 +1,616 @@
+{
+    "description": "The command envelope: what makes a command malformed before its payload is read.",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1
+        },
+        "settings": {
+            "service_charge_bp": 1000,
+            "service_charge_on_takeaway": false,
+            "tax_bp": 600,
+            "tax_on_takeaway": true,
+            "order_number_prefix": "T",
+            "cash_rounding": true,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        "items": [
+            {
+                "id": "0193a000-0000-7000-8000-000000300001",
+                "price": 2580,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004003",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004004",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004018",
+                        "required": true
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300002",
+                "price": 1720,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004001",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004002",
+                        "required": false
+                    },
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300003",
+                "price": 1180,
+                "active": true,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300004",
+                "price": 3010,
+                "active": true,
+                "available": false,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000300005",
+                "price": 640,
+                "active": false,
+                "available": true,
+                "modifier_groups": [
+                    {
+                        "modifier_group_id": "0193a000-0000-7000-8000-000000004015",
+                        "required": false
+                    }
+                ]
+            }
+        ],
+        "modifier_groups": [
+            {
+                "id": "0193a000-0000-7000-8000-000000004001",
+                "min": 0,
+                "max": 2,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400101",
+                        "price": 250,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400102",
+                        "price": 400,
+                        "takes_quantity": true
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400103",
+                        "price": 350,
+                        "takes_quantity": true
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004002",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400201",
+                        "price": 590,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400202",
+                        "price": 550,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004003",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400301",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400302",
+                        "price": 350,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400303",
+                        "price": 450,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004004",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400401",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400403",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000400407",
+                        "price": 300,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004015",
+                "min": 0,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401501",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401502",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000004018",
+                "min": 1,
+                "max": 1,
+                "options": [
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401801",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401802",
+                        "price": 0,
+                        "takes_quantity": false
+                    },
+                    {
+                        "id": "0193a000-0000-7000-8000-000000401803",
+                        "price": 0,
+                        "takes_quantity": false
+                    }
+                ]
+            }
+        ],
+        "discounts": [],
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "orders": [],
+        "business_days": [
+            {
+                "business_date": "2026-12-10",
+                "status": "open"
+            }
+        ],
+        "drawers": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000031",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "status": "open"
+            }
+        ]
+    },
+    "cases": [
+        {
+            "name": "a command ID is a UUIDv7",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "not-a-uuid",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "command_id"
+            ]
+        },
+        {
+            "name": "a sequence is 1 or more",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 0,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "sequence"
+            ]
+        },
+        {
+            "name": "a sequence is a whole number, not text",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": "1",
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "sequence"
+            ]
+        },
+        {
+            "name": "occurred_at carries its offset",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "occurred_at"
+            ]
+        },
+        {
+            "name": "occurred_at is a real date",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-02-30T14:31:05+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "occurred_at"
+            ]
+        },
+        {
+            "name": "staff_id is a UUID",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": 42,
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "staff_id"
+            ]
+        },
+        {
+            "name": "an approval names a permission there is",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "permission": "everything"
+                    },
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "approval.permission"
+            ]
+        },
+        {
+            "name": "a payload is an object",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": [
+                        1,
+                        2
+                    ]
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "payload"
+            ]
+        },
+        {
+            "name": "every envelope field is given",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "approval"
+            ]
+        },
+        {
+            "name": "an envelope has no other field",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    },
+                    "device_id": "0193a000-0000-7000-8000-000000000021"
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "device_id"
+            ]
+        },
+        {
+            "name": "a command type there is not is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "TableOpened",
+                    "occurred_at": "2026-12-10T14:31:05.120+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421
+                    }
+                }
+            ],
+            "error": "unknown_command_type"
+        },
+        {
+            "name": "occurred_at may be in UTC, without a fraction",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c001",
+                    "sequence": 1,
+                    "type": "OrderOpened",
+                    "occurred_at": "2026-12-10T06:31:05Z",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "order_id": "0193b000-0000-7000-8000-00000000a001",
+                        "type": "takeaway",
+                        "number": 421,
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000a001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "type": "takeaway",
+                "number": 421,
+                "display_number": "T1-0421",
+                "business_date": "2026-12-10",
+                "closed_business_date": null,
+                "status": "open",
+                "note": "",
+                "lines": [],
+                "discounts": [],
+                "payments": [],
+                "bill": {
+                    "gross": 0,
+                    "discount": 0,
+                    "net": 0,
+                    "service_charge": 0,
+                    "tax": 0,
+                    "total": 0
+                },
+                "server_bill": {
+                    "gross": 0,
+                    "discount": 0,
+                    "net": 0,
+                    "service_charge": 0,
+                    "tax": 0,
+                    "total": 0
+                },
+                "flags": [],
+                "cancel_reason": null,
+                "void_reason": null,
+                "receipt_token": null,
+                "receipts": [],
+                "refunds": [],
+                "split": null,
+                "member": null,
+                "tax_invoice": null,
+                "training_session_id": null,
+                "table_id": null,
+                "guests": null,
+                "seated_at": null,
+                "rounds": [],
+                "bill_printed_at": null,
+                "bill_printed_by": null,
+                "merged_into": null,
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T06:31:05.000Z",
+                "held_at": null,
+                "closed_at": null,
+                "closed_by": null,
+                "changed_at": "2026-12-10T06:31:05.000Z",
+                "revision": 1
+            }
+        }
+    ]
+}

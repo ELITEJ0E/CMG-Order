@@ -1,0 +1,7 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+b02_table_ticket	b02-table-with-orders-t3.png	78	18	3428	57	8
+b29_pick_table	b29-full-service-dine-in-asks-for-a-table.png	52	16	2157	86	6
+b30_table_new_items	b30-table-t3-new-items-with-row-controls.png	78	20	3519	67	12
+b32_item_options_table	b32-table-t3-item-options-with-serving-option.png	20	4	1778	167	17
+b33_dining_option_table	b33-table-t3-dining-option-menu.png	79	26	3061	75	5
+b34_table_one_takeaway	b34-table-t3-one-item-to-takeaway.png	78	18	3478	55	8

@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/LinesTakeawaySet.schema.json",
+    "title": "POS sync: LinesTakeawaySet payload",
+    "description": "A table's lines, sent or not, set to takeaway (p80-tk, p80-alltk) or back to eating in; the bill the device showed after. Lines never merge on it.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "line_ids",
+        "takeaway",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "line_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+                "$ref": "../definitions.schema.json#/$defs/uuid7"
+            },
+            "description": "The lines set."
+        },
+        "takeaway": {
+            "type": "boolean"
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

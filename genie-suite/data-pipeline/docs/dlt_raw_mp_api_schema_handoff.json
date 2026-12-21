@@ -1,0 +1,44 @@
+{
+  "dataset_name": "raw_mp_api_handoff_test",
+  "generated_at": "2026-12-18T01:16:33.094032Z",
+  "tables": {
+    "loyalty_member_list": {
+      "source_table": "loyalty_member_list",
+      "normalized_table": "loyalty_member_list",
+      "primary_key": [
+        "accountId"
+      ],
+      "source_primary_key": [
+        "accountId"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "payload": "json",
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "accountId": "text"
+      }
+    },
+    "loyalty_points_report": {
+      "source_table": "loyalty_points_report",
+      "normalized_table": "loyalty_points_report",
+      "primary_key": [
+        "pointsEventId"
+      ],
+      "source_primary_key": [
+        "pointsEventId"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "payload": "json",
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "pointsEventId": "text"
+      }
+    }
+  }
+}

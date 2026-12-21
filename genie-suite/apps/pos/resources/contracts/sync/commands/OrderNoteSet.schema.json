@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderNoteSet.schema.json",
+    "title": "POS sync: OrderNoteSet payload",
+    "description": "The order note for the kitchen ticket; an empty note removes it.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "note"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "note": {
+            "type": "string",
+            "maxLength": 500
+        }
+    }
+}

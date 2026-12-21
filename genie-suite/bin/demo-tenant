@@ -1,0 +1,906 @@
+#!/usr/bin/env bash
+# Runs a Demo Tenant (demo-tenants.yaml; docs/plans/tenant-generator) on this checkout's stack, resets or checks it, or
+# adds its login.
+#
+#   bin/demo-tenant up <name> [-y] [--dry-run] [--before-nightly] [--stack dev|compose]
+#       Generate its files, or extend them to today (or replace them, when they differ from the Registry's entry and
+#       nothing is loaded); load the CDP (seed, or extend by the new days, today's in full) and
+#       the Dashboard's orders completed by now (a Sync, and a batch build of pool_1 when it is behind yesterday), build
+#       the CDP, then check both apps. Run it again on a new day to extend it.
+#   bin/demo-tenant up --all {-y|--dry-run} [--before-nightly] [--stack dev|compose]
+#       The same for every Demo the Registry names, one after the other in its order, each in a process of its own: one
+#       that fails doesn't stop the next. It ends with a line per Demo, ok or failed, and exits 1 if any failed.
+#   bin/demo-tenant reset <name> [-y] [--dry-run] [--stack dev|compose]
+#       Delete its data from the CDP, then from both warehouses through the runner (a cdp and a dashboard reset_tenant
+#       run); its login, Tenant rows and files stay. A reset that stops part-way is finished by running it again.
+#   bin/demo-tenant check <name> [--stack dev|compose]
+#       Compare both apps' orders by hour with its files (only reads).
+#   bin/demo-tenant login <name> [-y] [--dry-run] [--stack dev|compose]
+#       Add what is missing of its Keycloak login to the running Keycloak, as the stack's realm file has it: the user, its
+#       roles, its Tenant's Organization and the membership. What exists stays as it is, so run it as often as you like.
+#       On compose it then gives the Dashboard, which signs in locally there, the same login: its Tenant, its user, and
+#       the user's password set to DEMO_TENANT_PASSWORD. It does so when Keycloak had nothing to add, too; a dry run
+#       prints that command without running it. (On dev, up makes the Dashboard's user.)
+#
+# -y answers yes to every question. --dry-run runs only the checks that read, and prints every other step and SQL
+# statement without running it; a reset's runs print their own statements (the runner's request --dry-run, which only
+# reads). --before-nightly loads the files and the CDP only: the Dashboard's Sync and pool_1's batch build are left to the
+# runner's nightly, which loads the same orders (staging's 02:00 up uses it).
+#
+# --stack dev, the default: this checkout's bin/dev stack. up and reset need its bin/dev running (its runner), your own
+# apps/dashboard/.env and apps/cdp/.env (this script never writes one), and none of the Demo's runs queued or running;
+# reset also needs both run queues to have this checkout's migrations (its runner applies them when it starts).
+#
+# --stack compose: the staging stack (infra/docker/docker-compose.yml, from the host's checkout; infra/staging/README.md).
+# Every step runs in its containers: the generator and the CDP's commands in the Demo image (service demo, built first,
+# mostly cached), the runs through the runner service, SQL reads in postgres and cdp-postgres as their own superuser.
+# It needs the stack up, infra/docker/.env and apps/cdp/.env.staging, the same conditions on runs and migrations, and the
+# Demo login (login adds it, the Dashboard's Tenant row and user included). warehouse.sql grants the raw schemas on each
+# deploy, and the Dashboard's check is the pipeline's Demo data tests (the nightly builds' last step, `demo data`): up
+# skips those steps, saying so.
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT"
+
+GENERATOR=tools/tenant-generator/tenant-generator
+# The Dashboard's warehouse, which every Tenant's file names, and its database (bin/setup).
+POOL=pool_1
+ANALYTICS=genie_analytics
+CDP_WAREHOUSE=genie_cdp_warehouse
+CDP_CUSTOMER=genie_cdp_customer
+# The runner's own Python process, not the shells and `uv run` that bin/dev wraps it in.
+RUNNER_PATTERN='^[^ ]*python[0-9.]* -m runner( serve)?$'
+# Every dev login's password (infra/keycloak/README.md; the Dashboard's DemoTenantSeeder::PASSWORD).
+PASSWORD=password
+# How both apps' demo-tenant:check run: each holds every outlet's orders by hour, for Hungry House more than PHP's default
+# 128 MB.
+CHECK_PHP=(php -d memory_limit=512M)
+# The staging stack's folder: its Compose file, and the .env Compose finds beside it.
+COMPOSE_DIR=infra/docker
+# demo_login.py's exit code when part of the login is missing.
+LOGIN_MISSING=3
+# What a failed run's message adds (a reset says how to finish it).
+RERUN=
+
+usage() { sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 2; }
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$1"; }
+fail() { printf '\033[1;31m%s\033[0m\n' "$1" >&2; exit 1; }
+
+# --- Where each step runs: the only places that know the stack --------------------------------------------------
+
+# Compose on the staging stack, from its folder, as the runbook runs it. It never reads this script's input, so no
+# container takes an answer typed for a question.
+compose() { (cd "$ROOT/$COMPOSE_DIR" && docker compose "$@") </dev/null; }
+
+# The value of $1 in infra/docker/.env, read as Compose reads it: the last line that sets it (`export` allowed); a
+# quoted value is what lies between its quotes, an unquoted one ends at a ` #` comment, trimmed. Only names and
+# addresses are read so: never a secret (each container signs in with its own environment).
+compose_setting() {
+    python3 -I -c 'import re, sys
+key, path = sys.argv[1:]
+value = ""
+for line in open(path):
+    match = re.match(r"\s*(?:export\s+)?" + re.escape(key) + r"\s*=\s*(.*?)\s*$", line)
+    if not match:
+        continue
+    raw = match.group(1)
+    end = raw.find(raw[:1], 1) if raw[:1] in ("\"", "\x27") else -1
+    value = raw[1:end] if end > 0 else re.sub(r"\s+#.*$", "", raw).strip()
+print(value, end="")' "$1" "$COMPOSE_DIR/.env"
+}
+
+# Runs the command that follows in folder $1 of this checkout. Dev: on this machine. Compose: in the container that
+# holds that folder: for . and apps/cdp the Demo image's /app (the CDP, tools/tenant-generator, demo-tenants.yaml, and
+# the volume demo_tenants at .demo-tenants); for data-pipeline the runner's /data-pipeline.
+in_dir() {
+    local dir=$1
+    shift
+    if [[ $STACK == dev ]]; then
+        (cd "$dir" && "$@")
+        return
+    fi
+    case $dir in
+        . | apps/cdp) compose --profile demo run --rm -T demo "$@" ;;
+        data-pipeline) compose exec -T runner "$@" ;;
+        *) fail "bin/demo-tenant runs nothing in $dir on --stack compose." ;;
+    esac
+}
+
+# The Postgres service that holds database $1 on the staging stack: the CDP's own on cdp-postgres, the warehouses on
+# postgres.
+db_server() {
+    case $1 in
+        genie_cdp | "$CDP_CUSTOMER") echo cdp-postgres ;;
+        *) echo postgres ;;
+    esac
+}
+
+# Runs the query $2 in database $1 as the superuser: rows on lines, columns split by |. On compose, as the server's own
+# superuser (its POSTGRES_USER), from inside its container.
+psql_query() {
+    if [[ $STACK == dev ]]; then
+        docker exec genie-postgres psql -U postgres -d "$1" -tA -F '|' -v ON_ERROR_STOP=1 -c "$2"
+    else
+        # shellcheck disable=SC2016 # expanded in the container
+        compose exec -T "$(db_server "$1")" sh -c 'psql -U "$POSTGRES_USER" -d "$1" -tA -F "|" -v ON_ERROR_STOP=1 -c "$2"' \
+            psql "$1" "$2"
+    fi
+}
+
+# Runs the SQL $2 in database $1 as the superuser, in one transaction; in a dry run, prints it. Dev's only (up's
+# raw_schema): --stack compose writes no SQL of its own.
+psql_run() {
+    if [[ $DRY == 1 ]]; then
+        printf '  [dry run] in %s, in one transaction:\n' "$1"
+        sed 's/^/    /' <<<"$2"
+    else
+        docker exec -i genie-postgres psql -U postgres -d "$1" -1 -v ON_ERROR_STOP=1 -q <<<"$2"
+    fi
+}
+
+# Runs the command that follows in folder $1 (in_dir); in a dry run, prints it.
+run_in() {
+    local dir=$1 where=$1
+    shift
+    if [[ $DRY == 1 ]]; then
+        if [[ $STACK == compose ]]; then
+            case $dir in
+                data-pipeline) where="runner (docker compose exec)" ;;
+                *) where="demo (docker compose run)" ;;
+            esac
+        fi
+        printf '  [dry run] in %s: %s\n' "$where" "$*"
+    else
+        in_dir "$dir" "$@"
+    fi
+}
+
+# The runs that built their data but failed a Demo data test (the runner's exit 3): up and reset end by listing them.
+warnings=()
+# The runner's `request --wait` exit code for a run that failed only at `demo data` (runner/work.py,
+# EXIT_DEMO_DATA_FAILED): the rule that such a run built its data stays in the runner.
+EXIT_DEMO_DATA_FAILED=3
+
+# Queues a run with this checkout's runner and waits for it; the runner prints how it ended, and its error. A run
+# that failed only at its Demo data tests (exit 3) built its data: a warning, listed at the end, not a stop. A kind
+# with a plan (runner/work.py PLANS: the resets) is named after --planned: a dry run then prints the run's own plan,
+# from the runner's request --dry-run, which only reads, so it runs then too. A plan that refuses (a line
+# "-- refused: …") is a check that would stop a real run.
+request() {
+    local planned=0 plan line
+    if [[ $1 == --planned ]]; then
+        planned=1
+        shift
+    fi
+    if [[ $DRY == 1 && $planned == 1 ]]; then
+        printf "  [dry run] the runner's plan for this run (request --dry-run, which only reads):\n"
+        if plan=$(in_dir data-pipeline "${RUNNER[@]}" request "$@" --dry-run); then
+            sed 's/^/    /' <<<"$plan"
+            while IFS= read -r line; do
+                guard_fail "The runner refuses $*: ${line#-- refused: }"
+            done < <(grep '^-- refused: ' <<<"$plan" || true)
+        else
+            guard_fail "The runner couldn't plan $* (its error is above)."
+        fi
+    fi
+    local code=0
+    run_in data-pipeline "${RUNNER[@]}" request "$@" --wait || code=$?
+    case $code in
+        0) ;;
+        "$EXIT_DEMO_DATA_FAILED")
+            printf '\033[1;33m  Warning: the run %s built its data, but a Demo data test failed (its error is above); going on.\033[0m\n' "$*" >&2
+            warnings+=("The run $* built its data, but a Demo data test failed (its error is in the output above).")
+            ;;
+        *) fail "The run $* failed (its error is above): stopped here.${RERUN:+ $RERUN}" ;;
+    esac
+}
+
+# Closing reminder of the warnings above, if any.
+print_warnings() {
+    local warning
+    [[ ${#warnings[@]} -gt 0 ]] || return 0
+    printf '\n\033[1;33mWarnings:\033[0m\n' >&2
+    for warning in "${warnings[@]}"; do printf '\033[1;33m  - %s\033[0m\n' "$warning" >&2; done
+}
+
+# Asks the question $1: yes with -y, and yes in a dry run, so that every step shows; otherwise the answer.
+ask() {
+    [[ $YES == 0 ]] || return 0
+    if [[ $DRY == 1 ]]; then
+        printf '  [dry run] would ask: %s [y/N] (answering yes)\n' "$1"
+        return 0
+    fi
+    local answer=
+    read -r -p "$1 [y/N] " answer || true
+    [[ $answer == [yY] ]]
+}
+
+# A guard that fails stops the run. In a dry run it is reported at the end instead, after the whole plan.
+problems=()
+guard_fail() {
+    [[ $DRY == 1 ]] || fail "$1"
+    printf '\033[1;31m  %s\033[0m\n' "$1"
+    problems+=("$1")
+}
+
+ok() { echo "  ok: $1"; }
+
+# [[dd-]hh:]mm:ss, as ps prints a process's elapsed time, in seconds.
+elapsed_seconds() {
+    local t=${1// /} days=0 h=0 m s a b c
+    if [[ $t == *-* ]]; then
+        days=${t%%-*}
+        t=${t#*-}
+    fi
+    IFS=: read -r a b c <<<"$t"
+    if [[ -n $c ]]; then h=$a m=$b s=$c; else m=$a s=$b; fi
+    echo $((10#$days * 86400 + 10#$h * 3600 + 10#$m * 60 + 10#$s))
+}
+
+# The manifest's field at the dotted path $1 (anchor_date, period.from, archetype.name), read with Python, as bin/setup's
+# tools have it, from MANIFEST (files reads it where the files are).
+manifest_field() {
+    python3 -I -c 'import json, sys
+value = json.load(sys.stdin)
+for key in sys.argv[1].split("."):
+    value = value[key]
+print(value)' "$1" <<<"$MANIFEST"
+}
+
+# --- Every command first -----------------------------------------------------------------------------------------
+
+# What reading the Registry needs: the tools and, on compose, the Demo image.
+registry_ready() {
+    local tool
+    for tool in "${TOOLS[@]}"; do
+        command -v "$tool" >/dev/null || fail "Missing $tool. Install it ($TOOLS_HELP), then run this again."
+    done
+    [[ $STACK == dev ]] || demo_image
+}
+
+preflight() {
+    local entry
+    registry_ready
+    # NAME, TENANT_ID, ARCHETYPE, SEED, DAYS, ANCHOR, RESOLVED_ANCHOR, YESTERDAY, DIRECTORY, SLUG, EMAIL and BRAND; an
+    # unknown name fails with the names the Registry has, on stderr.
+    entry=$(in_dir . php "$GENERATOR" registry "$1") || exit 1
+    eval "$entry"
+    [[ $TENANT_ID =~ ^[0-9]+$ && $SLUG =~ ^[a-z0-9_]+$ ]] \
+        || fail "The Registry's '$1' has a Tenant ID or slug this script can't put in SQL: $TENANT_ID, $SLUG."
+    TOML=data-pipeline/tenants/$SLUG.toml
+    RAW=raw_${SLUG}_genie
+    # The login is Keycloak's alone.
+    [[ $subcommand == login ]] || databases_ready
+}
+
+# Compose: the host's own config, without which Compose starts nothing, then the Demo image. up, reset and login build
+# it from this checkout (mostly cached), so that no step runs an older seeder or Registry. A dry run and check only
+# read: they build nothing and read with the image as it is. `docker compose run` builds an image only when it is
+# missing, so they run nothing in demo without it: a dry run stops here, saying so, and check fails.
+demo_image() {
+    local file image build="docker compose --profile demo build --quiet demo"
+    for file in "${ENV_FILES[@]}"; do
+        [[ -f $file ]] || fail "No $file, which Compose needs before it starts anything: $ENV_HELP"
+    done
+    step "The Demo image"
+    if [[ $DRY == 0 && $subcommand != check ]]; then
+        compose --profile demo build --quiet demo || fail "The Demo image didn't build (above): stopped, nothing changed."
+        ok "built from this checkout ($build; mostly cached)."
+        return
+    fi
+    image=$(compose --profile demo config --images demo) || fail "Compose can't read $COMPOSE_DIR/docker-compose.yml (above)."
+    if [[ $DRY == 1 ]]; then
+        printf '  [dry run] would build it from this checkout: %s (mostly cached).\n' "$build"
+        if ! docker image inspect "$image" >/dev/null 2>&1; then
+            echo "  $image isn't built yet, and every step reads the Registry in it, so this dry run skips them all. A real run builds it first; or build it in $COMPOSE_DIR ($build), then dry-run again."
+            printf '\nDry run: nothing was changed.\n'
+            exit 0
+        fi
+        echo "  This dry run reads with $image as it is."
+    else
+        docker image inspect "$image" >/dev/null 2>&1 \
+            || fail "$image isn't built yet, and check reads the files and the Registry in it. up builds it; or build it in $COMPOSE_DIR ($build), then check again."
+        echo "  check only reads: it uses $image as it is (up builds it from this checkout)."
+    fi
+}
+
+# The Postgres servers every read goes through. Compose: both, and pool_1's database, which .env names.
+databases_ready() {
+    local server
+    if [[ $STACK == dev ]]; then
+        docker exec genie-postgres pg_isready -U postgres -q >/dev/null 2>&1 \
+            || fail "Postgres (container genie-postgres) isn't running: start bin/dev in this checkout."
+        return
+    fi
+    for server in postgres cdp-postgres; do
+        # shellcheck disable=SC2016 # expanded in the container
+        compose exec -T "$server" sh -c 'pg_isready -U "$POSTGRES_USER" -q' >/dev/null 2>&1 \
+            || fail "Postgres (service $server) isn't running or ready: $START."
+    done
+    ANALYTICS=$(compose_setting WAREHOUSE_POOL_1_DATABASE)
+    [[ $ANALYTICS =~ ^[A-Za-z0-9_]+$ ]] \
+        || fail "$COMPOSE_DIR/.env's WAREHOUSE_POOL_1_DATABASE (pool_1's database) is missing, or a name this script can't put in SQL: '$ANALYTICS'."
+}
+
+# --- Guards (up, reset) ------------------------------------------------------------------------------------------
+
+# 1. The runner runs and knows the Tenant. Dev: this checkout's runner, started after the Tenant's file existed (it
+# reads the files when it starts). Compose: the runner service, whose image carries the Tenants' files.
+guard_runner() {
+    local pids pid cwd started here
+    if [[ $STACK == compose ]]; then
+        guard_runner_service
+        return
+    fi
+    here=$(cd data-pipeline && pwd -P)
+    pids=$(pgrep -f -- "$RUNNER_PATTERN" || true)
+    if [[ -z $pids ]]; then
+        guard_fail "No runner is running: start bin/dev in this checkout ($ROOT). The Demo's runs go through its runner."
+        return
+    fi
+    for pid in $pids; do
+        cwd=$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
+        if [[ $cwd != "$here" ]]; then
+            guard_fail "The runner running (pid $pid) is another checkout's: ${cwd%/data-pipeline}. It can't run Tenant $TENANT_ID, and its batch build would run that checkout's dbt project. Stop its bin/dev, then start bin/dev in this checkout ($ROOT)."
+            continue
+        fi
+        started=$(($(date +%s) - $(elapsed_seconds "$(ps -o etime= -p "$pid")")))
+        if ((started <= $(date -r "$TOML" +%s))); then
+            guard_fail "Restart bin/dev: the runner (pid $pid) started before $TOML was last written, and it reads the Tenants' files only when it starts."
+        else
+            ok "the runner (pid $pid) is this checkout's, started after $TOML."
+        fi
+    done
+}
+
+guard_runner_service() {
+    local tenants
+    if [[ $(compose ps --status running --services runner 2>/dev/null) != runner ]]; then
+        guard_fail "The runner service isn't running: $START. The Demo's runs go through it."
+        return
+    fi
+    if ! in_dir data-pipeline test -f "tenants/$SLUG.toml"; then
+        guard_fail "The runner's image has no tenants/$SLUG.toml, so it doesn't know Tenant $TENANT_ID: deploy this checkout (docker compose up -d --build, in $COMPOSE_DIR)."
+        return
+    fi
+    # shellcheck disable=SC2016 # expanded in the container
+    tenants=$(in_dir data-pipeline sh -c 'printf "%s" "${PIPELINE_TENANTS-}"' | tr -d ' ') || true
+    if [[ -n $tenants && ,$tenants, != *,$TENANT_ID,* ]]; then
+        guard_fail "The runner loads only Tenants $tenants (PIPELINE_TENANTS) and refuses Tenant $TENANT_ID's runs: add it in $COMPOSE_DIR/.env, then recreate the runner (docker compose up -d runner)."
+        return
+    fi
+    ok "the runner service runs, its image has tenants/$SLUG.toml, and it loads Tenant $TENANT_ID."
+}
+
+# 2. The stack's own config, which is yours: this script never writes one.
+guard_env() {
+    local file missing=0
+    for file in "${ENV_FILES[@]}"; do
+        if [[ ! -f $file ]]; then
+            guard_fail "No $file: $ENV_HELP"
+            missing=1
+        fi
+    done
+    [[ $missing == 1 ]] || ok "${ENV_FILES[0]} and ${ENV_FILES[1]} exist."
+}
+
+# 3. None of the runs the Demo would request (its Syncs and resets, batch builds, CDP builds), or that would race its
+# writes, is queued or running.
+guard_no_active_run() {
+    local active
+    active=$(
+        psql_query "$ANALYTICS" "select format('run %s in $ANALYTICS: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'dashboard' and status in ('queued', 'running')
+            and (tenant_id = $TENANT_ID or kind = 'batch_build') order by id"
+        psql_query "$CDP_WAREHOUSE" "select format('run %s in $CDP_WAREHOUSE: %s%s, %s%s', id, kind, ' of Tenant ' || tenant_id, status, ', at step ' || step)
+            from pipeline.runs where product = 'cdp' and status in ('queued', 'running')
+            and (kind = 'build' or tenant_id = $TENANT_ID) order by id"
+    )
+    if [[ -n $active ]]; then
+        guard_fail "A run is queued or running; wait for it to finish, then run this again: $(tr '\n' ';' <<<"$active" | sed 's/;$//; s/;/; /g')"
+    else
+        ok "no run of Tenant $TENANT_ID (a Sync or a reset), batch build or CDP build is queued or running."
+    fi
+}
+
+# 4. (reset) Both run queues have the runner's migrations (runner/migrations/ where the runner runs: this checkout's,
+# or on compose its image's; recorded in pipeline.schema_migrations by runner/db.py): a reset_tenant run needs
+# 0003_reset_tenant's. The runner applies them when it starts.
+guard_queue_migrations() {
+    local database applied files version missing=()
+    if ! files=$(in_dir data-pipeline ls runner/migrations); then
+        guard_fail "The runner's migrations (runner/migrations) can't be listed: its error is above."
+        return
+    fi
+    for database in "$ANALYTICS" "$CDP_WAREHOUSE"; do
+        applied=
+        [[ $(psql_query "$database" "select to_regclass('pipeline.schema_migrations') is not null") != t ]] \
+            || applied=$(psql_query "$database" "select version from pipeline.schema_migrations")
+        for version in $(sed -n 's/\.sql$//p' <<<"$files"); do
+            grep -qxF -- "$version" <<<"$applied" || missing+=("$version in $database")
+        done
+    done
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        guard_fail "The run queues lack $MIGRATIONS migrations ($(printf '%s; ' "${missing[@]}" | sed 's/; $//')), which a reset's runs need. $RESTART: its runner applies the queue's migrations when it starts."
+    else
+        ok "both run queues ($ANALYTICS, $CDP_WAREHOUSE) have $MIGRATIONS migrations."
+    fi
+}
+
+# The Demo's login in the running Keycloak, through infra/keycloak/demo_login.py, which says how it signs in and what its
+# exit codes mean. $1: check (is the user in an Organization of the Tenant?), plan (print what exists and what is
+# missing) or apply (add what is missing). The stack's realm file is what a new Keycloak imports.
+keycloak_login() {
+    local realm_file=$ROOT/infra/keycloak/realm-genie.json prefix=(docker exec -i genie-keycloak) dir=$ROOT
+    if [[ $STACK == compose ]]; then
+        realm_file=$ROOT/infra/staging/keycloak/realm-genie.json prefix=(docker compose exec -T keycloak) dir=$ROOT/$COMPOSE_DIR
+    fi
+    (cd "$dir" && python3 -I "$ROOT/infra/keycloak/demo_login.py" "$1" --realm-file "$realm_file" --email "$EMAIL" \
+        --tenant-id "$TENANT_ID" -- "${prefix[@]}")
+}
+
+# 5. (up) The Demo's login is in realm genie, in an Organization of the Tenant.
+guard_login() {
+    local code=0
+    keycloak_login check || code=$?
+    case $code in
+        0) ok "$EMAIL is in an Organization of Tenant $TENANT_ID." ;;
+        "$LOGIN_MISSING")
+            guard_fail "Keycloak has no login $EMAIL in an Organization of Tenant $TENANT_ID: add it with bin/demo-tenant login $NAME$FLAGS."
+            ;;
+        *) guard_fail "Keycloak ($KEYCLOAK) doesn't answer, or has no realm genie (above): $START." ;;
+    esac
+}
+
+guards() {
+    step "Checking this checkout's stack"
+    [[ -f $TOML ]] || fail "No $TOML in this checkout: the data pipeline doesn't know Tenant $TENANT_ID."
+    guard_runner
+    guard_env
+    guard_no_active_run
+    [[ $1 != reset ]] || guard_queue_migrations
+    [[ $1 != up ]] || guard_login
+}
+
+# In a dry run: what would have stopped a real run.
+dry_run_end() {
+    local problem
+    if [[ ${#problems[@]} -gt 0 ]]; then
+        printf '\n\033[1;31mDry run: nothing was changed, and a real run would stop at:\033[0m\n' >&2
+        for problem in "${problems[@]}"; do printf '\033[1;31m  - %s\033[0m\n' "$problem" >&2; done
+        exit 1
+    fi
+    printf '\nDry run: nothing was changed.\n'
+}
+
+# --- reset -------------------------------------------------------------------------------------------------------
+
+reset_plan() {
+    cat <<EOF
+This deletes Demo Tenant '$NAME' (Tenant $TENANT_ID)'s data from $WHERE:
+  1. the CDP ($CDP_CUSTOMER): its Members, orders and Segment memberships (refused if it has points or Moments);
+  2. $CDP_WAREHOUSE, a run of cdp reset_tenant: its rows in the raw_cdp tables the CDP's own reset empties (Members,
+     their consents, POS Orders with their lines and payments, Segment memberships), as cdp_raw_loader; then a CDP
+     build, which drops it from every mart;
+  3. $ANALYTICS, a run of dashboard reset_tenant: its rows in every core, marts and staging table with a tenant_id,
+     and its finished runs, as dashboard_transform; as the loader, its raw datasets
+     $RAW and ${RAW}_staging; and dlt's local folder for its pipeline ${SLUG}_genie, on the runner's machine.
+Both runs refuse a Tenant below 9001, and the second one with another run queued or running. A reset that stops
+part-way is finished by running it again: each step is safe to repeat.
+Kept: the Keycloak login, the Tenant rows in both apps and the Dashboard's user, the CDP's Segments, and $DIRECTORY.
+EOF
+}
+
+reset_steps() {
+    step "CDP: emptying Tenant $TENANT_ID"
+    run_in apps/cdp php artisan demo-tenant:reset "$NAME" || fail "The CDP refused the reset (above): stopped, nothing else changed."
+
+    step "CDP warehouse: a run of cdp reset_tenant (Tenant $TENANT_ID's raw_cdp rows, then a CDP build)"
+    request --planned cdp reset_tenant --tenant-id "$TENANT_ID"
+
+    step "Dashboard warehouse: a run of dashboard reset_tenant (Tenant $TENANT_ID's rows and runs, its raw datasets, dlt's local state)"
+    request --planned dashboard reset_tenant --tenant-id "$TENANT_ID"
+}
+
+reset_command() {
+    preflight "$1"
+    guards reset
+    step "Reset"
+    reset_plan
+    ask "Reset Demo Tenant '$NAME'?" || { echo "Nothing changed."; exit 0; }
+    RERUN="Run bin/demo-tenant reset $NAME$FLAGS again to finish the reset: each step is safe to repeat."
+    reset_steps
+    step "Done"
+    echo "Kept: the Keycloak login $EMAIL, Tenant $TENANT_ID in the CDP and the Dashboard with the Dashboard's user, the CDP's Segments, and $DIRECTORY."
+    echo "Bring it back with: bin/demo-tenant up $NAME$FLAGS"
+    print_warnings
+    [[ $DRY == 0 ]] || dry_run_end
+}
+
+# --- up ----------------------------------------------------------------------------------------------------------
+
+# The files: generated when missing, verified when not. Files that end before RESOLVED_ANCHOR (today, for a Demo
+# anchored "today") are behind: up regenerates them ending then, with the same days, so the period slides. Each
+# outlet-day's orders come from their own stream, so the days the old files had are unchanged and only the new ones
+# are new: what is loaded stays a prefix of the files, and the loads below add the rest. No reset. Files generated for
+# other parameters than the Registry's entry stop up when anything is loaded: what is loaded would no longer be a prefix
+# of them. When nothing is (a reset keeps the files, by design), they are replaced by freshly generated ones. Sets
+# FILES (generate, regenerate, extend or current) and DEMO_END, the last day the Demo's files will hold. The files are
+# where in_dir runs `.`: this checkout on dev, the volume demo_tenants on compose.
+GENERATE=()
+MANIFEST=
+
+# Whether nothing of the Tenant is loaded, as reset leaves it: no orders in the CDP, no raw_cdp POS Orders in the CDP's
+# warehouse, and no tables in the Dashboard's raw datasets (an empty schema, made by an earlier up, is nothing). Sets
+# LOADED to what it found, one phrase per place.
+LOADED=
+nothing_loaded() {
+    local n
+    LOADED=
+    n=$(psql_query "$CDP_CUSTOMER" "select count(*) from cdp_customer.pos_orders where tenant_id = $TENANT_ID")
+    [[ $n == 0 ]] || LOADED+="; $n orders in the CDP"
+    if [[ $(psql_query "$CDP_WAREHOUSE" "select to_regclass('raw_cdp.pos_orders') is not null") == t ]]; then
+        n=$(psql_query "$CDP_WAREHOUSE" "select count(*) from raw_cdp.pos_orders where tenant_id = $TENANT_ID")
+        [[ $n == 0 ]] || LOADED+="; $n POS Orders in raw_cdp"
+    fi
+    n=$(psql_query "$ANALYTICS" "select count(*) from pg_class c join pg_namespace s on s.oid = c.relnamespace where c.relkind in ('r', 'p', 'v', 'm') and s.nspname in ('$RAW', '${RAW}_staging')")
+    [[ $n == 0 ]] || LOADED+="; $n relations in $RAW"
+    [[ -z $LOADED ]]
+}
+files() {
+    local line anchor differences
+    # A plain line of words (Registry names and dates), split as such: nothing in it is evaluated.
+    line=$(in_dir . php "$GENERATOR" registry "$NAME" --generate-command) || exit 1
+    read -r -a GENERATE <<<"$line"
+    step "Files: $DIRECTORY"
+    if ! in_dir . test -d "$DIRECTORY"; then
+        echo "  branch: generate. They are missing: they will be generated, ending $RESOLVED_ANCHOR."
+        FILES=generate DEMO_END=$RESOLVED_ANCHOR
+        return
+    fi
+    run_in . php "$GENERATOR" verify "$DIRECTORY" \
+        || fail "$DIRECTORY isn't a valid Demo (above). Generate it again: $BY_HAND${GENERATE[*]}"
+    MANIFEST=$(in_dir . cat "$DIRECTORY/manifest.json") && anchor=$(manifest_field anchor_date) \
+        || fail "$DIRECTORY/manifest.json can't be read. Generate it again: $BY_HAND${GENERATE[*]}"
+    # The core compares (RegistryEntry::differencesFrom: Archetype, random_seed, days, a fixed anchor, and whether the
+    # bundled Archetype changed since), so this script and the seeders can't drift. One line per difference.
+    differences=$(in_dir . php "$GENERATOR" registry "$NAME" --differences="$DIRECTORY") \
+        || fail "$DIRECTORY/manifest.json can't be read (above). Generate it again: $BY_HAND${GENERATE[*]}"
+    if [[ -n $differences ]]; then
+        if nothing_loaded; then
+            echo "  branch: regenerate. $DIRECTORY isn't the Demo the Registry names '$NAME': $(paste -sd ';' - <<<"$differences" | sed 's/;/; /g')."
+            echo "  Nothing of Tenant $TENANT_ID is loaded, so the old files will be replaced by new ones, ending $RESOLVED_ANCHOR."
+            FILES=regenerate DEMO_END=$RESOLVED_ANCHOR
+            return
+        fi
+        fail "$DIRECTORY isn't the Demo the Registry names '$NAME': $(paste -sd ';' - <<<"$differences" | sed 's/;/; /g'). What is loaded (${LOADED#; }) came from those files, so new ones can't extend it: bin/demo-tenant reset $NAME$FLAGS, then up."
+    fi
+    if [[ $anchor < $RESOLVED_ANCHOR ]]; then
+        echo "  branch: extend. The Demo ends on $anchor, before $RESOLVED_ANCHOR: it will be regenerated ending $RESOLVED_ANCHOR"
+        echo "  (the same $DAYS days, so the period slides; the days it has stay as they are), then the new days are loaded below."
+        FILES=extend DEMO_END=$RESOLVED_ANCHOR
+    else
+        ok "the Demo ends on $anchor."
+        FILES=current DEMO_END=$anchor
+    fi
+}
+
+# What each step will do, read before the question: the CDP seeded (no orders yet) or extended, and whether the
+# Tenant's Closed Days are behind yesterday, so pool_1 needs a batch build (never with --before-nightly, which leaves
+# the Dashboard's load and build to the nightly). Sets CDP_ORDERS, CDP_STEP, CLOSED (the Tenant's batch watermark, empty when it has none) and
+# BATCH.
+plan_loads() {
+    step "Plan"
+    CDP_ORDERS=$(psql_query "$CDP_CUSTOMER" "select count(*) from cdp_customer.pos_orders where tenant_id = $TENANT_ID")
+    if [[ $CDP_ORDERS == 0 ]]; then
+        CDP_STEP=seed
+        echo "  CDP: branch seed. Tenant $TENANT_ID has no orders: the seeder loads the Members and every order in the files, today's in full."
+    else
+        CDP_STEP=extend
+        echo "  CDP: branch extend. Tenant $TENANT_ID has $CDP_ORDERS orders: the seeder adds the files' days after its latest loaded day (none on the same day)."
+    fi
+    # No table yet (a warehouse never built) reads as no row.
+    CLOSED=$(psql_query "$ANALYTICS" "select closed_through_date from core.batch_watermark where tenant_id = $TENANT_ID" 2>/dev/null || true)
+    if [[ $BEFORE_NIGHTLY == 1 ]]; then
+        BATCH=0
+        echo "  Dashboard: no load. --before-nightly leaves it, and $POOL's batch build, to $NIGHTLY. Tenant $TENANT_ID is $( [[ -n $CLOSED ]] && echo "built through $CLOSED" || echo "not built yet" )."
+    elif [[ -z $CLOSED ]]; then
+        BATCH=1
+        echo "  Dashboard: a Sync, then a batch build of $POOL: Tenant $TENANT_ID has no Closed Days yet."
+    elif [[ $CLOSED < $YESTERDAY ]]; then
+        BATCH=1
+        echo "  Dashboard: a Sync, then a batch build of $POOL: Tenant $TENANT_ID is built through $CLOSED, before yesterday ($YESTERDAY)."
+    else
+        BATCH=0
+        echo "  Dashboard: a Sync only. Tenant $TENANT_ID is built through $CLOSED; today stays in the speed layer."
+    fi
+}
+
+confirm_up() {
+    local cdp files=
+    step "Shared writes"
+    case $CDP_STEP in
+        seed) cdp="Tenant $TENANT_ID, its Members and every order in the files, today's in full" ;;
+        *) cdp="Tenant $TENANT_ID's orders on the files' days after its latest loaded day, if any" ;;
+    esac
+    case $FILES in
+        generate) files="And $FILES_AT: $DIRECTORY, generated ending $DEMO_END." ;;
+        regenerate) files="And $FILES_AT: $DIRECTORY, deleted and generated again ending $DEMO_END (the old files differ from the Registry's entry; nothing is loaded)." ;;
+        extend) files="And $FILES_AT: $DIRECTORY, regenerated ending $DEMO_END (no reset: the loads add only what's new)." ;;
+    esac
+    cat <<EOF
+This writes to $WHERE:
+  - the CDP (genie_cdp, $CDP_CUSTOMER): $cdp;
+EOF
+    if [[ $STACK == dev ]]; then
+        echo "  - the Dashboard's own database (apps/dashboard/.env's): Tenant $TENANT_ID's row and the user $EMAIL;"
+        echo "  - $ANALYTICS: schema $RAW and its grants;"
+    fi
+    [[ $BEFORE_NIGHTLY == 1 ]] || echo "  - $ANALYTICS: a Sync of Tenant $TENANT_ID, which loads the orders completed by now;"
+    [[ $BATCH == 0 ]] || echo "    a batch build of $POOL, which rebuilds every Tenant in that warehouse;"
+    echo "  - $CDP_WAREHOUSE: a CDP build (every Tenant's marts)."
+    [[ $BEFORE_NIGHTLY == 0 ]] || echo "Nothing is loaded into the Dashboard: --before-nightly leaves that, and $POOL's batch build, to $NIGHTLY."
+    [[ -z $files ]] || echo "$files"
+    ask "Go ahead?" || { echo "Nothing changed."; exit 0; }
+}
+
+regenerate() {
+    [[ $FILES != current ]] || return 0
+    step "Files: $( [[ $FILES == generate ]] && echo generating || echo regenerating ) $DIRECTORY, ending $DEMO_END"
+    if [[ $FILES == regenerate ]]; then
+        # Deleted only where the Registry keeps a Demo's files, whatever the Registry's entry said.
+        [[ $DIRECTORY =~ ^\.demo-tenants/[a-z0-9][a-z0-9-]*$ ]] \
+            || fail "Won't delete $DIRECTORY: a Demo's files are under .demo-tenants/<name>. Nothing changed."
+        run_in . rm -rf "$DIRECTORY"
+    fi
+    run_in . "${GENERATE[@]}"
+}
+
+load_cdp() {
+    if [[ $CDP_STEP == seed ]]; then
+        step "CDP: Tenant $TENANT_ID's Members and every order in the files"
+    else
+        step "CDP: Tenant $TENANT_ID's orders on the files' days after its latest loaded day"
+    fi
+    run_in apps/cdp php artisan demo-tenant:seed "$NAME" \
+        || fail "The CDP's seeder failed (above). If its orders came from other files: bin/demo-tenant reset $NAME$FLAGS, then up."
+    step "CDP warehouse: a CDP build"
+    request cdp build
+}
+
+raw_schema() {
+    step "Dashboard warehouse: schema $RAW and its grants"
+    # warehouse.sql's end state for a raw schema, plus a default privilege for the tables dev's dlt creates as
+    # postgres; without the grant, the genie staging finds no raw_%_genie relation and the build has no Demo rows.
+    psql_run "$ANALYTICS" "create schema if not exists $RAW authorization dashboard_raw_loader;
+grant usage on schema $RAW to dashboard_transform;
+alter default privileges for role postgres in schema $RAW grant select on tables to dashboard_transform;
+grant select on all tables in schema $RAW to dashboard_transform;"
+}
+
+checks() {
+    local failed=0
+    step "Check: the Dashboard"
+    if [[ $BEFORE_NIGHTLY == 1 ]]; then
+        echo "  Skipped: --before-nightly loaded nothing into it. The nightly batch build's last step, demo data, checks it."
+    elif [[ $STACK == dev ]]; then
+        run_in apps/dashboard "${CHECK_PHP[@]}" artisan demo-tenant:check "$NAME" || failed=1
+    else
+        echo "  Skipped on --stack compose: it reads the files through the tenant generator's core, which staging's Dashboard image doesn't carry; the pipeline's Demo data tests check the Dashboard there (the nightly batch build's step demo data)."
+    fi
+    step "Check: the CDP"
+    run_in apps/cdp "${CHECK_PHP[@]}" artisan demo-tenant:check "$NAME" || failed=1
+    return $failed
+}
+
+# The latest completed_at of the Tenant's orders in the Dashboard's core (Closed and Open Days), in local time.
+latest_loaded() {
+    psql_query "$ANALYTICS" "select to_char(max(completed_at), 'YYYY-MM-DD HH24:MI:SS') from (
+        select completed_at from core.fct_orders where tenant_id = $TENANT_ID
+        union all select completed_at from core.fct_speed_orders where tenant_id = $TENANT_ID) orders" 2>/dev/null || true
+}
+
+up() {
+    local latest rest="its Sync adds the rest"
+    preflight "$1"
+    guards up
+    files
+    plan_loads
+    confirm_up
+    regenerate
+    load_cdp
+    if [[ $STACK == dev ]]; then
+        step "Dashboard: Tenant $TENANT_ID and its login"
+        run_in apps/dashboard php artisan db:seed --class=DemoTenantSeeder --force
+        raw_schema
+    else
+        step "Dashboard: Tenant $TENANT_ID, its login, and schema $RAW's grants"
+        echo "  Skipped on --stack compose: bin/demo-tenant login $NAME$FLAGS makes the Tenant row and the login, and warehouse.sql grants every raw schema on each deploy."
+    fi
+    if [[ $BEFORE_NIGHTLY == 1 ]]; then
+        step "Dashboard pipeline: left to the nightly"
+        echo "  Sync and batch build skipped: --before-nightly leaves both to $NIGHTLY."
+    else
+        step "Dashboard pipeline: a Sync of Tenant $TENANT_ID$( [[ $BATCH == 0 ]] || echo ", then a batch build of $POOL" )"
+        request dashboard sync --tenant-id "$TENANT_ID"
+        if [[ $BATCH == 1 ]]; then
+            request dashboard batch_build --warehouse "$POOL"
+        else
+            echo "  Batch build skipped: Tenant $TENANT_ID is built through $CLOSED."
+        fi
+    fi
+    checks || fail "A check failed (above). If the apps' orders came from other files: bin/demo-tenant reset $NAME$FLAGS, then up again."
+    step "Signing in"
+    latest=$(latest_loaded)
+    [[ $BEFORE_NIGHTLY == 0 ]] || rest="--before-nightly leaves the rest, and the build that closes yesterday, to $NIGHTLY"
+    if [[ $STACK == dev ]]; then
+        echo "Dashboard: http://localhost:8000, as $EMAIL / $PASSWORD: Overview, sales by hour."
+        echo "CDP:       http://localhost:8002, the same login through Keycloak: Ordering Habits."
+    else
+        echo "Dashboard: http://$(compose_setting STAGING_HOST):8080, as $EMAIL with DEMO_TENANT_PASSWORD ($COMPOSE_DIR/.env): Overview, sales by hour."
+        echo "CDP:       http://$(compose_setting STAGING_HOST):8082, the same login through Keycloak: Ordering Habits."
+    fi
+    cat <<EOF
+The Demo runs through $DEMO_END. The Dashboard's orders are loaded up to ${latest:-(none yet)}$( [[ $DRY == 0 ]] || echo " (before this dry run)" ); $rest.
+The CDP holds the files' days in full, through $DEMO_END, today's included.
+EOF
+    echo "On a new day: bin/demo-tenant up $NAME$FLAGS again extends both."
+    print_warnings
+    [[ $DRY == 0 ]] || dry_run_end
+}
+
+# up for every Demo the Registry names. Each runs as this script again, so that one's failure, wherever it stops, ends
+# only its own process.
+up_all() {
+    local names demo code failed=0 results=() options=(--stack "$STACK")
+    [[ $YES == 0 ]] || options+=(-y)
+    [[ $DRY == 0 ]] || options+=(--dry-run)
+    [[ $BEFORE_NIGHTLY == 0 ]] || options+=(--before-nightly)
+    registry_ready
+    names=$(in_dir . php "$GENERATOR" registry --names) || fail "The Registry can't be read (above): nothing was run."
+    [[ -n $names ]] || fail "The Registry names no Demo Tenant."
+    for demo in $names; do
+        step "Demo Tenant $demo"
+        code=0
+        "$BASH" "$ROOT/bin/demo-tenant" up "$demo" "${options[@]}" </dev/null || code=$?
+        if [[ $code == 0 ]]; then
+            results+=("ok: $demo")
+        else
+            failed=1
+            results+=("failed: $demo (exit $code, its error is above)")
+        fi
+    done
+    step "Every Demo Tenant"
+    printf '  %s\n' "${results[@]}"
+    return $failed
+}
+
+# --- check -------------------------------------------------------------------------------------------------------
+
+check() {
+    preflight "$1"
+    guard_env
+    checks || fail "A check failed (above)."
+}
+
+# --- login -------------------------------------------------------------------------------------------------------
+
+# (compose) The Dashboard signs in locally on staging, so it needs a Tenant and a user of its own, which its
+# demo-tenant:user makes. The password is the one Keycloak's container has, as demo_login.py gives Keycloak: it goes from
+# that container to the Dashboard's standard input through a pipe, so no argument, output or `ps` shows it.
+dashboard_login() {
+    local command=(php artisan demo-tenant:user -n "$TENANT_ID" "$BRAND" "$EMAIL")
+    step "The Dashboard (service php): Tenant $TENANT_ID, $BRAND, and its user"
+    if [[ $DRY == 1 ]]; then
+        printf '  [dry run] in php (docker compose exec), with DEMO_TENANT_PASSWORD on its standard input: %s\n' "${command[*]}"
+        return
+    fi
+    # shellcheck disable=SC2016 # expanded in the container
+    compose exec -T keycloak bash -c '[[ -n ${DEMO_TENANT_PASSWORD-} ]] || { echo "Keycloak'"'"'s container has no DEMO_TENANT_PASSWORD in its environment." >&2; exit 1; }
+        printf %s "$DEMO_TENANT_PASSWORD"' \
+        | (cd "$ROOT/$COMPOSE_DIR" && docker compose exec -T php "${command[@]}") \
+        || fail "The Dashboard's part stopped (above); Keycloak's is done. Fix the cause, then run bin/demo-tenant login $NAME$FLAGS again."
+}
+
+# On compose the Dashboard's part follows Keycloak's whether or not that had anything to add: a host can have the one
+# and lack the other, and running it again is how a changed DEMO_TENANT_PASSWORD reaches the Dashboard.
+login_command() {
+    local code=0 missing=0 question=
+    preflight "$1"
+    step "Keycloak ($KEYCLOAK): the login of Tenant $TENANT_ID"
+    keycloak_login plan || code=$?
+    case $code in
+        0) echo "Nothing to add." ;;
+        "$LOGIN_MISSING") missing=1 question="Add what is missing?" ;;
+        *) fail "Stopped (above): nothing was changed." ;;
+    esac
+    if [[ $STACK == compose ]]; then
+        [[ $(compose ps --status running --services php 2>/dev/null) == php ]] \
+            || guard_fail "The Dashboard (service php) isn't running: $START."
+        question="${question:+$question Then make}"
+        question="${question:-Make} the Dashboard's Tenant $TENANT_ID and user, its password set to DEMO_TENANT_PASSWORD?"
+    fi
+    [[ -z $question ]] || ask "$question" || { echo "Nothing changed."; exit 0; }
+    if [[ $missing == 1 && $DRY == 0 ]]; then
+        keycloak_login apply || fail "Stopped (above). Anything already added stays: run bin/demo-tenant login $NAME$FLAGS again to add the rest."
+        guard_login
+    fi
+    [[ $STACK == dev ]] || dashboard_login
+    [[ $DRY == 0 ]] || dry_run_end
+}
+
+subcommand=${1:-}
+[[ $# -eq 0 ]] || shift
+name= ALL=0 DRY=0 YES=0 BEFORE_NIGHTLY=0 STACK=dev
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -y) YES=1 ;;
+        --dry-run) DRY=1 ;;
+        --all) ALL=1 ;;
+        --before-nightly) BEFORE_NIGHTLY=1 ;;
+        --stack)
+            [[ $# -ge 2 ]] || usage
+            STACK=$2
+            shift
+            ;;
+        --stack=*) STACK=${1#--stack=} ;;
+        -*) usage ;;
+        *) [[ -z $name ]] || usage; name=$1 ;;
+    esac
+    shift
+done
+refuse() { echo "$1" >&2; exit 2; }
+if [[ $ALL == 1 ]]; then
+    [[ $subcommand == up ]] || refuse "--all is up's: name one Demo to reset, check or log in."
+    [[ -z $name ]] || refuse "--all is every Demo the Registry names: give it or '$name', not both."
+    [[ $YES == 1 || $DRY == 1 ]] || refuse "--all needs -y (or --dry-run): nobody is asked between one Demo and the next."
+else
+    [[ -n $name ]] || usage
+fi
+
+# What differs by stack, besides the helpers above: the tools, the config files, how the runner is started, and the
+# words that tell you where things are.
+case $STACK in
+    dev)
+        TOOLS=(docker php python3 uv) TOOLS_HELP="bin/setup lists the tools"
+        ENV_FILES=(apps/dashboard/.env apps/cdp/.env)
+        ENV_HELP="copy your own .env into this checkout. bin/demo-tenant never writes one."
+        RUNNER=(uv run python -m runner)
+        START="start bin/dev in this checkout" RESTART="Restart bin/dev in this checkout"
+        MIGRATIONS="this checkout's" KEYCLOAK="container genie-keycloak"
+        WHERE="the shared dev databases, which every checkout uses" FILES_AT="on this machine"
+        NIGHTLY="the runner's nightly, which runs on dev only if data-pipeline/.env sets PIPELINE_NIGHTLY_AT"
+        FLAGS= BY_HAND=
+        ;;
+    compose)
+        TOOLS=(docker python3) TOOLS_HELP="Docker with Compose v2, and Python 3"
+        ENV_FILES=("$COMPOSE_DIR/.env" apps/cdp/.env.staging)
+        ENV_HELP="the staging host's own, which bin/demo-tenant never writes (infra/staging/README.md)."
+        RUNNER=(python -m runner)
+        START="start the stack (docker compose up -d, in $COMPOSE_DIR)"
+        RESTART="Restart the runner (docker compose restart runner, in $COMPOSE_DIR)"
+        MIGRATIONS="the runner image's" KEYCLOAK="service keycloak"
+        WHERE="the staging stack's databases" FILES_AT="in the volume demo_tenants"
+        NIGHTLY="the runner's nightly at 03:00"
+        FLAGS=" --stack compose" BY_HAND="(in $COMPOSE_DIR) docker compose run --rm demo "
+        ;;
+    *) usage ;;
+esac
+
+case $subcommand in
+    up) if [[ $ALL == 1 ]]; then up_all; else up "$name"; fi ;;
+    reset)
+        [[ $BEFORE_NIGHTLY == 0 ]] || refuse "--before-nightly is up's: reset loads nothing."
+        reset_command "$name"
+        ;;
+    check)
+        [[ $DRY == 0 && $YES == 0 && $BEFORE_NIGHTLY == 0 ]] || refuse "check only reads: it takes no -y, --dry-run or --before-nightly."
+        check "$name"
+        ;;
+    login)
+        [[ $BEFORE_NIGHTLY == 0 ]] || refuse "--before-nightly is up's: login loads nothing."
+        login_command "$name"
+        ;;
+    *) usage ;;
+esac

@@ -1,0 +1,1085 @@
+{
+    "description": "Every pair of states of each status machine (order, line, table, business_day, card_payment): expected.status for an allowed move, error illegal_transition for any other, staying put included.",
+    "cases": [
+        {
+            "name": "order: open to open",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: open to held",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "held"
+            },
+            "expected": {
+                "status": "held"
+            }
+        },
+        {
+            "name": "order: open to completed",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "completed"
+            },
+            "expected": {
+                "status": "completed"
+            }
+        },
+        {
+            "name": "order: open to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "cancelled"
+            },
+            "expected": {
+                "status": "cancelled"
+            }
+        },
+        {
+            "name": "order: open to voided",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "voided"
+            },
+            "expected": {
+                "status": "voided"
+            }
+        },
+        {
+            "name": "order: open to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: open to refunded",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: open to merged",
+            "input": {
+                "machine": "order",
+                "from": "open",
+                "to": "merged"
+            },
+            "expected": {
+                "status": "merged"
+            }
+        },
+        {
+            "name": "order: held to open",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "open"
+            },
+            "expected": {
+                "status": "open"
+            }
+        },
+        {
+            "name": "order: held to held",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: held to completed",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: held to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "cancelled"
+            },
+            "expected": {
+                "status": "cancelled"
+            }
+        },
+        {
+            "name": "order: held to voided",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: held to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: held to refunded",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: held to merged",
+            "input": {
+                "machine": "order",
+                "from": "held",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to open",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to held",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to completed",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to voided",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: completed to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "partially_refunded"
+            },
+            "expected": {
+                "status": "partially_refunded"
+            }
+        },
+        {
+            "name": "order: completed to refunded",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "refunded"
+            },
+            "expected": {
+                "status": "refunded"
+            }
+        },
+        {
+            "name": "order: completed to merged",
+            "input": {
+                "machine": "order",
+                "from": "completed",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to open",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to held",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to completed",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to voided",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to refunded",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: cancelled to merged",
+            "input": {
+                "machine": "order",
+                "from": "cancelled",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to open",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to held",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to completed",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to voided",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to refunded",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: voided to merged",
+            "input": {
+                "machine": "order",
+                "from": "voided",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to open",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to held",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to completed",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to voided",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: partially_refunded to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "partially_refunded"
+            },
+            "expected": {
+                "status": "partially_refunded"
+            }
+        },
+        {
+            "name": "order: partially_refunded to refunded",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "refunded"
+            },
+            "expected": {
+                "status": "refunded"
+            }
+        },
+        {
+            "name": "order: partially_refunded to merged",
+            "input": {
+                "machine": "order",
+                "from": "partially_refunded",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to open",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to held",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to completed",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to voided",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to refunded",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: refunded to merged",
+            "input": {
+                "machine": "order",
+                "from": "refunded",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to open",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to held",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "held"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to completed",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "completed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to cancelled",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "cancelled"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to voided",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to partially_refunded",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "partially_refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to refunded",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "refunded"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "order: merged to merged",
+            "input": {
+                "machine": "order",
+                "from": "merged",
+                "to": "merged"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: unsent to unsent",
+            "input": {
+                "machine": "line",
+                "from": "unsent",
+                "to": "unsent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: unsent to sent",
+            "input": {
+                "machine": "line",
+                "from": "unsent",
+                "to": "sent"
+            },
+            "expected": {
+                "status": "sent"
+            }
+        },
+        {
+            "name": "line: unsent to served",
+            "input": {
+                "machine": "line",
+                "from": "unsent",
+                "to": "served"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: unsent to voided",
+            "input": {
+                "machine": "line",
+                "from": "unsent",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: sent to unsent",
+            "input": {
+                "machine": "line",
+                "from": "sent",
+                "to": "unsent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: sent to sent",
+            "input": {
+                "machine": "line",
+                "from": "sent",
+                "to": "sent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: sent to served",
+            "input": {
+                "machine": "line",
+                "from": "sent",
+                "to": "served"
+            },
+            "expected": {
+                "status": "served"
+            }
+        },
+        {
+            "name": "line: sent to voided",
+            "input": {
+                "machine": "line",
+                "from": "sent",
+                "to": "voided"
+            },
+            "expected": {
+                "status": "voided"
+            }
+        },
+        {
+            "name": "line: served to unsent",
+            "input": {
+                "machine": "line",
+                "from": "served",
+                "to": "unsent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: served to sent",
+            "input": {
+                "machine": "line",
+                "from": "served",
+                "to": "sent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: served to served",
+            "input": {
+                "machine": "line",
+                "from": "served",
+                "to": "served"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: served to voided",
+            "input": {
+                "machine": "line",
+                "from": "served",
+                "to": "voided"
+            },
+            "expected": {
+                "status": "voided"
+            }
+        },
+        {
+            "name": "line: voided to unsent",
+            "input": {
+                "machine": "line",
+                "from": "voided",
+                "to": "unsent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: voided to sent",
+            "input": {
+                "machine": "line",
+                "from": "voided",
+                "to": "sent"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: voided to served",
+            "input": {
+                "machine": "line",
+                "from": "voided",
+                "to": "served"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "line: voided to voided",
+            "input": {
+                "machine": "line",
+                "from": "voided",
+                "to": "voided"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "table: free to free",
+            "input": {
+                "machine": "table",
+                "from": "free",
+                "to": "free"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "table: free to seated",
+            "input": {
+                "machine": "table",
+                "from": "free",
+                "to": "seated"
+            },
+            "expected": {
+                "status": "seated"
+            }
+        },
+        {
+            "name": "table: free to billed",
+            "input": {
+                "machine": "table",
+                "from": "free",
+                "to": "billed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "table: seated to free",
+            "input": {
+                "machine": "table",
+                "from": "seated",
+                "to": "free"
+            },
+            "expected": {
+                "status": "free"
+            }
+        },
+        {
+            "name": "table: seated to seated",
+            "input": {
+                "machine": "table",
+                "from": "seated",
+                "to": "seated"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "table: seated to billed",
+            "input": {
+                "machine": "table",
+                "from": "seated",
+                "to": "billed"
+            },
+            "expected": {
+                "status": "billed"
+            }
+        },
+        {
+            "name": "table: billed to free",
+            "input": {
+                "machine": "table",
+                "from": "billed",
+                "to": "free"
+            },
+            "expected": {
+                "status": "free"
+            }
+        },
+        {
+            "name": "table: billed to seated",
+            "input": {
+                "machine": "table",
+                "from": "billed",
+                "to": "seated"
+            },
+            "expected": {
+                "status": "seated"
+            }
+        },
+        {
+            "name": "table: billed to billed",
+            "input": {
+                "machine": "table",
+                "from": "billed",
+                "to": "billed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: not_opened to not_opened",
+            "input": {
+                "machine": "business_day",
+                "from": "not_opened",
+                "to": "not_opened"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: not_opened to open",
+            "input": {
+                "machine": "business_day",
+                "from": "not_opened",
+                "to": "open"
+            },
+            "expected": {
+                "status": "open"
+            }
+        },
+        {
+            "name": "business_day: not_opened to closing",
+            "input": {
+                "machine": "business_day",
+                "from": "not_opened",
+                "to": "closing"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: not_opened to closed",
+            "input": {
+                "machine": "business_day",
+                "from": "not_opened",
+                "to": "closed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: open to not_opened",
+            "input": {
+                "machine": "business_day",
+                "from": "open",
+                "to": "not_opened"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: open to open",
+            "input": {
+                "machine": "business_day",
+                "from": "open",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: open to closing",
+            "input": {
+                "machine": "business_day",
+                "from": "open",
+                "to": "closing"
+            },
+            "expected": {
+                "status": "closing"
+            }
+        },
+        {
+            "name": "business_day: open to closed",
+            "input": {
+                "machine": "business_day",
+                "from": "open",
+                "to": "closed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closing to not_opened",
+            "input": {
+                "machine": "business_day",
+                "from": "closing",
+                "to": "not_opened"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closing to open",
+            "input": {
+                "machine": "business_day",
+                "from": "closing",
+                "to": "open"
+            },
+            "expected": {
+                "status": "open"
+            }
+        },
+        {
+            "name": "business_day: closing to closing",
+            "input": {
+                "machine": "business_day",
+                "from": "closing",
+                "to": "closing"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closing to closed",
+            "input": {
+                "machine": "business_day",
+                "from": "closing",
+                "to": "closed"
+            },
+            "expected": {
+                "status": "closed"
+            }
+        },
+        {
+            "name": "business_day: closed to not_opened",
+            "input": {
+                "machine": "business_day",
+                "from": "closed",
+                "to": "not_opened"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closed to open",
+            "input": {
+                "machine": "business_day",
+                "from": "closed",
+                "to": "open"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closed to closing",
+            "input": {
+                "machine": "business_day",
+                "from": "closed",
+                "to": "closing"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "business_day: closed to closed",
+            "input": {
+                "machine": "business_day",
+                "from": "closed",
+                "to": "closed"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: waiting to waiting",
+            "input": {
+                "machine": "card_payment",
+                "from": "waiting",
+                "to": "waiting"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: waiting to approved",
+            "input": {
+                "machine": "card_payment",
+                "from": "waiting",
+                "to": "approved"
+            },
+            "expected": {
+                "status": "approved"
+            }
+        },
+        {
+            "name": "card_payment: waiting to declined",
+            "input": {
+                "machine": "card_payment",
+                "from": "waiting",
+                "to": "declined"
+            },
+            "expected": {
+                "status": "declined"
+            }
+        },
+        {
+            "name": "card_payment: approved to waiting",
+            "input": {
+                "machine": "card_payment",
+                "from": "approved",
+                "to": "waiting"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: approved to approved",
+            "input": {
+                "machine": "card_payment",
+                "from": "approved",
+                "to": "approved"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: approved to declined",
+            "input": {
+                "machine": "card_payment",
+                "from": "approved",
+                "to": "declined"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: declined to waiting",
+            "input": {
+                "machine": "card_payment",
+                "from": "declined",
+                "to": "waiting"
+            },
+            "expected": {
+                "status": "waiting"
+            }
+        },
+        {
+            "name": "card_payment: declined to approved",
+            "input": {
+                "machine": "card_payment",
+                "from": "declined",
+                "to": "approved"
+            },
+            "error": "illegal_transition"
+        },
+        {
+            "name": "card_payment: declined to declined",
+            "input": {
+                "machine": "card_payment",
+                "from": "declined",
+                "to": "declined"
+            },
+            "error": "illegal_transition"
+        }
+    ]
+}

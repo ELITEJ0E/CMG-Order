@@ -1,0 +1,102 @@
+{
+  "radius-2": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 2
+  },
+  "radius-4": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 4
+  },
+  "radius-6": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 6
+  },
+  "radius-8": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 8
+  },
+  "radius-10": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 10
+  },
+  "radius-12": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 12
+  },
+  "radius-16": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 16
+  },
+  "radius-24": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 24
+  },
+  "radius-32": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 32
+  },
+  "radius-infinite": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.hiddenFromPublishing": true
+    },
+    "$type": "number",
+    "$value": 9999
+  }
+}

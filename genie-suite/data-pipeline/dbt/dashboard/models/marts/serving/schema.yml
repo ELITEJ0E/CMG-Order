@@ -1,0 +1,192 @@
+version: 2
+
+models:
+  - name: mart_serving_daily_sales_by_outlet
+    description: >
+      mart_daily_sales_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+
+  - name: mart_serving_hourly_sales_by_outlet
+    description: >
+      mart_hourly_sales_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+
+  - name: mart_serving_monthly_sales_by_outlet
+    description: >
+      mart_monthly_sales_by_outlet up to now, in its columns: every batch row plus the
+      speed layer's days after the Tenant's latest built_through_date. A month
+      still open has a batch row and a speed row per key, so sum by month.
+
+  - name: mart_serving_daily_sales_by_payment_method
+    description: >
+      mart_daily_sales_by_payment_method up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - payment_method
+
+  - name: mart_serving_hourly_sales_by_payment_method
+    description: >
+      mart_hourly_sales_by_payment_method up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - payment_method
+
+  - name: mart_serving_monthly_sales_by_payment_method
+    description: >
+      mart_monthly_sales_by_payment_method up to now, in its columns: every batch row plus the
+      speed layer's days after the Tenant's latest built_through_date. A month
+      still open has a batch row and a speed row per key, so sum by month.
+
+  - name: mart_serving_daily_order_cancellations_by_outlet
+    description: >
+      mart_daily_order_cancellations_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - order_status
+
+  - name: mart_serving_hourly_order_cancellations_by_outlet
+    description: >
+      mart_hourly_order_cancellations_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - order_status
+
+  - name: mart_serving_hourly_order_lifecycle_by_outlet
+    description: >
+      mart_hourly_order_lifecycle_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+
+  - name: mart_serving_daily_menu_performance_by_outlet
+    description: >
+      mart_daily_menu_performance_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+
+  - name: mart_serving_hourly_menu_performance_by_outlet
+    description: >
+      mart_hourly_menu_performance_by_outlet up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - product_id
+            - category_name
+
+  - name: mart_serving_monthly_menu_performance_by_outlet
+    description: >
+      mart_monthly_menu_performance_by_outlet up to now, in its columns: every batch row plus the
+      speed layer's days after the Tenant's latest built_through_date. A month
+      still open has a batch row and a speed row per key, so sum by month.
+
+  - name: mart_serving_daily_menu_subcategory
+    description: >
+      mart_daily_menu_subcategory up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - outlet_id
+            - channel
+            - order_type
+            - subcategory
+
+  - name: mart_serving_hourly_menu_subcategory
+    description: >
+      mart_hourly_menu_subcategory up to now, in its columns: closed days from the batch mart
+      (up to batch_watermark) and open days from the speed layer (after it).
+      The two never overlap, so no row is counted twice.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - business_date
+            - hour
+            - outlet_id
+            - channel
+            - order_type
+            - subcategory
+
+  - name: mart_serving_monthly_menu_subcategory
+    description: >
+      mart_monthly_menu_subcategory up to now, in its columns: every batch row plus the
+      speed layer's days after the Tenant's latest built_through_date. A month
+      still open has a batch row and a speed row per key, so sum by month.

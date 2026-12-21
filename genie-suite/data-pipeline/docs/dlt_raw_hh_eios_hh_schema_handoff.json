@@ -1,0 +1,888 @@
+{
+  "dataset_name": "raw_hh_eios",
+  "generated_at": "2026-09-08T08:02:00.856059Z",
+  "tables": {
+    "mst_item": {
+      "source_table": "mst_item",
+      "normalized_table": "mst_item",
+      "primary_key": [
+        "item_id"
+      ],
+      "source_primary_key": [
+        "item_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "item_id": "bigint",
+        "item_code": "text",
+        "category_id": "bigint",
+        "item_type": "text",
+        "is_sellable": "bool",
+        "has_serving_styles": "bool",
+        "tax_profile_id": "bigint",
+        "sc_profile_id": "bigint",
+        "makeline_flow_id": "bigint",
+        "is_active": "bool",
+        "is_published": "bool",
+        "publish_version": "bigint",
+        "created_by": "text",
+        "created_at": "timestamp",
+        "updated_at": "timestamp",
+        "published_at": "timestamp"
+      }
+    },
+    "txn_order": {
+      "source_table": "txn_order",
+      "normalized_table": "txn_order",
+      "primary_key": [
+        "order_id"
+      ],
+      "source_primary_key": [
+        "order_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "order_id": "bigint",
+        "order_no": "text",
+        "store_id": "text",
+        "channel_id": "text",
+        "service_type_id": "text",
+        "session_id": "bigint",
+        "customer_id": "bigint",
+        "tier_id": "text",
+        "order_status": "text",
+        "queue_number": "text",
+        "pax_count": "bigint",
+        "currency_code": "text",
+        "subtotal": "decimal",
+        "modifier_total": "decimal",
+        "combo_saving": "decimal",
+        "promo_discount": "decimal",
+        "rounding_adj": "decimal",
+        "taxable_amount": "decimal",
+        "tax_amount": "decimal",
+        "service_charge": "decimal",
+        "grand_total": "decimal",
+        "amount_paid": "decimal",
+        "change_given": "decimal",
+        "payment_status": "text",
+        "cashier_id": "text",
+        "submitted_at": "timestamp",
+        "kitchen_at": "timestamp",
+        "ready_at": "timestamp",
+        "completed_at": "timestamp",
+        "order_remarks": "text",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "txn_order_item": {
+      "source_table": "txn_order_item",
+      "normalized_table": "txn_order_item",
+      "primary_key": [
+        "order_item_id"
+      ],
+      "source_primary_key": [
+        "order_item_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "order_item_id": "bigint",
+        "order_id": "bigint",
+        "line_no": "bigint",
+        "item_id": "bigint",
+        "item_code": "text",
+        "item_name": "text",
+        "item_type": "text",
+        "variant_id": "bigint",
+        "sku_code": "text",
+        "variant_label": "text",
+        "quantity": "decimal",
+        "unit_price": "decimal",
+        "modifier_total": "decimal",
+        "discount_amount": "decimal",
+        "line_total": "decimal",
+        "is_voided": "bool",
+        "created_at": "timestamp",
+        "base_unit_price": "decimal",
+        "price_adjustment_code": "text",
+        "price_adjustment_rate": "decimal"
+      }
+    },
+    "mst_category": {
+      "source_table": "mst_category",
+      "normalized_table": "mst_category",
+      "primary_key": [
+        "category_id"
+      ],
+      "source_primary_key": [
+        "category_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "category_id": "bigint",
+        "category_code": "text",
+        "parent_id": "bigint",
+        "icon_key": "text",
+        "display_seq": "bigint",
+        "is_active": "bool",
+        "created_by": "text",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_category_content": {
+      "source_table": "mst_category_content",
+      "normalized_table": "mst_category_content",
+      "primary_key": [
+        "content_id"
+      ],
+      "source_primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "content_id": "bigint",
+        "category_id": "bigint",
+        "language_id": "text",
+        "category_name": "text"
+      }
+    },
+    "mst_channel": {
+      "source_table": "mst_channel",
+      "normalized_table": "mst_channel",
+      "primary_key": [
+        "channel_id"
+      ],
+      "source_primary_key": [
+        "channel_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "channel_id": "text",
+        "channel_name": "text",
+        "channel_type": "text",
+        "supports_tiers": "bool",
+        "is_active": "bool",
+        "sort_order": "bigint"
+      }
+    },
+    "mst_combo_header": {
+      "source_table": "mst_combo_header",
+      "normalized_table": "mst_combo_header",
+      "primary_key": [
+        "combo_id"
+      ],
+      "source_primary_key": [
+        "combo_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "combo_id": "bigint",
+        "item_id": "bigint",
+        "combo_code": "text",
+        "combo_type": "text",
+        "bundle_price": "decimal",
+        "value_code": "text",
+        "max_slots": "bigint",
+        "is_active": "bool",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_combo_slot": {
+      "source_table": "mst_combo_slot",
+      "normalized_table": "mst_combo_slot",
+      "primary_key": [
+        "slot_id"
+      ],
+      "source_primary_key": [
+        "slot_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "slot_id": "bigint",
+        "combo_id": "bigint",
+        "slot_name": "text",
+        "slot_description": "text",
+        "is_required": "bool",
+        "min_qty": "bigint",
+        "max_qty": "bigint",
+        "sort_order": "bigint",
+        "default_size_id": "bigint",
+        "is_active": "bool"
+      }
+    },
+    "mst_combo_slot_item": {
+      "source_table": "mst_combo_slot_item",
+      "normalized_table": "mst_combo_slot_item",
+      "primary_key": [
+        "slot_item_id"
+      ],
+      "source_primary_key": [
+        "slot_item_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "slot_item_id": "bigint",
+        "slot_id": "bigint",
+        "item_id": "bigint",
+        "upcharge_amount": "decimal",
+        "is_default": "bool",
+        "is_active": "bool",
+        "sort_order": "bigint"
+      }
+    },
+    "mst_item_content": {
+      "source_table": "mst_item_content",
+      "normalized_table": "mst_item_content",
+      "primary_key": [
+        "content_id"
+      ],
+      "source_primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "content_id": "bigint",
+        "item_id": "bigint",
+        "language_id": "text",
+        "display_name": "text",
+        "pos_short_name": "text",
+        "kds_display_text": "text",
+        "short_description": "text",
+        "long_description": "text",
+        "marketing_text": "text"
+      }
+    },
+    "mst_item_modifier_group": {
+      "source_table": "mst_item_modifier_group",
+      "normalized_table": "mst_item_modifier_group",
+      "primary_key": [
+        "item_group_id"
+      ],
+      "source_primary_key": [
+        "item_group_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "item_group_id": "bigint",
+        "item_id": "bigint",
+        "group_id": "bigint",
+        "scope": "text",
+        "sort_order": "bigint",
+        "is_active": "bool"
+      }
+    },
+    "mst_language": {
+      "source_table": "mst_language",
+      "normalized_table": "mst_language",
+      "primary_key": [
+        "language_id"
+      ],
+      "source_primary_key": [
+        "language_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "language_id": "text",
+        "language_name": "text",
+        "native_name": "text",
+        "flag_emoji": "text",
+        "is_default": "bool",
+        "is_active": "bool",
+        "sort_order": "bigint",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_menu_setting": {
+      "source_table": "mst_menu_setting",
+      "normalized_table": "mst_menu_setting",
+      "primary_key": [
+        "setting_key"
+      ],
+      "source_primary_key": [
+        "setting_key"
+      ],
+      "incremental_cursor": "updated_at",
+      "source_incremental_cursor": "updated_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "setting_key": "text",
+        "setting_value": "text",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_modifier_group": {
+      "source_table": "mst_modifier_group",
+      "normalized_table": "mst_modifier_group",
+      "primary_key": [
+        "group_id"
+      ],
+      "source_primary_key": [
+        "group_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "group_id": "bigint",
+        "group_code": "text",
+        "selection_type": "text",
+        "min_selection": "bigint",
+        "max_selection": "bigint",
+        "is_required": "bool",
+        "is_active": "bool",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_modifier_group_content": {
+      "source_table": "mst_modifier_group_content",
+      "normalized_table": "mst_modifier_group_content",
+      "primary_key": [
+        "content_id"
+      ],
+      "source_primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "content_id": "bigint",
+        "group_id": "bigint",
+        "language_id": "text",
+        "group_name": "text"
+      }
+    },
+    "mst_modifier_group_item": {
+      "source_table": "mst_modifier_group_item",
+      "normalized_table": "mst_modifier_group_item",
+      "primary_key": [
+        "group_item_id"
+      ],
+      "source_primary_key": [
+        "group_item_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "group_item_id": "bigint",
+        "group_id": "bigint",
+        "modifier_id": "bigint",
+        "is_active": "bool",
+        "sort_order": "bigint"
+      }
+    },
+    "mst_modifier_item": {
+      "source_table": "mst_modifier_item",
+      "normalized_table": "mst_modifier_item",
+      "primary_key": [
+        "modifier_id"
+      ],
+      "source_primary_key": [
+        "modifier_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "modifier_id": "bigint",
+        "group_id": "bigint",
+        "source_item_id": "bigint",
+        "modifier_code": "text",
+        "is_default": "bool",
+        "flat_upcharge": "decimal",
+        "upcharge_mode": "text",
+        "is_active": "bool",
+        "sort_order": "bigint"
+      }
+    },
+    "mst_modifier_item_content": {
+      "source_table": "mst_modifier_item_content",
+      "normalized_table": "mst_modifier_item_content",
+      "primary_key": [
+        "content_id"
+      ],
+      "source_primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "content_id": "bigint",
+        "modifier_id": "bigint",
+        "language_id": "text",
+        "modifier_name": "text"
+      }
+    },
+    "mst_price_tier": {
+      "source_table": "mst_price_tier",
+      "normalized_table": "mst_price_tier",
+      "primary_key": [
+        "tier_id"
+      ],
+      "source_primary_key": [
+        "tier_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "tier_id": "text",
+        "tier_name": "text",
+        "tier_label": "text",
+        "color_hex": "text",
+        "is_default": "bool",
+        "is_active": "bool",
+        "sort_order": "bigint"
+      }
+    },
+    "mst_product_variant": {
+      "source_table": "mst_product_variant",
+      "normalized_table": "mst_product_variant",
+      "primary_key": [
+        "variant_id"
+      ],
+      "source_primary_key": [
+        "variant_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "variant_id": "bigint",
+        "item_id": "bigint",
+        "sku_code": "text",
+        "display_name": "text",
+        "base_price_delta": "decimal",
+        "stock_sku": "text",
+        "is_hidden_standard": "bool",
+        "is_recipe_enabled": "bool",
+        "is_active": "bool",
+        "is_sellable": "bool"
+      }
+    },
+    "mst_service_charge_profile": {
+      "source_table": "mst_service_charge_profile",
+      "normalized_table": "mst_service_charge_profile",
+      "primary_key": [
+        "sc_profile_id"
+      ],
+      "source_primary_key": [
+        "sc_profile_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "sc_profile_id": "bigint",
+        "profile_name": "text",
+        "charge_rate": "decimal",
+        "is_active": "bool"
+      }
+    },
+    "mst_service_type": {
+      "source_table": "mst_service_type",
+      "normalized_table": "mst_service_type",
+      "primary_key": [
+        "service_type_id"
+      ],
+      "source_primary_key": [
+        "service_type_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "service_type_id": "text",
+        "service_name": "text",
+        "is_active": "bool"
+      }
+    },
+    "mst_store": {
+      "source_table": "mst_store",
+      "normalized_table": "mst_store",
+      "primary_key": [
+        "store_id"
+      ],
+      "source_primary_key": [
+        "store_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "store_id": "text",
+        "store_code": "text",
+        "store_name": "text",
+        "store_type": "text",
+        "city": "text",
+        "state": "text",
+        "country": "text",
+        "timezone": "text",
+        "is_active": "bool",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "mst_tax_profile": {
+      "source_table": "mst_tax_profile",
+      "normalized_table": "mst_tax_profile",
+      "primary_key": [
+        "tax_profile_id"
+      ],
+      "source_primary_key": [
+        "tax_profile_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "tax_profile_id": "bigint",
+        "profile_name": "text",
+        "tax_rate": "decimal",
+        "tax_type": "text",
+        "is_inclusive": "bool",
+        "is_active": "bool"
+      }
+    },
+    "mst_customer": {
+      "source_table": "mst_customer",
+      "normalized_table": "mst_customer",
+      "primary_key": [
+        "customer_id"
+      ],
+      "source_primary_key": [
+        "customer_id"
+      ],
+      "incremental_cursor": "joined_at",
+      "source_incremental_cursor": "joined_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "customer_id": "bigint",
+        "customer_code": "text",
+        "full_name": "text",
+        "phone": "text",
+        "preferred_lang": "text",
+        "membership_tier": "text",
+        "price_tier_id": "text",
+        "loyalty_points": "bigint",
+        "lifetime_spend": "decimal",
+        "is_active": "bool",
+        "joined_at": "timestamp",
+        "last_visit": "timestamp",
+        "birth_of_date": "timestamp",
+        "average_spend": "decimal",
+        "last_spend": "decimal",
+        "last_visit_days": "bigint",
+        "total_visits": "bigint"
+      }
+    },
+    "mst_payment_method": {
+      "source_table": "mst_payment_method",
+      "normalized_table": "mst_payment_method",
+      "primary_key": [
+        "method_id"
+      ],
+      "source_primary_key": [
+        "method_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "method_id": "bigint",
+        "method_code": "text",
+        "method_name": "text",
+        "method_type": "text",
+        "is_active": "bool"
+      }
+    },
+    "mst_transaction_store": {
+      "source_table": "mst_transaction_store",
+      "normalized_table": "mst_transaction_store",
+      "primary_key": [
+        "store_id"
+      ],
+      "source_primary_key": [
+        "store_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "store_id": "text",
+        "store_code": "text",
+        "store_name": "text",
+        "store_type": "text",
+        "city": "text",
+        "state": "text",
+        "currency_code": "text",
+        "timezone": "text",
+        "is_active": "bool"
+      }
+    },
+    "txn_payment": {
+      "source_table": "txn_payment",
+      "normalized_table": "txn_payment",
+      "primary_key": [
+        "payment_id"
+      ],
+      "source_primary_key": [
+        "payment_id"
+      ],
+      "incremental_cursor": "paid_at",
+      "source_incremental_cursor": "paid_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "payment_id": "bigint",
+        "order_id": "bigint",
+        "payment_no": "text",
+        "payment_status": "text",
+        "paid_amount": "decimal",
+        "paid_at": "timestamp"
+      }
+    },
+    "txn_payment_line": {
+      "source_table": "txn_payment_line",
+      "normalized_table": "txn_payment_line",
+      "primary_key": [
+        "payment_line_id"
+      ],
+      "source_primary_key": [
+        "payment_line_id"
+      ],
+      "incremental_cursor": null,
+      "source_incremental_cursor": null,
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "payment_line_id": "bigint",
+        "payment_id": "bigint",
+        "method_id": "bigint",
+        "method_code": "text",
+        "amount": "decimal",
+        "reference_no": "text"
+      }
+    },
+    "item_variant_price": {
+      "source_table": "item_variant_price",
+      "normalized_table": "item_variant_price",
+      "primary_key": [
+        "price_id"
+      ],
+      "source_primary_key": [
+        "price_id"
+      ],
+      "incremental_cursor": "effective_from",
+      "source_incremental_cursor": "effective_from",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "price_id": "bigint",
+        "item_id": "bigint",
+        "variant_id": "bigint",
+        "channel_id": "text",
+        "tier_id": "text",
+        "store_id": "text",
+        "service_type_id": "text",
+        "price": "decimal",
+        "effective_from": "date",
+        "effective_until": "date",
+        "is_active": "bool"
+      }
+    },
+    "promo_campaign": {
+      "source_table": "promo_campaign",
+      "normalized_table": "promo_campaign",
+      "primary_key": [
+        "campaign_id"
+      ],
+      "source_primary_key": [
+        "campaign_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "campaign_id": "bigint",
+        "campaign_code": "text",
+        "campaign_name": "text",
+        "campaign_type": "text",
+        "percent_discount": "decimal",
+        "minimum_spend": "decimal",
+        "reward_item_id": "bigint",
+        "reward_quantity": "bigint",
+        "start_date": "date",
+        "end_date": "date",
+        "start_time": "time",
+        "end_time": "time",
+        "days_of_week": "text",
+        "is_stackable": "bool",
+        "priority": "bigint",
+        "is_active": "bool",
+        "store_ids": "text",
+        "region_codes": "text",
+        "trigger_item_id": "bigint",
+        "trigger_quantity": "bigint",
+        "companion_item_id": "bigint",
+        "companion_quantity": "bigint",
+        "reward_discount_type": "text",
+        "reward_discount_value": "decimal",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    },
+    "promo_campaign_type": {
+      "source_table": "promo_campaign_type",
+      "normalized_table": "promo_campaign_type",
+      "primary_key": [
+        "type_code"
+      ],
+      "source_primary_key": [
+        "type_code"
+      ],
+      "incremental_cursor": "updated_at",
+      "source_incremental_cursor": "updated_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "type_code": "text",
+        "type_name": "text",
+        "description": "text",
+        "is_active": "bool",
+        "sort_order": "bigint",
+        "updated_at": "timestamp"
+      }
+    },
+    "promo_discount_rule": {
+      "source_table": "promo_discount_rule",
+      "normalized_table": "promo_discount_rule",
+      "primary_key": [
+        "discount_id"
+      ],
+      "source_primary_key": [
+        "discount_id"
+      ],
+      "incremental_cursor": "created_at",
+      "source_incremental_cursor": "created_at",
+      "columns": {
+        "tenant_id": "bigint",
+        "data_source_id": "bigint",
+        "ingested_at": "timestamp",
+        "discount_id": "bigint",
+        "discount_code": "text",
+        "discount_name": "text",
+        "discount_type": "text",
+        "discount_value": "decimal",
+        "minimum_spend": "decimal",
+        "maximum_discount": "decimal",
+        "is_stackable": "bool",
+        "valid_from": "date",
+        "valid_until": "date",
+        "channel_ids": "text",
+        "days_of_week": "text",
+        "start_time": "time",
+        "end_time": "time",
+        "store_ids": "text",
+        "region_codes": "text",
+        "issuance_mode": "text",
+        "apply_to": "text",
+        "item_ids": "text",
+        "is_active": "bool",
+        "created_at": "timestamp",
+        "updated_at": "timestamp"
+      }
+    }
+  }
+}

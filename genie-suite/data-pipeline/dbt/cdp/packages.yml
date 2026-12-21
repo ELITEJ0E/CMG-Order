@@ -1,0 +1,3 @@
+# The macros shared with the Dashboard's project, and through them dbt_utils.
+packages:
+  - local: ../shared

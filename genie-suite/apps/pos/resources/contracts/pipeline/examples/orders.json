@@ -1,0 +1,240 @@
+{
+    "orders": [
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a001",
+            "order_version": 5,
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-10",
+            "placed_at": "2026-12-10T03:58:12.410Z",
+            "completed_at": "2026-12-10T04:02:40.118Z",
+            "voided_at": null,
+            "captured_offline": false,
+            "channel": "pos",
+            "order_type": "takeaway",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000001b01",
+                    "item_id": "0193a000-0000-7000-8000-000000300020",
+                    "category_id": "0193a000-0000-7000-8000-000000000206",
+                    "qty": 2,
+                    "unit_price": 1180,
+                    "promotion_discount": 0,
+                    "net": 2360
+                },
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000001b02",
+                    "item_id": "0193a000-0000-7000-8000-000000300030",
+                    "category_id": "0193a000-0000-7000-8000-000000000208",
+                    "qty": 1,
+                    "unit_price": 850,
+                    "promotion_discount": 0,
+                    "net": 850
+                }
+            ],
+            "totals": {
+                "gross": 3210,
+                "promotion_discount": 0,
+                "service_charge": 0,
+                "tax": 193,
+                "collected": 3405,
+                "currency": "MYR"
+            },
+            "payments": [
+                {
+                    "method": "cash",
+                    "provider": null,
+                    "amount": 3405
+                }
+            ]
+        },
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a002",
+            "order_version": 9,
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-10",
+            "placed_at": "2026-12-10T04:15:03.902Z",
+            "completed_at": "2026-12-10T05:21:47.630Z",
+            "voided_at": null,
+            "captured_offline": false,
+            "channel": "pos",
+            "order_type": "dine_in",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000002b01",
+                    "item_id": "0193a000-0000-7000-8000-000000300002",
+                    "category_id": "0193a000-0000-7000-8000-000000000201",
+                    "qty": 2,
+                    "unit_price": 2580,
+                    "promotion_discount": 500,
+                    "net": 4660
+                },
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000002b02",
+                    "item_id": "0193a000-0000-7000-8000-000000300010",
+                    "category_id": "0193a000-0000-7000-8000-000000000203",
+                    "qty": 1,
+                    "unit_price": 2370,
+                    "promotion_discount": 0,
+                    "net": 2370
+                },
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000002b03",
+                    "item_id": "0193a000-0000-7000-8000-000000300030",
+                    "category_id": "0193a000-0000-7000-8000-000000000208",
+                    "qty": 2,
+                    "unit_price": 850,
+                    "promotion_discount": 0,
+                    "net": 1700
+                }
+            ],
+            "totals": {
+                "gross": 9230,
+                "promotion_discount": 500,
+                "service_charge": 873,
+                "tax": 576,
+                "collected": 10179,
+                "currency": "MYR"
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "provider": "Visa",
+                    "amount": 10179
+                }
+            ]
+        },
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a003",
+            "order_version": 11,
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-10",
+            "placed_at": "2026-12-10T04:40:55.214Z",
+            "completed_at": "2026-12-10T06:02:19.007Z",
+            "voided_at": null,
+            "captured_offline": false,
+            "channel": "pos",
+            "order_type": "dine_in",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000003b01",
+                    "item_id": "0193a000-0000-7000-8000-000000300010",
+                    "category_id": "0193a000-0000-7000-8000-000000000203",
+                    "qty": 2,
+                    "unit_price": 2370,
+                    "promotion_discount": 0,
+                    "net": 4740
+                },
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000003b02",
+                    "item_id": "0193a000-0000-7000-8000-000000300020",
+                    "category_id": "0193a000-0000-7000-8000-000000000206",
+                    "qty": 2,
+                    "unit_price": 1180,
+                    "promotion_discount": 0,
+                    "net": 2360
+                }
+            ],
+            "totals": {
+                "gross": 7100,
+                "promotion_discount": 0,
+                "service_charge": 710,
+                "tax": 469,
+                "collected": 8279,
+                "currency": "MYR"
+            },
+            "payments": [
+                {
+                    "method": "ewallet",
+                    "provider": "Touch 'n Go eWallet",
+                    "amount": 4139
+                },
+                {
+                    "method": "cash",
+                    "provider": null,
+                    "amount": 4140
+                }
+            ]
+        },
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a004",
+            "order_version": 6,
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-10",
+            "placed_at": "2026-12-10T06:10:31.550Z",
+            "completed_at": null,
+            "voided_at": "2026-12-10T06:34:08.391Z",
+            "captured_offline": false,
+            "channel": "pos",
+            "order_type": "dine_in",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000004b01",
+                    "item_id": "0193a000-0000-7000-8000-000000300002",
+                    "category_id": "0193a000-0000-7000-8000-000000000201",
+                    "qty": 1,
+                    "unit_price": 2580,
+                    "promotion_discount": 0,
+                    "net": 2580
+                },
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000004b02",
+                    "item_id": "0193a000-0000-7000-8000-000000300030",
+                    "category_id": "0193a000-0000-7000-8000-000000000208",
+                    "qty": 1,
+                    "unit_price": 850,
+                    "promotion_discount": 0,
+                    "net": 850
+                }
+            ],
+            "totals": {
+                "gross": 3430,
+                "promotion_discount": 0,
+                "service_charge": 343,
+                "tax": 226,
+                "collected": 0,
+                "currency": "MYR"
+            },
+            "payments": []
+        },
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a005",
+            "order_version": 6,
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-10",
+            "placed_at": "2026-12-10T09:12:44.081Z",
+            "completed_at": "2026-12-10T09:14:02.775Z",
+            "voided_at": null,
+            "captured_offline": false,
+            "channel": "pos",
+            "order_type": "takeaway",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000005b01",
+                    "item_id": "0193a000-0000-7000-8000-000000300020",
+                    "category_id": "0193a000-0000-7000-8000-000000000206",
+                    "qty": 3,
+                    "unit_price": 1180,
+                    "promotion_discount": 0,
+                    "net": 3540
+                }
+            ],
+            "totals": {
+                "gross": 3540,
+                "promotion_discount": 0,
+                "service_charge": 0,
+                "tax": 212,
+                "collected": 3752,
+                "currency": "MYR"
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "provider": "Mastercard",
+                    "amount": 3752
+                }
+            ]
+        }
+    ],
+    "cursor": "djE6b3JkZXJzOjAxOTNhMDAwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDAwMTo1OA",
+    "has_more": false
+}

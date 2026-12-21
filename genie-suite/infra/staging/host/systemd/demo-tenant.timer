@@ -1,0 +1,15 @@
+# Starts demo-tenant.service at 02:00 Kuala Lumpur, an hour before the runner's nightly (03:00, PIPELINE_NIGHTLY_AT in
+# infra/docker/docker-compose.yml), which then loads the Demo Tenants and builds pool_1 as for any Tenant. Installed by
+# infra/staging/README.md (Demo Tenants).
+#
+# Not Persistent: a run missed while the host was down is not caught up at boot, where it would start before the stack
+# is ready, or inside the nightly's window (03:00 to 06:00), rewriting the files a full_sync reads. The next 02:00 run
+# adds every missed day. To add them now, in the Dashboard too: bin/demo-tenant up <name> --stack compose, by hand.
+[Unit]
+Description=Demo Tenants at 02:00 Kuala Lumpur
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Asia/Kuala_Lumpur
+
+[Install]
+WantedBy=timers.target

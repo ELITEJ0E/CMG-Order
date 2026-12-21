@@ -1,0 +1,725 @@
+/**
+ * Midfi component styling for the Vue dashboard shell + panels.
+ * The shared Genie theme (token remapping, the app shell, Panel, PanelEmpty, InfoTip) lives in
+ * @genie/ui/theme.css (midfi is the only theme); this file no longer scopes under [data-midfi].
+ */
+
+[data-dashboard] {
+  gap: var(--sp-3);
+  font-size: var(--t-body);
+  container-type: inline-size;
+}
+
+/* The page's inset, the kit's --pad-work (24px, 16px on a phone); the pinned filter bar reaches out over it (hi-fi.css .filter-bar). */
+[data-midfi-content] {
+  --page-pad: var(--pad-work);
+
+  padding: var(--page-pad) !important;
+}
+
+/* Sentiment text — Midfi .goodv / .warnv */
+.goodv {
+  font-weight: 700;
+  color: var(--good);
+}
+
+.warnv {
+  font-weight: 700;
+  color: var(--warn);
+}
+
+.midfi-onm {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Monthly YoY bars */
+
+.midfi-empty-mart {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink3);
+}
+
+/* Section tabs — midfi segmented control (.tabs): recessed track + raised white pill.
+   Midfi comment: track stays neutral; active state is white lift + accent WORD. */
+.midfi-tabs [data-slot="tabs-list"] {
+  display: inline-flex;
+  height: auto;
+  max-width: 100%;
+  width: fit-content;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  margin-bottom: 0;
+  padding: 4px;
+  overflow-x: auto;
+  background: var(--seg-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: none;
+}
+
+.midfi-tabs [data-slot="tabs-trigger"] {
+  flex: 0 0 auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--r-chip);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink2);
+  font-size: var(--t-body);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.midfi-tabs [data-slot="tabs-trigger"]:hover:not([data-state="active"]) {
+  background: rgb(255 255 255 / 55%);
+  color: var(--ink);
+}
+
+.midfi-tabs [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--card-bg);
+  color: var(--beely-blue);
+  font-weight: 700;
+  border: none;
+  box-shadow:
+    0 1px 2px rgb(17 24 39 / 6%),
+    0 2px 5px rgb(17 24 39 / 9%);
+}
+
+/* Tables */
+.midfi-tblwrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.midfi-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-body);
+}
+
+.midfi-tbl th {
+  padding: 8px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+}
+
+.midfi-tbl td {
+  padding: 8px;
+  font-weight: 500;
+  color: var(--ink2);
+  border-bottom: 1px solid var(--line2);
+}
+
+.midfi-tbl th.r,
+.midfi-tbl td.r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.midfi-tbl th:first-child,
+.midfi-tbl td:first-child {
+  padding-left: 0;
+}
+
+/* Outlet status dots */
+.midfi-odot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.28);
+}
+
+.midfi-odot.crit {
+  background: var(--st-down);
+}
+
+.midfi-odot.watch {
+  background: var(--warn-mark);
+}
+
+.midfi-odot.healthy {
+  background: var(--st-up);
+}
+
+/* Member stacked trend — midfi W.trend clip-path column (rx ≈ 30% bar width). */
+.midfi-member-stacked [class*='barGroup']:not([class*='Exit']) {
+  clip-path: inset(0 round 10px);
+}
+
+/* Member growth trend — cap at midfi W.trend H=260 (720×264 viewBox). */
+.midfi-member-stacked.midfi-trendwrap {
+  max-height: 264px;
+}
+
+/* Channel rank bars — Midfi .rankbars */
+.midfi-rankbars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  max-width: 780px;
+  container-type: inline-size;
+}
+
+.midfi-rb-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line2);
+  font-size: 13.5px;
+}
+
+.midfi-rb-row:first-child {
+  border-top: none;
+}
+
+.midfi-rb-k {
+  flex: 0 0 auto;
+  width: 110px;
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.midfi-rb-track {
+  flex: 1;
+  min-width: 40px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line2);
+}
+
+.midfi-rb-track > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--bar);
+}
+
+.midfi-rb-v {
+  width: 88px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+
+.midfi-rb-p {
+  width: 52px;
+  font-size: var(--t-body);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink3);
+  text-align: right;
+}
+
+.midfi-rb-head {
+  padding-bottom: 6px;
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+.midfi-rb-head .midfi-rb-track {
+  background: none;
+}
+
+.midfi-rb-head .midfi-rb-k,
+.midfi-rb-head .midfi-rb-v,
+.midfi-rb-head .midfi-rb-p {
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+/*
+ * Narrow rank bars: label, figure and share on the first line; the bar and the
+ * change under them. A fixed last column keeps every row's figures aligned.
+ */
+@container (max-width: 440px) {
+  .midfi-rb-row {
+    display: grid;
+    /* The last column matches .midfi-rb-c's width, set further down. */
+    grid-template-columns: minmax(0, 1fr) auto 80px;
+    gap: 5px 8px;
+  }
+
+  .midfi-rb-k {
+    grid-area: 1 / 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .midfi-rb-v {
+    grid-area: 1 / 2;
+    width: auto;
+  }
+
+  .midfi-rb-p {
+    grid-area: 1 / 3;
+    width: auto;
+  }
+
+  .midfi-rb-track {
+    grid-area: 2 / 1 / 3 / 3;
+    align-self: center;
+    min-width: 0;
+    height: 10px;
+  }
+
+  .midfi-rb-c {
+    grid-area: 2 / 3;
+  }
+
+  .midfi-rb-head .midfi-rb-track,
+  .midfi-rb-head .midfi-rb-c {
+    display: none;
+  }
+}
+
+/* Trio tables — Midfi .ov .trio .tbl */
+.midfi-tbl--dense th,
+.midfi-tbl--dense td {
+  padding: 8px 4px;
+}
+
+.midfi-kpi-label .midfi-panel-sub {
+  margin-left: 4px;
+}
+
+/* Heat-map ramp legend — Midfi .plegend */
+.midfi-plegend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-cap);
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+.midfi-plegend-hs {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.midfi-plegend-hs i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--bar);
+}
+
+.midfi-plegend-hs i:nth-child(1) {
+  opacity: 0.2;
+}
+
+.midfi-plegend-hs i:nth-child(2) {
+  opacity: 0.4;
+}
+
+.midfi-plegend-hs i:nth-child(3) {
+  opacity: 0.6;
+}
+
+.midfi-plegend-hs i:nth-child(4) {
+  opacity: 0.8;
+}
+
+.midfi-plegend-hs i:nth-child(5) {
+  opacity: 1;
+}
+
+.midfi-plegend-peak {
+  color: var(--ink2);
+}
+
+.midfi-plegend-peak b {
+  font-weight: 700;
+}
+
+/* Datatable chrome — Midfi .dt-* hooks for Performance */
+.midfi-dt-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.midfi-dt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 12px;
+}
+
+.midfi-dt-search {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 320px;
+  height: var(--ctrl-h);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-inner);
+  background: var(--card-bg);
+  font-size: var(--t-body);
+  color: var(--ink2);
+}
+
+.midfi-dt-search:focus {
+  outline: 2px solid color-mix(in srgb, var(--beely-blue) 35%, transparent);
+  outline-offset: 0;
+}
+
+.midfi-dt-count {
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.midfi-dt-end {
+  padding: 12px 0 0;
+  font-size: var(--t-cap);
+  font-weight: 500;
+  color: var(--ink3);
+  text-align: center;
+}
+
+.midfi-dt-empty td {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: var(--t-body);
+  color: var(--ink3);
+}
+
+/* Week heat grid — Midfi .heat / .hg-wk */
+
+.hourly .midfi-plegend-hs i:nth-child(1) { background: #f6f4fb; opacity: 1; }
+.hourly .midfi-plegend-hs i:nth-child(2) { background: #d8d1e6; opacity: 1; }
+.hourly .midfi-plegend-hs i:nth-child(3) { background: #b6accd; opacity: 1; }
+.hourly .midfi-plegend-hs i:nth-child(4) { background: #9487b4; opacity: 1; }
+.hourly .midfi-plegend-hs i:nth-child(5) { background: #73659c; opacity: 1; }
+
+/* Midfi [data-tip] — instant CSS hover tip (replaces slow native `title`) */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]:hover {
+  z-index: 30;
+}
+
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 155%;
+  left: -8px;
+  width: 232px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 40;
+  pointer-events: none;
+}
+
+[data-tip]:hover::before {
+  content: "";
+  position: absolute;
+  top: calc(155% - 6px);
+  left: 1px;
+  border: 6px solid transparent;
+  border-bottom-color: var(--ink);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* Flip left near the content's right edge (set on hover in useMidfiTipFlip) */
+.midfi-tip-flip:hover::after {
+  left: auto;
+  right: -8px;
+}
+
+.midfi-tip-flip:hover::before {
+  left: auto;
+  right: 1px;
+}
+
+/* Winner / ranked heat blocks — tips carry newlines for a ranked list */
+
+.perf-outlet-tbl th,
+.perf-outlet-tbl td {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.perf-outlet-tbl th {
+  white-space: normal;
+  vertical-align: bottom;
+  line-height: 1.2;
+}
+
+/* Sales page — Midfi sales.html page-local rules */
+
+.midfi-rankby {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-cap);
+  font-weight: 600;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+.midfi-segsw {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--seg-bg);
+}
+
+.midfi-segsw button {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: var(--t-cap);
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+
+.midfi-segsw button.on {
+  background: var(--card-bg);
+  color: var(--beely-blue);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.midfi-segsw button:focus-visible {
+  outline: 2px solid var(--beely-blue);
+  outline-offset: -2px;
+}
+
+.midfi-rb-total {
+  margin: 0 0 8px;
+  font-size: var(--t-cap);
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+.midfi-rb-total b {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Hifi RankBars `.rb-total` — figure first, caption after. */
+
+.midfi-rb-c {
+  /* Wide enough for a four-digit change with its arrow, e.g. ▲+1,351.5%. */
+  width: 80px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--t-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink3);
+}
+
+.midfi-rb-head .midfi-rb-c {
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+/* Item / outlet detail: two independent scroll columns, matching hifi
+   `.item-detail-fullbleed` (left stage + right inspector). */
+[data-slot="sidebar-inset"]:has(.item-detail-fullbleed) {
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+}
+
+[data-slot="sidebar-inset"]:has(.item-detail-fullbleed) > div:last-child {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-slot="sidebar-inset"]:has(.item-detail-fullbleed) > div:last-child > * {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+[data-midfi-content]:has(.item-detail-fullbleed) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+/* Keep each stage section at content height so the column scrolls instead of
+   compressing DashboardPanel (min-h-[200px] + flex-shrink would spill tables). */
+
+@media (max-width: 1080px) {
+  [data-slot="sidebar-inset"]:has(.item-detail-fullbleed) {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  [data-slot="sidebar-inset"]:has(.item-detail-fullbleed) > div:last-child {
+    overflow: visible;
+  }
+
+  [data-midfi-content]:has(.item-detail-fullbleed) {
+    overflow: visible;
+    padding: var(--sp-6) !important;
+  }
+}
+
+/* KPI tabs (IA v0.3): each measure is a tab that switches the trend below it. It borrows the KPI card's
+   change and spark line (`[data-kpi-card]`, @genie/ui's charts.css, loaded after this file), so it
+   overrides the card's box with the same attribute. */
+.metric-tab[data-kpi-card] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-bg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.metric-tab:hover {
+  background: var(--accent-soft);
+}
+
+.metric-tab[aria-selected="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.metric-tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.metric-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  color: var(--ink2);
+}
+
+/* The change wraps below the figure rather than cutting the figure short. */
+.metric-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.metric-tab-value {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 22px;
+  font-weight: var(--fw-heavy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metric-tab-none {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+/* Page lines (IA v0.3 Outlet Line, Item Line, Same-Store Growth): one plain
+   sentence of facts under the filters, parts split by a middle dot. */
+.page-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  font-size: var(--t-body);
+  color: var(--ink2);
+}
+
+.page-line-title {
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+}
+
+/* Menu Item Details: price − recipe cost = profit, with food cost beside. */
+.unit-economics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.unit-economics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+  padding: 12px 16px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-chip);
+  background: var(--seg-bg);
+}
+
+.unit-economics dt {
+  font-size: var(--t-cap);
+  font-weight: var(--fw-semibold);
+  color: var(--ink2);
+}
+
+.unit-economics dd {
+  margin: 0;
+  font-size: var(--card-title-fs);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}

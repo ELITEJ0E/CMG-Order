@@ -1,0 +1,135 @@
+// Throwaway: captures each v1.1 prototype page beside its CDP page (screenshot + visible text) for the gap audit.
+// Not committed. Run: pnpm test:ui specs/zz-capture --project=desktop
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { open, protoUrl, seeded, test } from '../fixtures';
+import { CAMPAIGN_PROTOTYPE } from '../ui.config';
+
+const OUT = process.env.CAPTURE_OUT ?? resolve(import.meta.dirname, '../.capture');
+
+type Pair = [proto: string, app: string | ((ids: Record<string, string>) => string) | null];
+
+const pairs: Pair[] = [
+    ['home.html', '/'],
+    ['calendar.html', '/calendar'],
+    ['setup.html', '/setup'],
+    ['lifecycle.html', '/lifecycle'],
+    ['recency-detail.html', '/lifecycle/recency'],
+    ['members-total.html', '/lifecycle/members-total'],
+    ['new-members.html', '/lifecycle/new-members'],
+    ['active-members.html', '/lifecycle/active-members'],
+    ['active-rate.html', '/lifecycle/active-rate'],
+    ['second-order-rate.html', '/lifecycle/second-order-rate'],
+    ['lapsing.html', '/lifecycle/lapsing'],
+    ['came-back.html', '/lifecycle/came-back'],
+    ['went-quiet.html', '/lifecycle/went-quiet'],
+    ['acquisition-funnel.html', '/lifecycle/acquisition-funnel'],
+    ['members.html', '/members'],
+    ['member.html', (ids) => `/members/${ids.member}`],
+    ['import.html', '/members/imports'],
+    ['reachable-members.html', null],
+    ['contribution.html', '/orders/contribution'],
+    ['member-share.html', '/orders/contribution/member-share'],
+    ['member-sales.html', '/orders/contribution/member-sales'],
+    ['guest-sales.html', '/orders/contribution/guest-sales'],
+    ['member-aov.html', '/orders/contribution/member-aov'],
+    ['habits.html', '/orders/habits'],
+    ['member-orders.html', '/orders/habits/member-orders'],
+    ['orders-per-member.html', '/orders/habits/orders-per-member'],
+    ['visit-cadence.html', '/orders/habits/visit-cadence'],
+    ['repeat-rate.html', '/orders/habits/repeat-rate'],
+    ['transactions.html', '/transactions'],
+    ['transaction.html', (ids) => `/transactions/${ids.order}`],
+    ['segments.html', '/segments'],
+    ['all-segments.html', '/segments/library'],
+    ['builder.html', '/segments/create'],
+    ['segment.html', (ids) => `/segments/${ids.segment}`],
+    ['compare-segments.html', null],
+    ['voucher-performance.html', '/vouchers/performance'],
+    ['vouchers-issued.html', null],
+    ['vouchers-used.html', '/vouchers/performance/vouchers-used'],
+    ['discount-given.html', '/vouchers/performance/discount-given'],
+    ['voucher-order-sales.html', '/vouchers/performance/voucher-order-sales'],
+    ['voucher-roi.html', '/vouchers/performance/voucher-roi'],
+    ['vouchers.html', '/vouchers'],
+    ['voucher-builder.html', '/vouchers/create'],
+    ['voucher.html', (ids) => `/vouchers/${ids.voucher}`],
+    ['voucher-terms.html', (ids) => `/vouchers/${ids.voucherReady}/edit`],
+    ['add-voucher-codes.html', null],
+    ['rewards.html', '/loyalty/analytics'],
+    ['points-issued.html', null],
+    ['points-used.html', null],
+    ['points-outstanding.html', null],
+    ['points-expired.html', null],
+    ['estimated-liability.html', null],
+    ['loyalty-settings.html', '/loyalty'],
+    ['edit-tier.html', '/loyalty/edit/tiers'],
+    ['tier.html', '/loyalty/tiers/GOLD'],
+    ['rewards-catalogue.html', '/rewards'],
+    ['referrals.html', '/referrals'],
+    ['invites-sent.html', '/referrals/performance/invites-sent'],
+    ['signed-up.html', '/referrals/performance/signed-up'],
+    ['successful-referrals.html', '/referrals/performance/successful-referrals'],
+    ['referral-vouchers-used.html', '/referrals/performance/referral-vouchers-used'],
+    ['referred-sales.html', '/referrals/performance/referred-sales'],
+    ['referral-rules.html', '/referrals/rules'],
+    ['all-referrals.html', '/referrals/all'],
+    ['content.html', '/content'],
+    ['banner-editor.html', '/content/create?type=banner'],
+    ['settings-products.html', '/settings/products'],
+    ['changelog.html', '/change-log'],
+    ['campaign-performance.html', '/campaigns/performance'],
+    ['members-messaged.html', '/campaigns/performance/members-messaged'],
+    ['response-rate.html', '/campaigns/performance/response-rate'],
+    ['attributable-sales.html', '/campaigns/performance/attributable-sales'],
+    ['total-cost.html', '/campaigns/performance/total-cost'],
+    ['overall-roi.html', '/campaigns/performance/overall-roi'],
+    ['campaigns.html', '/campaigns'],
+    ['add-campaign.html', '/campaigns/create'],
+    ['campaign-builder.html', '/campaigns/build?goal=win_back'],
+    ['campaign.html', (ids) => `/campaigns/${ids.campaignSent}`],
+    ['auto-campaigns.html', '/automations'],
+    ['auto.html', (ids) => `/automations/${ids.automationSent}`],
+    ['whatsapp-templates.html', '/messaging/templates'],
+    ['whatsapp-template.html', (ids) => `/messaging/templates/${ids.whatsappTemplate}`],
+    ['messaging-settings.html', '/messaging/rules'],
+    ['message-credits.html', '/messaging/credits'],
+    ['test-phones.html', '/messaging/test-phones'],
+];
+
+async function tall(pg: import('@playwright/test').Page): Promise<void> {
+    const h = await pg.evaluate(() => {
+        let max = document.documentElement.scrollHeight;
+        document.querySelectorAll<HTMLElement>('*').forEach((el) => {
+            const st = getComputedStyle(el);
+            if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 4) max = Math.max(max, el.scrollHeight + 120);
+        });
+        return max;
+    });
+    await pg.setViewportSize({ width: pg.viewportSize()!.width, height: Math.min(Math.max(900, h), 7000) });
+    await pg.waitForTimeout(400);
+}
+
+const text = () => document.body.innerText.replace(/\n{3,}/g, '\n\n');
+
+for (const [proto, app] of pairs) {
+    const name = proto.replace('.html', '');
+    test(`capture ${name}`, async ({ page, proto: p, errors }) => {
+        test.setTimeout(60_000);
+        errors.length = 0;
+        mkdirSync(OUT, { recursive: true });
+        await p.goto(protoUrl(proto, CAMPAIGN_PROTOTYPE));
+        await p.waitForTimeout(900);
+        await tall(p);
+        await p.screenshot({ path: `${OUT}/${name}.proto.png`, fullPage: true });
+        writeFileSync(`${OUT}/${name}.proto.txt`, await p.evaluate(text));
+        if (app === null) return;
+        const path = typeof app === 'string' ? app : app(seeded());
+        await open(page, path);
+        await page.waitForTimeout(500);
+        await tall(page);
+        await page.screenshot({ path: `${OUT}/${name}.app.png`, fullPage: true });
+        writeFileSync(`${OUT}/${name}.app.txt`, `URL: ${path}\n\n` + (await page.evaluate(text)));
+        errors.length = 0;
+    });
+}

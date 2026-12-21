@@ -1,0 +1,1485 @@
+{
+  "color": {
+    "brand": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#1736f5",
+        "$description": "Primary CTAs, active states, focus rings"
+      },
+      "tint": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#e0e6ff",
+        "$description": "Subtle brand fills, secondary button hover"
+      },
+      "container": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#eff4ff",
+        "$description": "Active nav, active pills, secondary button background"
+      },
+      "hover": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#1736f50f",
+        "$description": "Brand hover surface overlay"
+      },
+      "outline": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#1736f559",
+        "$description": "Active / open border stroke"
+      }
+    },
+    "surface": {
+      "bg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f8faff",
+        "$description": "Page background"
+      },
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#eff1fb",
+        "$description": "Hover fills, toggle tracks, section background"
+      },
+      "white": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Cards, panels, sidebar"
+      }
+    },
+    "outline": {
+      "visible": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#e8eaf4",
+        "$description": "Visible borders — cards, dividers, table headers"
+      },
+      "subtle": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f0f1f8",
+        "$description": "Barely-there borders — table rows, section separators"
+      }
+    },
+    "text": {
+      "navy": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#111827",
+        "$description": "Page titles, values, headings"
+      },
+      "body": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#1a1c21",
+        "$description": "Primary body text"
+      },
+      "secondary": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#44474e",
+        "$description": "Secondary text, table cells"
+      },
+      "muted": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#9ca3af",
+        "$description": "Labels, placeholders, captions"
+      },
+      "onBrand": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text and icon color on brand-filled surfaces"
+      }
+    },
+    "success": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#16a34a",
+        "$description": "Success text and icon"
+      },
+      "bg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$description": "Success surface"
+      }
+    },
+    "error": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#e11d48",
+        "$description": "Error text and icon"
+      },
+      "bg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#ffe4e6",
+        "$description": "Error surface"
+      },
+      "bg-hover": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fecdd2",
+        "$description": "Danger button hover background"
+      }
+    },
+    "warning": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#d97706",
+        "$description": "Warning icon"
+      },
+      "bg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fff7ed",
+        "$description": "Warning surface"
+      },
+      "text": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#92400e",
+        "$description": "Warning body text and CTA"
+      }
+    },
+    "info": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#0284c7",
+        "$description": "Info text and icon"
+      },
+      "bg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#e0f2fe",
+        "$description": "Info surface"
+      }
+    },
+    "dataviz": {
+      "indigo": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#3730a3",
+        "$description": "Chart series 1 — dataviz cycle start. Never use for UI elements."
+      },
+      "teal": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#10c8a0",
+        "$description": "Chart series 2"
+      },
+      "orange": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f07830",
+        "$description": "Chart series 3"
+      },
+      "yellow": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f8c020",
+        "$description": "Chart series 4"
+      },
+      "purple": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#7c3aed",
+        "$description": "Chart series 5"
+      },
+      "magenta": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#c040d8",
+        "$description": "Chart series 6 — cycle end. Repeats with lighter shades for series 7+."
+      }
+    },
+    "sparkle": {
+      "DEFAULT": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f8c020",
+        "$description": "Genie logo mark only — never use as a generic icon color"
+      },
+      "glow": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#f8c02059",
+        "$description": "Hover drop-shadow glow applied to the sparkle icon"
+      }
+    }
+  },
+  "shadow": {
+    "card": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "color",
+      "$value": "#1736f512"
+    },
+    "element": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "color",
+      "$value": "#00000038"
+    },
+    "popover": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "color",
+      "$value": "#00000033"
+    },
+    "chartTooltip": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "color",
+      "$value": "#0000001f"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "base": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "text",
+        "$value": "Urbanist",
+        "$description": "Master font family — locked throughout all components and text roles"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 400,
+        "$description": "Body text, nav items default"
+      },
+      "medium": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 500,
+        "$description": "Pills, labels, tabs default"
+      },
+      "semiBold": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 600,
+        "$description": "Section titles, active nav, active pills, secondary buttons"
+      },
+      "bold": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 700,
+        "$description": "Page titles, KPI values, primary buttons, eyebrow labels"
+      }
+    },
+    "fontSize": {
+      "fluid-01": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "12px → 14px · caption, label, eyebrow — IBM Carbon step-fluid-01 (viewport 320px–1584px)"
+      },
+      "fluid-02": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "14px → 16px · body text, table cells, nav items — IBM Carbon step-fluid-02"
+      },
+      "fluid-03": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "16px → 20px · body-large, section title, tabs — IBM Carbon step-fluid-03"
+      },
+      "fluid-04": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "20px → 28px · heading, KPI label — IBM Carbon step-fluid-04"
+      },
+      "fluid-05": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "28px → 36px · display small, page title — IBM Carbon step-fluid-05"
+      },
+      "fluid-06": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "36px → 48px · display medium, dashboard hero title — IBM Carbon step-fluid-06"
+      },
+      "fluid-07": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 0,
+        "$description": "48px → 72px · mega metric, hero KPI — IBM Carbon step-fluid-07"
+      },
+      "figma": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 14,
+          "$description": "14px — caption, label, eyebrow"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 16,
+          "$description": "16px — body text, table cells, nav items"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 20,
+          "$description": "20px — body-large, section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 28,
+          "$description": "28px — heading, KPI label"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 36,
+          "$description": "36px — display small, page title"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 48,
+          "$description": "48px — display medium, dashboard hero title"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 72,
+          "$description": "72px — mega metric, hero KPI"
+        }
+      },
+      "fluid": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "12px → 14px · caption, label, eyebrow — IBM Carbon step-fluid-01"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "14px → 16px · body text, table cells, nav items — IBM Carbon step-fluid-02"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "16px → 20px · body-large, section title, tabs — IBM Carbon step-fluid-03"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "20px → 28px · heading, KPI label — IBM Carbon step-fluid-04"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "28px → 36px · display small, page title — IBM Carbon step-fluid-05"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "36px → 48px · display medium, dashboard hero title — IBM Carbon step-fluid-06"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "48px → 72px · mega metric, hero KPI — IBM Carbon step-fluid-07"
+        }
+      }
+    },
+    "lineHeight": {
+      "fluid-01": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Pairs with fluid-01 — tight, suits captions and labels"
+      },
+      "fluid-02": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Pairs with fluid-02 — standard body reading rhythm"
+      },
+      "fluid-03": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Pairs with fluid-03 — section titles and tabs"
+      },
+      "fluid-04": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "Pairs with fluid-04 — headings and KPI labels"
+      },
+      "fluid-05": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "Pairs with fluid-05 — display-small, page titles"
+      },
+      "fluid-06": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.15,
+        "$description": "Pairs with fluid-06 — display-medium"
+      },
+      "fluid-07": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "number",
+        "$value": 1.1,
+        "$description": "Pairs with fluid-07 — mega metric, hero KPI"
+      },
+      "figma": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fontSize.figma.fluid-01 — caption, label"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.5,
+          "$description": "Pairs with fontSize.figma.fluid-02 — standard body"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fontSize.figma.fluid-03 — section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.3,
+          "$description": "Pairs with fontSize.figma.fluid-04 — heading"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.2,
+          "$description": "Pairs with fontSize.figma.fluid-05 — display small"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.15,
+          "$description": "Pairs with fontSize.figma.fluid-06 — display medium"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.1,
+          "$description": "Pairs with fontSize.figma.fluid-07 — mega metric"
+        }
+      },
+      "fluid": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fontSize.fluid.fluid-01 — caption, label"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.5,
+          "$description": "Pairs with fontSize.fluid.fluid-02 — standard body"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fontSize.fluid.fluid-03 — section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.3,
+          "$description": "Pairs with fontSize.fluid.fluid-04 — heading"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.2,
+          "$description": "Pairs with fontSize.fluid.fluid-05 — display small"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.15,
+          "$description": "Pairs with fontSize.fluid.fluid-06 — display medium"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.1,
+          "$description": "Pairs with fontSize.fluid.fluid-07 — mega metric"
+        }
+      }
+    },
+    "figma": {
+      "fontSize": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 14,
+          "$description": "14px — caption, label, eyebrow"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 16,
+          "$description": "16px — body text, table cells, nav items"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 20,
+          "$description": "20px — body-large, section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 28,
+          "$description": "28px — heading, KPI label"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 36,
+          "$description": "36px — display small, page title"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 48,
+          "$description": "48px — display medium, dashboard hero title"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 72,
+          "$description": "72px — mega metric, hero KPI"
+        }
+      },
+      "lineHeight": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 20,
+          "$description": "20px — pairs with fontSize 14px (caption, label)"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 24,
+          "$description": "24px — pairs with fontSize 16px (body)"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 28,
+          "$description": "28px — pairs with fontSize 20px (section title)"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 36,
+          "$description": "36px — pairs with fontSize 28px (heading)"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 44,
+          "$description": "44px — pairs with fontSize 36px (display small)"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 56,
+          "$description": "56px — pairs with fontSize 48px (display medium)"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 80,
+          "$description": "80px — pairs with fontSize 72px (mega metric)"
+        }
+      }
+    },
+    "fluid": {
+      "fontSize": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "12px → 14px · caption, label, eyebrow"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "14px → 16px · body text, table cells, nav items"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "16px → 20px · body-large, section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "20px → 28px · heading, KPI label"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "28px → 36px · display small, page title"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "36px → 48px · display medium, dashboard hero title"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 0,
+          "$description": "48px → 72px · mega metric, hero KPI"
+        }
+      },
+      "lineHeight": {
+        "fluid-01": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fluid-01 fontSize — caption, label"
+        },
+        "fluid-02": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.5,
+          "$description": "Pairs with fluid-02 fontSize — standard body"
+        },
+        "fluid-03": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.4,
+          "$description": "Pairs with fluid-03 fontSize — section title, tabs"
+        },
+        "fluid-04": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.3,
+          "$description": "Pairs with fluid-04 fontSize — heading"
+        },
+        "fluid-05": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.2,
+          "$description": "Pairs with fluid-05 fontSize — display small"
+        },
+        "fluid-06": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.15,
+          "$description": "Pairs with fluid-06 fontSize — display medium"
+        },
+        "fluid-07": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": false
+          },
+          "$type": "number",
+          "$value": 1.1,
+          "$description": "Pairs with fluid-07 fontSize — mega metric"
+        }
+      }
+    }
+  },
+  "All outlets": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "text",
+    "$value": "All outlets"
+  },
+  "spacing": {
+    "1": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 4,
+      "$description": "Icon gaps, tight inline spacing"
+    },
+    "2": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 8,
+      "$description": "Gap between chips, small gutters"
+    },
+    "3": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 12,
+      "$description": "Inline padding in small components"
+    },
+    "4": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 16,
+      "$description": "Card padding, section gaps"
+    },
+    "5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 20,
+      "$description": "Card padding default, component internal padding"
+    },
+    "6": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 24,
+      "$description": "Between filter bar and content, drawer padding"
+    },
+    "7": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 28,
+      "$description": "Intermediate step"
+    },
+    "8": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 32,
+      "$description": "Content area horizontal padding"
+    },
+    "9": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 36,
+      "$description": "Intermediate step"
+    },
+    "10": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 40,
+      "$description": "Section gaps, empty state padding"
+    },
+    "11": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 44,
+      "$description": "Minimum touch target height on mobile"
+    },
+    "12": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 48,
+      "$description": "Page bottom padding, between major sections"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 6,
+      "$description": "Buttons, inputs, small UI elements"
+    },
+    "md": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 8,
+      "$description": "Pills, badges, nav items, popovers"
+    },
+    "lg": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 12,
+      "$description": "Cards, panels, dropdown containers"
+    },
+    "xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 16,
+      "$description": "Drawers, modals, bottom sheets"
+    },
+    "full": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.hiddenFromPublishing": false
+      },
+      "$type": "number",
+      "$value": 9999,
+      "$description": "Status badges, count pills, avatars"
+    }
+  }
+}

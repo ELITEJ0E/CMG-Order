@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <!-- packages/testing has no runner of its own: its plain-PHP tests run here, and boot nothing. -->
+            <directory>../../packages/testing/tests</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Arch">
+            <directory>tests/Arch</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <!-- The arch tests and the OpenAPI exports parse the whole app: the suite outgrew PHP's default 128M. -->
+        <ini name="memory_limit" value="512M"/>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="pgsql"/>
+        <env name="DB_DATABASE" value="genie_cdp_testing"/>
+        <env name="DB_URL" value=""/>
+        <!-- The dev server's superuser, not the .env's runtime login: the tests migrate and wipe their own database. -->
+        <env name="DB_USERNAME" value="postgres"/>
+        <env name="DB_PASSWORD" value="postgres"/>
+        <env name="DB_CUSTOMER_DATABASE" value="genie_cdp_customer_testing"/>
+        <env name="WAREHOUSE_DATABASE" value="genie_cdp_warehouse_testing"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="QUEUE_CUSTOMER_DRIVER" value="sync"/>
+        <env name="QUEUE_EXPORTS_DRIVER" value="sync"/>
+        <env name="QUEUE_CUSTOMER_AFTER_COMMIT" value="true"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- No Test Phones from a developer's .env: a test that wants one sets cdp.otp config itself. -->
+        <env name="OTP_TEST_PHONES" value="" force="true"/>
+    </php>
+</phpunit>

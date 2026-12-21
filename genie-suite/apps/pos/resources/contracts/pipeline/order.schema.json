@@ -1,0 +1,249 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/pipeline/order.schema.json",
+    "title": "POS pipeline: order",
+    "description": "A sold or voided order as the data pipeline loads it (B13): the CDP's OrderCompleted v1 `data` without `member`, built by the same code (App\\Domain\\Cdp\\PosEvents), with `placed_at` and `voided_at`. Served again whenever the order is written again: keep the highest `order_version`. No personal data: no member, staff, note, table or receipt address.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "pos_order_id",
+        "order_version",
+        "outlet_id",
+        "business_date",
+        "placed_at",
+        "completed_at",
+        "voided_at",
+        "captured_offline",
+        "channel",
+        "order_type",
+        "lines",
+        "totals",
+        "payments"
+    ],
+    "properties": {
+        "pos_order_id": {
+            "$ref": "#/$defs/uuid",
+            "description": "The order's ID, made by the device that opened it."
+        },
+        "order_version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The order's revision: it rises with every command applied to it. The highest is the latest."
+        },
+        "outlet_id": {
+            "$ref": "#/$defs/uuid"
+        },
+        "business_date": {
+            "$ref": "#/$defs/date",
+            "description": "The business day it was completed or voided on: the day its Z-report counts it."
+        },
+        "placed_at": {
+            "$ref": "#/$defs/utc",
+            "description": "When it was opened, by the device's clock."
+        },
+        "completed_at": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/utc"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "When it was completed, by the device's clock; null for a voided order, which never completed."
+        },
+        "voided_at": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/utc"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "When it was voided (an unpaid order written off after it reached the kitchen); null for a sale."
+        },
+        "captured_offline": {
+            "type": "boolean",
+            "description": "True when the till could not reach the CDP and captured the customer itself. Says nothing of who."
+        },
+        "channel": {
+            "enum": [
+                "pos"
+            ],
+            "description": "Where the order was taken: always `pos` here."
+        },
+        "order_type": {
+            "enum": [
+                "dine_in",
+                "takeaway",
+                "delivery"
+            ]
+        },
+        "lines": {
+            "type": "array",
+            "description": "The lines charged, in the order's order (voided lines are left out). A line ID is unique only within its order.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "line_id",
+                    "item_id",
+                    "category_id",
+                    "qty",
+                    "unit_price",
+                    "promotion_discount",
+                    "net"
+                ],
+                "properties": {
+                    "line_id": {
+                        "$ref": "#/$defs/uuid"
+                    },
+                    "item_id": {
+                        "$ref": "#/$defs/uuid"
+                    },
+                    "category_id": {
+                        "$ref": "#/$defs/uuid"
+                    },
+                    "qty": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "unit_price": {
+                        "$ref": "#/$defs/sen",
+                        "description": "One unit with its options, as sold."
+                    },
+                    "promotion_discount": {
+                        "$ref": "#/$defs/sen",
+                        "description": "The POS discounts' share on the line (its item discount, and its share of a bill discount)."
+                    },
+                    "net": {
+                        "$ref": "#/$defs/sen",
+                        "description": "unit_price × qty − promotion_discount: before service charge and tax."
+                    }
+                }
+            }
+        },
+        "totals": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "gross",
+                "promotion_discount",
+                "service_charge",
+                "tax",
+                "collected",
+                "currency"
+            ],
+            "properties": {
+                "gross": {
+                    "$ref": "#/$defs/sen",
+                    "description": "The bill's gross, as the device showed it."
+                },
+                "promotion_discount": {
+                    "$ref": "#/$defs/sen"
+                },
+                "service_charge": {
+                    "$ref": "#/$defs/sen"
+                },
+                "tax": {
+                    "$ref": "#/$defs/sen"
+                },
+                "collected": {
+                    "$ref": "#/$defs/sen",
+                    "description": "What the customer paid: the sale payments, less any paid back as a payment (an overpayment, a split part), with cash rounding, at most the total and that rounding. 0 for a void. Refunds of lines are the refunds resource's, not taken off here."
+                },
+                "currency": {
+                    "enum": [
+                        "MYR"
+                    ]
+                }
+            }
+        },
+        "payments": {
+            "type": "array",
+            "description": "How it was paid: each sale payment that still holds money, in the order taken. Empty for a void.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "method",
+                    "provider",
+                    "amount"
+                ],
+                "properties": {
+                    "method": {
+                        "enum": [
+                            "cash",
+                            "card",
+                            "duitnow",
+                            "ewallet"
+                        ],
+                        "description": "The tender, as the CDP's payment methods name it."
+                    },
+                    "provider": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 100,
+                        "description": "Who carried a card or e-wallet payment, when the till recorded it: the tender option's name as sold (Visa, Touch 'n Go eWallet), as the CDP's OrderCompleted has it."
+                    },
+                    "amount": {
+                        "$ref": "#/$defs/sen",
+                        "description": "What the payment holds: what changed hands (with cash rounding) less what was paid back of it as a payment."
+                    }
+                }
+            }
+        }
+    },
+    "oneOf": [
+        {
+            "title": "A sale",
+            "properties": {
+                "completed_at": {
+                    "$ref": "#/$defs/utc"
+                },
+                "voided_at": {
+                    "type": "null"
+                }
+            }
+        },
+        {
+            "title": "A void",
+            "properties": {
+                "completed_at": {
+                    "type": "null"
+                },
+                "voided_at": {
+                    "$ref": "#/$defs/utc"
+                }
+            }
+        }
+    ],
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "A UUID in lowercase: the POS's own ID, the same the CDP receives. Opaque."
+        },
+        "sen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "An amount in sen (RM 12.90 is 1290)."
+        },
+        "utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+            "description": "UTC with milliseconds."
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in the outlet's own time zone."
+        }
+    }
+}

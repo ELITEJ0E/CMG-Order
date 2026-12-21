@@ -1,0 +1,38 @@
+## docker compose config --quiet; env file: .env.example with every empty key set to x
+HH_EIOS_SA_PASSWORD in the env file: False
+after this slice: exit 0  
+hh-eios in services: False
+hh_eios_data in volumes: False
+hh-eios or HH_EIOS anywhere in the file: False
+control, the file before this slice: exit 1 error while interpolating services.hh-eios.environment.MSSQL_SA_PASSWORD: required variable HH_EIOS_SA_PASSWORD is missing a value
+
+## the dev stack
+diff of docker-compose.dev.yml against HEAD: none
+hh-eios in services under its profile: True
+
+## bash -n, each sh block of the new runbook section, indentation kept
+1 ok   grep -c 'hh-eios' docker-compose.yml
+2 ok   (cd ../.. && bin/demo-tenant check hungry-house --stack compose)
+3 ok   docker compose exec runner python -m runner status --limit 5
+4 ok   free -m
+5 ok   grep -n '^PIPELINE_TENANTS=' .env
+6 ok   mkdir -p ~/backups && cp -pn .env ~/backups/docker-env-with-hh-eios
+7 ok   docker ps -aq --filter label=com.docker.compose.project=genie-suite --filter label=com.doc
+8 ok   sed -i '/^HH_EIOS_SA_PASSWORD=/d' .env
+9 ok   grep -nE '^(\[tenants\.hh\.|host)' ../../data-pipeline/.dlt/secrets.staging.toml
+10 ok   cp -pn ../../data-pipeline/.dlt/secrets.staging.toml ~/backups/secrets-staging-with-hh-eio
+11 ok   docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$0" -c "select (select
+12 ok   docker volume rm genie-staging_hh_eios_data
+13 ok   docker ps -a --format '{{.Names}}' | grep 'hh-eios'
+13 blocks; heredocs: 0 ; continued lines: 0
+
+## pytest: the stand-in's tests, and the runner's settings tests (none opens Postgres)
+.....................................                                    [100%]
+37 passed, 90 deselected in 0.49s
+
+## the runner with PIPELINE_TENANTS=1,2,9001: a Sync of Tenant 3 (the database's port is set to 1, so it can't be reached)
+Tenant 3 is not installed here (PIPELINE_TENANTS).
+exit 2
+
+## with 9003 listed before its file exists
+PIPELINE_TENANTS names Tenants with no tenants/*.toml: [9003].

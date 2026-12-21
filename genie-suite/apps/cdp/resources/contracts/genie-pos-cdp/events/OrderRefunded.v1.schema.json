@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderRefunded v1",
+  "description": "`data` of an OrderRefunded event: part or all of a completed order was refunded (contract §4.3). Fields not listed here are ignored (§9).",
+  "type": "object",
+  "required": ["pos_order_id", "order_version", "lines", "refund_total"],
+  "properties": {
+    "pos_order_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "order_version": { "type": "integer", "minimum": 1, "description": "The order's version after the refund. A refund is never discarded as stale (§4.3)." },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "qty", "amount"],
+        "properties": {
+          "line_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "qty": { "type": "integer", "minimum": 1 },
+          "amount": { "type": "integer", "minimum": 0, "description": "In sen." }
+        }
+      }
+    },
+    "refund_total": { "type": "integer", "minimum": 0, "description": "This refund's amount, in sen. Each refund counts once, in whatever order refunds arrive, and the order's refunds together never count for more than it collected (§4.3)." }
+  }
+}

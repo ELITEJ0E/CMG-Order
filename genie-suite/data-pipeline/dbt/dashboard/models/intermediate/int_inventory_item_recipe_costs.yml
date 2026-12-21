@@ -1,0 +1,55 @@
+unit_tests:
+  - name: inventory_item_recipe_cost_takes_max_active
+    description: Multiple active supplier rows for one item → max CostPerRecipeUOM.
+    model: int_inventory_item_recipe_costs
+    given:
+      - input: ref('stg_eios_supplier_inventory')
+        format: sql
+        rows: |
+          select 1::bigint as tenant_id, 4::bigint as data_source_id,
+                 '2024-01-01'::timestamptz as ingested_at, 100::bigint as source_inventory_id,
+                 'A'::text as supplier_inventory_status, 3::numeric as cost_per_recipe_uom
+          union all
+          select 1, 4, '2024-01-01'::timestamptz, 100, 'A', 5::numeric
+    expect:
+      format: sql
+      rows: |
+        select 'b471ce4aece980e0462744fc1c5e255b'::text as inventory_item_key,
+               5::numeric as cost_per_recipe_uom
+
+  - name: inventory_item_recipe_cost_ignores_inactive
+    description: Inactive supplier rows are excluded from the rollup.
+    model: int_inventory_item_recipe_costs
+    given:
+      - input: ref('stg_eios_supplier_inventory')
+        format: sql
+        rows: |
+          select 1::bigint as tenant_id, 4::bigint as data_source_id,
+                 '2024-01-01'::timestamptz as ingested_at, 100::bigint as source_inventory_id,
+                 'A'::text as supplier_inventory_status, 3::numeric as cost_per_recipe_uom
+          union all
+          select 1, 4, '2024-01-01'::timestamptz, 100, 'I'::text, 10::numeric
+    expect:
+      format: sql
+      rows: |
+        select 'b471ce4aece980e0462744fc1c5e255b'::text as inventory_item_key,
+               3::numeric as cost_per_recipe_uom
+
+  - name: inventory_item_recipe_cost_no_active_priced_rows
+    description: No active priced supplier rows → no rollup output for the item.
+    model: int_inventory_item_recipe_costs
+    given:
+      - input: ref('stg_eios_supplier_inventory')
+        format: sql
+        rows: |
+          select 1::bigint as tenant_id, 4::bigint as data_source_id,
+                 '2024-01-01'::timestamptz as ingested_at, 100::bigint as source_inventory_id,
+                 'I'::text as supplier_inventory_status, 5::numeric as cost_per_recipe_uom
+          union all
+          select 1, 4, '2024-01-01'::timestamptz, 100, 'A'::text, cast(null as numeric)
+    expect:
+      format: sql
+      rows: |
+        select 'b471ce4aece980e0462744fc1c5e255b'::text as inventory_item_key,
+               cast(null as numeric) as cost_per_recipe_uom
+        where false

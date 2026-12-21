@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderMoved.schema.json",
+    "title": "POS sync: OrderMoved payload",
+    "description": "A table's order moved to another table of the outlet (go30): guests, seating time, rounds and Bill state go with it.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "table_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "table_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid",
+            "description": "The table it moves to."
+        }
+    }
+}

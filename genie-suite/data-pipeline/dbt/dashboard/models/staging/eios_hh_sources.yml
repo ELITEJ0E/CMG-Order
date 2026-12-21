@@ -1,0 +1,275 @@
+version: 2
+
+sources:
+  - name: eios_hh_source
+    database: "{{ target.database }}"
+    schema: "{{ var('eios_hh_raw_schema', 'raw_hh_eios') }}"
+    quoting:
+      database: false
+      schema: false
+      identifier: true
+    tables:
+      - name: txn_order
+        quoting:
+          identifier: true
+        columns:
+          - name: order_id
+            quote: true
+            tests:
+              - not_null
+      - name: txn_order_item
+        quoting:
+          identifier: true
+        columns:
+          - name: order_item_id
+            quote: true
+            tests:
+              - not_null
+      - name: txn_payment
+        quoting:
+          identifier: true
+        columns:
+          - name: payment_id
+            quote: true
+            tests:
+              - not_null
+      - name: txn_payment_line
+        quoting:
+          identifier: true
+        columns:
+          - name: payment_line_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_store
+        quoting:
+          identifier: true
+        columns:
+          - name: store_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_transaction_store
+        quoting:
+          identifier: true
+        columns:
+          - name: store_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_item
+        quoting:
+          identifier: true
+        columns:
+          - name: item_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_item_content
+        quoting:
+          identifier: true
+        columns:
+          - name: content_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_category
+        quoting:
+          identifier: true
+        columns:
+          - name: category_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_category_content
+        quoting:
+          identifier: true
+        columns:
+          - name: content_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_channel
+        quoting:
+          identifier: true
+        columns:
+          - name: channel_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_service_type
+        quoting:
+          identifier: true
+        columns:
+          - name: service_type_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_customer
+        quoting:
+          identifier: true
+        columns:
+          - name: customer_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_payment_method
+        quoting:
+          identifier: true
+        columns:
+          - name: method_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_language
+        quoting:
+          identifier: true
+        columns:
+          - name: language_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_menu_setting
+        quoting:
+          identifier: true
+        columns:
+          - name: setting_key
+            quote: true
+            tests:
+              - not_null
+      - name: mst_price_tier
+        quoting:
+          identifier: true
+        columns:
+          - name: tier_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_product_variant
+        quoting:
+          identifier: true
+        columns:
+          - name: variant_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_tax_profile
+        quoting:
+          identifier: true
+        columns:
+          - name: tax_profile_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_service_charge_profile
+        quoting:
+          identifier: true
+        columns:
+          - name: sc_profile_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_combo_header
+        quoting:
+          identifier: true
+        columns:
+          - name: combo_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_combo_slot
+        quoting:
+          identifier: true
+        columns:
+          - name: slot_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_combo_slot_item
+        quoting:
+          identifier: true
+        columns:
+          - name: slot_item_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_item_modifier_group
+        quoting:
+          identifier: true
+        columns:
+          - name: item_group_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_modifier_group
+        quoting:
+          identifier: true
+        columns:
+          - name: group_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_modifier_group_content
+        quoting:
+          identifier: true
+        columns:
+          - name: content_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_modifier_group_item
+        quoting:
+          identifier: true
+        columns:
+          - name: group_item_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_modifier_item
+        quoting:
+          identifier: true
+        columns:
+          - name: modifier_id
+            quote: true
+            tests:
+              - not_null
+      - name: mst_modifier_item_content
+        quoting:
+          identifier: true
+        columns:
+          - name: content_id
+            quote: true
+            tests:
+              - not_null
+      - name: item_variant_price
+        quoting:
+          identifier: true
+        columns:
+          - name: price_id
+            quote: true
+            tests:
+              - not_null
+      - name: promo_campaign
+        quoting:
+          identifier: true
+        columns:
+          - name: campaign_id
+            quote: true
+            tests:
+              - not_null
+      - name: promo_campaign_type
+        quoting:
+          identifier: true
+        columns:
+          - name: type_code
+            quote: true
+            tests:
+              - not_null
+      - name: promo_discount_rule
+        quoting:
+          identifier: true
+        columns:
+          - name: discount_id
+            quote: true
+            tests:
+              - not_null

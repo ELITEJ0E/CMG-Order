@@ -1,0 +1,248 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/PaymentTaken.schema.json",
+    "title": "POS sync: PaymentTaken payload",
+    "description": "A payment the till took, kept on the order whatever its state (flagged on an order since completed or cancelled). amount is what it settles of the bill. Cash carries its 5-sen rounding and the cash received; card, DuitNow QR and e-wallet carry what the terminal or provider said. Offline (card or e-wallet) carries its reason. Beyond this schema the server refuses cash received short of the amount and its rounding. On a split bill (B10) it names the part it pays and carries its own e-receipt token, so the part's receipt prints with its QR offline.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "payment_id",
+        "tender",
+        "amount",
+        "rounding",
+        "received",
+        "offline",
+        "reason",
+        "provider",
+        "approval_code",
+        "trace_number",
+        "reference",
+        "business_date",
+        "part_id",
+        "receipt_token"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "payment_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "tender": {
+            "enum": [
+                "cash",
+                "card",
+                "duitnow",
+                "ewallet"
+            ]
+        },
+        "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000,
+            "description": "Sen of the bill this payment settles."
+        },
+        "rounding": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 2,
+            "description": "Cash: the 5-sen rounding the device applied to amount (B2's CashRounding, or 0 where the outlet does not round). Other tenders: 0."
+        },
+        "received": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/sen"
+                }
+            ]
+        },
+        "offline": {
+            "type": "boolean"
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Offline only: the offline payment reason's text."
+        },
+        "provider": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "A tender option's code (the catalogue's `tender_options`): the card type (visa) or e-wallet (grabpay) picked on the record form. The server flags a code its catalogue does not offer for the tender, never refuses it."
+        },
+        "provider_name": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 50,
+            "description": "The tender option's name as the till showed it (Visa), kept as sold: receipts and reports show it. Given with a provider, null or absent without one."
+        },
+        "approval_code": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "trace_number": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "reference": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The provider's or acquirer's transaction reference."
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date",
+            "description": "The business day the device has open: the day whose reports and drawer count the payment."
+        },
+        "part_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "The split part it pays (B10): an equal part or a check by item. Null with no split, in a split by amount (each payment is its own part), and for the rest paid as one."
+        },
+        "receipt_token": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/receipt_token"
+                }
+            ],
+            "description": "The payment's own e-receipt, /r/{token}, made by the device as OrderCompleted's is: on a split bill, for the part's receipt. Null when unused."
+        }
+    },
+    "allOf": [
+        {
+            "description": "Cash says what it received, and has no terminal fields; other tenders are not rounded and receive nothing.",
+            "if": {
+                "properties": {
+                    "tender": {
+                        "const": "cash"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "received": {
+                        "type": "integer"
+                    },
+                    "provider": {
+                        "type": "null"
+                    },
+                    "provider_name": {
+                        "type": "null"
+                    },
+                    "approval_code": {
+                        "type": "null"
+                    },
+                    "trace_number": {
+                        "type": "null"
+                    },
+                    "reference": {
+                        "type": "null"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "rounding": {
+                        "const": 0
+                    },
+                    "received": {
+                        "type": "null"
+                    }
+                }
+            }
+        },
+        {
+            "description": "Only card and e-wallet are taken offline, with a reason; a payment not offline has none.",
+            "if": {
+                "properties": {
+                    "offline": {
+                        "const": true
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "tender": {
+                        "enum": [
+                            "card",
+                            "ewallet"
+                        ]
+                    },
+                    "reason": {
+                        "type": "string"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "reason": {
+                        "type": "null"
+                    }
+                }
+            }
+        },
+        {
+            "description": "A provider comes with its name as the till showed it; without a provider there is no name.",
+            "if": {
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "provider"
+                ]
+            },
+            "then": {
+                "required": [
+                    "provider_name"
+                ],
+                "properties": {
+                    "provider_name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "provider_name": {
+                        "type": "null"
+                    }
+                }
+            }
+        }
+    ]
+}

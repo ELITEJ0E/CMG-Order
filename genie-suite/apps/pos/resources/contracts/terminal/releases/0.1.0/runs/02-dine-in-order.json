@@ -1,0 +1,616 @@
+{
+  "description": "A dine-in order at T1 from its first line to a cash payment: lines with options and a note, a change, a removal, takeaway, bill and item discounts, a round sent and its kitchen steps, a sent line voided, the bill printed, the order completed, three receipts and a tax invoice.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000002f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000002f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002004",
+      "sequence": 4,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "type": "dine_in",
+        "number": 1,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T1}}",
+        "guests": 2
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002005",
+      "sequence": 5,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000002b00001",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 1,
+            "options": [
+              {
+                "group_id": "{{group:MOD-002}}",
+                "option_id": "{{option:MOD-002-01}}",
+                "name": "Add Beef Patty",
+                "price": 590,
+                "quantity": 1
+              }
+            ],
+            "note": "No onions",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 2310,
+          "discount": 0,
+          "net": 2310,
+          "service_charge": 231,
+          "tax": 152,
+          "total": 2693
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002006",
+      "sequence": 6,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000002b00002",
+            "item_id": "{{item:SID-001}}",
+            "item_code": "SID-001",
+            "category_id": "{{category:SIDES}}",
+            "name": "Regular Fries",
+            "item_price": 750,
+            "quantity": 2,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          },
+          {
+            "line_id": "0193b000-0000-7000-8000-000002b00003",
+            "item_id": "{{item:ADD-001}}",
+            "item_code": "ADD-001",
+            "category_id": "{{category:ADDONS}}",
+            "name": "Add Cheese Slice",
+            "item_price": 270,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 4080,
+          "discount": 0,
+          "net": 4080,
+          "service_charge": 408,
+          "tax": 269,
+          "total": 4757
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002007",
+      "sequence": 7,
+      "type": "LinesRemoved",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000002b00003"
+        ],
+        "bill": {
+          "gross": 3810,
+          "discount": 0,
+          "net": 3810,
+          "service_charge": 381,
+          "tax": 251,
+          "total": 4442
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002008",
+      "sequence": 8,
+      "type": "OrderNoteSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "note": "Birthday table"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002009",
+      "sequence": 9,
+      "type": "LineChanged",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "line_id": "0193b000-0000-7000-8000-000002b00001",
+        "quantity": 2,
+        "options": [
+          {
+            "group_id": "{{group:MOD-002}}",
+            "option_id": "{{option:MOD-002-01}}",
+            "name": "Add Beef Patty",
+            "price": 590,
+            "quantity": 1
+          }
+        ],
+        "note": "No onions, extra sauce",
+        "takeaway": false,
+        "bill": {
+          "gross": 6120,
+          "discount": 0,
+          "net": 6120,
+          "service_charge": 612,
+          "tax": 404,
+          "total": 7136
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002010",
+      "sequence": 10,
+      "type": "LinesTakeawaySet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000002b00002"
+        ],
+        "takeaway": true,
+        "bill": {
+          "gross": 6120,
+          "discount": 0,
+          "net": 6120,
+          "service_charge": 462,
+          "tax": 395,
+          "total": 6977
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002011",
+      "sequence": 11,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000002b00004",
+            "item_id": "{{item:COM-001}}",
+            "item_code": "COM-001",
+            "category_id": "{{category:COMBOS}}",
+            "name": "Classic Burger Combo",
+            "item_price": 2470,
+            "quantity": 1,
+            "options": [
+              {
+                "group_id": "{{group:MOD-003}}",
+                "option_id": "{{option:MOD-003-01}}",
+                "name": "Regular Fries",
+                "price": 0,
+                "quantity": 1
+              },
+              {
+                "group_id": "{{group:MOD-004}}",
+                "option_id": "{{option:MOD-004-01}}",
+                "name": "Coca-Cola",
+                "price": 0,
+                "quantity": 1
+              }
+            ],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 8590,
+          "discount": 0,
+          "net": 8590,
+          "service_charge": 709,
+          "tax": 558,
+          "total": 9857
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002012",
+      "sequence": 12,
+      "type": "DiscountApplied",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "discount_id": "{{discount:SENIOR-10}}",
+        "code": "SENIOR-10",
+        "name": "Senior Citizen 10%",
+        "level": "bill",
+        "percent_bp": 1000,
+        "amount": null,
+        "cap": 2000,
+        "category_id": null,
+        "line_id": null,
+        "bill": {
+          "gross": 8590,
+          "discount": 859,
+          "net": 7731,
+          "service_charge": 638,
+          "tax": 502,
+          "total": 8871
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002013",
+      "sequence": 13,
+      "type": "DiscountRemoved",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "discount_id": "{{discount:SENIOR-10}}",
+        "bill": {
+          "gross": 8590,
+          "discount": 0,
+          "net": 8590,
+          "service_charge": 709,
+          "tax": 558,
+          "total": 9857
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002014",
+      "sequence": 14,
+      "type": "DiscountApplied",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "discount_id": "{{discount:STUDENT-COMBO-5}}",
+        "code": "STUDENT-COMBO-5",
+        "name": "Student Combo RM 5",
+        "level": "item",
+        "percent_bp": null,
+        "amount": 500,
+        "cap": null,
+        "category_id": "{{category:COMBOS}}",
+        "line_id": "0193b000-0000-7000-8000-000002b00004",
+        "bill": {
+          "gross": 8590,
+          "discount": 500,
+          "net": 8090,
+          "service_charge": 659,
+          "tax": 525,
+          "total": 9274
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002015",
+      "sequence": 15,
+      "type": "DiscountApplied",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "discount_id": "{{discount:MALL-TENANT-15}}",
+        "code": "MALL-TENANT-15",
+        "name": "Mall Tenant 15%",
+        "level": "bill",
+        "percent_bp": 1500,
+        "amount": null,
+        "cap": 3000,
+        "category_id": null,
+        "line_id": null,
+        "bill": {
+          "gross": 8590,
+          "discount": 1714,
+          "net": 6876,
+          "service_charge": 560,
+          "tax": 446,
+          "total": 7882
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002016",
+      "sequence": 16,
+      "type": "RoundSent",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "round_id": "0193b000-0000-7000-8000-000002c00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000002b00001",
+          "0193b000-0000-7000-8000-000002b00002",
+          "0193b000-0000-7000-8000-000002b00004"
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002017",
+      "sequence": 17,
+      "type": "RoundStatusSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "round_id": "0193b000-0000-7000-8000-000002c00001",
+        "status": "preparing"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002018",
+      "sequence": 18,
+      "type": "RoundStatusSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "round_id": "0193b000-0000-7000-8000-000002c00001",
+        "status": "ready"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002019",
+      "sequence": 19,
+      "type": "RoundStatusSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "round_id": "0193b000-0000-7000-8000-000002c00001",
+        "status": "collected"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002020",
+      "sequence": 20,
+      "type": "RoundUncollected",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "round_id": "0193b000-0000-7000-8000-000002c00001"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002021",
+      "sequence": 21,
+      "type": "LineVoided",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "void_sent_line"
+      },
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "line_id": "0193b000-0000-7000-8000-000002b00002",
+        "reason": "Wrong item entered",
+        "bill": {
+          "gross": 7090,
+          "discount": 1489,
+          "net": 5601,
+          "service_charge": 560,
+          "tax": 370,
+          "total": 6531
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002022",
+      "sequence": 22,
+      "type": "BillPrinted",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002023",
+      "sequence": 23,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "payment_id": "0193b000-0000-7000-8000-000002d00001",
+        "tender": "cash",
+        "amount": 6531,
+        "rounding": -1,
+        "received": 20000,
+        "offline": false,
+        "reason": null,
+        "provider": null,
+        "provider_name": null,
+        "approval_code": null,
+        "trace_number": null,
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": null,
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002024",
+      "sequence": 24,
+      "type": "OrderCompleted",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "bill": {
+          "gross": 7090,
+          "discount": 1489,
+          "net": 5601,
+          "service_charge": 560,
+          "tax": 370,
+          "total": 6531
+        },
+        "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b00020001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002025",
+      "sequence": 25,
+      "type": "ReceiptRequested",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "kind": "print",
+        "email": null,
+        "payment_id": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002026",
+      "sequence": 26,
+      "type": "ReceiptRequested",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "kind": "email",
+        "email": "aminah@example.com",
+        "payment_id": "0193b000-0000-7000-8000-000002d00001"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002027",
+      "sequence": 27,
+      "type": "ReceiptRequested",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "kind": "qr",
+        "email": null,
+        "payment_id": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000002028",
+      "sequence": 28,
+      "type": "TaxInvoiceRequested",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "issue_tax_invoice"
+      },
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000002a00001",
+        "tax_invoice_id": "0193b000-0000-7000-8000-000002e30001",
+        "buyer": {
+          "name": "Syarikat Maju Jaya Sdn. Bhd.",
+          "tin": "C2584563200",
+          "id_type": "BRN",
+          "id_value": "201901234567",
+          "sst_no": "W10-1808-32000001",
+          "email": "accounts@majujaya.com.my",
+          "phone": "+60312345678",
+          "address": {
+            "line1": "Lot 66, Jalan Perusahaan 2",
+            "line2": "Bangsar South",
+            "line3": null,
+            "postcode": "59200",
+            "city": "Kuala Lumpur",
+            "state_code": "14",
+            "country_code": "MYS"
+          }
+        }
+      }
+    }
+  ],
+  "flags": []
+}

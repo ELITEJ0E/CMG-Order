@@ -1,0 +1,30 @@
+[project]
+name = "genie-data-pipeline"
+version = "0.1.0"
+description = "Genie tenant ingestion (dlt) and transforms (dbt)"
+requires-python = ">=3.10"
+dependencies = [
+    "dlt[postgres,sql_database,s3]>=1.27.2,<2",
+    "duckdb>=0.9",
+    "sqlalchemy>=2.0",
+    "pyodbc>=5.0",
+    "pymysql>=1.1",
+    "psycopg2-binary>=2.9",
+    "pendulum>=3.0",
+    "dbt-core>=1.11.11",
+    "dbt-postgres>=1.10.2",
+    "faker>=37.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    # tests/test_genie_pos_source.py holds the fake POS's pages to the POS's JSON Schemas.
+    "jsonschema>=4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

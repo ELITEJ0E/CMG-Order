@@ -1,0 +1,146 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/SplitSet.schema.json",
+    "title": "POS sync: SplitSet payload",
+    "description": "The bill split as the cashier set it at Continue to pay (B10), replacing any split; sent again with a new split_id for Change split. Each part's amount is fixed now (C8). equal: 2 to 6 parts with no lines and no bill, the last taking the sen left. item: 2 checks or more, each with its share of each of its lines (by weight) and its own bill. amount: no parts ([]): each payment is its own part. Refused once the order holds a payment. Beyond this schema the server refuses (invalid_command) a part ID twice, a line twice within a part, and a check whose bill does not total its amount; and with B2's codes a split its rules refuse (split_parts_out_of_range, line_not_on_a_check, empty_check) and parts that are not each above zero or do not add up to the order's bill (split_amount_not_positive, split_amounts_mismatch). Parts other than the server's working are applied and flagged split_differs.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "split_id",
+        "mode",
+        "parts"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "split_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The split, made by the device; a new one each time the split is set."
+        },
+        "mode": {
+            "enum": [
+                "equal",
+                "item",
+                "amount"
+            ]
+        },
+        "parts": {
+            "type": "array",
+            "maxItems": 99,
+            "description": "The parts in the order the device shows them (Guest 1, Check 1 first).",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "part_id",
+                    "amount",
+                    "lines",
+                    "bill"
+                ],
+                "properties": {
+                    "part_id": {
+                        "$ref": "../definitions.schema.json#/$defs/uuid7"
+                    },
+                    "amount": {
+                        "$ref": "../definitions.schema.json#/$defs/sen",
+                        "description": "What the part pays, fixed now."
+                    },
+                    "lines": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "description": "A check's lines, each with its share: weight against the line's other shares (units counted; a line on one check whole is 1), and the device's figures for that share. [] for an equal part.",
+                        "items": {
+                            "$ref": "../definitions.schema.json#/$defs/split_line"
+                        }
+                    },
+                    "bill": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "../definitions.schema.json#/$defs/bill"
+                            }
+                        ],
+                        "description": "A check's own bill, as the device showed it; its total is the part's amount. Null for an equal part."
+                    }
+                }
+            }
+        }
+    },
+    "allOf": [
+        {
+            "description": "A split by amount sets no parts ahead; equal parts and checks have no lines and a bill respectively.",
+            "if": {
+                "properties": {
+                    "mode": {
+                        "const": "amount"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "parts": {
+                        "maxItems": 0
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "parts": {
+                        "minItems": 1
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "mode": {
+                        "const": "equal"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "parts": {
+                        "items": {
+                            "properties": {
+                                "lines": {
+                                    "maxItems": 0
+                                },
+                                "bill": {
+                                    "type": "null"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "mode": {
+                        "const": "item"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "parts": {
+                        "items": {
+                            "properties": {
+                                "bill": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

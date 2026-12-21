@@ -1,0 +1,6 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+e27_discard_checks	e27-split-bill-discard-these-checks.png	3	2	1093	41	3
+e28_split_items	e28-split-bill-items-assign-items.png	3	1	1002	87	2
+e29_paying_check_1	e29-split-bill-items-checks.png	15	2	1570	73	2
+e30_check_1_cash_short	e30-split-bill-check-1-by-cash.png	15	2	1587	72	2
+e31_check_1_paid	e31-split-bill-check-1-paid.png	15	8	1481	101	3

@@ -1,0 +1,6 @@
+resources/js/components/ui/*
+resources/views/mail/*
+resources/js/maps/*.topo.json
+resources/css/*
+resources/js/archive/*
+resources/js/types/generated/

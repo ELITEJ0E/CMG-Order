@@ -1,0 +1,69 @@
+unit_tests:
+  - name: member_stages_bands_after_one_day_ordered
+    description: >
+      One day ordered, so no Usual Gap and the CDP's fixed 14-day stage gap: Active up to 28 days quiet, Cooling to 42,
+      At Risk to 56, then Lapsed (to 365), still lasting on the as-of date. Never Visited runs from joining to the day
+      before. Each band carries the day's outlet and the usual monthly spend, RM 70 a day x 30 / 14.
+    model: mart_member_stages
+    overrides:
+      vars:
+        cdp_as_of_date: '2026-03-31'
+    given:
+      - input: ref('int_member_visit_days')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              'm-1'::text as member_key,
+              '2026-01-10'::date as business_date,
+              cast(null as date) as next_visit_on,
+              1::integer as days_visited,
+              cast(null as numeric) as usual_gap_days,
+              70.00::numeric as usual_day_spend,
+              'store-1'::text as outlet_id,
+              'Outlet A'::text as outlet_name
+      - input: ref('mart_members')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id,
+              'm-1'::text as member_key,
+              '2026-01-01'::date as joined_on,
+              '2026-01-10'::date as first_order_on,
+              'POS'::text as joined_through
+    expect:
+      rows:
+        - {stage: never_visited, started_on: '2026-01-01', ended_on: '2026-01-09', outlet_id: null, joined_through: POS, usual_monthly_spend: null}
+        - {stage: active, started_on: '2026-01-10', ended_on: '2026-02-07', outlet_id: store-1, joined_through: POS, usual_monthly_spend: '150.00'}
+        - {stage: cooling, started_on: '2026-02-08', ended_on: '2026-02-21', outlet_id: store-1, joined_through: POS, usual_monthly_spend: '150.00'}
+        - {stage: at_risk, started_on: '2026-02-22', ended_on: '2026-03-07', outlet_id: store-1, joined_through: POS, usual_monthly_spend: '150.00'}
+        - {stage: lapsed, started_on: '2026-03-08', ended_on: null, outlet_id: store-1, joined_through: POS, usual_monthly_spend: '150.00'}
+
+  - name: member_stages_next_order_cuts_the_band
+    description: An order 20 days later ends the first Active period the day before and starts a new one at its outlet.
+    model: mart_member_stages
+    overrides:
+      vars:
+        cdp_as_of_date: '2026-02-05'
+    given:
+      - input: ref('int_member_visit_days')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id, 'm-1'::text as member_key, '2026-01-10'::date as business_date,
+              '2026-01-30'::date as next_visit_on, 1::integer as days_visited, cast(null as numeric) as usual_gap_days,
+              70.00::numeric as usual_day_spend, 'store-1'::text as outlet_id, 'Outlet A'::text as outlet_name
+          union all
+          select
+              3::bigint, 'm-1'::text, '2026-01-30'::date, cast(null as date), 2::integer, 20.0::numeric,
+              70.00::numeric, 'store-2'::text, 'Outlet B'::text
+      - input: ref('mart_members')
+        format: sql
+        rows: |
+          select
+              3::bigint as tenant_id, 'm-1'::text as member_key, '2026-01-10'::date as joined_on,
+              '2026-01-10'::date as first_order_on, 'Kiosk'::text as joined_through
+    expect:
+      rows:
+        - {stage: active, started_on: '2026-01-10', ended_on: '2026-01-29', outlet_id: store-1, usual_monthly_spend: '150.00'}
+        - {stage: active, started_on: '2026-01-30', ended_on: null, outlet_id: store-2, usual_monthly_spend: '105.00'}

@@ -1,0 +1,7 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+e07_split_equally	e07-split-bill.png	20	6	1079	66	22
+e22_split_amount	e22-split-bill-amount.png	15	2	1062	61	10
+e23_guest_1_paid_card	e23-split-bill-guest-2-by-card.png	58	17	2360	78	8
+e24_split_4_guests	e24-split-bill-equally-4-guests.png	15	3	971	77	10
+e25_paying_guest_1	e25-split-bill-equally-paying-guest-1.png	15	2	1706	86	10
+e26_amount_1_paid	e26-split-bill-amount-payment-1-paid.png	23	14	1379	85	3

@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderResumed.schema.json",
+    "title": "POS sync: OrderResumed payload",
+    "description": "A held order back on a ticket.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

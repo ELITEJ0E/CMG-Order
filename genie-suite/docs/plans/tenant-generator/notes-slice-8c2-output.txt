@@ -1,0 +1,476 @@
+# Slice 8c2 test output, 2026-12-16
+
+$ (cd tools/tenant-generator/core && /usr/bin/time -l vendor/bin/pest)
+
+   PASS  Tests\ArchTest
+  ✓ the core uses no clock or global random functions                    0.16s  
+  ✓ it never constructs a date or time without an explicit time
+
+   PASS  Tests\ArchetypeTest
+  ✓ it loads kopitiam, with money in sen                                 0.01s  
+  ✓ it loads an Archetype from a path
+  ✓ it rejects an unknown Archetype name
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown key"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown top-level key"
+  ✓ it rejects what it cannot use, naming the key with dataset "a mix that does not sum to 1"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown channel"
+  ✓ it rejects what it cannot use, naming the key with dataset "a delivery platform in a mix for every order type"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown order type"
+  ✓ it rejects what it cannot use, naming the key with dataset "a channel mix that does not sum to 1"
+  ✓ it rejects what it cannot use, naming the key with dataset "a category count the catalogue cannot fill"
+  ✓ it rejects what it cannot use, naming the key with dataset "categories that miss the item count"
+  ✓ it rejects what it cannot use, naming the key with dataset "a category the catalogue lacks"
+  ✓ it rejects what it cannot use, naming the key with dataset "a fractional percent"
+  ✓ it rejects what it cannot use, naming the key with dataset "a missing key"
+  ✓ it rejects what it cannot use, naming the key with dataset "a service charge on an unknown order type"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown time zone"
+  ✓ it rejects what it cannot use, naming the key with dataset "a missing restaurant_type"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown restaurant_type"
+  ✓ it rejects what it cannot use, naming the key with dataset "a badly formed closing time"
+  ✓ it rejects what it cannot use, naming the key with dataset "a missing closing time"
+  ✓ it rejects what it cannot use, naming the key with dataset "a peak after closing"
+  ✓ it rejects what it cannot use, naming the key with dataset "a peak before opening, so the next day, after closing"
+  ✓ it rejects what it cannot use, naming the key with dataset "more outlets than areas"
+  ✓ it rejects what it cannot use, naming the key with dataset "sub-sen money"
+  ✓ it rejects what it cannot use, naming the key with dataset "another currency"
+  ✓ it rejects what it cannot use, naming the key with dataset "a missing customers block"
+  ✓ it rejects what it cannot use, naming the key with dataset "an order_share above 1"
+  ✓ it rejects what it cannot use, naming the key with dataset "no customers"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown customers key"
+  ✓ it rejects what it cannot use, naming the key with dataset "an unknown catalogue"
+  ✓ it loads a channel mix that is the same for each order type
+  ✓ it loads a channel mix by order type, and weighs it into one for all orders
+  ✓ it loads a payment mix that is the same for each order type, or one for each
+  ✓ it counts the orders that can carry a customer: all but the delivery platforms'
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a delivery platform on dine-in"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a delivery platform on takeaway"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "an order type without a mix"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a mix for an order type it does not have"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "one that does not sum to 1"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "an empty one"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a channel beside the order types"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "an order type without a payment mix"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a payment mix for an order type it does not have"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a payment method it does not know"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a payment mix by order type that does not sum to 1"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a payment method beside the order types"
+  ✓ it rejects a mix by order type that it cannot use, naming the key with dataset "a share where a mix belongs"
+  ✓ it loads a list of named outlets, in the file's order
+  ✓ it has no named outlets when outlets is a count
+  ✓ it takes more named outlets than there are areas
+  ✓ it refuses more named outlets than a three-digit ref can number      0.03s  
+  ✓ it refuses an empty list of outlets
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "an unknown key"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a missing volume"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a missing store type"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a volume of 0"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "volumes that do not average 1"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "two names with one outlet ID"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "two equal codes"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a name that is not ASCII"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a name with a space before it"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a postcode with a line break after it"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a postcode of four digits"
+  ✓ it refuses a named outlet it cannot use, naming the key with dataset "a postcode without quotes"
+  ✓ it reads a closing time earlier than opening as the next day
+  ✓ it reads a closing time equal to opening as open 24 hours
+  ✓ it puts a peak earlier than opening on the next calendar day
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('bubble-tea')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('cafe')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('family-restaurant')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('hungry-house')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('kopitiam')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('kopitiam-chain')
+  ✓ it loads every bundled Archetype, each named after its restaurant type, alone or with a variant (kopitiam-chain), or after its company (hungry-house) with ('mamak')
+
+   PASS  Tests\BundledArchetypesTest
+  ✓ it passes verify with ('bubble-tea')                                 0.17s  
+  ✓ it passes verify with ('cafe')                                       0.10s  
+  ✓ it passes verify with ('family-restaurant')                          0.74s  
+  ✓ it passes verify with ('hungry-house')                              13.16s  
+  ✓ it passes verify with ('kopitiam')                                   0.16s  
+  ✓ it passes verify with ('kopitiam-chain')                            11.37s  
+  ✓ it passes verify with ('mamak')                                      0.35s  
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('bubble-tea')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('cafe')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('family-restaurant')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('hungry-house')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('kopitiam')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('kopitiam-chain')
+  ✓ it collects a mean ticket within ±10% of average_ticket with ('mamak')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('bubble-tea')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('cafe')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('family-restaurant')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('hungry-house')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('kopitiam')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('kopitiam-chain')
+  ✓ it collects per outlet-day within ±10% of monthly_revenue_per_outlet × 12 / 365 with ('mamak')
+  ✓ it sells every menu item at least once with ('bubble-tea')
+  ✓ it sells every menu item at least once with ('cafe')
+  ✓ it sells every menu item at least once with ('family-restaurant')
+  ✓ it sells every menu item at least once with ('hungry-house')
+  ✓ it sells every menu item at least once with ('kopitiam')
+  ✓ it sells every menu item at least once with ('kopitiam-chain')
+  ✓ it sells every menu item at least once with ('mamak')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('bubble-tea')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('cafe')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('family-restaurant')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('hungry-house')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('kopitiam')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('kopitiam-chain')
+  ✓ it gives a customer to order_share of the completed orders not on a delivery platform, within ±0.03, and to none on one with ('mamak')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('bubble-tea')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('cafe')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('family-restaurant')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('hungry-house')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('kopitiam')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('kopitiam-chain')
+  ✓ it has regulars: the top 10% of customers place at least 25% of customer orders with ('mamak')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('bubble-tea')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('cafe')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('family-restaurant')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('hungry-house')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('kopitiam')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('kopitiam-chain')
+  ✓ it gives orders, voided ones too, only the channels its mix has above 0, each within ±0.02 of its share with ('mamak')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('bubble-tea')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('cafe')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('family-restaurant')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('hungry-house')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('kopitiam')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('kopitiam-chain')
+  ✓ it gives orders, voided ones too, each order type within ±0.02 of its share, and each of its channels within ±0.02 of theirs with ('mamak')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('bubble-tea')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('cafe')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('family-restaurant')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('hungry-house')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('kopitiam')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('kopitiam-chain')
+  ✓ it pays each order type by its own mix, each method within 4 standard deviations of its share with ('mamak')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('bubble-tea')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('cafe')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('family-restaurant')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('hungry-house')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('kopitiam')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('kopitiam-chain')
+  ✓ it writes the Archetype's customers, and names only them on orders with ('mamak')
+  ✓ it names a customer at most once per outlet-day with ('bubble-tea')
+  ✓ it names a customer at most once per outlet-day with ('cafe')
+  ✓ it names a customer at most once per outlet-day with ('family-restaurant')
+  ✓ it names a customer at most once per outlet-day with ('hungry-house')
+  ✓ it names a customer at most once per outlet-day with ('kopitiam')
+  ✓ it names a customer at most once per outlet-day with ('kopitiam-chain')
+  ✓ it names a customer at most once per outlet-day with ('mamak')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('bubble-tea')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('cafe')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('family-restaurant')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('hungry-house')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('kopitiam')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('kopitiam-chain')
+  ✓ it has no customer ordering more than 20 times at one outlet in four weeks (5 a week) with ('mamak')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('bubble-tea')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('cafe')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('family-restaurant')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('hungry-house')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('kopitiam')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('kopitiam-chain')
+  ✓ it places each trading hour's orders as its intensity curve predicts, within 4 standard deviations with ('mamak')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('bubble-tea')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('cafe')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('family-restaurant')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('hungry-house')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('kopitiam')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('kopitiam-chain')
+  ✓ it has more orders in the hour holding each peak than in the trading day's mean hour with ('mamak')
+
+   PASS  Tests\ChannelsTest
+  ✓ it draws channels from a stream of their own, so the mix changes no… 0.12s  
+  ✓ it draws each channel at its share of a large sample, voided orders… 0.12s  
+  ✓ it draws nothing for a mix with one channel above 0, so its Tenant…  0.07s  
+  ✓ it draws each order type's channels at their shares, and a delivery… 0.12s  
+  ✓ it draws nothing for an order type with one channel, so the others' draws are as without it
+  ✓ it gives the same files for a mix written once or for each order ty… 0.09s  
+
+   PASS  Tests\DeliveryTest
+  ✓ it passes verify                                                     0.15s  
+  ✓ it completes a delivery in 20 to 45 minutes, and charges it no serv… 0.04s  
+  ✓ it names no customer on a delivery platform's order, and one on ord… 0.03s  
+  ✓ it names a customer on a restaurant's own deliveries, which a platf… 0.27s  
+  ✓ it gives customers from a stream of their own: without them every o… 0.12s  
+  ✓ it pays each order type by its own mix, which changes nothing of an… 0.13s  
+  ✓ it gives the same files for a payment mix written once or for each…  0.09s  
+
+   PASS  Tests\DeterminismTest
+  ✓ it writes byte-identical files when run twice with the same input    0.10s  
+  ✓ it writes a different Tenant for a different seed                    0.10s  
+  ✓ it writes every file as UTF-8 JSON with "\n" line endings and a fin… 0.27s  
+
+   PASS  Tests\DistributionsTest
+  ✓ it places at least 45% of orders in the lunch (12:00–14:00) and din… 0.12s  
+  ✓ it places at least 45% of orders in the lunch (12:00–14:00) and din… 0.11s  
+  ✓ it places at least 45% of orders in the lunch (12:00–14:00) and din… 0.11s  
+  ✓ it has more orders on a Saturday than on a Monday to Wednesday with dataset "seed 1"
+  ✓ it has more orders on a Saturday than on a Monday to Wednesday with dataset "seed 42"
+  ✓ it has more orders on a Saturday than on a Monday to Wednesday with dataset "seed 2026"
+  ✓ it sells its top 3 items on at least 40% of lines, and at least 16 of its 20 items with dataset "seed 1"
+  ✓ it sells its top 3 items on at least 40% of lines, and at least 16…  0.01s  
+  ✓ it sells its top 3 items on at least 40% of lines, and at least 16 of its 20 items with dataset "seed 2026"
+  ✓ it collects a mean ticket within ±10% of average_ticket with dataset "seed 1"
+  ✓ it collects a mean ticket within ±10% of average_ticket with dataset "seed 42"
+  ✓ it collects a mean ticket within ±10% of average_ticket with datase… 0.01s  
+  ✓ it collects a mean monthly revenue within ±10% of monthly_revenue_per_outlet with dataset "seed 1"
+  ✓ it collects a mean monthly revenue within ±10% of monthly_revenue_per_outlet with dataset "seed 42"
+  ✓ it collects a mean monthly revenue within ±10% of monthly_revenue_per_outlet with dataset "seed 2026"
+
+   PASS  Tests\GenieIdsTest
+  ✓ it lists every bundled brand and area                                0.02s  
+  ✓ it gives every outlet the bundled Archetypes can name its upper kebab case ID
+  ✓ it gives every named outlet of a bundled Archetype an ID of its own  0.01s  
+  ✓ it follows Str::slug on punctuation, underscores, at signs and runs of separators with ('Kopi Lane Taman Tun Dr. Ismail', 'KOPI-LANE-TAMAN-TUN-DR-ISMAIL')
+  ✓ it follows Str::slug on punctuation, underscores, at signs and runs of separators with ('Ah Seng's Kopitiam & Bakery', 'AH-SENGS-KOPITIAM-BAKERY')
+  ✓ it follows Str::slug on punctuation, underscores, at signs and runs of separators with (' Jalan Alor -- Night_Market ', 'JALAN-ALOR-NIGHT-MARKET')
+  ✓ it follows Str::slug on punctuation, underscores, at signs and runs of separators with ('Kopi@Pavilion', 'KOPI-AT-PAVILION')
+  ✓ it follows Str::slug on punctuation, underscores, at signs and runs of separators with ('Lot 10 (Level 2)', 'LOT-10-LEVEL-2')
+  ✓ it refuses an outlet name that is not ASCII, or has no letter or digit with ('Café Bangsar', 'is not printable ASCII')
+  ✓ it refuses an outlet name that is not ASCII, or has no letter or digit with ('-- & --', 'has no letter or digit')
+  ✓ it gives items and categories their ref upper case without its prefix, and orders their ref
+
+   PASS  Tests\HourlyOrderCountsTest
+  ✓ it counts completed orders by the hour they were placed, and their…  0.04s  
+  ✓ it puts an order placed in one hour and completed in the next in a different cell under each rule
+  ✓ it leaves voided orders out
+  ✓ it counts only customers' orders, through a date, for the CDP's Members
+  ✓ it counts only the orders completed by a cutoff, by the hour placed
+  ✓ it excludes an order placed before the cutoff but completed after it
+  ✓ it counts every order with no cutoff, and with one after the last o… 0.01s  
+  ✓ it compares cells, counting a missing one as 0, and passes only with no mismatch and some orders
+  ✓ it splits a key into its parts
+
+   PASS  Tests\InvariantsTest
+  ✓ it keeps every order invariant, and expected.json equals the sums o… 0.11s  
+  ✓ it writes each object with the format's keys in order                0.05s  
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1050, 0)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1051, -1)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1052, -2)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1053, 2)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1054, 1)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1055, 0)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1056, -1)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1057, -2)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1058, 2)
+  ✓ it rounds charges half up and cash to 5 sen by Malaysia's rule with (1059, 1)
+  ✓ it takes whole percents of an amount, rounding half up with (900, 10, 90)
+  ✓ it takes whole percents of an amount, rounding half up with (990, 6, 59)
+  ✓ it takes whole percents of an amount, rounding half up with (1025, 6, 62)
+  ✓ it takes whole percents of an amount, rounding half up with (1024, 6, 61)
+  ✓ it takes whole percents of an amount, rounding half up with (5, 10, 1)
+  ✓ it takes whole percents of an amount, rounding half up with (4, 10, 0)
+  ✓ it takes whole percents of an amount, rounding half up with (0, 6, 0)
+  ✓ it refuses a period that starts before customers have all joined     0.05s  
+  ✓ it numbers customers with more digits when the count needs them      0.79s  
+
+   PASS  Tests\NamedOutletsTest
+  ✓ it writes the list's stores to outlets.jsonl, in its order           0.14s  
+  ✓ it gives a store orders in proportion to its volume                  0.10s  
+  ✓ it changes no other store's orders when two stores' volumes change   0.19s  
+
+   PASS  Tests\ReaderTest
+  ✓ it reads back what the generator wrote                               0.08s  
+  ✓ it rejects an edited orders.jsonl by its hash                        0.06s  
+  ✓ it rejects a broken invariant even when the hash was updated to mat… 0.06s  
+  ✓ it rejects an expected.json that does not match the orders           0.06s  
+  ✓ it rejects a manifest of format_version 1.0                          0.05s  
+  ✓ it accepts a later minor version of its own major
+  ✓ it rejects a manifest of another format                              0.05s  
+  ✓ it rejects a directory with no manifest
+  ✓ it rejects a manifest whose file path leaves the directory           0.06s  
+  ✓ it lists every problem it finds, not just the first                  0.06s  
+  ✓ it records the restaurant type in the manifest, after the brand nam… 0.05s  
+  ✓ it rejects a manifest without a restaurant type                      0.05s  
+  ✓ it rejects trading hours that are not clock times, even when the ha… 0.08s  
+  ✓ it rejects an order placed outside the outlet's trading hours        0.06s  
+  ✓ it lists customers in the manifest after the menu items              0.05s  
+  ✓ it rejects an order naming an unknown customer, even when the hash…  0.07s  
+  ✓ it rejects a voided order that carries a customer, even when the ha… 0.07s  
+  ✓ it rejects two customers with the same phone, even when the hash wa… 0.07s  
+  ✓ it rejects two customers with the same email, even when the hash wa… 0.09s  
+  ✓ it rejects a customer whose email is not an email address            0.07s  
+  ✓ it rejects a customer born on or after joining, or on no real date…  0.07s  
+  ✓ it rejects a customer born on or after joining, or on no real date…  0.06s  
+  ✓ it rejects a customer order dated before the customer joined, even…  0.23s  
+  ✓ it rejects a customer whose joined_on is not a date                  0.06s  
+  ✓ it rejects an expected.json whose customer_orders do not match the…  0.07s  
+
+   PASS  Tests\RegistryTest
+  ✓ it reads each entry, with its directory under the file's own directory
+  ✓ it takes "today" as the anchor, which is no fixed date either
+  ✓ it resolves an anchor against the given instant in the given time zone
+  ✓ it refuses an unquoted date as the anchor, which YAML would roll over
+  ✓ it finds the Registry in the nearest directory above the start
+  ✓ it says when no directory above the start holds a Registry
+  ✓ it names the command that generates an entry
+  ✓ it compares a generated manifest with the entry, and the anchor onl… 0.04s  
+  ✓ it notices that the bundled Archetype changed since the files were…  0.09s  
+  ✓ it refuses a manifest that does not match the entry, naming each di… 0.04s  
+  ✓ it opens the entry's directory only when it exists, matches the ent… 0.07s  
+  ✓ it names the entry's login and its slug in the data pipeline
+  ✓ it rejects a malformed Registry with dataset "a Tenant ID used twice"
+  ✓ it rejects a malformed Registry with dataset "a Tenant ID below 9001"
+  ✓ it rejects a malformed Registry with dataset "an unknown key"
+  ✓ it rejects a malformed Registry with dataset "a missing key"
+  ✓ it rejects a malformed Registry with dataset "no days"
+  ✓ it rejects a malformed Registry with dataset "an unknown Archetype"
+  ✓ it rejects a malformed Registry with dataset "an Archetype path"
+  ✓ it rejects a malformed Registry with dataset "another relative anchor"
+  ✓ it rejects a malformed Registry with dataset "an impossible date"
+  ✓ it rejects a malformed Registry with dataset "a negative seed"
+  ✓ it rejects a malformed Registry with dataset "a name that is not a directory name"
+  ✓ it rejects a malformed Registry with dataset "a list"
+  ✓ it rejects a malformed Registry with dataset "bad YAML"
+  ✓ it names the Demo Tenants it has when asked for another
+  ✓ it reads the repo's own Registry
+
+   PASS  Tests\SnapshotTest
+  ✓ it generates kopitiam, seed 42, anchor 2026-11-30, 7 days, exactly…  0.06s  
+  ✓ it generates hungry-house, seed 42, anchor 2026-11-30, 7 days, exac… 4.21s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 0.06s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 0.03s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 0.19s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 4.36s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 0.10s  
+  ✓ it generates every pos-only Archetype exactly as before channels we… 0.05s  
+
+   PASS  Tests\StreamIndependenceTest
+  ✓ it gives the same orders, customers among them, for a day whatever…  0.19s  
+
+   PASS  Tests\TradingPastMidnightTest
+  ✓ it writes the 24-hour trading day as opens 06:00, closes 06:00       0.08s  
+  ✓ it dates an order placed between 00:00 and 06:00 to the trading day… 0.02s  
+  ✓ it has more orders from 00:00 to 02:00 than from 03:00 to 05:00      0.01s  
+  ✓ it rejects an after-midnight order dated to its calendar day, even…  0.09s  
+
+  Tests:    315 passed (145672 assertions)
+  Duration: 41.57s
+
+       41.73 real        38.52 user         2.31 sys
+           230916096  maximum resident set size
+           246186656  peak memory footprint
+exit 0
+
+$ (cd tools/tenant-generator && vendor/bin/pest)
+
+   PASS  Tests\Feature\ArchetypesCommandTest
+  ✓ it shows every bundled Archetype side by side                        0.19s  
+  ✓ it shows hungry-house's delivery, channels and payments over all or… 0.02s  
+  ✓ it shows the mamak's around-the-clock hours and its after-midnight…  0.02s  
+
+   PASS  Tests\Feature\GenerateCommandTest
+  ✓ it generates a Demo Tenant that verify accepts                       0.10s  
+  ✓ it resolves --anchor=yesterday in the Archetype's time zone          0.05s  
+  ✓ it resolves --anchor=today in the Archetype's time zone              0.04s  
+  ✓ it takes an Archetype by path                                        0.04s  
+  ✓ it refuses a directory that is not empty, unless forced              0.04s  
+  ✓ it refuses a period that starts on or before 2024-12-31, when custo… 0.01s  
+  ✓ it rejects bad input with a clear message with dataset "an unknown Archetype"
+  ✓ it rejects bad input with a clear message with dataset "a malformed anchor"
+  ✓ it rejects bad input with a clear message with dataset "zero days"
+  ✓ it rejects bad input with a clear message with dataset "a seed that is not a number"
+
+   PASS  Tests\Feature\RegistryCommandTest
+  ✓ it prints an entry as KEY=value lines for bash, resolving yesterday… 0.01s  
+  ✓ it resolves today in the Archetype's time zone                       0.01s  
+  ✓ it prints a fixed anchor as written, and with --generate-command on… 0.01s  
+  ✓ it reads the repo root's Registry by default
+  ✓ it fails on a name the Registry does not have, listing the ones it has
+  ✓ it prints how a generated Demo Tenant differs from the entry, one l… 0.09s  
+  ✓ it fails with --differences on a directory that holds no Demo Tenant
+
+   PASS  Tests\Feature\RegistryRealmTest
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+
+   PASS  Tests\Feature\VerifyCommandTest
+  ✓ it fails on a tampered Demo Tenant, listing the reasons              0.05s  
+  ✓ it fails on a directory that holds no Demo Tenant
+
+  Tests:    24 passed (43 assertions)
+  Duration: 0.82s
+
+exit 0
+
+$ (cd data-pipeline && uv run pytest tests/test_eios_hh_archetype.py -v)
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/bx.chiew/dev/work/genie-suite/data-pipeline/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/bx.chiew/dev/work/genie-suite/data-pipeline
+configfile: pyproject.toml
+plugins: Faker-40.28.1
+collecting ... collected 38 items
+
+tests/test_eios_hh_archetype.py::test_build_menu_orders_top_level_categories_and_items_by_eios_display_order PASSED [  2%]
+tests/test_eios_hh_archetype.py::test_build_menu_leaves_out_merchandise_and_the_gift_card PASSED [  5%]
+tests/test_eios_hh_archetype.py::test_build_menu_rounds_a_price_to_10_sen_and_says_so PASSED [  7%]
+tests/test_eios_hh_archetype.py::test_build_menu_refuses_two_items_with_one_item_ref PASSED [ 10%]
+tests/test_eios_hh_archetype.py::test_slug_matches_the_generators PASSED [ 13%]
+tests/test_eios_hh_archetype.py::test_whole_percents_sum_to_100_by_largest_remainder_in_the_keys_order PASSED [ 15%]
+tests/test_eios_hh_archetype.py::test_whole_percents_drops_a_share_that_rounds_to_zero PASSED [ 18%]
+tests/test_eios_hh_archetype.py::test_mapped_sums_eios_codes_under_the_generators_values PASSED [ 21%]
+tests/test_eios_hh_archetype.py::test_mapped_refuses_an_eios_code_it_has_no_value_for PASSED [ 23%]
+tests/test_eios_hh_archetype.py::test_charges_finds_the_service_charge_on_dine_in_and_one_tax PASSED [ 26%]
+tests/test_eios_hh_archetype.py::test_channel_mixes_share_out_each_order_types_own_orders PASSED [ 28%]
+tests/test_eios_hh_archetype.py::test_channel_mixes_refuses_a_delivery_platform_on_an_order_that_is_not_a_delivery PASSED [ 31%]
+tests/test_eios_hh_archetype.py::test_channel_mixes_refuses_an_eios_code_it_has_no_value_for[channels0] PASSED [ 34%]
+tests/test_eios_hh_archetype.py::test_channel_mixes_refuses_an_eios_code_it_has_no_value_for[channels1] PASSED [ 36%]
+tests/test_eios_hh_archetype.py::test_payment_mixes_share_out_each_order_types_own_payments PASSED [ 39%]
+tests/test_eios_hh_archetype.py::test_payment_mixes_refuses_an_eios_code_it_has_no_value_for[payments0] PASSED [ 42%]
+tests/test_eios_hh_archetype.py::test_payment_mixes_refuses_an_eios_code_it_has_no_value_for[payments1] PASSED [ 44%]
+tests/test_eios_hh_archetype.py::test_an_order_type_too_small_for_a_share_gets_no_mix PASSED [ 47%]
+tests/test_eios_hh_archetype.py::test_charges_names_every_order_type_with_the_service_charge PASSED [ 50%]
+tests/test_eios_hh_archetype.py::test_charges_refuses_a_service_charge_on_only_some_of_an_order_types_service_types PASSED [ 52%]
+tests/test_eios_hh_archetype.py::test_charges_refuses_a_rate_no_profile_holds PASSED [ 55%]
+tests/test_eios_hh_archetype.py::test_charges_refuses_a_rate_far_from_a_whole_percent PASSED [ 57%]
+tests/test_eios_hh_archetype.py::test_void_rate_is_a_whole_percent PASSED [ 60%]
+tests/test_eios_hh_archetype.py::test_monthly_revenue_gives_about_10000_orders_a_day_over_78_stores_at_the_ticket PASSED [ 63%]
+tests/test_eios_hh_archetype.py::test_outlets_are_the_stores_in_code_order_with_their_postcodes PASSED [ 65%]
+tests/test_eios_hh_archetype.py::test_outlets_complete_the_store_type_eios_cuts_short PASSED [ 68%]
+tests/test_eios_hh_archetype.py::test_outlet_volumes_average_1_and_follow_the_store_type PASSED [ 71%]
+tests/test_eios_hh_archetype.py::test_outlet_volumes_differ_within_a_type_by_at_most_15_percent_either_way PASSED [ 73%]
+tests/test_eios_hh_archetype.py::test_an_unknown_store_type_is_refused PASSED [ 76%]
+tests/test_eios_hh_archetype.py::test_a_store_without_a_five_digit_postcode_is_refused[None] PASSED [ 78%]
+tests/test_eios_hh_archetype.py::test_a_store_without_a_five_digit_postcode_is_refused[] PASSED [ 81%]
+tests/test_eios_hh_archetype.py::test_a_store_without_a_five_digit_postcode_is_refused[1025] PASSED [ 84%]
+tests/test_eios_hh_archetype.py::test_no_stores_is_refused PASSED        [ 86%]
+tests/test_eios_hh_archetype.py::test_every_store_type_has_a_volume_factor_above_0 PASSED [ 89%]
+tests/test_eios_hh_archetype.py::test_render_catalogue_is_the_generators_shape PASSED [ 92%]
+tests/test_eios_hh_archetype.py::test_render_catalogue_quotes_a_name_yaml_would_misread PASSED [ 94%]
+tests/test_eios_hh_archetype.py::test_render_archetype_writes_the_measured_fields_and_says_which_are_by_hand PASSED [ 97%]
+tests/test_eios_hh_archetype.py::test_rendering_is_deterministic PASSED  [100%]
+
+============================== 38 passed in 0.67s ==============================
+exit 0
+
+$ (cd apps/cdp && vendor/bin/pest tests/Feature/DemoTenants/DemoTenantSeederTest.php)
+{"tool":"pest","result":"passed","tests":14,"passed":14,"assertions":2611,"duration_ms":12779}
+exit 0
+
+$ (hungry-house, 28 days, seed 42: before against after, python3 cmp8c2.py)
+orders 282591 identical lines 208512 ; fields that differ, in orders: {'payments[].method': 74079, 'totals.rounding': 19389, 'payments[].amount': 19389, 'totals.collected': 19389} ; largest change of collected, sen 2
+('delivery', 'all') 95298 card 0.00, ewallet 100.00, cash 0.00
+('delivery', 'foodpanda') 20117 card 0.00, ewallet 100.00, cash 0.00
+('delivery', 'grabfood') 35956 card 0.00, ewallet 100.00, cash 0.00
+('delivery', 'shopeefood') 39225 card 0.00, ewallet 100.00, cash 0.00
+('dine_in', 'all') 148035 card 40.01, ewallet 40.16, cash 19.83
+('dine_in', 'kiosk') 11743 card 39.56, ewallet 40.43, cash 20.00
+('dine_in', 'mini_program') 16312 card 40.55, ewallet 39.79, cash 19.66
+('dine_in', 'pos') 94929 card 40.09, ewallet 40.09, cash 19.81
+('dine_in', 'qr') 25051 card 39.54, ewallet 40.53, cash 19.93
+('takeaway', 'all') 36459 card 39.07, ewallet 42.00, cash 18.93
+('takeaway', 'kiosk') 2947 card 38.58, ewallet 42.21, cash 19.21
+('takeaway', 'mini_program') 3947 card 38.38, ewallet 43.35, cash 18.27
+('takeaway', 'pos') 23332 card 39.05, ewallet 41.83, cash 19.12
+('takeaway', 'qr') 6233 card 39.80, ewallet 41.70, cash 18.50
+rounding values: {'ewallet': {0: 170065}, 'card': {0: 73466}, 'cash': {-2: 6941, -1: 7691, 0: 7296, 1: 7439, 2: 6894}}
+orders off the rule: {'ewallet': 0, 'voided': 0, 'card': 0, 'cash': 0}
+expected.json: 2184 outlet-days; {'rounding': 1972, 'collected': 1972} largest change, sen 17
+orders/day 9992.6, ticket 82.1554, collected/day 820943.30 (654406.66 to 1071382.37), rounding 74 sen
+orders/day 9992.6, ticket 82.1553, collected/day 820943.15 (654406.97 to 1071382.59), rounding -346 sen

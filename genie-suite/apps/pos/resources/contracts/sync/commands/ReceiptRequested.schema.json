@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/ReceiptRequested.schema.json",
+    "title": "POS sync: ReceiptRequested payload",
+    "description": "A receipt asked for: the order's own on a paid order, or with payment_id one payment's (B10: a split part's, on an order still open too). Print, email (with the address, which the server keeps only until the mail is sent), or the QR e-receipt.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "kind",
+        "email",
+        "payment_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "kind": {
+            "enum": [
+                "print",
+                "email",
+                "qr"
+            ]
+        },
+        "email": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 3,
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "payment_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "The payment whose receipt it is (a split part's); null for the order's own receipt."
+        }
+    },
+    "if": {
+        "properties": {
+            "kind": {
+                "const": "email"
+            }
+        }
+    },
+    "then": {
+        "properties": {
+            "email": {
+                "type": "string"
+            }
+        }
+    },
+    "else": {
+        "properties": {
+            "email": {
+                "type": "null"
+            }
+        }
+    }
+}

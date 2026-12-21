@@ -1,0 +1,53 @@
+#!/bin/bash
+# Run a heavy command only when the Mac has room for it; wait otherwise.
+#   slot test -- <command>      a test suite or build (at most 3 at once, 3 GB free)
+#   slot emulator <avd> <port>  start a headless emulator with 2 GB (at most 3 emulators, 4 GB free first)
+#   slot status                 what is running and what is free
+set -u
+dir=/tmp/genie-pos-slots
+mkdir -p "$dir"
+sdk=~/Library/Android/sdk
+
+free_mb() {
+  vm_stat | awk '/page size of/{p=$8} /Pages (free|inactive|speculative|purgeable)/{gsub("\\.","",$NF); n+=$NF} END{printf "%d", n*p/1048576}'
+}
+load() { sysctl -n vm.loadavg | awk '{printf "%d", $2}'; }
+emulators() { pgrep -f "qemu-system.*-avd" | wc -l | tr -d ' '; }
+
+take() {
+  local kind=$1 max=$2 need=$3 cores=$(sysctl -n hw.ncpu)
+  while :; do
+    for i in $(seq 1 "$max"); do
+      if [ "$(free_mb)" -ge "$need" ] && [ "$(load)" -lt "$cores" ] && mkdir "$dir/$kind.$i" 2>/dev/null; then
+        echo $$ > "$dir/$kind.$i/pid"; echo "$dir/$kind.$i"; return
+      fi
+      [ -f "$dir/$kind.$i/pid" ] && ! kill -0 "$(cat "$dir/$kind.$i/pid")" 2>/dev/null && rm -rf "$dir/$kind.$i"
+    done
+    echo "slot: waiting for a $kind slot (free $(free_mb) MB, load $(load))" >&2
+    sleep 20
+  done
+}
+
+case "${1:-}" in
+  test)
+    shift; [ "${1:-}" = "--" ] && shift
+    s=$(take test 3 3072)
+    trap 'rm -rf "$s"' EXIT
+    "$@"
+    ;;
+  emulator)
+    avd=$2 port=$3
+    while [ "$(emulators)" -ge 3 ]; do echo "slot: 3 emulators already running" >&2; sleep 30; done
+    s=$(take emulator 3 4096)
+    nohup "$sdk/emulator/emulator" -avd "$avd" -port "$port" -memory 2048 -cores 2 -no-window -no-audio -no-boot-anim \
+      -read-only >"/tmp/genie-pos-emulator-$port.log" 2>&1 &
+    echo $! > "$s/pid"
+    "$sdk/platform-tools/adb" -s "emulator-$port" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+    echo "emulator-$port ready"
+    ;;
+  status)
+    echo "free $(free_mb) MB, load $(load) of $(sysctl -n hw.ncpu) cores, $(emulators) emulators"
+    ls "$dir" 2>/dev/null
+    ;;
+  *) sed -n 2,5p "$0"; exit 2 ;;
+esac

@@ -1,0 +1,679 @@
+{
+    "kind": "consolidated_invoice",
+    "description": "One counter, one day: receipts T1-0001 to T1-0009 but T1-0006 (a full invoice) as two runs on one line; takeaway, cash and card.",
+    "charges": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true
+    },
+    "supplier": {
+        "name": "Hungry House Sdn. Bhd.",
+        "tin": "C21638015020",
+        "id_type": "BRN",
+        "id_value": "201801012345",
+        "sst_no": "W10-1808-32000123",
+        "tourism_tax_no": null,
+        "msic_code": "56101",
+        "business_activity": "Restaurants",
+        "address": {
+            "line1": "12, Jalan Telawi 3",
+            "line2": "Bangsar Baru",
+            "line3": null,
+            "postcode": "59100",
+            "city": "Kuala Lumpur",
+            "state_code": "14",
+            "country_code": "MYS"
+        },
+        "phone": "+60322820000",
+        "email": "accounts@hungryhouse.com.my"
+    },
+    "period": {
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+    },
+    "number": "INV-2026-00007",
+    "issued_at": "2026-11-30T16:20:04.000Z",
+    "entries": [
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 1,
+            "display_number": "T1-0001",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 0,
+                "tax": 142,
+                "total": 2502
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 2,
+            "display_number": "T1-0002",
+            "bill": {
+                "gross": 3540,
+                "discount": 0,
+                "net": 3540,
+                "service_charge": 0,
+                "tax": 212,
+                "total": 3752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 3,
+            "display_number": "T1-0003",
+            "bill": {
+                "gross": 1180,
+                "discount": 0,
+                "net": 1180,
+                "service_charge": 0,
+                "tax": 71,
+                "total": 1251
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 4,
+            "display_number": "T1-0004",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 0,
+                "tax": 142,
+                "total": 2502
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 5,
+            "display_number": "T1-0005",
+            "bill": {
+                "gross": 3540,
+                "discount": 0,
+                "net": 3540,
+                "service_charge": 0,
+                "tax": 212,
+                "total": 3752
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 7,
+            "display_number": "T1-0007",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 0,
+                "tax": 142,
+                "total": 2502
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 8,
+            "display_number": "T1-0008",
+            "bill": {
+                "gross": 3540,
+                "discount": 0,
+                "net": 3540,
+                "service_charge": 0,
+                "tax": 212,
+                "total": 3752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 9,
+            "display_number": "T1-0009",
+            "bill": {
+                "gross": 1180,
+                "discount": 0,
+                "net": 1180,
+                "service_charge": 0,
+                "tax": 71,
+                "total": 1251
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        }
+    ],
+    "expected": {
+        "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+        "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+        "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+        "Invoice": [
+            {
+                "ID": [
+                    {
+                        "_": "INV-2026-00007"
+                    }
+                ],
+                "IssueDate": [
+                    {
+                        "_": "2026-11-30"
+                    }
+                ],
+                "IssueTime": [
+                    {
+                        "_": "16:20:04Z"
+                    }
+                ],
+                "InvoiceTypeCode": [
+                    {
+                        "_": "01",
+                        "listVersionID": "1.0"
+                    }
+                ],
+                "DocumentCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "TaxCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "InvoicePeriod": [
+                    {
+                        "StartDate": [
+                            {
+                                "_": "2026-11-01"
+                            }
+                        ],
+                        "EndDate": [
+                            {
+                                "_": "2026-11-30"
+                            }
+                        ],
+                        "Description": [
+                            {
+                                "_": "Monthly"
+                            }
+                        ]
+                    }
+                ],
+                "AccountingSupplierParty": [
+                    {
+                        "Party": [
+                            {
+                                "IndustryClassificationCode": [
+                                    {
+                                        "_": "56101",
+                                        "name": "Restaurants"
+                                    }
+                                ],
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "C21638015020",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "201801012345",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "W10-1808-32000123",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "TTX"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "Kuala Lumpur"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "59100"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "14"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "12, Jalan Telawi 3"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "Bangsar Baru"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "Hungry House Sdn. Bhd."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "+60322820000"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "accounts@hungryhouse.com.my"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "AccountingCustomerParty": [
+                    {
+                        "Party": [
+                            {
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "EI00000000010",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "17"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "NA"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "General Public"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "PaymentMeans": [
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "04"
+                            }
+                        ]
+                    },
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "01"
+                            }
+                        ]
+                    }
+                ],
+                "TaxTotal": [
+                    {
+                        "TaxAmount": [
+                            {
+                                "_": 12.04,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxSubtotal": [
+                            {
+                                "TaxableAmount": [
+                                    {
+                                        "_": 200.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxAmount": [
+                                    {
+                                        "_": 12.04,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "Percent": [
+                                    {
+                                        "_": 6.0
+                                    }
+                                ],
+                                "TaxCategory": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "02"
+                                            }
+                                        ],
+                                        "TaxScheme": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "OTH",
+                                                        "schemeID": "UN/ECE 5153",
+                                                        "schemeAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "LegalMonetaryTotal": [
+                    {
+                        "LineExtensionAmount": [
+                            {
+                                "_": 200.6,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxExclusiveAmount": [
+                            {
+                                "_": 200.6,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxInclusiveAmount": [
+                            {
+                                "_": 212.64,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "AllowanceTotalAmount": [
+                            {
+                                "_": 0.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "ChargeTotalAmount": [
+                            {
+                                "_": 0.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableRoundingAmount": [
+                            {
+                                "_": -0.06,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableAmount": [
+                            {
+                                "_": 212.58,
+                                "currencyID": "MYR"
+                            }
+                        ]
+                    }
+                ],
+                "InvoiceLine": [
+                    {
+                        "ID": [
+                            {
+                                "_": "1"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 200.6,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 12.04,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 200.6,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 12.04,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-03: T1-0001–T1-0005, T1-0007–T1-0009"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 200.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 200.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

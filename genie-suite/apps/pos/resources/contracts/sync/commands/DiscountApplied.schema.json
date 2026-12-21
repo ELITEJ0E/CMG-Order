@@ -1,0 +1,167 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/DiscountApplied.schema.json",
+    "title": "POS sync: DiscountApplied payload",
+    "description": "A catalogue discount applied before payment, as the device's catalogue had it, and the bill after. An item discount names its line, or null for the first line of its category no other item discount has. Beyond this schema the server refuses an unknown discount, the same discount twice, a second bill discount, and a line that is not there, is of another category or has a discount.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "discount_id",
+        "code",
+        "name",
+        "level",
+        "percent_bp",
+        "amount",
+        "cap",
+        "category_id",
+        "line_id",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "discount_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid"
+        },
+        "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "level": {
+            "enum": [
+                "bill",
+                "item"
+            ]
+        },
+        "percent_bp": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "amount": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/sen"
+                }
+            ]
+        },
+        "cap": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/sen"
+                }
+            ]
+        },
+        "category_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "line_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/uuid7"
+                }
+            ]
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    },
+    "allOf": [
+        {
+            "description": "A percentage or an amount, not both.",
+            "oneOf": [
+                {
+                    "properties": {
+                        "percent_bp": {
+                            "type": "integer"
+                        },
+                        "amount": {
+                            "type": "null"
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "percent_bp": {
+                            "type": "null"
+                        },
+                        "amount": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "description": "A cap only on a percentage.",
+            "if": {
+                "properties": {
+                    "percent_bp": {
+                        "type": "null"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "cap": {
+                        "type": "null"
+                    }
+                }
+            }
+        },
+        {
+            "description": "An item discount names its category; a bill discount has none, and no line.",
+            "if": {
+                "properties": {
+                    "level": {
+                        "const": "item"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "category_id": {
+                        "type": "string"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "category_id": {
+                        "type": "null"
+                    },
+                    "line_id": {
+                        "type": "null"
+                    }
+                }
+            }
+        }
+    ]
+}

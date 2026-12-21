@@ -1,0 +1,635 @@
+{
+  "realm": "genie",
+  "enabled": true,
+  "displayName": "Genie",
+  "organizationsEnabled": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en",
+    "ms",
+    "zh-CN"
+  ],
+  "defaultLocale": "en",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "clients": [
+    {
+      "clientId": "dashboard",
+      "name": "Analytical Dashboard",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-dashboard-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8000/auth/sso/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8000/*",
+        "backchannel.logout.url": "http://host.docker.internal:8000/auth/sso/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "organization"
+      ],
+      "protocolMappers": [
+        {
+          "name": "genie-organization",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-organization-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "genie_organization",
+            "jsonType.label": "JSON",
+            "multivalued": "true",
+            "addOrganizationAttributes": "true",
+            "addOrganizationId": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "frontchannelLogout": false
+    },
+    {
+      "clientId": "cdp",
+      "name": "Customer Data Platform",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-cdp-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8002/auth/sso/callback",
+        "http://localhost:8012/auth/sso/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8002",
+        "http://localhost:8012"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8002/*",
+        "backchannel.logout.url": "http://host.docker.internal:8002/auth/sso/backchannel-logout",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "organization"
+      ],
+      "protocolMappers": [
+        {
+          "name": "genie-organization",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-organization-membership-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "genie_organization",
+            "jsonType.label": "JSON",
+            "multivalued": "true",
+            "addOrganizationAttributes": "true",
+            "addOrganizationId": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ],
+      "frontchannelLogout": false
+    },
+    {
+      "clientId": "cdp-admin",
+      "name": "CDP (Admin API)",
+      "description": "Service account the CDP uses to read a Tenant's Organization (entitlements, name) from the Admin API when Genie POS calls it (CDP slice 5, D2).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-cdp-admin-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
+    },
+    {
+      "clientId": "pos-admin",
+      "name": "POS (Admin API)",
+      "description": "Service account the POS backend uses to read a Tenant's Organization (entitlements, name) from the Admin API, to check the Tenant has the pos entitlement before it serves it (POS slice B3a).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-pos-admin-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
+    },
+    {
+      "clientId": "genie-pos",
+      "name": "Genie POS backend",
+      "description": "The Genie POS backend calling the CDP's checkout API and delivering order events, by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-genie-pos-secret",
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "webOrigins": [
+        "http://localhost:8002"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "genie-mini-program",
+      "name": "Genie mini program backend",
+      "description": "The mini program's backend calling the CDP's consumer API (menu, orders, payments), by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-genie-mini-program-secret",
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "webOrigins": [
+        "http://localhost:8002"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "genie-mobile-app",
+      "name": "Genie mobile app backend",
+      "description": "The mobile app's backend calling the CDP's consumer API (sign-in, Members, Points, Vouchers), by the client credentials grant. Its access tokens carry the audience cdp-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-genie-mobile-app-secret",
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "webOrigins": [
+        "http://localhost:8002"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "cdp-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "cdp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "backoffice",
+      "name": "Genie Back Office",
+      "description": "The Back Office calling the POS backend's admin API (outlets, devices, staff), by the client credentials grant. Its access tokens carry the audience pos-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-backoffice-secret",
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "webOrigins": [
+        "http://localhost:8004"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "pos-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "pos-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "data-pipeline",
+      "name": "Genie data pipeline",
+      "description": "The data pipeline reading the POS backend's pipeline API (/api/pipeline/v1: outlets, menu, orders and refunds, read only), by the client credentials grant, one client for every Tenant. Its access tokens carry the audience pos-api.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "dev-data-pipeline-secret",
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "webOrigins": [
+        "http://localhost:8004"
+      ],
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "pos-api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "pos-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "owner@genie.test",
+      "email": "owner@genie.test",
+      "emailVerified": true,
+      "firstName": "Aina",
+      "lastName": "Owner",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "dashboard": [
+          "admin"
+        ],
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "analyst@spaceburger.test",
+      "email": "analyst@spaceburger.test",
+      "emailVerified": true,
+      "firstName": "Wei",
+      "lastName": "Analyst",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "cdp": [
+          "analyst"
+        ]
+      }
+    },
+    {
+      "username": "demo-kopitiam@genie.test",
+      "email": "demo-kopitiam@genie.test",
+      "emailVerified": true,
+      "firstName": "Kopi Lane",
+      "lastName": "Demo",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "dashboard": [
+          "admin"
+        ],
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "demo-hungry-house@genie.test",
+      "email": "demo-hungry-house@genie.test",
+      "emailVerified": true,
+      "firstName": "Hungry House",
+      "lastName": "Demo",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "dashboard": [
+          "admin"
+        ],
+        "cdp": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "service-account-cdp-admin",
+      "enabled": true,
+      "serviceAccountClientId": "cdp-admin",
+      "clientRoles": {
+        "realm-management": [
+          "view-organizations"
+        ]
+      }
+    },
+    {
+      "username": "service-account-pos-admin",
+      "enabled": true,
+      "serviceAccountClientId": "pos-admin",
+      "clientRoles": {
+        "realm-management": [
+          "view-organizations"
+        ]
+      }
+    },
+    {
+      "username": "service-account-genie-pos",
+      "enabled": true,
+      "serviceAccountClientId": "genie-pos"
+    },
+    {
+      "username": "service-account-genie-mini-program",
+      "enabled": true,
+      "serviceAccountClientId": "genie-mini-program"
+    },
+    {
+      "username": "service-account-genie-mobile-app",
+      "enabled": true,
+      "serviceAccountClientId": "genie-mobile-app"
+    },
+    {
+      "username": "service-account-backoffice",
+      "enabled": true,
+      "serviceAccountClientId": "backoffice"
+    },
+    {
+      "username": "service-account-data-pipeline",
+      "enabled": true,
+      "serviceAccountClientId": "data-pipeline"
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Hungry House",
+      "alias": "hungry-house",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "3"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app",
+          "pos"
+        ],
+        "tenant_name": [
+          "Hungry House"
+        ]
+      },
+      "domains": [
+        {
+          "name": "hungryhouse.test",
+          "verified": false
+        }
+      ],
+      "members": [
+        {
+          "username": "owner@genie.test"
+        }
+      ]
+    },
+    {
+      "name": "Space Burger",
+      "alias": "space-burger",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "2"
+        ],
+        "entitlements": [
+          "cdp"
+        ],
+        "tenant_name": [
+          "Space Burger"
+        ]
+      },
+      "domains": [
+        {
+          "name": "spaceburger.test",
+          "verified": false
+        }
+      ],
+      "members": [
+        {
+          "username": "analyst@spaceburger.test"
+        }
+      ]
+    },
+    {
+      "name": "Genie",
+      "alias": "genie",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "1000"
+        ],
+        "tenant_name": [
+          "Genie"
+        ]
+      }
+    },
+    {
+      "name": "Kopi Lane (#9001)",
+      "alias": "tenant-9001",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "9001"
+        ],
+        "tenant_name": [
+          "Kopi Lane"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app"
+        ]
+      },
+      "members": [
+        {
+          "username": "demo-kopitiam@genie.test"
+        }
+      ]
+    },
+    {
+      "name": "Hungry House (#9003)",
+      "alias": "tenant-9003",
+      "enabled": true,
+      "attributes": {
+        "tenant_id": [
+          "9003"
+        ],
+        "tenant_name": [
+          "Hungry House"
+        ],
+        "entitlements": [
+          "dashboard",
+          "cdp",
+          "mobile_app"
+        ]
+      },
+      "members": [
+        {
+          "username": "demo-hungry-house@genie.test"
+        }
+      ]
+    }
+  ],
+  "registrationEmailAsUsername": true,
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@genie.test",
+    "fromDisplayName": "Genie",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  },
+  "roles": {
+    "client": {
+      "dashboard": [
+        {
+          "name": "admin",
+          "description": "View and administer the Analytical Dashboard."
+        },
+        {
+          "name": "viewer",
+          "description": "View the Analytical Dashboard."
+        }
+      ],
+      "cdp": [
+        {
+          "name": "admin",
+          "description": "Every CDP permission, including export."
+        },
+        {
+          "name": "marketer",
+          "description": "Segments, broadcasts, vouchers, rewards, campaigns and the loyalty programme. No personal data."
+        },
+        {
+          "name": "support",
+          "description": "View personal data, edit Members, adjust points."
+        },
+        {
+          "name": "analyst",
+          "description": "Aggregate analytics only."
+        }
+      ]
+    }
+  }
+}

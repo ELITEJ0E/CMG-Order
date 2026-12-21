@@ -1,0 +1,389 @@
+{
+  "outlet": "Suria KLCC",
+  "currency": "MYR",
+  "categories": [
+    {
+      "id": "com",
+      "name": "Combos",
+      "items": [
+        {
+          "code": "COM-001",
+          "name": "Classic Burger Combo",
+          "price": 31.9
+        },
+        {
+          "code": "COM-002",
+          "name": "Spicy Chicken Combo",
+          "price": 34.9
+        },
+        {
+          "code": "COM-003",
+          "name": "Pepperoni Pizza Combo",
+          "price": 43.9
+        },
+        {
+          "code": "COM-004",
+          "name": "Chicken Chop Combo",
+          "price": 40.9
+        },
+        {
+          "code": "COM-005",
+          "name": "Family Feast",
+          "price": 118.9
+        },
+        {
+          "code": "COM-006",
+          "name": "Big Breakfast Combo",
+          "price": 24.9
+        }
+      ]
+    },
+    {
+      "id": "bur",
+      "name": "Burgers",
+      "items": [
+        {
+          "code": "BUR-001",
+          "name": "Classic Beef Burger",
+          "price": 21.9
+        },
+        {
+          "code": "BUR-002",
+          "name": "Smoky BBQ Beef Burger",
+          "price": 18.9
+        },
+        {
+          "code": "BUR-003",
+          "name": "Crispy Chicken Burger",
+          "price": 18.9
+        },
+        {
+          "code": "BUR-004",
+          "name": "Spicy Crunch Burger",
+          "price": 21.9
+        },
+        {
+          "code": "BUR-005",
+          "name": "Plant-Based Burger",
+          "price": 18.9
+        }
+      ]
+    },
+    {
+      "id": "pit",
+      "name": "Pizza",
+      "items": [
+        {
+          "code": "PIT-001",
+          "name": "Pepperoni Pizza",
+          "price": 43.9
+        },
+        {
+          "code": "PIT-002",
+          "name": "Hawaiian Pizza",
+          "price": 31.9
+        },
+        {
+          "code": "PIT-003",
+          "name": "Truffle Mushroom Pizza",
+          "price": 40.9
+        }
+      ]
+    },
+    {
+      "id": "pas",
+      "name": "Pasta",
+      "items": [
+        {
+          "code": "PAS-001",
+          "name": "Creamy Carbonara",
+          "price": 24.9
+        },
+        {
+          "code": "PAS-002",
+          "name": "Aglio Olio Chicken",
+          "price": 28.9
+        },
+        {
+          "code": "PAS-003",
+          "name": "Seafood Marinara",
+          "price": 34.9
+        }
+      ]
+    },
+    {
+      "id": "stk",
+      "name": "Grill",
+      "items": [
+        {
+          "code": "STK-001",
+          "name": "Grilled Chicken Chop",
+          "price": 28.9
+        },
+        {
+          "code": "STK-002",
+          "name": "Black Pepper Beef Steak",
+          "price": 65.9
+        }
+      ]
+    },
+    {
+      "id": "sal",
+      "name": "Salads",
+      "items": [
+        {
+          "code": "SAL-001",
+          "name": "Caesar Salad",
+          "price": 24.9
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "name": "Starters",
+      "items": [
+        {
+          "code": "APP-001",
+          "name": "Loaded Fries",
+          "price": 18.9
+        },
+        {
+          "code": "APP-002",
+          "name": "Onion Rings",
+          "price": 9.9
+        },
+        {
+          "code": "APP-003",
+          "name": "Mozzarella Sticks",
+          "price": 18.9
+        }
+      ]
+    },
+    {
+      "id": "sid",
+      "name": "Sides",
+      "items": [
+        {
+          "code": "SID-001",
+          "name": "Regular Fries",
+          "price": 6.9
+        },
+        {
+          "code": "SID-002",
+          "name": "Large Fries",
+          "price": 9.9
+        },
+        {
+          "code": "SID-003",
+          "name": "Cheesy Potato Wedges",
+          "price": 15.9
+        },
+        {
+          "code": "SID-004",
+          "name": "Chicken Nuggets",
+          "price": 12.9
+        },
+        {
+          "code": "SID-005",
+          "name": "Coleslaw",
+          "price": 6.9
+        },
+        {
+          "code": "SID-006",
+          "name": "Soup of the Day",
+          "price": 12.9
+        },
+        {
+          "code": "SID-007",
+          "name": "Garden Salad",
+          "price": 12.9
+        }
+      ]
+    },
+    {
+      "id": "brk",
+      "name": "Breakfast",
+      "items": [
+        {
+          "code": "BRK-001",
+          "name": "Big Breakfast Set",
+          "price": 21.9
+        },
+        {
+          "code": "BRK-002",
+          "name": "Egg & Cheese Muffin",
+          "price": 9.9
+        },
+        {
+          "code": "BRK-003",
+          "name": "Chicken Sausage Muffin",
+          "price": 15.9
+        },
+        {
+          "code": "BRK-004",
+          "name": "Pancake Stack",
+          "price": 18.9
+        },
+        {
+          "code": "BRK-005",
+          "name": "Nasi Lemak",
+          "price": 15.9
+        },
+        {
+          "code": "BRK-006",
+          "name": "Hash Brown",
+          "price": 6.9
+        }
+      ]
+    },
+    {
+      "id": "kid",
+      "name": "Kids",
+      "items": [
+        {
+          "code": "KID-001",
+          "name": "Kids Burger Meal",
+          "price": 18.9
+        },
+        {
+          "code": "KID-002",
+          "name": "Kids Nuggets Meal",
+          "price": 15.9
+        }
+      ]
+    },
+    {
+      "id": "des",
+      "name": "Desserts",
+      "items": [
+        {
+          "code": "DES-001",
+          "name": "New York Cheesecake",
+          "price": 15.9
+        },
+        {
+          "code": "DES-002",
+          "name": "Chocolate Lava Cake",
+          "price": 18.9
+        },
+        {
+          "code": "DES-003",
+          "name": "Vanilla Ice Cream Sundae",
+          "price": 15.9
+        }
+      ]
+    },
+    {
+      "id": "drk",
+      "name": "Drinks",
+      "items": [
+        {
+          "code": "DRK-001",
+          "name": "Americano",
+          "price": 9.9
+        },
+        {
+          "code": "DRK-002",
+          "name": "Café Latte",
+          "price": 15.9
+        },
+        {
+          "code": "DRK-009",
+          "name": "Cappuccino",
+          "price": 18.9
+        },
+        {
+          "code": "DRK-010",
+          "name": "Hot Chocolate",
+          "price": 12.9
+        },
+        {
+          "code": "DRK-003",
+          "name": "Iced Lemon Tea",
+          "price": 9.9
+        },
+        {
+          "code": "DRK-012",
+          "name": "Iced Green Tea",
+          "price": 9.9
+        },
+        {
+          "code": "DRK-005",
+          "name": "Coca-Cola",
+          "price": 9.9
+        },
+        {
+          "code": "DRK-006",
+          "name": "Sprite",
+          "price": 6.9
+        },
+        {
+          "code": "DRK-007",
+          "name": "Mineral Water",
+          "price": 3.9
+        },
+        {
+          "code": "DRK-008",
+          "name": "Fresh Orange Juice",
+          "price": 15.9
+        },
+        {
+          "code": "DRK-004",
+          "name": "Chocolate Milkshake",
+          "price": 18.9
+        },
+        {
+          "code": "DRK-011",
+          "name": "Strawberry Milkshake",
+          "price": 15.9
+        },
+        {
+          "code": "DRK-013",
+          "name": "Vanilla Milkshake",
+          "price": 18.9
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "name": "Add-ons",
+      "items": [
+        {
+          "code": "ADD-001",
+          "name": "Add Cheese Slice",
+          "price": 3.9
+        },
+        {
+          "code": "ADD-002",
+          "name": "Add Beef Patty",
+          "price": 9.9
+        },
+        {
+          "code": "ADD-003",
+          "name": "Upgrade to Large Fries",
+          "price": 3.9
+        },
+        {
+          "code": "ADD-004",
+          "name": "Upgrade to Large Drink",
+          "price": 3.9
+        },
+        {
+          "code": "ADD-005",
+          "name": "Garlic Bread",
+          "price": 6.9
+        },
+        {
+          "code": "ADD-006",
+          "name": "BBQ Sauce",
+          "price": 3.9
+        },
+        {
+          "code": "ADD-007",
+          "name": "Truffle Mayo Dip",
+          "price": 3.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2970 @@
+{
+  "tenant": "hh",
+  "source": "eios",
+  "secret_base_path": "tenants.hh.sources.eios",
+  "databases": {
+    "menu": "eios_menu",
+    "orders": "eios_transaction"
+  },
+  "errors": [],
+  "draft_eios_table_configs": [
+    {
+      "role": "products",
+      "table_name": "mst_item",
+      "database_key": "menu",
+      "primary_key": [
+        "item_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 65,
+      "status": "known_anchor",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "orders",
+      "table_name": "txn_order",
+      "database_key": "orders",
+      "primary_key": [
+        "order_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": "store_id",
+      "row_count": 92352,
+      "status": "known_anchor",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "order_items",
+      "table_name": "txn_order_item",
+      "database_key": "orders",
+      "primary_key": [
+        "order_item_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 243100,
+      "status": "known_anchor",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "item_price_store_override",
+      "database_key": "menu",
+      "primary_key": [
+        "override_id"
+      ],
+      "incremental_cursor": "effective_from",
+      "outlet_column": "store_id",
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "item_store_assignment",
+      "database_key": "menu",
+      "primary_key": [
+        "assignment_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": "store_id",
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_allergen",
+      "database_key": "menu",
+      "primary_key": [
+        "allergen_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_category",
+      "database_key": "menu",
+      "primary_key": [
+        "category_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 104,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_category_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 104,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_channel",
+      "database_key": "menu",
+      "primary_key": [
+        "channel_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 11,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_channel_service_category",
+      "database_key": "menu",
+      "primary_key": [
+        "layout_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 6748,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_channel_service_category_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 300,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_channel_service_category_item",
+      "database_key": "menu",
+      "primary_key": [
+        "layout_item_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 576,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_header",
+      "database_key": "menu",
+      "primary_key": [
+        "combo_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 8,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 25,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot_group",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_group_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot_item",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_item_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 25,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot_item_modifier_group",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_item_modifier_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot_item_size",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_item_size_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_combo_slot_item_variant",
+      "database_key": "menu",
+      "primary_key": [
+        "slot_item_variant_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 65,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_image",
+      "database_key": "menu",
+      "primary_key": [
+        "image_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_modifier_group",
+      "database_key": "menu",
+      "primary_key": [
+        "item_group_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 142,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_modifier_scope",
+      "database_key": "menu",
+      "primary_key": [
+        "scope_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_serving_style",
+      "database_key": "menu",
+      "primary_key": [
+        "item_style_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_size",
+      "database_key": "menu",
+      "primary_key": [
+        "item_size_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_tag",
+      "database_key": "menu",
+      "primary_key": [
+        "item_tag_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_item_variant_group",
+      "database_key": "menu",
+      "primary_key": [
+        "item_variant_group_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_language",
+      "database_key": "menu",
+      "primary_key": [
+        "language_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 3,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_makeline_flow",
+      "database_key": "menu",
+      "primary_key": [
+        "flow_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_makeline_flow_step",
+      "database_key": "menu",
+      "primary_key": [
+        "step_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_menu_setting",
+      "database_key": "menu",
+      "primary_key": [
+        "setting_key"
+      ],
+      "incremental_cursor": "updated_at",
+      "outlet_column": null,
+      "row_count": 4,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_group",
+      "database_key": "menu",
+      "primary_key": [
+        "group_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 20,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_group_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 20,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_group_item",
+      "database_key": "menu",
+      "primary_key": [
+        "group_item_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 70,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_item",
+      "database_key": "menu",
+      "primary_key": [
+        "modifier_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 70,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_item_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 70,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_upcharge_matrix",
+      "database_key": "menu",
+      "primary_key": [
+        "matrix_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_modifier_variant_matrix",
+      "database_key": "menu",
+      "primary_key": [
+        "modifier_variant_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_plu_mapping",
+      "database_key": "menu",
+      "primary_key": [
+        "plu_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_price_tier",
+      "database_key": "menu",
+      "primary_key": [
+        "tier_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 3,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_printer",
+      "database_key": "menu",
+      "primary_key": [
+        "printer_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": "store_id",
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group",
+      "database_key": "menu",
+      "primary_key": [
+        "group_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_item",
+      "database_key": "menu",
+      "primary_key": [
+        "pg_item_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_item_modifier_group",
+      "database_key": "menu",
+      "primary_key": [
+        "pg_item_modifier_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_item_size",
+      "database_key": "menu",
+      "primary_key": [
+        "pg_item_size_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_item_variant",
+      "database_key": "menu",
+      "primary_key": [
+        "pg_item_variant_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_group_tag",
+      "database_key": "menu",
+      "primary_key": [
+        "pg_tag_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_variant",
+      "database_key": "menu",
+      "primary_key": [
+        "variant_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 65,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_product_variant_value",
+      "database_key": "menu",
+      "primary_key": [
+        "variant_id",
+        "variant_value_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_production_station",
+      "database_key": "menu",
+      "primary_key": [
+        "station_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": "store_id",
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_service_charge_profile",
+      "database_key": "menu",
+      "primary_key": [
+        "sc_profile_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 2,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_service_type",
+      "database_key": "menu",
+      "primary_key": [
+        "service_type_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 6,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_serving_style",
+      "database_key": "menu",
+      "primary_key": [
+        "style_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_serving_style_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_size",
+      "database_key": "menu",
+      "primary_key": [
+        "size_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_size_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_store",
+      "database_key": "menu",
+      "primary_key": [
+        "store_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": "store_id",
+      "row_count": 78,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_tag",
+      "database_key": "menu",
+      "primary_key": [
+        "tag_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_tag_content",
+      "database_key": "menu",
+      "primary_key": [
+        "content_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_tax_profile",
+      "database_key": "menu",
+      "primary_key": [
+        "tax_profile_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 3,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_variant_dependency",
+      "database_key": "menu",
+      "primary_key": [
+        "dependency_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_variant_group",
+      "database_key": "menu",
+      "primary_key": [
+        "variant_group_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_variant_value",
+      "database_key": "menu",
+      "primary_key": [
+        "variant_value_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_customer",
+      "database_key": "orders",
+      "primary_key": [
+        "customer_id"
+      ],
+      "incremental_cursor": "joined_at",
+      "outlet_column": null,
+      "row_count": 500,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_payment_method",
+      "database_key": "orders",
+      "primary_key": [
+        "method_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 4,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "mst_transaction_store",
+      "database_key": "orders",
+      "primary_key": [
+        "store_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": "store_id",
+      "row_count": 78,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "txn_order_item_modifier",
+      "database_key": "orders",
+      "primary_key": [
+        "order_item_modifier_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 0,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "txn_payment",
+      "database_key": "orders",
+      "primary_key": [
+        "payment_id"
+      ],
+      "incremental_cursor": "paid_at",
+      "outlet_column": null,
+      "row_count": 92352,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "txn_payment_line",
+      "database_key": "orders",
+      "primary_key": [
+        "payment_line_id"
+      ],
+      "incremental_cursor": null,
+      "outlet_column": null,
+      "row_count": 92352,
+      "status": "prefix_candidate",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "txn_pos_session",
+      "database_key": "orders",
+      "primary_key": [
+        "session_id"
+      ],
+      "incremental_cursor": "closed_at",
+      "outlet_column": "store_id",
+      "row_count": 46176,
+      "status": "prefix_candidate",
+      "ingest_decision": "skip"
+    },
+    {
+      "role": "candidate",
+      "table_name": "item_variant_price",
+      "database_key": "menu",
+      "primary_key": [
+        "price_id"
+      ],
+      "incremental_cursor": "effective_from",
+      "outlet_column": "store_id",
+      "row_count": 2164,
+      "status": "manually_added",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "promo_campaign",
+      "database_key": "menu",
+      "primary_key": [
+        "campaign_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 20,
+      "status": "manually_added",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "promo_campaign_type",
+      "database_key": "menu",
+      "primary_key": [
+        "type_code"
+      ],
+      "incremental_cursor": "updated_at",
+      "outlet_column": null,
+      "row_count": 4,
+      "status": "manually_added",
+      "ingest_decision": "needed"
+    },
+    {
+      "role": "candidate",
+      "table_name": "promo_discount_rule",
+      "database_key": "menu",
+      "primary_key": [
+        "discount_id"
+      ],
+      "incremental_cursor": "created_at",
+      "outlet_column": null,
+      "row_count": 1,
+      "status": "manually_added",
+      "ingest_decision": "needed"
+    }
+  ],
+  "databases_detail": [
+    {
+      "database_key": "menu",
+      "database_name": "eios_menu",
+      "secret_path": "tenants.hh.sources.eios.eios_menu.credentials",
+      "endpoint": "mssql+pyodbc://54.242.135.83:1433/eios_menu (user=sa)",
+      "schemas_seen": [
+        "db_accessadmin",
+        "db_backupoperator",
+        "db_datareader",
+        "db_datawriter",
+        "db_ddladmin",
+        "db_denydatareader",
+        "db_denydatawriter",
+        "db_owner",
+        "db_securityadmin",
+        "dbo",
+        "guest",
+        "INFORMATION_SCHEMA",
+        "sys"
+      ],
+      "table_count": 85,
+      "tables": [
+        {
+          "table_name": "aud_publish_log",
+          "schema": "dbo",
+          "primary_key": [
+            "log_id"
+          ],
+          "incremental_cursor_guess": "performed_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "log_id",
+            "item_id",
+            "action",
+            "affected_channels",
+            "summary",
+            "performed_by",
+            "performed_at",
+            "publish_version"
+          ]
+        },
+        {
+          "table_name": "item_allergen",
+          "schema": "dbo",
+          "primary_key": [
+            "item_allergen_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "item_allergen_id",
+            "item_id",
+            "allergen_id"
+          ]
+        },
+        {
+          "table_name": "item_availability",
+          "schema": "dbo",
+          "primary_key": [
+            "availability_id"
+          ],
+          "incremental_cursor_guess": "end_time",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "availability_id",
+            "item_id",
+            "valid_from",
+            "valid_until",
+            "start_time",
+            "end_time",
+            "is_always_available",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_availability_channel",
+          "schema": "dbo",
+          "primary_key": [
+            "channel_config_id"
+          ],
+          "incremental_cursor_guess": "end_time",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "channel_config_id",
+            "item_id",
+            "channel_id",
+            "start_time",
+            "end_time",
+            "is_available"
+          ]
+        },
+        {
+          "table_name": "item_availability_day",
+          "schema": "dbo",
+          "primary_key": [
+            "availability_day_id"
+          ],
+          "incremental_cursor_guess": "end_time",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "availability_day_id",
+            "availability_id",
+            "day_of_week",
+            "is_available",
+            "start_time",
+            "end_time"
+          ]
+        },
+        {
+          "table_name": "item_combo_price",
+          "schema": "dbo",
+          "primary_key": [
+            "combo_price_id"
+          ],
+          "incremental_cursor_guess": "effective_from",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "combo_price_id",
+            "combo_id",
+            "channel_id",
+            "tier_id",
+            "price",
+            "effective_from",
+            "effective_until",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_nutrition",
+          "schema": "dbo",
+          "primary_key": [
+            "nutrition_id"
+          ],
+          "incremental_cursor_guess": "updated_at",
+          "outlet_column_guess": null,
+          "row_count": 65,
+          "columns": [
+            "nutrition_id",
+            "item_id",
+            "calories_kcal",
+            "protein_g",
+            "fat_g",
+            "carbs_g",
+            "sugar_g",
+            "sodium_mg",
+            "fiber_g",
+            "serving_size_g",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "item_price",
+          "schema": "dbo",
+          "primary_key": [
+            "price_id"
+          ],
+          "incremental_cursor_guess": "effective_from",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "price_id",
+            "item_id",
+            "channel_id",
+            "tier_id",
+            "service_type_id",
+            "size_id",
+            "style_id",
+            "price",
+            "effective_from",
+            "effective_until",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_price_store_override",
+          "schema": "dbo",
+          "primary_key": [
+            "override_id"
+          ],
+          "incremental_cursor_guess": "effective_from",
+          "outlet_column_guess": "store_id",
+          "row_count": 0,
+          "columns": [
+            "override_id",
+            "item_id",
+            "store_id",
+            "tier_id",
+            "size_id",
+            "style_id",
+            "price",
+            "effective_from",
+            "effective_until",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_routing",
+          "schema": "dbo",
+          "primary_key": [
+            "routing_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": "store_id",
+          "row_count": 0,
+          "columns": [
+            "routing_id",
+            "item_id",
+            "store_id",
+            "station_id",
+            "printer_id",
+            "makeline_flow_id",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_routing_channel",
+          "schema": "dbo",
+          "primary_key": [
+            "routing_channel_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "routing_channel_id",
+            "routing_id",
+            "channel_id",
+            "station_id",
+            "printer_id"
+          ]
+        },
+        {
+          "table_name": "item_store_assignment",
+          "schema": "dbo",
+          "primary_key": [
+            "assignment_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": "store_id",
+          "row_count": 0,
+          "columns": [
+            "assignment_id",
+            "item_id",
+            "store_id",
+            "is_available",
+            "is_featured"
+          ]
+        },
+        {
+          "table_name": "item_tax_config",
+          "schema": "dbo",
+          "primary_key": [
+            "item_tax_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 65,
+          "columns": [
+            "item_tax_id",
+            "item_id",
+            "tax_profile_id",
+            "sc_profile_id",
+            "channel_id",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "item_variant_price",
+          "schema": "dbo",
+          "primary_key": [
+            "price_id"
+          ],
+          "incremental_cursor_guess": "effective_from",
+          "outlet_column_guess": "store_id",
+          "row_count": 2164,
+          "columns": [
+            "price_id",
+            "item_id",
+            "variant_id",
+            "channel_id",
+            "tier_id",
+            "store_id",
+            "service_type_id",
+            "price",
+            "effective_from",
+            "effective_until",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_allergen",
+          "schema": "dbo",
+          "primary_key": [
+            "allergen_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "allergen_id",
+            "allergen_code",
+            "allergen_name",
+            "icon_key",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_category",
+          "schema": "dbo",
+          "primary_key": [
+            "category_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 104,
+          "columns": [
+            "category_id",
+            "category_code",
+            "parent_id",
+            "icon_key",
+            "display_seq",
+            "is_active",
+            "created_by",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_category_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 104,
+          "columns": [
+            "content_id",
+            "category_id",
+            "language_id",
+            "category_name"
+          ]
+        },
+        {
+          "table_name": "mst_channel",
+          "schema": "dbo",
+          "primary_key": [
+            "channel_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 11,
+          "columns": [
+            "channel_id",
+            "channel_name",
+            "channel_type",
+            "supports_tiers",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_channel_service_category",
+          "schema": "dbo",
+          "primary_key": [
+            "layout_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 6748,
+          "columns": [
+            "layout_id",
+            "channel_id",
+            "service_type_id",
+            "category_id",
+            "display_category_code",
+            "display_category_name",
+            "image_url",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_channel_service_category_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 300,
+          "columns": [
+            "content_id",
+            "layout_id",
+            "language_id",
+            "category_name"
+          ]
+        },
+        {
+          "table_name": "mst_channel_service_category_item",
+          "schema": "dbo",
+          "primary_key": [
+            "layout_item_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 576,
+          "columns": [
+            "layout_item_id",
+            "layout_id",
+            "item_id",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_combo_header",
+          "schema": "dbo",
+          "primary_key": [
+            "combo_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 8,
+          "columns": [
+            "combo_id",
+            "item_id",
+            "combo_code",
+            "combo_type",
+            "bundle_price",
+            "value_code",
+            "max_slots",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 25,
+          "columns": [
+            "slot_id",
+            "combo_id",
+            "slot_name",
+            "slot_description",
+            "is_required",
+            "min_qty",
+            "max_qty",
+            "sort_order",
+            "default_size_id",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot_group",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_group_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "slot_group_id",
+            "slot_id",
+            "group_id",
+            "upcharge_amount",
+            "is_default",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot_item",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_item_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 25,
+          "columns": [
+            "slot_item_id",
+            "slot_id",
+            "item_id",
+            "upcharge_amount",
+            "is_default",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot_item_modifier_group",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_item_modifier_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "slot_item_modifier_id",
+            "slot_id",
+            "item_id",
+            "group_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot_item_size",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_item_size_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "slot_item_size_id",
+            "slot_id",
+            "item_id",
+            "size_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_combo_slot_item_variant",
+          "schema": "dbo",
+          "primary_key": [
+            "slot_item_variant_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "slot_item_variant_id",
+            "slot_id",
+            "item_id",
+            "variant_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_item",
+          "schema": "dbo",
+          "primary_key": [
+            "item_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 65,
+          "columns": [
+            "item_id",
+            "item_code",
+            "category_id",
+            "item_type",
+            "is_sellable",
+            "has_serving_styles",
+            "tax_profile_id",
+            "sc_profile_id",
+            "makeline_flow_id",
+            "is_active",
+            "is_published",
+            "publish_version",
+            "created_by",
+            "created_at",
+            "updated_at",
+            "published_at"
+          ]
+        },
+        {
+          "table_name": "mst_item_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 65,
+          "columns": [
+            "content_id",
+            "item_id",
+            "language_id",
+            "display_name",
+            "pos_short_name",
+            "kds_display_text",
+            "short_description",
+            "long_description",
+            "marketing_text"
+          ]
+        },
+        {
+          "table_name": "mst_item_image",
+          "schema": "dbo",
+          "primary_key": [
+            "image_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "image_id",
+            "item_id",
+            "image_url",
+            "image_alt",
+            "sort_order",
+            "is_primary",
+            "width_px",
+            "height_px",
+            "file_size_bytes",
+            "created_at"
+          ]
+        },
+        {
+          "table_name": "mst_item_modifier_group",
+          "schema": "dbo",
+          "primary_key": [
+            "item_group_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 142,
+          "columns": [
+            "item_group_id",
+            "item_id",
+            "group_id",
+            "scope",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_item_modifier_scope",
+          "schema": "dbo",
+          "primary_key": [
+            "scope_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "scope_id",
+            "item_group_id",
+            "style_id"
+          ]
+        },
+        {
+          "table_name": "mst_item_serving_style",
+          "schema": "dbo",
+          "primary_key": [
+            "item_style_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "item_style_id",
+            "item_id",
+            "style_id",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_item_size",
+          "schema": "dbo",
+          "primary_key": [
+            "item_size_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "item_size_id",
+            "item_id",
+            "style_id",
+            "size_id",
+            "label_override",
+            "base_price",
+            "is_included",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_item_tag",
+          "schema": "dbo",
+          "primary_key": [
+            "item_tag_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "item_tag_id",
+            "item_id",
+            "tag_id"
+          ]
+        },
+        {
+          "table_name": "mst_item_variant_group",
+          "schema": "dbo",
+          "primary_key": [
+            "item_variant_group_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "item_variant_group_id",
+            "item_id",
+            "variant_group_id",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_language",
+          "schema": "dbo",
+          "primary_key": [
+            "language_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 3,
+          "columns": [
+            "language_id",
+            "language_name",
+            "native_name",
+            "flag_emoji",
+            "is_default",
+            "is_active",
+            "sort_order",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_makeline_flow",
+          "schema": "dbo",
+          "primary_key": [
+            "flow_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "flow_id",
+            "flow_code",
+            "flow_name",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_makeline_flow_step",
+          "schema": "dbo",
+          "primary_key": [
+            "step_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "step_id",
+            "flow_id",
+            "step_name",
+            "step_order",
+            "sla_seconds",
+            "is_final"
+          ]
+        },
+        {
+          "table_name": "mst_menu_setting",
+          "schema": "dbo",
+          "primary_key": [
+            "setting_key"
+          ],
+          "incremental_cursor_guess": "updated_at",
+          "outlet_column_guess": null,
+          "row_count": 4,
+          "columns": [
+            "setting_key",
+            "setting_value",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_group",
+          "schema": "dbo",
+          "primary_key": [
+            "group_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 20,
+          "columns": [
+            "group_id",
+            "group_code",
+            "selection_type",
+            "min_selection",
+            "max_selection",
+            "is_required",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_group_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 20,
+          "columns": [
+            "content_id",
+            "group_id",
+            "language_id",
+            "group_name"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_group_item",
+          "schema": "dbo",
+          "primary_key": [
+            "group_item_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 70,
+          "columns": [
+            "group_item_id",
+            "group_id",
+            "modifier_id",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_item",
+          "schema": "dbo",
+          "primary_key": [
+            "modifier_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 70,
+          "columns": [
+            "modifier_id",
+            "group_id",
+            "source_item_id",
+            "modifier_code",
+            "is_default",
+            "flat_upcharge",
+            "upcharge_mode",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_item_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 70,
+          "columns": [
+            "content_id",
+            "modifier_id",
+            "language_id",
+            "modifier_name"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_upcharge_matrix",
+          "schema": "dbo",
+          "primary_key": [
+            "matrix_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "matrix_id",
+            "modifier_id",
+            "item_id",
+            "size_id",
+            "style_id",
+            "upcharge_amount"
+          ]
+        },
+        {
+          "table_name": "mst_modifier_variant_matrix",
+          "schema": "dbo",
+          "primary_key": [
+            "modifier_variant_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "modifier_variant_id",
+            "item_id",
+            "modifier_id",
+            "variant_value_id",
+            "upcharge_amount",
+            "recipe_quantity",
+            "recipe_unit"
+          ]
+        },
+        {
+          "table_name": "mst_plu_mapping",
+          "schema": "dbo",
+          "primary_key": [
+            "plu_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "plu_id",
+            "entity_type",
+            "item_id",
+            "variant_id",
+            "promotion_id",
+            "service_type_id",
+            "plu_code",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_price_tier",
+          "schema": "dbo",
+          "primary_key": [
+            "tier_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 3,
+          "columns": [
+            "tier_id",
+            "tier_name",
+            "tier_label",
+            "color_hex",
+            "is_default",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_printer",
+          "schema": "dbo",
+          "primary_key": [
+            "printer_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": "store_id",
+          "row_count": 0,
+          "columns": [
+            "printer_id",
+            "store_id",
+            "printer_code",
+            "printer_name",
+            "printer_type",
+            "ip_address",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_product_group",
+          "schema": "dbo",
+          "primary_key": [
+            "group_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "group_id",
+            "group_code",
+            "icon_key",
+            "group_upcharge",
+            "is_active",
+            "created_by",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "content_id",
+            "group_id",
+            "language_id",
+            "group_name",
+            "description"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_item",
+          "schema": "dbo",
+          "primary_key": [
+            "pg_item_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "pg_item_id",
+            "group_id",
+            "item_id",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_item_modifier_group",
+          "schema": "dbo",
+          "primary_key": [
+            "pg_item_modifier_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "pg_item_modifier_id",
+            "group_id",
+            "item_id",
+            "modifier_group_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_item_size",
+          "schema": "dbo",
+          "primary_key": [
+            "pg_item_size_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "pg_item_size_id",
+            "group_id",
+            "item_id",
+            "size_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_item_variant",
+          "schema": "dbo",
+          "primary_key": [
+            "pg_item_variant_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "pg_item_variant_id",
+            "group_id",
+            "item_id",
+            "variant_id",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_product_group_tag",
+          "schema": "dbo",
+          "primary_key": [
+            "pg_tag_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "pg_tag_id",
+            "group_id",
+            "tag_value"
+          ]
+        },
+        {
+          "table_name": "mst_product_variant",
+          "schema": "dbo",
+          "primary_key": [
+            "variant_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 65,
+          "columns": [
+            "variant_id",
+            "item_id",
+            "sku_code",
+            "display_name",
+            "base_price_delta",
+            "stock_sku",
+            "is_hidden_standard",
+            "is_recipe_enabled",
+            "is_active",
+            "is_sellable"
+          ]
+        },
+        {
+          "table_name": "mst_product_variant_value",
+          "schema": "dbo",
+          "primary_key": [
+            "variant_id",
+            "variant_value_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "variant_id",
+            "variant_value_id"
+          ]
+        },
+        {
+          "table_name": "mst_production_station",
+          "schema": "dbo",
+          "primary_key": [
+            "station_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": "store_id",
+          "row_count": 0,
+          "columns": [
+            "station_id",
+            "store_id",
+            "station_code",
+            "station_name",
+            "station_type",
+            "display_color",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_service_charge_profile",
+          "schema": "dbo",
+          "primary_key": [
+            "sc_profile_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 2,
+          "columns": [
+            "sc_profile_id",
+            "profile_name",
+            "charge_rate",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_service_type",
+          "schema": "dbo",
+          "primary_key": [
+            "service_type_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 6,
+          "columns": [
+            "service_type_id",
+            "service_name",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_serving_style",
+          "schema": "dbo",
+          "primary_key": [
+            "style_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "style_id",
+            "style_code",
+            "icon_key",
+            "color_hex",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_serving_style_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "content_id",
+            "style_id",
+            "language_id",
+            "style_label"
+          ]
+        },
+        {
+          "table_name": "mst_size",
+          "schema": "dbo",
+          "primary_key": [
+            "size_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "size_id",
+            "size_code",
+            "size_short",
+            "scope",
+            "sort_order",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_size_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "content_id",
+            "size_id",
+            "language_id",
+            "size_name"
+          ]
+        },
+        {
+          "table_name": "mst_store",
+          "schema": "dbo",
+          "primary_key": [
+            "store_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": "store_id",
+          "row_count": 78,
+          "columns": [
+            "store_id",
+            "store_code",
+            "store_name",
+            "store_type",
+            "city",
+            "state",
+            "country",
+            "timezone",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_tag",
+          "schema": "dbo",
+          "primary_key": [
+            "tag_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "tag_id",
+            "tag_code",
+            "tag_category",
+            "tag_visibility",
+            "color_hex",
+            "icon_key",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_tag_content",
+          "schema": "dbo",
+          "primary_key": [
+            "content_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "content_id",
+            "tag_id",
+            "language_id",
+            "tag_name"
+          ]
+        },
+        {
+          "table_name": "mst_tax_profile",
+          "schema": "dbo",
+          "primary_key": [
+            "tax_profile_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 3,
+          "columns": [
+            "tax_profile_id",
+            "profile_name",
+            "tax_rate",
+            "tax_type",
+            "is_inclusive",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_variant_dependency",
+          "schema": "dbo",
+          "primary_key": [
+            "dependency_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "dependency_id",
+            "item_id",
+            "source_group_id",
+            "source_value_id",
+            "dependent_group_id",
+            "dependent_value_id",
+            "is_allowed"
+          ]
+        },
+        {
+          "table_name": "mst_variant_group",
+          "schema": "dbo",
+          "primary_key": [
+            "variant_group_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "variant_group_id",
+            "item_id",
+            "group_code",
+            "group_name",
+            "is_primary",
+            "is_hidden",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "mst_variant_value",
+          "schema": "dbo",
+          "primary_key": [
+            "variant_value_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "variant_value_id",
+            "variant_group_id",
+            "value_code",
+            "value_name",
+            "linked_size_id",
+            "surcharge_amount",
+            "combo_surcharge_amount",
+            "is_active",
+            "sort_order"
+          ]
+        },
+        {
+          "table_name": "promo_auto_combo",
+          "schema": "dbo",
+          "primary_key": [
+            "auto_combo_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "auto_combo_id",
+            "item_id",
+            "target_combo_id",
+            "promo_code",
+            "mode",
+            "min_cart_subtotal",
+            "saving_amount",
+            "is_enabled",
+            "priority",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "promo_auto_combo_channel",
+          "schema": "dbo",
+          "primary_key": [
+            "channel_config_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "channel_config_id",
+            "auto_combo_id",
+            "channel_id",
+            "is_enabled"
+          ]
+        },
+        {
+          "table_name": "promo_auto_combo_trigger",
+          "schema": "dbo",
+          "primary_key": [
+            "trigger_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "trigger_id",
+            "auto_combo_id",
+            "trigger_type",
+            "ref_item_id",
+            "ref_category_id",
+            "min_qty"
+          ]
+        },
+        {
+          "table_name": "promo_campaign",
+          "schema": "dbo",
+          "primary_key": [
+            "campaign_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 20,
+          "columns": [
+            "campaign_id",
+            "campaign_code",
+            "campaign_name",
+            "campaign_type",
+            "percent_discount",
+            "minimum_spend",
+            "reward_item_id",
+            "reward_quantity",
+            "start_date",
+            "end_date",
+            "start_time",
+            "end_time",
+            "days_of_week",
+            "is_stackable",
+            "priority",
+            "is_active",
+            "store_ids",
+            "region_codes",
+            "trigger_item_id",
+            "trigger_quantity",
+            "companion_item_id",
+            "companion_quantity",
+            "reward_discount_type",
+            "reward_discount_value",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "promo_campaign_channel",
+          "schema": "dbo",
+          "primary_key": [
+            "campaign_channel_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 85,
+          "columns": [
+            "campaign_channel_id",
+            "campaign_id",
+            "channel_id",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "promo_campaign_type",
+          "schema": "dbo",
+          "primary_key": [
+            "type_code"
+          ],
+          "incremental_cursor_guess": "updated_at",
+          "outlet_column_guess": null,
+          "row_count": 4,
+          "columns": [
+            "type_code",
+            "type_name",
+            "description",
+            "is_active",
+            "sort_order",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "promo_discount_rule",
+          "schema": "dbo",
+          "primary_key": [
+            "discount_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 1,
+          "columns": [
+            "discount_id",
+            "discount_code",
+            "discount_name",
+            "discount_type",
+            "discount_value",
+            "minimum_spend",
+            "maximum_discount",
+            "is_stackable",
+            "valid_from",
+            "valid_until",
+            "channel_ids",
+            "days_of_week",
+            "start_time",
+            "end_time",
+            "store_ids",
+            "region_codes",
+            "issuance_mode",
+            "apply_to",
+            "item_ids",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "promo_discount_serial",
+          "schema": "dbo",
+          "primary_key": [
+            "serial_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "serial_id",
+            "discount_id",
+            "serial_code",
+            "customer_reference",
+            "valid_until",
+            "is_redeemed",
+            "redeemed_at",
+            "order_reference",
+            "created_at"
+          ]
+        },
+        {
+          "table_name": "promo_voucher",
+          "schema": "dbo",
+          "primary_key": [
+            "voucher_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 1,
+          "columns": [
+            "voucher_id",
+            "voucher_code",
+            "voucher_name",
+            "discount_id",
+            "minimum_spend",
+            "usage_limit",
+            "used_count",
+            "valid_from",
+            "valid_until",
+            "issuance_mode",
+            "channel_ids",
+            "days_of_week",
+            "start_time",
+            "end_time",
+            "store_ids",
+            "region_codes",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "promo_voucher_redemption",
+          "schema": "dbo",
+          "primary_key": [
+            "redemption_id"
+          ],
+          "incremental_cursor_guess": "redeemed_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "redemption_id",
+            "voucher_id",
+            "order_reference",
+            "customer_reference",
+            "discount_amount",
+            "redeemed_at"
+          ]
+        },
+        {
+          "table_name": "promo_voucher_serial",
+          "schema": "dbo",
+          "primary_key": [
+            "serial_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "serial_id",
+            "voucher_id",
+            "serial_code",
+            "customer_reference",
+            "valid_until",
+            "is_redeemed",
+            "redeemed_at",
+            "order_reference",
+            "created_at"
+          ]
+        }
+      ]
+    },
+    {
+      "database_key": "orders",
+      "database_name": "eios_transaction",
+      "secret_path": "tenants.hh.sources.eios.eios_transaction.credentials",
+      "endpoint": "mssql+pyodbc://54.242.135.83:1433/eios_transaction (user=sa)",
+      "schemas_seen": [
+        "db_accessadmin",
+        "db_backupoperator",
+        "db_datareader",
+        "db_datawriter",
+        "db_ddladmin",
+        "db_denydatareader",
+        "db_denydatawriter",
+        "db_owner",
+        "db_securityadmin",
+        "dbo",
+        "guest",
+        "INFORMATION_SCHEMA",
+        "sys"
+      ],
+      "table_count": 13,
+      "tables": [
+        {
+          "table_name": "cfg_price_adjustment_period",
+          "schema": "dbo",
+          "primary_key": [
+            "adjustment_code"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 7,
+          "columns": [
+            "adjustment_code",
+            "effective_from",
+            "effective_until",
+            "cost_increase_pct",
+            "price_multiplier",
+            "notes",
+            "created_at"
+          ]
+        },
+        {
+          "table_name": "cfg_transaction_setting",
+          "schema": "dbo",
+          "primary_key": [
+            "setting_key"
+          ],
+          "incremental_cursor_guess": "updated_at",
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "setting_key",
+            "setting_value",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "mst_customer",
+          "schema": "dbo",
+          "primary_key": [
+            "customer_id"
+          ],
+          "incremental_cursor_guess": "joined_at",
+          "outlet_column_guess": null,
+          "row_count": 500,
+          "columns": [
+            "customer_id",
+            "customer_code",
+            "full_name",
+            "phone",
+            "preferred_lang",
+            "membership_tier",
+            "price_tier_id",
+            "loyalty_points",
+            "lifetime_spend",
+            "is_active",
+            "joined_at",
+            "last_visit"
+          ]
+        },
+        {
+          "table_name": "mst_payment_method",
+          "schema": "dbo",
+          "primary_key": [
+            "method_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 4,
+          "columns": [
+            "method_id",
+            "method_code",
+            "method_name",
+            "method_type",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "mst_transaction_store",
+          "schema": "dbo",
+          "primary_key": [
+            "store_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": "store_id",
+          "row_count": 78,
+          "columns": [
+            "store_id",
+            "store_code",
+            "store_name",
+            "store_type",
+            "city",
+            "state",
+            "currency_code",
+            "timezone",
+            "is_active"
+          ]
+        },
+        {
+          "table_name": "rpt_daily_sales",
+          "schema": "dbo",
+          "primary_key": [
+            "sales_date",
+            "store_id",
+            "channel_id",
+            "service_type_id",
+            "tier_id"
+          ],
+          "incremental_cursor_guess": "sales_date",
+          "outlet_column_guess": "store_id",
+          "row_count": 90556,
+          "columns": [
+            "sales_date",
+            "store_id",
+            "channel_id",
+            "service_type_id",
+            "tier_id",
+            "order_count",
+            "item_quantity",
+            "gross_sales",
+            "discount_total",
+            "tax_total",
+            "net_sales"
+          ]
+        },
+        {
+          "table_name": "rpt_hourly_sales",
+          "schema": "dbo",
+          "primary_key": [
+            "sales_date",
+            "sales_hour",
+            "store_id",
+            "channel_id"
+          ],
+          "incremental_cursor_guess": "sales_date",
+          "outlet_column_guess": "store_id",
+          "row_count": 80268,
+          "columns": [
+            "sales_date",
+            "sales_hour",
+            "store_id",
+            "channel_id",
+            "order_count",
+            "net_sales"
+          ]
+        },
+        {
+          "table_name": "txn_order",
+          "schema": "dbo",
+          "primary_key": [
+            "order_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": "store_id",
+          "row_count": 92352,
+          "columns": [
+            "order_id",
+            "order_no",
+            "store_id",
+            "channel_id",
+            "service_type_id",
+            "session_id",
+            "customer_id",
+            "tier_id",
+            "order_status",
+            "queue_number",
+            "pax_count",
+            "currency_code",
+            "subtotal",
+            "modifier_total",
+            "combo_saving",
+            "promo_discount",
+            "rounding_adj",
+            "taxable_amount",
+            "tax_amount",
+            "service_charge",
+            "grand_total",
+            "amount_paid",
+            "change_given",
+            "payment_status",
+            "cashier_id",
+            "submitted_at",
+            "kitchen_at",
+            "ready_at",
+            "completed_at",
+            "order_remarks",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        {
+          "table_name": "txn_order_item",
+          "schema": "dbo",
+          "primary_key": [
+            "order_item_id"
+          ],
+          "incremental_cursor_guess": "created_at",
+          "outlet_column_guess": null,
+          "row_count": 243100,
+          "columns": [
+            "order_item_id",
+            "order_id",
+            "line_no",
+            "item_id",
+            "item_code",
+            "item_name",
+            "item_type",
+            "variant_id",
+            "sku_code",
+            "variant_label",
+            "quantity",
+            "unit_price",
+            "modifier_total",
+            "discount_amount",
+            "line_total",
+            "is_voided",
+            "created_at",
+            "base_unit_price",
+            "price_adjustment_code",
+            "price_adjustment_rate"
+          ]
+        },
+        {
+          "table_name": "txn_order_item_modifier",
+          "schema": "dbo",
+          "primary_key": [
+            "order_item_modifier_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 0,
+          "columns": [
+            "order_item_modifier_id",
+            "order_item_id",
+            "modifier_id",
+            "modifier_code",
+            "modifier_name",
+            "quantity",
+            "unit_price",
+            "line_total"
+          ]
+        },
+        {
+          "table_name": "txn_payment",
+          "schema": "dbo",
+          "primary_key": [
+            "payment_id"
+          ],
+          "incremental_cursor_guess": "paid_at",
+          "outlet_column_guess": null,
+          "row_count": 92352,
+          "columns": [
+            "payment_id",
+            "order_id",
+            "payment_no",
+            "payment_status",
+            "paid_amount",
+            "paid_at"
+          ]
+        },
+        {
+          "table_name": "txn_payment_line",
+          "schema": "dbo",
+          "primary_key": [
+            "payment_line_id"
+          ],
+          "incremental_cursor_guess": null,
+          "outlet_column_guess": null,
+          "row_count": 92352,
+          "columns": [
+            "payment_line_id",
+            "payment_id",
+            "method_id",
+            "method_code",
+            "amount",
+            "reference_no"
+          ]
+        },
+        {
+          "table_name": "txn_pos_session",
+          "schema": "dbo",
+          "primary_key": [
+            "session_id"
+          ],
+          "incremental_cursor_guess": "closed_at",
+          "outlet_column_guess": "store_id",
+          "row_count": 46176,
+          "columns": [
+            "session_id",
+            "store_id",
+            "terminal_id",
+            "channel_id",
+            "cashier_id",
+            "cashier_name",
+            "opened_at",
+            "closed_at",
+            "session_status",
+            "opening_float",
+            "closing_float",
+            "total_orders",
+            "total_sales",
+            "total_discounts"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/business-day.schema.json",
+    "title": "POS sync: business day",
+    "description": "An outlet's business day as the change feed carries it (record type business_day) and the reducer answers it. Opened on a device (BusinessDayOpened); closed on the server (POST /business-days/{date}/close), which issues its Z-report.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "outlet_id",
+        "business_date",
+        "status",
+        "opened_by",
+        "opened_at",
+        "closed_by",
+        "closed_at",
+        "flags",
+        "changed_at",
+        "revision"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid",
+            "description": "A UUIDv5 of the outlet's ID (the namespace) and the date: every device and the server name the day alike."
+        },
+        "outlet_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "business_date": {
+            "$ref": "definitions.schema.json#/$defs/business_date"
+        },
+        "status": {
+            "enum": [
+                "open",
+                "closed"
+            ]
+        },
+        "opened_by": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "opened_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "closed_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "closed_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "flags": {
+            "$ref": "definitions.schema.json#/$defs/flags"
+        },
+        "changed_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

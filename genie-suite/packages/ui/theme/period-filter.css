@@ -1,0 +1,276 @@
+/*
+ * The Period and Compare filters (`@genie/ui/components/period-filter`), moved from the Dashboard's hifi.css in
+ * CDP v1.1 gaps W16a. Unlayered, like the app's own filter rules. The pill (`.filter-pill`), the popover
+ * (`.filter-pop`) and their choices and buttons (`.filter-opt`, `.filter-sep`, `.filter-acts`, `.filter-btn`) are
+ * each app's own; the tokens (`--fp-*`, `--fpop-*`, `--fx-*`, `--line`, `--ink*`, `--card-bg`, `--beely-blue`,
+ * `--el-float`) are too. This file loads before the app's rules, so a rule here that sets what the app's base rule
+ * also sets names the base as well (`.filter-pop.filter-period`), to win in either app whatever the order.
+ */
+
+/*
+ * The Period pill's ‹ ›: 22px round steps between the label and the x. On or not, the label sits close to them, so
+ * this outranks the app's `.filter-pill.is-on .filter-pill-trigger`.
+ */
+.filter-pill:has(.filter-pill-steps) .filter-pill-trigger,
+.filter-pill.is-on:has(.filter-pill-steps) .filter-pill-trigger {
+  padding-right: 4px;
+}
+
+.filter-pill-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 6px;
+}
+
+.filter-pill .filter-pill-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--fp-r);
+}
+
+/* Grey while the popover is open too, over the app's `.filter-pill:is(.is-on, .is-open) svg`; Beely blue once on. */
+.filter-pill .filter-pill-step svg,
+.filter-pill.is-open .filter-pill-step svg {
+  color: var(--ink3);
+}
+
+.filter-pill .filter-pill-step:hover:not(:disabled) {
+  background: rgb(15 23 42 / 8%);
+}
+
+.filter-pill .filter-pill-step:hover:not(:disabled) svg {
+  color: var(--ink);
+}
+
+.filter-pill.is-on .filter-pill-step svg {
+  color: var(--fp-on-ink);
+}
+
+.filter-pill.is-on .filter-pill-step:hover:not(:disabled) {
+  background: rgb(6 0 236 / 12%);
+}
+
+.filter-pill .filter-pill-step:focus-visible {
+  background: rgb(6 0 236 / 14%);
+}
+
+.filter-pill .filter-pill-step:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+/* The Period popover: presets on the left, From and To with Cancel and Apply on the right. */
+.filter-pop:is(.filter-period, .filter-compare) {
+  overflow: visible;
+}
+
+.filter-pop.filter-period {
+  flex-direction: row;
+  width: 520px;
+  min-height: 300px;
+}
+
+.filter-period-presets {
+  display: flex;
+  flex: 0 0 168px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-right: 1px solid var(--line);
+  border-radius: var(--fpop-r) 0 0 var(--fpop-r);
+  background: var(--fpop-side);
+}
+
+.filter-period-side {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 18px;
+}
+
+/* The dates and their caption at the top, Cancel and Apply at the foot. */
+.filter-period-side > .filter-acts {
+  margin-top: auto;
+}
+
+.filter-dates {
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+
+.filter-date {
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.filter-date-label {
+  color: var(--ink3);
+  font-size: var(--fx-fs-meta);
+  font-weight: var(--fx-fw-strong);
+  line-height: 18px;
+}
+
+.filter-date-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: var(--fx-ctl-h);
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--fp-line);
+  border-radius: var(--fx-ctl-r);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: var(--fx-fs);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.filter-date-input span {
+  overflow: hidden;
+  font-weight: var(--fx-fw-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-date-input svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ink3);
+}
+
+.filter-date-input:hover {
+  border-color: var(--fp-hover-line);
+}
+
+.filter-date-input.is-act,
+.filter-date-input:focus-visible {
+  border-color: var(--beely-blue);
+  outline: none;
+  box-shadow: var(--fx-ring);
+}
+
+/* The calendar's frame, under the field it fills; the calendar is the suite's (`@genie/ui`). */
+.filter-cal {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 2;
+  width: 274px;
+  padding: 14px;
+  border: 1px solid var(--fpop-line);
+  border-radius: var(--fpop-r);
+  background: var(--card-bg);
+  box-shadow: var(--el-float);
+}
+
+.filter-cal--to {
+  right: 0;
+  left: auto;
+}
+
+/* The Compare popover: its choices; a custom range opens From and To under them, Match By its dates. */
+.filter-pop.filter-compare {
+  gap: 2px;
+  width: max-content;
+  min-width: 260px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+}
+
+.filter-compare-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 6px 4px;
+}
+
+/* The suite's calendar (`@genie/ui`) a size smaller in the Compare popover. */
+.filter-compare-custom .filter-cal {
+  --cal-day: 28px;
+  width: 248px;
+  padding: 10px;
+}
+
+/* Under the period's dates: the Tenant's first day with figures to today. */
+.filter-available {
+  margin: -2px 0 0;
+  color: var(--ink3);
+  font-size: var(--fx-fs-meta);
+  font-weight: var(--fx-fw);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Match By: a heading over two radio rows, each with the dates it gives (§6.1). */
+.filter-head {
+  margin: 0;
+  padding: 8px 10px 4px;
+  color: var(--ink3);
+  font-size: var(--fx-fs-meta);
+  font-weight: var(--fx-fw-strong);
+  line-height: 18px;
+}
+
+.filter-match-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--fx-row-h);
+  padding: 6px 10px;
+  border-radius: var(--fx-row-r);
+  color: var(--ink);
+  font-size: var(--fx-fs);
+  font-weight: var(--fx-fw);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter-match-opt:hover {
+  background: var(--fpop-row-hover);
+}
+
+.filter-match-opt input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--beely-blue);
+}
+
+@media (max-width: 600px) {
+  .filter-pop.filter-period {
+    flex-direction: column;
+    width: calc(100vw - 24px);
+  }
+
+  .filter-period-presets {
+    flex: 0 0 auto;
+    flex-flow: row wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--fpop-r) var(--fpop-r) 0 0;
+  }
+
+  .filter-period-presets .filter-opt {
+    width: auto;
+  }
+
+  .filter-period-presets .filter-sep,
+  .filter-period-presets .filter-opt-tick {
+    display: none;
+  }
+}

@@ -1,0 +1,1336 @@
+{
+    "description": "A bill split by item and paid as two cards: the invoice is the whole order, the split is not on it.",
+    "charges": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true
+    },
+    "supplier": {
+        "name": "Hungry House Sdn. Bhd.",
+        "tin": "C21638015020",
+        "id_type": "BRN",
+        "id_value": "201801012345",
+        "sst_no": "W10-1808-32000123",
+        "tourism_tax_no": null,
+        "msic_code": "56101",
+        "business_activity": "Restaurants",
+        "address": {
+            "line1": "12, Jalan Telawi 3",
+            "line2": "Bangsar Baru",
+            "line3": null,
+            "postcode": "59100",
+            "city": "Kuala Lumpur",
+            "state_code": "14",
+            "country_code": "MYS"
+        },
+        "phone": "+60322820000",
+        "email": "accounts@hungryhouse.com.my"
+    },
+    "buyer": {
+        "name": "Syarikat Maju Jaya Sdn. Bhd.",
+        "tin": "C2584563200",
+        "id_type": "BRN",
+        "id_value": "201901234567",
+        "sst_no": null,
+        "email": "accounts@majujaya.com.my",
+        "phone": "+60312345678",
+        "address": {
+            "line1": "Lot 66, Jalan Perusahaan 2",
+            "line2": null,
+            "line3": null,
+            "postcode": "59200",
+            "city": "Kuala Lumpur",
+            "state_code": "14",
+            "country_code": "MYS"
+        }
+    },
+    "number": "INV-2026-00001",
+    "issued_at": "2026-12-10T06:45:00.000Z",
+    "order": {
+        "id": "0193b000-0000-7000-8000-00000000a003",
+        "outlet_id": "0193a000-0000-7000-8000-000000000001",
+        "counter_id": "0193a000-0000-7000-8000-000000000011",
+        "device_id": "0193a000-0000-7000-8000-000000000021",
+        "type": "dine_in",
+        "number": 7,
+        "display_number": "T1-0007",
+        "business_date": "2026-12-10",
+        "closed_business_date": "2026-12-10",
+        "status": "completed",
+        "note": "",
+        "lines": [
+            {
+                "id": "0193b000-0000-7000-8000-00000000b001",
+                "item_id": "0193a000-0000-7000-8000-000000300001",
+                "item_code": "COM-002",
+                "category_id": "0193a000-0000-7000-8000-000000000201",
+                "name": "Spicy Chicken Combo",
+                "item_price": 2580,
+                "unit_price": 2580,
+                "quantity": 2,
+                "options": [],
+                "note": "",
+                "takeaway": false,
+                "status": "sent",
+                "discount_id": null,
+                "round_id": "0193b000-0000-7000-8000-00000000e001",
+                "void_reason": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000b002",
+                "item_id": "0193a000-0000-7000-8000-000000300006",
+                "item_code": "COM-001",
+                "category_id": "0193a000-0000-7000-8000-000000000201",
+                "name": "Classic Chicken Combo",
+                "item_price": 2470,
+                "unit_price": 2470,
+                "quantity": 1,
+                "options": [],
+                "note": "",
+                "takeaway": false,
+                "status": "sent",
+                "discount_id": null,
+                "round_id": "0193b000-0000-7000-8000-00000000e001",
+                "void_reason": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000b003",
+                "item_id": "0193a000-0000-7000-8000-000000300007",
+                "item_code": "PAS-001",
+                "category_id": "0193a000-0000-7000-8000-000000000204",
+                "name": "Aglio Olio",
+                "item_price": 2470,
+                "unit_price": 2470,
+                "quantity": 1,
+                "options": [],
+                "note": "",
+                "takeaway": false,
+                "status": "sent",
+                "discount_id": null,
+                "round_id": "0193b000-0000-7000-8000-00000000e001",
+                "void_reason": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000b004",
+                "item_id": "0193a000-0000-7000-8000-000000300003",
+                "item_code": "SID-003",
+                "category_id": "0193a000-0000-7000-8000-000000000203",
+                "name": "Cheesy Potato Wedges",
+                "item_price": 1180,
+                "unit_price": 1180,
+                "quantity": 1,
+                "options": [],
+                "note": "",
+                "takeaway": false,
+                "status": "sent",
+                "discount_id": null,
+                "round_id": "0193b000-0000-7000-8000-00000000e002",
+                "void_reason": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000b005",
+                "item_id": "0193a000-0000-7000-8000-000000300009",
+                "item_code": "COM-003",
+                "category_id": "0193a000-0000-7000-8000-000000000201",
+                "name": "Fish & Chips Combo",
+                "item_price": 3160,
+                "unit_price": 3160,
+                "quantity": 1,
+                "options": [],
+                "note": "Sauce on the side, extra napkins",
+                "takeaway": false,
+                "status": "unsent",
+                "discount_id": null,
+                "round_id": null,
+                "void_reason": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000b006",
+                "item_id": "0193a000-0000-7000-8000-000000300002",
+                "item_code": "BUR-001",
+                "category_id": "0193a000-0000-7000-8000-000000000202",
+                "name": "Classic Beef Burger",
+                "item_price": 1970,
+                "unit_price": 1970,
+                "quantity": 1,
+                "options": [],
+                "note": "",
+                "takeaway": false,
+                "status": "unsent",
+                "discount_id": null,
+                "round_id": null,
+                "void_reason": null
+            }
+        ],
+        "discounts": [],
+        "payments": [
+            {
+                "id": "0193b000-0000-7000-8000-00000000d001",
+                "tender": "card",
+                "amount": 6378,
+                "rounding": 0,
+                "received": null,
+                "change": null,
+                "offline": false,
+                "reason": null,
+                "provider": null,
+                "provider_name": null,
+                "approval_code": null,
+                "trace_number": null,
+                "reference": null,
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "taken_at": "2026-12-10T11:35:00.000Z",
+                "business_date": "2026-12-10",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "drawer_session_id": null,
+                "part_id": "0193b000-0000-7000-8000-00000001f001",
+                "receipt_token": null
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000d002",
+                "tender": "card",
+                "amount": 12756,
+                "rounding": 0,
+                "received": null,
+                "change": null,
+                "offline": false,
+                "reason": null,
+                "provider": null,
+                "provider_name": null,
+                "approval_code": null,
+                "trace_number": null,
+                "reference": null,
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "taken_at": "2026-12-10T11:37:00.000Z",
+                "business_date": "2026-12-10",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "drawer_session_id": null,
+                "part_id": null,
+                "receipt_token": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+            }
+        ],
+        "bill": {
+            "gross": 16410,
+            "discount": 0,
+            "net": 16410,
+            "service_charge": 1641,
+            "tax": 1083,
+            "total": 19134
+        },
+        "server_bill": {
+            "gross": 16410,
+            "discount": 0,
+            "net": 16410,
+            "service_charge": 1641,
+            "tax": 1083,
+            "total": 19134
+        },
+        "flags": [],
+        "cancel_reason": null,
+        "void_reason": null,
+        "receipt_token": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+        "receipts": [],
+        "refunds": [],
+        "split": {
+            "id": "0193b000-0000-7000-8000-00000000f001",
+            "mode": "equal",
+            "parts": [
+                {
+                    "id": "0193b000-0000-7000-8000-00000001f001",
+                    "amount": 6378,
+                    "lines": [],
+                    "bill": null
+                },
+                {
+                    "id": "0193b000-0000-7000-8000-00000001f002",
+                    "amount": 6378,
+                    "lines": [],
+                    "bill": null
+                },
+                {
+                    "id": "0193b000-0000-7000-8000-00000001f003",
+                    "amount": 6378,
+                    "lines": [],
+                    "bill": null
+                }
+            ],
+            "set_at": "2026-12-10T11:25:00.000Z",
+            "set_by": "0193a000-0000-7000-8000-000000000101"
+        },
+        "member": null,
+        "tax_invoice": {
+            "id": "0193b000-0000-7000-8000-00000000e401",
+            "requested_at": "2026-12-10T06:36:05.120Z",
+            "requested_by": "0193a000-0000-7000-8000-000000000102",
+            "approved_by": null
+        },
+        "training_session_id": null,
+        "table_id": "0193a000-0000-7000-8000-000000000703",
+        "guests": 4,
+        "seated_at": "2026-12-10T10:30:00.000Z",
+        "rounds": [
+            {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "sent_at": "2026-12-10T10:40:00.000Z",
+                "sent_by": "0193a000-0000-7000-8000-000000000101",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "status": "new",
+                "status_at": "2026-12-10T10:40:00.000Z"
+            },
+            {
+                "id": "0193b000-0000-7000-8000-00000000e002",
+                "sent_at": "2026-12-10T11:05:00.000Z",
+                "sent_by": "0193a000-0000-7000-8000-000000000101",
+                "device_id": "0193a000-0000-7000-8000-000000000021",
+                "status": "new",
+                "status_at": "2026-12-10T11:05:00.000Z"
+            }
+        ],
+        "bill_printed_at": null,
+        "bill_printed_by": null,
+        "merged_into": null,
+        "opened_by": "0193a000-0000-7000-8000-000000000101",
+        "opened_at": "2026-12-10T10:30:00.000Z",
+        "held_at": null,
+        "closed_at": "2026-12-10T11:38:00.000Z",
+        "closed_by": "0193a000-0000-7000-8000-000000000101",
+        "changed_at": "2026-12-10T11:38:00.000Z",
+        "revision": 10
+    },
+    "expected": {
+        "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+        "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+        "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+        "Invoice": [
+            {
+                "ID": [
+                    {
+                        "_": "INV-2026-00001"
+                    }
+                ],
+                "IssueDate": [
+                    {
+                        "_": "2026-12-10"
+                    }
+                ],
+                "IssueTime": [
+                    {
+                        "_": "06:45:00Z"
+                    }
+                ],
+                "InvoiceTypeCode": [
+                    {
+                        "_": "01",
+                        "listVersionID": "1.0"
+                    }
+                ],
+                "DocumentCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "TaxCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "AccountingSupplierParty": [
+                    {
+                        "Party": [
+                            {
+                                "IndustryClassificationCode": [
+                                    {
+                                        "_": "56101",
+                                        "name": "Restaurants"
+                                    }
+                                ],
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "C21638015020",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "201801012345",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "W10-1808-32000123",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "TTX"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "Kuala Lumpur"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "59100"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "14"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "12, Jalan Telawi 3"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "Bangsar Baru"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "Hungry House Sdn. Bhd."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "+60322820000"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "accounts@hungryhouse.com.my"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "AccountingCustomerParty": [
+                    {
+                        "Party": [
+                            {
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "C2584563200",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "201901234567",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "Kuala Lumpur"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "59200"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "14"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "Lot 66, Jalan Perusahaan 2"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "Syarikat Maju Jaya Sdn. Bhd."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "+60312345678"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "accounts@majujaya.com.my"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "PaymentMeans": [
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "04"
+                            }
+                        ]
+                    }
+                ],
+                "AllowanceCharge": [
+                    {
+                        "ChargeIndicator": [
+                            {
+                                "_": true
+                            }
+                        ],
+                        "AllowanceChargeReason": [
+                            {
+                                "_": "Service charge"
+                            }
+                        ],
+                        "Amount": [
+                            {
+                                "_": 16.41,
+                                "currencyID": "MYR"
+                            }
+                        ]
+                    }
+                ],
+                "TaxTotal": [
+                    {
+                        "TaxAmount": [
+                            {
+                                "_": 10.83,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxSubtotal": [
+                            {
+                                "TaxableAmount": [
+                                    {
+                                        "_": 180.51,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxAmount": [
+                                    {
+                                        "_": 10.83,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "Percent": [
+                                    {
+                                        "_": 6.0
+                                    }
+                                ],
+                                "TaxCategory": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "02"
+                                            }
+                                        ],
+                                        "TaxScheme": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "OTH",
+                                                        "schemeID": "UN/ECE 5153",
+                                                        "schemeAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "LegalMonetaryTotal": [
+                    {
+                        "LineExtensionAmount": [
+                            {
+                                "_": 164.1,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxExclusiveAmount": [
+                            {
+                                "_": 180.51,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxInclusiveAmount": [
+                            {
+                                "_": 191.34,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "AllowanceTotalAmount": [
+                            {
+                                "_": 0.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "ChargeTotalAmount": [
+                            {
+                                "_": 16.41,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableRoundingAmount": [
+                            {
+                                "_": 0.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableAmount": [
+                            {
+                                "_": 191.34,
+                                "currencyID": "MYR"
+                            }
+                        ]
+                    }
+                ],
+                "InvoiceLine": [
+                    {
+                        "ID": [
+                            {
+                                "_": "1"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 2,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 51.6,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 3.4,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 56.76,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 3.4,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Spicy Chicken Combo"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 25.8,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 51.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "2"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 24.7,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 1.63,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 27.17,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 1.63,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Classic Chicken Combo"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 24.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 24.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "3"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 24.7,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 1.63,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 27.17,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 1.63,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Aglio Olio"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 24.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 24.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "4"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 11.8,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 0.78,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 12.98,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 0.78,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Cheesy Potato Wedges"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 11.8,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 11.8,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "5"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 31.6,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 2.09,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 34.76,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 2.09,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Fish & Chips Combo"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 31.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 31.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "6"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 19.7,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 1.3,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 21.67,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 1.3,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "022",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Classic Beef Burger"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 19.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 19.7,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

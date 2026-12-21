@@ -1,0 +1,89 @@
+unit_tests:
+  - name: member_visit_returns_within_30_days
+    description: A visit 20 days after the prior visit is returning.
+    model: int_member_visit_returns
+    given:
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              '2026-05-01T12:00:00Z'::timestamptz as ingested_at
+          union all
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-05-21'::date as visit_date,
+              '2026-05-21T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - tenant_id: 1
+          member_key: member-1
+          visit_date: '2026-05-01'
+          is_returning: false
+        - tenant_id: 1
+          member_key: member-1
+          visit_date: '2026-05-21'
+          is_returning: true
+
+  - name: member_visit_returns_beyond_30_days
+    description: A visit 40 days after the prior visit is not returning.
+    model: int_member_visit_returns
+    given:
+      - input: ref('int_member_visits')
+        format: sql
+        rows: |
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-05-01'::date as visit_date,
+              '2026-05-01T12:00:00Z'::timestamptz as ingested_at
+          union all
+          select
+              1::bigint as tenant_id,
+              101::bigint as data_source_id,
+              'member-1'::text as member_key,
+              '2026-06-10'::date as visit_date,
+              '2026-06-10T12:00:00Z'::timestamptz as ingested_at
+    expect:
+      rows:
+        - tenant_id: 1
+          member_key: member-1
+          visit_date: '2026-05-01'
+          is_returning: false
+        - tenant_id: 1
+          member_key: member-1
+          visit_date: '2026-06-10'
+          is_returning: false
+
+version: 2
+
+models:
+  - name: int_member_visit_returns
+    description: >
+      One row per Member visit with gap to the prior visit. is_returning is true
+      when the prior visit was within 30 days (Active Member KPI rule).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - tenant_id
+            - member_key
+            - visit_date
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: member_key
+        tests:
+          - not_null
+      - name: visit_date
+        tests:
+          - not_null
+      - name: is_returning
+        tests:
+          - not_null

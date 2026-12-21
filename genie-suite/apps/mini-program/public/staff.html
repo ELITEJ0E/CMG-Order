@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hungry House staff</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="staff">
+    <header class="top">
+        <div>
+            <h1>Hungry House staff</h1>
+            <p class="muted">Record an order for a Member. Their wallet card updates on the phone.</p>
+        </div>
+    </header>
+
+    <main>
+        <p class="error" id="error" role="alert"></p>
+        <table>
+            <thead>
+                <tr><th>Member</th><th>Phone</th><th>Points</th><th>Tier</th><th>Card</th><th>Order (RM)</th></tr>
+            </thead>
+            <tbody id="members"></tbody>
+        </table>
+        <p class="muted" id="empty" hidden>No Members yet. Join from the Rewards tab on a phone.</p>
+        <ol class="log" id="log" aria-live="polite"></ol>
+    </main>
+
+    <script type="module" src="/staff.js"></script>
+</body>
+</html>

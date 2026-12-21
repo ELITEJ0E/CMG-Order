@@ -1,0 +1,36 @@
+{
+    "outlets": [
+        {
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "code": "MVM",
+            "name": "Hungry House Mid Valley",
+            "address": null,
+            "city": null,
+            "state": null,
+            "postcode": null,
+            "country": null,
+            "phone": null,
+            "timezone": "Asia/Kuala_Lumpur",
+            "opened_on": "2026-12-01",
+            "closed_on": null,
+            "active": true
+        },
+        {
+            "outlet_id": "0193a000-0000-7000-8000-000000000002",
+            "code": "SNW",
+            "name": "Hungry House Sunway Pyramid",
+            "address": null,
+            "city": null,
+            "state": null,
+            "postcode": null,
+            "country": null,
+            "phone": null,
+            "timezone": "Asia/Kuala_Lumpur",
+            "opened_on": null,
+            "closed_on": null,
+            "active": false
+        }
+    ],
+    "cursor": "djE6b3V0bGV0czotOjAxOTNhMDAwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDAwMg",
+    "has_more": false
+}

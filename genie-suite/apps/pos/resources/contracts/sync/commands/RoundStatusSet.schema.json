@@ -1,0 +1,30 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/RoundStatusSet.schema.json",
+    "title": "POS sync: RoundStatusSet payload",
+    "description": "A kitchen round moved on the Queue: Start (preparing), Ready (its sent lines served) or Collected (off the board). Forward only: a status at or behind the round's is accepted and changes nothing. Allowed on an open, held or sold order.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "round_id",
+        "status"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "round_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7",
+            "description": "The round, as RoundSent named it."
+        },
+        "status": {
+            "enum": [
+                "preparing",
+                "ready",
+                "collected"
+            ],
+            "description": "The kitchen status the round moves to; a round is sent new."
+        }
+    }
+}

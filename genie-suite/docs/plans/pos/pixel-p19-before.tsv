@@ -1,0 +1,10 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+b03_move_pick_first	b03-move-table-pick-a-seated-table.png	3	3	749	57	2
+b04_move_pick_second	b04-move-table-step-2-pick-a-free-table-t3-picked.png	3	2	519	29	0
+b05_move_ready	b05-move-table-ready-to-confirm-t3-to-t5.png	3	2	564	34	0
+b06_move_done	b06-move-table-done-t3-moved-to-t5.png	4	4	723	84	0
+b07_move_from_ticket	b07-move-table-from-the-ticket-t3.png	3	2	519	29	0
+b08_merge_pick_first	b08-merge-tables-step-1-pick-the-first-table.png	3	3	756	58	2
+b09_merge_pick_second	b09-merge-tables-step-2-pick-the-second-t3-picked.png	3	3	752	55	2
+b10_merge_ready	b10-merge-tables-ready-to-confirm-t3-and-t8.png	3	3	797	57	2
+b11_merge_done	b11-merge-tables-done-t3-merged-into-t8.png	4	3	684	78	0

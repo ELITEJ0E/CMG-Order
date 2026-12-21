@@ -1,0 +1,502 @@
+{
+    "description": "Opening an outlet's business day on a device: who may, a second opening, an earlier day still open, a day already closed. (The close is the server's, over the API: tests/Feature/Terminal/BusinessDayTest.php.)",
+    "record": "business_day",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1
+        },
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "business_days": []
+    },
+    "cases": [
+        {
+            "name": "a manager opens the day",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c101",
+                    "sequence": 1,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a cashier opens the day without a manager: applied, flagged approval_missing",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c102",
+                    "sequence": 2,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "open_business_day"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c102"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a cashier opens the day with a manager's approval",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c103",
+                    "sequence": 3,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000102",
+                        "permission": "open_business_day"
+                    },
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "approved by kitchen crew: flagged approval_not_permitted",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c104",
+                    "sequence": 4,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": {
+                        "staff_id": "0193a000-0000-7000-8000-000000000103",
+                        "permission": "open_business_day"
+                    },
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000101",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [
+                    {
+                        "code": "approval_not_permitted",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000103",
+                            "permission": "open_business_day",
+                            "reason": "role_lacks_permission"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c104"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "opened by a deactivated staff member: flagged staff_inactive and approval_missing",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c105",
+                    "sequence": 5,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000104",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000104",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [
+                    {
+                        "code": "staff_inactive",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000104"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c105"
+                    },
+                    {
+                        "code": "approval_missing",
+                        "detail": {
+                            "permission": "open_business_day"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c105"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "the day opened twice: the second opening changes nothing",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-10",
+                        "status": "open"
+                    }
+                ]
+            },
+            "state": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c106",
+                    "sequence": 6,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T09:30:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "opened while the previous day is open: flagged previous_day_open",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-08",
+                        "status": "open"
+                    },
+                    {
+                        "business_date": "2026-12-09",
+                        "status": "open"
+                    },
+                    {
+                        "business_date": "2026-12-11",
+                        "status": "open"
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c107",
+                    "sequence": 7,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [
+                    {
+                        "code": "previous_day_open",
+                        "detail": {
+                            "business_date": "2026-12-09"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c107"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a previous day closed is no flag",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-09",
+                        "status": "closed"
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c108",
+                    "sequence": 8,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "open",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": null,
+                "closed_at": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:00:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a closed day opened again: stays closed, flagged after_day_close",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-10",
+                        "status": "closed"
+                    }
+                ]
+            },
+            "state": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "closed",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000102",
+                "closed_at": "2026-12-10T15:00:00.000Z",
+                "flags": [],
+                "changed_at": "2026-12-10T15:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c109",
+                    "sequence": 9,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T23:30:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "59ae1817-4099-5bdc-ab3d-e3856266db8e",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "business_date": "2026-12-10",
+                "status": "closed",
+                "opened_by": "0193a000-0000-7000-8000-000000000102",
+                "opened_at": "2026-12-10T00:00:00.000Z",
+                "closed_by": "0193a000-0000-7000-8000-000000000102",
+                "closed_at": "2026-12-10T15:00:00.000Z",
+                "flags": [
+                    {
+                        "code": "after_day_close",
+                        "detail": {
+                            "business_date": "2026-12-10"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c109"
+                    }
+                ],
+                "changed_at": "2026-12-10T15:30:00.000Z",
+                "revision": 3
+            }
+        },
+        {
+            "name": "an unknown staff member is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c10a",
+                    "sequence": 10,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000199",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "staff_not_found"
+        },
+        {
+            "name": "a business date not as YYYY-MM-DD is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c10b",
+                    "sequence": 11,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-1"
+                    }
+                }
+            ],
+            "error": "invalid_command",
+            "problems": [
+                "payload.business_date"
+            ]
+        },
+        {
+            "name": "no business day is opened in training mode (B15): training_mode",
+            "context": {
+                "terminal": {
+                    "device_id": "0193a000-0000-7000-8000-000000000021",
+                    "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                    "counter_id": "0193a000-0000-7000-8000-000000000011",
+                    "counter_number": 1,
+                    "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+                }
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c101",
+                    "sequence": 1,
+                    "type": "BusinessDayOpened",
+                    "occurred_at": "2026-12-10T08:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "training_mode"
+        }
+    ]
+}

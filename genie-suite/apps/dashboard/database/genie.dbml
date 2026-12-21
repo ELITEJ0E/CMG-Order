@@ -1,0 +1,23 @@
+// Independent tables
+Table tenants {
+  id bigint [pk, increment, not null]
+
+  tenant_name varchar
+  tenant_status varchar [note: "active, inactive"]
+  created_at timestamp [note: "timestamptz"]
+  updated_at timestamp [note: "timestamptz"]
+}
+
+Table data_sources {
+  id bigint [pk, increment, not null]
+  tenant_id bigint [ref: > tenants.id, not null]
+
+  source_system varchar [note: "eios, storehub, foodpanda, grab"]
+  source_type varchar [note: "database, api, file, manual"]
+  connector_version varchar
+  connection_name varchar
+  status varchar [note: "active, inactive, error"]
+
+  created_at timestamp [note: "timestamptz"]
+  updated_at timestamp [note: "timestamptz"]
+}

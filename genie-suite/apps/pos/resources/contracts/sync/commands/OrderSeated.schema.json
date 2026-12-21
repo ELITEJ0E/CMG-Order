@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderSeated.schema.json",
+    "title": "POS sync: OrderSeated payload",
+    "description": "A takeaway ticket seated at a table (p80-pickt): the order becomes dine-in in place, keeping its ID, number and lines; the bill the device showed after (the service charge now applies).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "table_id",
+        "guests",
+        "bill"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "table_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid",
+            "description": "The outlet's table."
+        },
+        "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99,
+            "description": "Guests at the table: the device sends the table's seats (the prototype has no guest prompt)."
+        },
+        "bill": {
+            "$ref": "../definitions.schema.json#/$defs/bill"
+        }
+    }
+}

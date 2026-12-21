@@ -1,0 +1,7 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+b31_sent_line_dialog	b31-table-t3-sent-item-dialog-serving-option-void-item.png	79	18	2846	79	3
+b35_void_line_approval	b35-table-t3-void-a-sent-item-manager-approval.png	79	14	1772	76	1
+b37_table_order_menu	b37-table-t3-order-menu.png	79	34	3288	76	4
+e21_table_checkout_takeaway_line	e21-table-t3-one-item-takeaway.png	15	4	1759	63	2
+e34_table_checkout	e34-checkout-table-t3.png	3	2	1544	61	0
+e35_table_paid	e35-paid-table-t3-cash.png	6	8	1431	73	0

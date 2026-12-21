@@ -1,0 +1,169 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/reports/z-report.schema.json",
+    "title": "POS reports: Z-report",
+    "description": "A business day's Z-report as issued, never changed after (App\\Domain\\Report\\ZReport). The close issues -01; records that reach the day after it go in supplementary ones, -02 onwards, each naming the first.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "number",
+        "sequence",
+        "supplementary_of",
+        "outlet",
+        "business_date",
+        "issued_at",
+        "closed_by",
+        "approval",
+        "reason",
+        "checks",
+        "summary"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "../sync/definitions.schema.json#/$defs/uuid7"
+        },
+        "number": {
+            "type": "string",
+            "pattern": "^Z-\\d{8}-\\d{2}$"
+        },
+        "sequence": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "supplementary_of": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "pattern": "^Z-\\d{8}-01$",
+            "description": "The day's first Z-report's number; null on the first."
+        },
+        "outlet": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "name"
+            ],
+            "properties": {
+                "id": {
+                    "$ref": "../sync/definitions.schema.json#/$defs/uuid"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "business_date": {
+            "$ref": "../sync/definitions.schema.json#/$defs/business_date"
+        },
+        "issued_at": {
+            "$ref": "../sync/definitions.schema.json#/$defs/utc"
+        },
+        "closed_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../sync/definitions.schema.json#/$defs/uuid"
+                }
+            ]
+        },
+        "approval": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "staff_id",
+                        "permission"
+                    ],
+                    "properties": {
+                        "staff_id": {
+                            "$ref": "../sync/definitions.schema.json#/$defs/uuid"
+                        },
+                        "permission": {
+                            "enum": [
+                                "close_business_day"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "reason": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 200,
+            "description": "Why the day closed with blocking checks failing."
+        },
+        "checks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "code",
+                    "blocking",
+                    "passed",
+                    "count",
+                    "total",
+                    "items",
+                    "note"
+                ],
+                "properties": {
+                    "code": {
+                        "enum": [
+                            "orders_cleared",
+                            "kitchen_cleared",
+                            "drawers_counted",
+                            "staff_clocked_out",
+                            "cash_pickups",
+                            "card_settlement"
+                        ]
+                    },
+                    "blocking": {
+                        "type": "boolean"
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "total": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        },
+                        "description": "What fails it: open orders (order_id, display_number, status, total), kitchen rounds not collected (order_id, display_number, round_id, status), drawers not counted (drawer_session_id, counter, expected), or staff clocked in (clock_entry_id, staff_id, name, clocked_in_at)."
+                    },
+                    "note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "description": "The end-of-day checks at the close; none on a supplementary one."
+        },
+        "summary": {
+            "$ref": "summary.schema.json"
+        }
+    }
+}

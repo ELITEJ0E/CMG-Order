@@ -1,0 +1,20 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/SplitCleared.schema.json",
+    "title": "POS sync: SplitCleared payload",
+    "description": "The order's split dropped before any payment (B10): Back to full bill, or Discard these checks. It names the split it drops: refused split_not_found when the order has no split or another one.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "split_id"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "split_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

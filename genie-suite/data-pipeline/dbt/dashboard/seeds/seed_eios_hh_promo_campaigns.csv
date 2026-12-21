@@ -1,0 +1,19 @@
+campaign_code,campaign_name,start_date,end_date,status,eligible_channels,eligible_order_types,days_of_week,start_time,end_time,is_monetary
+PRO-001,Burger Tuesday,2026-01-01,2026-12-31,Active,pos|kiosk|qr|mobile_web,dinein|takeaway,tue,,,true
+PRO-002,Pizza Weekend Feast,2026-01-01,2026-12-31,Active,pos|kiosk|qr|mobile_web|grabfood|foodpanda,dinein|takeaway|delivery,fri|sat|sun,,,true
+PRO-003,Happy Hour Coffee,2026-01-01,2026-12-31,Active,pos|kiosk|mobile_web,dinein|takeaway,mon|tue|wed|thu|fri,14:00:00,17:00:00,true
+PRO-004,Free Garlic Bread Weekend,2026-02-01,2026-12-31,Active,pos|mobile_web,dinein|takeaway|delivery,,,,true
+PRO-005,Student Combo Deal,2026-01-01,2026-12-31,Active,pos|kiosk,dinein|takeaway,,,,true
+PRO-006,Free Delivery Friday,2026-01-01,2026-12-31,Active,mobile_web|web,delivery,fri,,,true
+PRO-007,National Day Special,2026-08-31,2026-08-31,Scheduled,pos|kiosk|qr|mobile_web|grabfood|foodpanda,dinein|takeaway|delivery,,,,true
+PRO-008,Kids Eat Free,2026-06-01,2026-08-31,Active,pos|qr|kiosk,dinein,,,,true
+PRO-009,Late Night Supper,2026-01-01,2026-12-31,Active,pos|drive_thru|mobile_web|grabfood,dinein|takeaway|drive_thru|delivery,,21:00:00,,true
+PRO-010,Family Feast Weekend,2026-01-01,2026-12-31,Active,pos|web|call_centre|mobile_web,dinein|takeaway|delivery|catering,fri|sat|sun,,,true
+PRO-011,Dessert Add-on Deal,2026-04-01,2026-12-31,Active,pos|kiosk|mobile_web,dinein|takeaway,,,,true
+PRO-012,Buy 2 Burgers Free Fries,2026-05-01,2026-12-31,Active,pos|kiosk|qr|drive_thru|mobile_web|grabfood|foodpanda,dinein|takeaway|drive_thru|delivery,,,,true
+PRO-013,Drive-Thru Breakfast Bundle,2026-01-01,2026-12-31,Active,drive_thru|pos|kiosk,drive_thru|takeaway,,07:00:00,11:00:00,true
+PRO-014,Kiosk Exclusive Combo,2026-03-01,2026-12-31,Active,kiosk,dinein|takeaway,,,,true
+PRO-015,Cloud Kitchen Delivery Deal,2026-02-15,2026-12-31,Active,mobile_web|web|beep,delivery,,,,true
+PRO-016,Airport Grab & Go,2026-01-01,2026-12-31,Active,pos|kiosk|qr,dinein|takeaway,,,,true
+PRO-017,Members Double Points,2026-01-01,2026-12-31,Active,pos|kiosk|qr|mobile_web,dinein|takeaway|pickup|delivery,,,,false
+PRO-018,Merch Bundle Save,2026-06-01,2026-09-30,Scheduled,pos|kiosk|mobile_web,dinein|takeaway,,,,true

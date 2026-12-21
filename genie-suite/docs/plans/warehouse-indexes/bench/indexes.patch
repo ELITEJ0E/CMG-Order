@@ -1,0 +1,732 @@
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_inventory_ending.sql b/data-pipeline/dbt/dashboard/models/core/fct_inventory_ending.sql
+index 66ba1ec4..5d37667b 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_inventory_ending.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_inventory_ending.sql
+@@ -6,6 +6,7 @@
+         indexes=[
+             {'columns': ['inventory_ending_key'], 'unique': True},
+             {'columns': ['data_source_id', 'ingested_at']},
++            {'columns': ['tenant_id', 'business_date']},
+         ]
+     )
+ }}
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_loyalty_points.sql b/data-pipeline/dbt/dashboard/models/core/fct_loyalty_points.sql
+index f830728a..0ae00c03 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_loyalty_points.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_loyalty_points.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key='points_event_id',
+-        incremental_strategy='merge'
++        incremental_strategy='merge',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_order_items.sql b/data-pipeline/dbt/dashboard/models/core/fct_order_items.sql
+index d70a24a5..0709b507 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_order_items.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_order_items.sql
+@@ -7,6 +7,7 @@
+             {'columns': ['data_source_id', 'ingested_at']},
+             {'columns': ['data_source_id', 'updated_at']},
+             {'columns': ['tenant_id', 'source_product_code', 'business_date']},
++            {'columns': ['tenant_id', 'business_date']},
+         ]
+     )
+ }}
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_orders.sql b/data-pipeline/dbt/dashboard/models/core/fct_orders.sql
+index 31135d18..2a0fa83f 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_orders.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_orders.sql
+@@ -5,6 +5,7 @@
+         indexes=[
+             {'columns': ['order_key'], 'unique': True},
+             {'columns': ['data_source_id', 'ingested_at']},
++            {'columns': ['tenant_id', 'business_date']},
+         ]
+     )
+ }}
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_speed_order_items.sql b/data-pipeline/dbt/dashboard/models/core/fct_speed_order_items.sql
+index 1cf8cbae..9267b41f 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_speed_order_items.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_speed_order_items.sql
+@@ -17,6 +17,9 @@
+                 'eios_hh_source.txn_order_item.order_id',
+             ],
+         },
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/core/fct_speed_orders.sql b/data-pipeline/dbt/dashboard/models/core/fct_speed_orders.sql
+index 9141232a..e32a34a5 100644
+--- a/data-pipeline/dbt/dashboard/models/core/fct_speed_orders.sql
++++ b/data-pipeline/dbt/dashboard/models/core/fct_speed_orders.sql
+@@ -15,6 +15,9 @@
+                 'genie.orders.business_date',
+             ],
+         },
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/intermediate/int_member_identity_links.sql b/data-pipeline/dbt/dashboard/models/intermediate/int_member_identity_links.sql
+index ef1170f9..7b61d116 100644
+--- a/data-pipeline/dbt/dashboard/models/intermediate/int_member_identity_links.sql
++++ b/data-pipeline/dbt/dashboard/models/intermediate/int_member_identity_links.sql
+@@ -1,3 +1,9 @@
++-- A table, not ephemeral, analyzed at each build: about twenty models join orders to it by phone. As a CTE its rows
++-- were guessed at 3 (the member_rank = 1 filter), so with fct_orders indexed by (tenant_id, business_date) the planner
++-- merge-joined on tenant_id alone and ran the phone match for every order against every link of its Tenant
++-- (mart_daily_member_overview: 3 s -> cancelled at 11 min on a shared pool). Real statistics give a hash join.
++{{ config(materialized='table', post_hook='analyze {{ this }}') }}
++
+ with customer_sources as (
+     select
+         customers.customer_key as source_key,
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_customer_cohorts.sql b/data-pipeline/dbt/dashboard/models/marts/mart_customer_cohorts.sql
+index a594459c..2db6274d 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_customer_cohorts.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_customer_cohorts.sql
+@@ -1,6 +1,9 @@
+ {{
+     config(
+-        materialized='table'
++        materialized='table',
++        indexes=[
++            {'columns': ['tenant_id']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_customer_rfm.sql b/data-pipeline/dbt/dashboard/models/marts/mart_customer_rfm.sql
+index 27e024f5..72b4415b 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_customer_rfm.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_customer_rfm.sql
+@@ -1,6 +1,9 @@
+ {{
+     config(
+-        materialized='table'
++        materialized='table',
++        indexes=[
++            {'columns': ['tenant_id']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_active_members.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_active_members.sql
+index efb6835d..4cb36625 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_active_members.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_active_members.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_campaign_performance_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_campaign_performance_by_outlet.sql
+index f31a6f1a..6a8070c8 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_campaign_performance_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_campaign_performance_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'coupon_name'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_acquisition.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_acquisition.sql
+index 8e2d4ea0..9d5ea395 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_acquisition.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_acquisition.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'channel'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_churn.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_churn.sql
+index 63cdf29f..6cc34815 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_churn.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_churn.sql
+@@ -2,7 +2,10 @@
+     config(
+         materialized='incremental',
+         unique_key=['tenant_id', 'business_date'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_visits_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_visits_by_outlet.sql
+index e17ce708..00ec198d 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_visits_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_customer_visits_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'customer_key'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_food_cost_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_food_cost_by_outlet.sql
+index 2645c341..b500920e 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_food_cost_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_food_cost_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_inventory_items.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_inventory_items.sql
+index 351ddf67..b88ad0a0 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_inventory_items.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_inventory_items.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'inventory_item_key'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_points.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_points.sql
+index d20be2e9..e90a386e 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_points.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_points.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_tiers.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_tiers.sql
+index 1cee6a8d..26f45f95 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_tiers.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_loyalty_tiers.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'tier'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_activity.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_activity.sql
+index 5fcadc20..547c51cc 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_activity.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_activity.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_channel_breakdown.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_channel_breakdown.sql
+index d51d1e04..a222ea4a 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_channel_breakdown.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_channel_breakdown.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_overview.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_overview.sql
+index 40411e64..1177270c 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_overview.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_member_overview.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_members_by_region.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_members_by_region.sql
+index 5867215d..e3a6a03c 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_members_by_region.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_members_by_region.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'state_code'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_performance_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_performance_by_outlet.sql
+index ec6a9927..226ada35 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_performance_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_performance_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'product_id', 'category_name'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_subcategory.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_subcategory.sql
+index 2860838d..294d183c 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_subcategory.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_menu_subcategory.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'subcategory'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_new_item_performance.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_new_item_performance.sql
+index 60351601..c4ea3750 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_new_item_performance.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_new_item_performance.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'product_id', 'category_name'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_order_cancellations_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_order_cancellations_by_outlet.sql
+index e0fb716e..0411a7a2 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_order_cancellations_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_order_cancellations_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type', 'order_status'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_customer_segment.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_customer_segment.sql
+index d6a0be68..5cdc5de4 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_customer_segment.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_customer_segment.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'segment'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_outlet.sql
+index 3ee87851..222ec184 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'channel', 'order_type'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_payment_method.sql b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_payment_method.sql
+index 17c658d5..f992d264 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_payment_method.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_daily_sales_by_payment_method.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'outlet_id', 'payment_method'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_member_activity.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_member_activity.sql
+index 504300c2..413ac02c 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_member_activity.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_member_activity.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_menu_subcategory.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_menu_subcategory.sql
+index 606317ed..0cff687b 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_menu_subcategory.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_menu_subcategory.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour', 'outlet_id', 'channel', 'order_type', 'subcategory'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_cancellations_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_cancellations_by_outlet.sql
+index 6f292d20..a8c95e5b 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_cancellations_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_cancellations_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour', 'outlet_id', 'channel', 'order_type', 'order_status'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_lifecycle_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_lifecycle_by_outlet.sql
+index ec0fcb56..51f57217 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_lifecycle_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_order_lifecycle_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour', 'outlet_id', 'channel', 'order_type'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_outlet.sql
+index 7c0878ee..dc7893d0 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour', 'outlet_id', 'channel', 'order_type'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_payment_method.sql b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_payment_method.sql
+index a6f8da44..c7aec542 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_payment_method.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_hourly_sales_by_payment_method.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'hour', 'outlet_id', 'payment_method'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_member_monthly_mix.sql b/data-pipeline/dbt/dashboard/models/marts/mart_member_monthly_mix.sql
+index 123a4143..3545ad3b 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_member_monthly_mix.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_member_monthly_mix.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_member_visit_frequency.sql b/data-pipeline/dbt/dashboard/models/marts/mart_member_visit_frequency.sql
+index 391aa6c8..5c423b8a 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_member_visit_frequency.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_member_visit_frequency.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'member_key'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_active_members.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_active_members.sql
+index 888c5307..8131ebaf 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_active_members.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_active_members.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_campaign_performance_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_campaign_performance_by_outlet.sql
+index 73bec3e7..14ed5540 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_campaign_performance_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_campaign_performance_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'outlet_id', 'channel', 'order_type', 'coupon_name'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_food_cost_by_outlet.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_food_cost_by_outlet.sql
+index e70be890..ac7b6315 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_food_cost_by_outlet.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_food_cost_by_outlet.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'outlet_id'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_points.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_points.sql
+index 2a0c0923..7027b9da 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_points.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_points.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_tiers.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_tiers.sql
+index bfa9c7cf..ca9a8766 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_tiers.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_loyalty_tiers.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'tier'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_channel_breakdown.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_channel_breakdown.sql
+index 874aaf2d..6939b077 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_channel_breakdown.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_channel_breakdown.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'outlet_id', 'channel'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_overview.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_overview.sql
+index 5cb2bafe..07290c1d 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_overview.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_member_overview.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_new_item_performance.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_new_item_performance.sql
+index 74e47985..35b6ca24 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_new_item_performance.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_new_item_performance.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'outlet_id', 'channel', 'order_type', 'product_id', 'category_name'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_sales_by_customer_segment.sql b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_sales_by_customer_segment.sql
+index b1887eeb..1d65d576 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_monthly_sales_by_customer_segment.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_monthly_sales_by_customer_segment.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'month', 'outlet_id', 'segment'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'month']},
++        ],
+     )
+ }}
+ 
+diff --git a/data-pipeline/dbt/dashboard/models/marts/mart_top_members.sql b/data-pipeline/dbt/dashboard/models/marts/mart_top_members.sql
+index 821bb9cf..8c8934ff 100644
+--- a/data-pipeline/dbt/dashboard/models/marts/mart_top_members.sql
++++ b/data-pipeline/dbt/dashboard/models/marts/mart_top_members.sql
+@@ -1,7 +1,10 @@
+ {{
+     config(
+         unique_key=['tenant_id', 'business_date', 'member_key'],
+-        incremental_strategy='delete+insert'
++        incremental_strategy='delete+insert',
++        indexes=[
++            {'columns': ['tenant_id', 'business_date']},
++        ],
+     )
+ }}
+ 

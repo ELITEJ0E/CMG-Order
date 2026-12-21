@@ -1,0 +1,134 @@
+{"label": "before", "step": "load kopitiam kopitiam", "seconds": 1.59, "raw_orders": 12982}
+{"label": "before", "step": "load kopitiam_chain kopitiam-chain", "seconds": 97.59, "raw_orders": 919565}
+{"label": "after-load", "step": "size", "seconds": 0, "database_bytes": 2764207807, "schemas": {"raw_kopitiam_chain_genie_staging": 1370562560, "raw_kopitiam_chain_genie": 1346486272, "raw_kopitiam_genie_staging": 19742720, "raw_kopitiam_genie": 19300352}, "vm_free_bytes": 11268677632}
+{"label": "before-night1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 3.21, "raw_orders": 928211}
+{"label": "before-night1", "step": "load kopitiam kopitiam-day", "seconds": 0.42, "raw_orders": 13098}
+{"label": "before-first", "step": "build", "seconds": 37.22, "note": "dbt elapsed_time from run_results.json; 127 models ok, the 2 speed models failed for want of core.batch_watermark on a fresh warehouse (made next by dbt run -s batch_watermark tag:speed); fct_orders 12.6 s"}
+{"label": "before-night1", "step": "build", "seconds": 34.12, "with_watermark_and_speed": 35.91}
+{"label": "before-night2", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 1.55, "raw_orders": 928211}
+{"label": "before-night2", "step": "load kopitiam kopitiam-day", "seconds": 0.33, "raw_orders": 13098}
+{"label": "before-night2", "step": "build", "seconds": 32.19, "with_watermark_and_speed": 34.44}
+{"label": "before-night3", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.5, "raw_orders": 928211}
+{"label": "before-night3", "step": "load kopitiam kopitiam-day", "seconds": 0.4, "raw_orders": 13098}
+{"label": "before-night3", "step": "build", "seconds": 59.96, "with_watermark_and_speed": 62.82}
+{"label": "before-night4", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 5.1, "raw_orders": 928211}
+{"label": "before-night4", "step": "load kopitiam kopitiam-day", "seconds": 0.63, "raw_orders": 13098}
+{"label": "before-night4", "step": "build", "seconds": 48.98, "with_watermark_and_speed": 52.05}
+{"label": "before-night5", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 5.05, "raw_orders": 928211}
+{"label": "before-night5", "step": "load kopitiam kopitiam-day", "seconds": 1.15, "raw_orders": 13098}
+{"label": "before-night5", "step": "build", "seconds": 57.84, "with_watermark_and_speed": 59.86}
+{"label": "before-night6", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 3.79, "raw_orders": 928211}
+{"label": "before-night6", "step": "load kopitiam kopitiam-day", "seconds": 0.43, "raw_orders": 13098}
+{"label": "before-night6", "step": "build", "seconds": 46.83, "with_watermark_and_speed": 49.51}
+{"label": "a-on1", "step": "create_missing_indexes", "seconds": 5.84}
+{"label": "a-on2", "step": "create_missing_indexes", "seconds": 4.57}
+{"label": "a-night-off1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.12, "raw_orders": 928211}
+{"label": "a-night-off1", "step": "load kopitiam kopitiam-day", "seconds": 0.36, "raw_orders": 13098}
+{"label": "a-night-off1", "step": "build", "seconds": 33.72, "with_watermark_and_speed": 35.5}
+{"label": "a-on3", "step": "create_missing_indexes", "seconds": 2.99}
+{"label": "a-night-on1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 1.82, "raw_orders": 928211}
+{"label": "a-night-on1", "step": "load kopitiam kopitiam-day", "seconds": 0.29, "raw_orders": 13098}
+{"label": "a-night-on1", "step": "build", "seconds": 33.36, "with_watermark_and_speed": 35.13}
+{"label": "a-night-off2", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 1.73, "raw_orders": 928211}
+{"label": "a-night-off2", "step": "load kopitiam kopitiam-day", "seconds": 0.32, "raw_orders": 13098}
+{"label": "a-night-off2", "step": "build", "seconds": 33.0, "with_watermark_and_speed": 34.92}
+{"label": "a-on4", "step": "create_missing_indexes", "seconds": 3.11}
+{"label": "a-night-on2", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 1.34, "raw_orders": 928211}
+{"label": "a-night-on2", "step": "load kopitiam kopitiam-day", "seconds": 0.34, "raw_orders": 13098}
+{"label": "a-night-on2", "step": "build", "seconds": 32.77, "with_watermark_and_speed": 34.62}
+{"label": "a-full-on1", "step": "build --full-refresh", "seconds": 37.08, "with_watermark_and_speed": 38.9}
+{"label": "a-full-off1", "step": "build --full-refresh", "seconds": 36.94, "with_watermark_and_speed": 38.83}
+{"label": "a-full-on2", "step": "build --full-refresh", "seconds": 58.99, "with_watermark_and_speed": 60.85}
+{"label": "a-full-off2", "step": "build --full-refresh", "seconds": 37.67, "with_watermark_and_speed": 39.48}
+{"label": "a-full-on3", "step": "build --full-refresh", "seconds": 37.32, "with_watermark_and_speed": 39.2}
+{"label": "a-full-off3", "step": "build --full-refresh", "seconds": 37.22, "with_watermark_and_speed": 39.04}
+{"label": "b-pool-off", "step": "size", "seconds": 0, "database_bytes": 6005028543, "schemas": {"marts": 2857050112, "core": 1620336640, "raw_kopitiam_chain_genie": 1472045056, "raw_kopitiam_genie": 20996096, "raw_kopitiam_chain_genie_staging": 13254656, "raw_hh_eios": 589824, "raw_hh_eios_staging": 548864, "staging": 548864, "raw_kopitiam_genie_staging": 278528, "raw_mk_eios": 229376, "raw_mk_eios_staging": 188416, "raw_sb_csv": 114688, "raw_sb_eios_mock": 98304, "raw_csv_staging": 90112, "raw_sb_csv_staging": 90112, "pipeline": 73728, "raw_mk_mp_api": 65536, "raw_mk_mp_api_staging": 40960, "raw_gp_mp_mock": 32768, "raw_eios_mock": 32768, "raw_gp_eios_mock": 32768, "dbt_test__audit": 8192, "raw_sb_eios_mock_staging": 8192, "raw_eios_mock_staging": 8192, "raw_gp_eios_mock_staging": 8192, "raw_gp_mp_mock_staging": 8192}, "vm_free_bytes": 8041652224, "new_index_bytes": 0}
+{"label": "b-on1", "step": "create_missing_indexes", "seconds": 7.13}
+{"label": "b-pool-on", "step": "size", "seconds": 0, "database_bytes": 6106027711, "schemas": {"marts": 2929319936, "core": 1649065984, "raw_kopitiam_chain_genie": 1472045056, "raw_kopitiam_genie": 20996096, "raw_kopitiam_chain_genie_staging": 13254656, "raw_hh_eios": 589824, "raw_hh_eios_staging": 548864, "staging": 548864, "raw_kopitiam_genie_staging": 278528, "raw_mk_eios": 229376, "raw_mk_eios_staging": 188416, "raw_sb_csv": 114688, "raw_sb_eios_mock": 98304, "raw_csv_staging": 90112, "raw_sb_csv_staging": 90112, "pipeline": 73728, "raw_mk_mp_api": 65536, "raw_mk_mp_api_staging": 40960, "raw_gp_mp_mock": 32768, "raw_eios_mock": 32768, "raw_gp_eios_mock": 32768, "dbt_test__audit": 8192, "raw_sb_eios_mock_staging": 8192, "raw_eios_mock_staging": 8192, "raw_gp_eios_mock_staging": 8192, "raw_gp_mp_mock_staging": 8192}, "vm_free_bytes": 7940251648, "new_index_bytes": 100884480}
+{"label": "b-on2", "step": "create_missing_indexes", "seconds": 6.79}
+{"label": "b-night-off1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.34, "raw_orders": 928211}
+{"label": "b-night-off1", "step": "load kopitiam kopitiam-day", "seconds": 0.43, "raw_orders": 13098}
+{"label": "b-night-off1", "step": "build", "seconds": 77.04, "with_watermark_and_speed": 86.21}
+{"label": "b-on3", "step": "create_missing_indexes", "seconds": 7.28}
+{"label": "b-night-on1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.18, "raw_orders": 928211}
+{"label": "b-night-on1", "step": "load kopitiam kopitiam-day", "seconds": 0.39, "raw_orders": 13098}
+{"label": "b2-night-off0", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.58, "raw_orders": 928211}
+{"label": "b2-night-off0", "step": "load kopitiam kopitiam-day", "seconds": 0.33, "raw_orders": 13098}
+{"label": "b2-night-off0", "step": "build", "seconds": 76.12, "with_watermark_and_speed": 85.14}
+{"label": "b2-night-off1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.24, "raw_orders": 928211}
+{"label": "b2-night-off1", "step": "load kopitiam kopitiam-day", "seconds": 0.36, "raw_orders": 13098}
+{"label": "b2-night-off1", "step": "build", "seconds": 77.89, "with_watermark_and_speed": 87.15}
+{"label": "b2-on1", "step": "create_missing_indexes", "seconds": 6.6}
+{"label": "b2-night-on1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.16, "raw_orders": 928211}
+{"label": "b2-night-on1", "step": "load kopitiam kopitiam-day", "seconds": 0.51, "raw_orders": 13098}
+{"label": "b2-night-on1", "step": "build", "seconds": 74.48, "with_watermark_and_speed": 83.46}
+{"label": "b2-night-off2", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.06, "raw_orders": 928211}
+{"label": "b2-night-off2", "step": "load kopitiam kopitiam-day", "seconds": 0.37, "raw_orders": 13098}
+{"label": "b2-night-off2", "step": "build", "seconds": 81.43, "with_watermark_and_speed": 90.35}
+{"label": "b2-on2", "step": "create_missing_indexes", "seconds": 7.5}
+{"label": "b2-night-on2", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 1.95, "raw_orders": 928211}
+{"label": "b2-night-on2", "step": "load kopitiam kopitiam-day", "seconds": 0.37, "raw_orders": 13098}
+{"label": "b2-night-on2", "step": "build", "seconds": 77.04, "with_watermark_and_speed": 87.04}
+{"label": "c-pool-night-off0", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.57, "raw_orders": 928211}
+{"label": "c-pool-night-off0", "step": "load kopitiam kopitiam-day", "seconds": 0.34, "raw_orders": 13098}
+{"label": "c-pool-night-off0", "step": "build", "seconds": 156.75, "with_watermark_and_speed": 165.98}
+{"label": "c-pool-night-off1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 2.06, "raw_orders": 928211}
+{"label": "c-pool-night-off1", "step": "load kopitiam kopitiam-day", "seconds": 0.35, "raw_orders": 13098}
+{"label": "c-pool-night-off1", "step": "build", "seconds": 191.65, "with_watermark_and_speed": 210.41}
+{"label": "c-pool-on1", "step": "create_missing_indexes", "seconds": 17.76}
+{"label": "c-pool-night-on1", "step": "load kopitiam_chain kopitiam-chain-day", "seconds": 7.04, "raw_orders": 928211}
+{"label": "c-pool-night-on1", "step": "load kopitiam kopitiam-day", "seconds": 0.92, "raw_orders": 13098}
+{"label": "d-load-90d", "step": "load kopitiam_100 kopitiam-100", "seconds": 1.2, "raw_orders": 9116}
+{"label": "d-first", "step": "build", "seconds": 16.76, "with_watermark_and_speed": 18.5, "threads": "4", "outcome": "failed", "error": "dbt build failed: model.dashboard.fct_speed_orders, model.dashboard.fct_speed_order_items", "stuck": 0}
+{"label": "d-off-t1-r1-full", "step": "build --full-refresh", "seconds": 27.78, "with_watermark_and_speed": 29.65, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t1-r1-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.34, "raw_orders": 9202}
+{"label": "d-off-t1-r1-night", "step": "build", "seconds": 28.15, "with_watermark_and_speed": 30.16, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t1-r1-full", "step": "build --full-refresh", "seconds": 27.62, "with_watermark_and_speed": 29.43, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t1-r1-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.34, "raw_orders": 9202}
+{"label": "d-on-t1-r1-night", "step": "build", "seconds": 27.65, "with_watermark_and_speed": 29.5, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t4-r1-full", "step": "build --full-refresh", "seconds": 19.02, "with_watermark_and_speed": 20.71, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t4-r1-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.35, "raw_orders": 9202}
+{"label": "d-off-t4-r1-night", "step": "build", "seconds": 18.19, "with_watermark_and_speed": 19.87, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t4-r1-full", "step": "build --full-refresh", "seconds": 19.04, "with_watermark_and_speed": 20.77, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t4-r1-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.4, "raw_orders": 9202}
+{"label": "d-on-t4-r1-night", "step": "build", "seconds": 23.1, "with_watermark_and_speed": 24.84, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t4-r2-full", "step": "build --full-refresh", "seconds": 18.33, "with_watermark_and_speed": 20.05, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t4-r2-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.37, "raw_orders": 9202}
+{"label": "d-on-t4-r2-night", "step": "build", "seconds": 18.13, "with_watermark_and_speed": 19.87, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t4-r2-full", "step": "build --full-refresh", "seconds": 20.73, "with_watermark_and_speed": 22.56, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t4-r2-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.36, "raw_orders": 9202}
+{"label": "d-off-t4-r2-night", "step": "build", "seconds": 18.6, "with_watermark_and_speed": 20.39, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t1-r2-full", "step": "build --full-refresh", "seconds": 27.38, "with_watermark_and_speed": 29.21, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-on-t1-r2-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.32, "raw_orders": 9202}
+{"label": "d-on-t1-r2-night", "step": "build", "seconds": 27.82, "with_watermark_and_speed": 29.68, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t1-r2-full", "step": "build --full-refresh", "seconds": 27.7, "with_watermark_and_speed": 29.54, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-off-t1-r2-night", "step": "load kopitiam_100 kopitiam-100-day", "seconds": 0.31, "raw_orders": 9202}
+{"label": "d-off-t1-r2-night", "step": "build", "seconds": 34.94, "with_watermark_and_speed": 37.09, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "d-final", "step": "size", "seconds": 0, "database_bytes": 45373119, "schemas": {"raw_kopitiam_100_genie": 14589952, "core": 4210688, "marts": 4030464, "raw_hh_eios": 589824, "raw_hh_eios_staging": 548864, "staging": 548864, "raw_kopitiam_100_genie_staging": 278528, "raw_mk_eios": 229376, "raw_mk_eios_staging": 188416, "raw_sb_csv": 114688, "raw_sb_eios_mock": 98304, "raw_sb_csv_staging": 90112, "raw_csv_staging": 90112, "pipeline": 73728, "raw_mk_mp_api": 65536, "raw_mk_mp_api_staging": 40960, "raw_gp_eios_mock": 32768, "raw_eios_mock": 32768, "raw_gp_mp_mock": 32768, "raw_eios_mock_staging": 8192, "raw_gp_eios_mock_staging": 8192, "raw_gp_mp_mock_staging": 8192, "raw_sb_eios_mock_staging": 8192, "dbt_test__audit": 8192}, "vm_free_bytes": 14563254272, "new_index_bytes": 0}
+{"label": "e-load-90d", "step": "load kopitiam_10k kopitiam-10k", "seconds": 77.26, "raw_orders": 919565}
+{"label": "e-first", "step": "build", "seconds": 32.82, "with_watermark_and_speed": 34.6, "threads": "4", "outcome": "failed", "error": "dbt build failed: model.dashboard.fct_speed_orders, model.dashboard.fct_speed_order_items", "stuck": 0}
+{"label": "e-off-t1-r1-full", "step": "build --full-refresh", "seconds": 56.77, "with_watermark_and_speed": 58.76, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t1-r1-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 3.13, "raw_orders": 928211}
+{"label": "e-off-t1-r1-night", "step": "build", "seconds": 48.51, "with_watermark_and_speed": 50.48, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t1-r1-full", "step": "build --full-refresh", "seconds": 53.1, "with_watermark_and_speed": 55.06, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t1-r1-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 1.44, "raw_orders": 928211}
+{"label": "e-on-t1-r1-night", "step": "build", "seconds": 48.32, "with_watermark_and_speed": 51.41, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t4-r1-full", "step": "build --full-refresh", "seconds": 42.01, "with_watermark_and_speed": 43.86, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t4-r1-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 1.36, "raw_orders": 928211}
+{"label": "e-off-t4-r1-night", "step": "build", "seconds": 35.73, "with_watermark_and_speed": 37.73, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t4-r1-full", "step": "build --full-refresh", "seconds": 40.92, "with_watermark_and_speed": 43.17, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t4-r1-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 2.87, "raw_orders": 928211}
+{"label": "e-on-t4-r1-night", "step": "build", "seconds": 43.7, "with_watermark_and_speed": 45.83, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t4-r2-full", "step": "build --full-refresh", "seconds": 56.92, "with_watermark_and_speed": 59.57, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t4-r2-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 5.85, "raw_orders": 928211}
+{"label": "e-on-t4-r2-night", "step": "build", "seconds": 63.34, "with_watermark_and_speed": 66.1, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t4-r2-full", "step": "build --full-refresh", "seconds": 67.85, "with_watermark_and_speed": 70.99, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t4-r2-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 4.15, "raw_orders": 928211}
+{"label": "e-off-t4-r2-night", "step": "build", "seconds": 54.64, "with_watermark_and_speed": 57.27, "threads": "4", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t1-r2-full", "step": "build --full-refresh", "seconds": 57.49, "with_watermark_and_speed": 59.33, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-on-t1-r2-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 1.43, "raw_orders": 928211}
+{"label": "e-on-t1-r2-night", "step": "build", "seconds": 47.47, "with_watermark_and_speed": 49.33, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t1-r2-full", "step": "build --full-refresh", "seconds": 53.38, "with_watermark_and_speed": 55.29, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-off-t1-r2-night", "step": "load kopitiam_10k kopitiam-10k-day", "seconds": 1.29, "raw_orders": 928211}
+{"label": "e-off-t1-r2-night", "step": "build", "seconds": 48.27, "with_watermark_and_speed": 50.11, "threads": "1", "outcome": "ok", "error": null, "stuck": 0}
+{"label": "e-final", "step": "size", "seconds": 0, "database_bytes": 2056648383, "schemas": {"raw_kopitiam_10k_genie": 1441824768, "core": 379199488, "marts": 201113600, "raw_kopitiam_10k_genie_staging": 13230080, "raw_hh_eios": 589824, "raw_hh_eios_staging": 548864, "staging": 548864, "raw_mk_eios": 229376, "raw_mk_eios_staging": 188416, "raw_sb_csv": 114688, "raw_sb_eios_mock": 98304, "raw_csv_staging": 90112, "raw_sb_csv_staging": 90112, "pipeline": 73728, "raw_mk_mp_api": 65536, "raw_mk_mp_api_staging": 40960, "raw_gp_mp_mock": 32768, "raw_eios_mock": 32768, "raw_gp_eios_mock": 32768, "raw_eios_mock_staging": 8192, "dbt_test__audit": 8192, "raw_sb_eios_mock_staging": 8192, "raw_gp_eios_mock_staging": 8192, "raw_gp_mp_mock_staging": 8192}, "vm_free_bytes": 11904417792, "new_index_bytes": 0}

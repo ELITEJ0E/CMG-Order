@@ -1,0 +1,158 @@
+unit_tests:
+  - name: synthetic_campaign_skips_zero_promo_discount
+    description: Orders with promo_discount null or zero are not attributed.
+    model: int_hh_synthetic_campaign_attribution
+    given:
+      - input: ref('seed_eios_hh_value_maps')
+        format: sql
+        rows: |
+          select 'channel'::text as map_type, 'POS'::text as source_value, 'pos'::text as mapped_value
+          union all
+          select 'order_type'::text, 'Dine-in'::text, 'dinein'::text
+      - input: ref('stg_eios_hh_orders')
+        format: sql
+        rows: |
+          select
+              103::bigint as data_source_id,
+              '2026-05-10'::date as business_date,
+              'store-1'::text as source_outlet_id,
+              'order-zero'::text as source_order_id,
+              0::numeric as promo_discount,
+              'POS'::text as source_channel,
+              'Dine-in'::text as source_order_type,
+              '12:00:00'::text as order_time,
+              '2026-05-10T12:00:00Z'::timestamptz as submitted_at
+      - input: ref('seed_eios_hh_promo_campaigns')
+        rows:
+          - campaign_code: PRO-001
+            campaign_name: Burger Tuesday
+            start_date: '2026-01-01'
+            end_date: '2026-12-31'
+            status: Active
+            eligible_channels: pos|kiosk
+            eligible_order_types: dinein|takeaway
+            days_of_week: tue
+            start_time: null
+            end_time: null
+            is_monetary: true
+    expect:
+      rows: []
+
+  - name: synthetic_campaign_attributes_matching_promo_order
+    description: >
+      When promo_discount > 0 and eligibility matches, stamp campaign_name.
+      2026-05-10 is a Sunday — Burger Tuesday (tue only) should not match;
+      Pizza Weekend Feast (fri|sat|sun) should.
+    model: int_hh_synthetic_campaign_attribution
+    given:
+      - input: ref('seed_eios_hh_value_maps')
+        format: sql
+        rows: |
+          select 'channel'::text as map_type, 'POS'::text as source_value, 'pos'::text as mapped_value
+          union all
+          select 'order_type'::text, 'Dine-in'::text, 'dinein'::text
+      - input: ref('stg_eios_hh_orders')
+        format: sql
+        rows: |
+          select
+              103::bigint as data_source_id,
+              '2026-05-10'::date as business_date,
+              'store-1'::text as source_outlet_id,
+              'order-promo-1'::text as source_order_id,
+              8.50::numeric as promo_discount,
+              'POS'::text as source_channel,
+              'Dine-in'::text as source_order_type,
+              '12:00:00'::text as order_time,
+              '2026-05-10T12:00:00Z'::timestamptz as submitted_at
+      - input: ref('seed_eios_hh_promo_campaigns')
+        rows:
+          - campaign_code: PRO-001
+            campaign_name: Burger Tuesday
+            start_date: '2026-01-01'
+            end_date: '2026-12-31'
+            status: Active
+            eligible_channels: pos|kiosk
+            eligible_order_types: dinein|takeaway
+            days_of_week: tue
+            start_time: null
+            end_time: null
+            is_monetary: true
+          - campaign_code: PRO-002
+            campaign_name: Pizza Weekend Feast
+            start_date: '2026-01-01'
+            end_date: '2026-12-31'
+            status: Active
+            eligible_channels: pos|kiosk|qr|mobile_web|grabfood|foodpanda
+            eligible_order_types: dinein|takeaway|delivery
+            days_of_week: fri|sat|sun
+            start_time: null
+            end_time: null
+            is_monetary: true
+    expect:
+      rows:
+        - data_source_id: 103
+          business_date: '2026-05-10'
+          source_outlet_id: 'store-1'
+          source_order_id: 'order-promo-1'
+          campaign_code: PRO-002
+          campaign_name: Pizza Weekend Feast
+
+  - name: synthetic_campaign_attributes_a_mini_program_order
+    description: >
+      Hungry House's Mini Program orders are mobile_web (seed_eios_hh_value_maps),
+      and so are the campaigns' channel lists (seed_eios_hh_promo_campaigns), so a
+      Mini Program order still matches its campaign. The seeds' own lists are
+      held to the map by assert_hh_channel_lists_name_hh_channels.
+    model: int_hh_synthetic_campaign_attribution
+    given:
+      - input: ref('seed_eios_hh_value_maps')
+        format: sql
+        rows: |
+          select 'channel'::text as map_type, 'Mini Program'::text as source_value, 'mobile_web'::text as mapped_value
+          union all
+          select 'order_type'::text, 'Takeaway'::text, 'takeaway'::text
+      - input: ref('stg_eios_hh_orders')
+        format: sql
+        rows: |
+          select
+              103::bigint as data_source_id,
+              '2026-05-10'::date as business_date,
+              'store-1'::text as source_outlet_id,
+              'order-mp-1'::text as source_order_id,
+              6.00::numeric as promo_discount,
+              'Mini Program'::text as source_channel,
+              'Takeaway'::text as source_order_type,
+              '12:00:00'::text as order_time,
+              '2026-05-10T12:00:00Z'::timestamptz as submitted_at
+      - input: ref('seed_eios_hh_promo_campaigns')
+        rows:
+          - campaign_code: PRO-001
+            campaign_name: Burger Tuesday
+            start_date: '2026-01-01'
+            end_date: '2026-12-31'
+            status: Active
+            eligible_channels: pos|kiosk|qr
+            eligible_order_types: dinein|takeaway
+            days_of_week: null
+            start_time: null
+            end_time: null
+            is_monetary: true
+          - campaign_code: PRO-006
+            campaign_name: Free Garlic Bread Weekend
+            start_date: '2026-01-01'
+            end_date: '2026-12-31'
+            status: Active
+            eligible_channels: pos|mobile_web
+            eligible_order_types: dinein|takeaway|delivery
+            days_of_week: null
+            start_time: null
+            end_time: null
+            is_monetary: true
+    expect:
+      rows:
+        - data_source_id: 103
+          business_date: '2026-05-10'
+          source_outlet_id: 'store-1'
+          source_order_id: 'order-mp-1'
+          campaign_code: PRO-006
+          campaign_name: Free Garlic Bread Weekend

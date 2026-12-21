@@ -1,0 +1,56 @@
+unit_tests:
+  - name: demo_outlets_take_hungry_house_regions
+    description: >
+      A Demo Tenant's outlet named as one of Hungry House's stores takes that
+      store's region and nothing else from the seed: its files have its name,
+      postcode and opening date. Not a real genie Tenant's outlet of the same
+      name (42), nor an outlet the seed doesn't name (Kopi Lane). Hungry House's
+      own row keeps all it took.
+    model: int_outlet_display_aliases
+    given:
+      - input: ref('seed_outlets')
+        format: sql
+        rows: |
+          select 'x'::text as outlet_name, 'x'::text as display_name, 'KL'::text as override_region where false
+      - input: ref('stg_eios_outlets')
+        format: sql
+        rows: |
+          select 101::bigint as data_source_id, '1'::text as source_outlet_id, 'x'::text as outlet_name where false
+      - input: ref('seed_eios_hh_outlets')
+        format: sql
+        rows: |
+          select 'Suria KLCC'::text as outlet_name, 'Suria KLCC'::text as display_name,
+              'Central'::text as region_name, '50088'::text as postcode
+      - input: ref('stg_eios_hh_outlets')
+        format: sql
+        rows: |
+          select 103::bigint as data_source_id, '140001'::text as source_outlet_id, 'Suria KLCC'::text as outlet_name
+      - input: ref('stg_genie_outlets')
+        format: sql
+        rows: |
+          select outlets.tenant_id::bigint as tenant_id, outlets.tenant_id::bigint as data_source_id,
+              outlets.source_outlet_id::text as source_outlet_id, outlets.outlet_name::text as outlet_name
+          from (values
+              (9003, 'SURIA-KLCC', 'Suria KLCC'),
+              (9003, 'NO-SUCH-STORE', 'No Such Store'),
+              (9001, 'KOPI-LANE-BANGSAR', 'Kopi Lane Bangsar'),
+              (42, 'SURIA-KLCC', 'Suria KLCC')
+          ) as outlets (tenant_id, source_outlet_id, outlet_name)
+    expect:
+      rows:
+        - data_source_id: 103
+          source_outlet_id: '140001'
+          outlet_name: Suria KLCC
+          display_name: Suria KLCC
+          override_region: null
+          seed_region_name: Central
+          seed_postcode: '50088'
+          seed_start_operation_date: '2020-01-01'
+        - data_source_id: 9003
+          source_outlet_id: SURIA-KLCC
+          outlet_name: Suria KLCC
+          display_name: null
+          override_region: null
+          seed_region_name: Central
+          seed_postcode: null
+          seed_start_operation_date: null

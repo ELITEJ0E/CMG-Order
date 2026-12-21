@@ -1,0 +1,66 @@
+{
+    "items": [
+        {
+            "item_id": "0193a000-0000-7000-8000-000000300002",
+            "code": "COM-002",
+            "name": "Spicy Chicken Combo",
+            "category_id": "0193a000-0000-7000-8000-000000000201",
+            "subcategory": "Combo Meals",
+            "price": 2580,
+            "size": "Regular",
+            "station": "Fryer",
+            "combo": true,
+            "active": true
+        },
+        {
+            "item_id": "0193a000-0000-7000-8000-000000300010",
+            "code": "PAS-002",
+            "name": "Aglio Olio Chicken",
+            "category_id": "0193a000-0000-7000-8000-000000000203",
+            "subcategory": "Pasta",
+            "price": 2370,
+            "size": "Regular",
+            "station": "Pasta",
+            "combo": false,
+            "active": true
+        },
+        {
+            "item_id": "0193a000-0000-7000-8000-000000300011",
+            "code": "PAS-003",
+            "name": "Seafood Marinara",
+            "category_id": "0193a000-0000-7000-8000-000000000203",
+            "subcategory": "Pasta",
+            "price": 3010,
+            "size": "Regular",
+            "station": "Pasta",
+            "combo": false,
+            "active": false
+        },
+        {
+            "item_id": "0193a000-0000-7000-8000-000000300020",
+            "code": "SID-003",
+            "name": "Cheesy Potato Wedges",
+            "category_id": "0193a000-0000-7000-8000-000000000206",
+            "subcategory": "Sides",
+            "price": 1180,
+            "size": "Regular",
+            "station": "Fryer",
+            "combo": false,
+            "active": true
+        },
+        {
+            "item_id": "0193a000-0000-7000-8000-000000300030",
+            "code": "DRK-003",
+            "name": "Iced Lemon Tea",
+            "category_id": "0193a000-0000-7000-8000-000000000208",
+            "subcategory": "Tea",
+            "price": 850,
+            "size": "Regular",
+            "station": "Beverage",
+            "combo": false,
+            "active": true
+        }
+    ],
+    "cursor": "djE6aXRlbXM6LTowMTkzYTAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAzMDAwMzA",
+    "has_more": false
+}

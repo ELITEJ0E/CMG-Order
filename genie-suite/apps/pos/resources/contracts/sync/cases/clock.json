@@ -1,0 +1,542 @@
+{
+    "description": "Staff clocking in and out at a counter: clocked in twice, a closed day, who may clock someone out, and what is refused.",
+    "record": "clock_entry",
+    "context": {
+        "terminal": {
+            "device_id": "0193a000-0000-7000-8000-000000000021",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "counter_number": 1
+        },
+        "staff": [
+            {
+                "id": "0193a000-0000-7000-8000-000000000101",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000102",
+                "role": "outlet_manager",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000103",
+                "role": "kitchen_crew",
+                "active": true,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000104",
+                "role": "cashier",
+                "active": false,
+                "works_at_outlet": true
+            },
+            {
+                "id": "0193a000-0000-7000-8000-000000000105",
+                "role": "cashier",
+                "active": true,
+                "works_at_outlet": false
+            }
+        ],
+        "business_days": [
+            {
+                "business_date": "2026-12-10",
+                "status": "open"
+            }
+        ],
+        "clock_entries": []
+    },
+    "cases": [
+        {
+            "name": "a cashier clocks in",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c301",
+                    "sequence": 1,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "clocked in already: applied, flagged already_clocked_in",
+            "context": {
+                "clock_entries": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e000",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "clocked_out": false
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c302",
+                    "sequence": 2,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [
+                    {
+                        "code": "already_clocked_in",
+                        "detail": {
+                            "clock_entry_id": "0193b000-0000-7000-8000-00000000e000"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c302"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "an earlier entry clocked out is no flag",
+            "context": {
+                "clock_entries": [
+                    {
+                        "id": "0193b000-0000-7000-8000-00000000e000",
+                        "staff_id": "0193a000-0000-7000-8000-000000000101",
+                        "clocked_out": true
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c303",
+                    "sequence": 3,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "under a closed day: applied, flagged after_day_close",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-10",
+                        "status": "closed"
+                    }
+                ]
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c304",
+                    "sequence": 4,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T23:40:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T15:40:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [
+                    {
+                        "code": "after_day_close",
+                        "detail": {
+                            "business_date": "2026-12-10"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c304"
+                    }
+                ],
+                "changed_at": "2026-12-10T15:40:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "a staff member not at the outlet: flagged staff_not_at_outlet",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c305",
+                    "sequence": 5,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000105",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000105",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [
+                    {
+                        "code": "staff_not_at_outlet",
+                        "detail": {
+                            "staff_id": "0193a000-0000-7000-8000-000000000105"
+                        },
+                        "command_id": "0193b000-0000-7000-8000-00000000c305"
+                    }
+                ],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            }
+        },
+        {
+            "name": "the cashier clocks out",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c306",
+                    "sequence": 6,
+                    "type": "StaffClockedOut",
+                    "occurred_at": "2026-12-10T17:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": "2026-12-10T09:00:00.000Z",
+                "clocked_out_by": "0193a000-0000-7000-8000-000000000101",
+                "flags": [],
+                "changed_at": "2026-12-10T09:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a manager clocks the cashier out",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c307",
+                    "sequence": 7,
+                    "type": "StaffClockedOut",
+                    "occurred_at": "2026-12-10T22:30:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": "2026-12-10T14:30:00.000Z",
+                "clocked_out_by": "0193a000-0000-7000-8000-000000000102",
+                "flags": [],
+                "changed_at": "2026-12-10T14:30:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "a clock-out under a closed day is not flagged",
+            "context": {
+                "business_days": [
+                    {
+                        "business_date": "2026-12-10",
+                        "status": "closed"
+                    }
+                ]
+            },
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c308",
+                    "sequence": 8,
+                    "type": "StaffClockedOut",
+                    "occurred_at": "2026-12-10T23:45:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": "2026-12-10T15:45:00.000Z",
+                "clocked_out_by": "0193a000-0000-7000-8000-000000000101",
+                "flags": [],
+                "changed_at": "2026-12-10T15:45:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "clocked out twice: the second changes nothing",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": "2026-12-10T09:00:00.000Z",
+                "clocked_out_by": "0193a000-0000-7000-8000-000000000101",
+                "flags": [],
+                "changed_at": "2026-12-10T09:00:00.000Z",
+                "revision": 2
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c309",
+                    "sequence": 9,
+                    "type": "StaffClockedOut",
+                    "occurred_at": "2026-12-10T17:05:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000102",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": "2026-12-10T09:00:00.000Z",
+                "clocked_out_by": "0193a000-0000-7000-8000-000000000101",
+                "flags": [],
+                "changed_at": "2026-12-10T09:00:00.000Z",
+                "revision": 2
+            }
+        },
+        {
+            "name": "an entry made twice is refused",
+            "state": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            },
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c30a",
+                    "sequence": 10,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T09:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "clock_entry_exists"
+        },
+        {
+            "name": "clocking out an entry the outlet does not have is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c30b",
+                    "sequence": 11,
+                    "type": "StaffClockedOut",
+                    "occurred_at": "2026-12-10T17:00:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001"
+                    }
+                }
+            ],
+            "error": "clock_entry_not_found"
+        },
+        {
+            "name": "an unknown staff member is refused",
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c30c",
+                    "sequence": 12,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000199",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "error": "staff_not_found"
+        },
+        {
+            "name": "clocking in is real in training mode too (B15)",
+            "context": {
+                "terminal": {
+                    "device_id": "0193a000-0000-7000-8000-000000000021",
+                    "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                    "counter_id": "0193a000-0000-7000-8000-000000000011",
+                    "counter_number": 1,
+                    "training_session_id": "0193b000-0000-7000-8000-0000000f0001"
+                }
+            },
+            "state": null,
+            "commands": [
+                {
+                    "command_id": "0193b000-0000-7000-8000-00000000c301",
+                    "sequence": 1,
+                    "type": "StaffClockedIn",
+                    "occurred_at": "2026-12-10T08:55:00.000+08:00",
+                    "staff_id": "0193a000-0000-7000-8000-000000000101",
+                    "approval": null,
+                    "payload": {
+                        "clock_entry_id": "0193b000-0000-7000-8000-00000000e001",
+                        "business_date": "2026-12-10"
+                    }
+                }
+            ],
+            "expected": {
+                "id": "0193b000-0000-7000-8000-00000000e001",
+                "outlet_id": "0193a000-0000-7000-8000-000000000001",
+                "counter_id": "0193a000-0000-7000-8000-000000000011",
+                "staff_id": "0193a000-0000-7000-8000-000000000101",
+                "business_date": "2026-12-10",
+                "clocked_in_at": "2026-12-10T00:55:00.000Z",
+                "clocked_out_at": null,
+                "clocked_out_by": null,
+                "flags": [],
+                "changed_at": "2026-12-10T00:55:00.000Z",
+                "revision": 1
+            }
+        }
+    ]
+}

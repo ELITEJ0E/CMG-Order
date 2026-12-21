@@ -1,0 +1,251 @@
+Slice 8d: output of the checks, 2026-12-16
+
+##### Proof: no existing Tenant changes (dev, read-only)
+== compiled models: HEAD cd8680bb against the working tree: 174 and 174
+core/dim_outlet_geo.sql: 16 lines added, 0 removed
+core/dim_outlets.sql: 16 lines added, 0 removed
+core/fct_orders.sql: 5 lines added, 0 removed
+core/fct_speed_orders.sql: 5 lines added, 0 removed
+intermediate/int_orders_canonical.sql: 5 lines added, 0 removed
+intermediate/int_outlet_display_aliases.sql: 62 lines added, 0 removed
+intermediate/int_outlet_location_normalized.sql: 16 lines added, 0 removed
+intermediate/int_outlets_canonical.sql: 16 lines added, 0 removed
+staging/stg_genie_orders.sql: 5 lines added, 0 removed
+== the changed selects, before and after, per Tenant, on dev in one read-only transaction
+BEGIN
+SET
+SET
+int_outlets_canonical before
+ tenant_id | count |       rows_hash       
+-----------+-------+-----------------------
+         1 |    26 |   8696668817032167195
+         3 |    78 | -32746161567078669338
+      9001 |     1 |   7019903527273010891
+      9002 |    25 |  -1641739052112774022
+(4 rows)
+
+int_outlets_canonical after
+ tenant_id | count |       rows_hash       
+-----------+-------+-----------------------
+         1 |    26 |   8696668817032167195
+         3 |    78 | -32746161567078669338
+      9001 |     1 |   7019903527273010891
+      9002 |    25 |  -1641739052112774022
+(4 rows)
+
+int_outlet_location_normalized before
+ tenant_id | count |      rows_hash       
+-----------+-------+----------------------
+         1 |    26 | -1047501172151136153
+         3 |    78 | 76441841704339720960
+      9001 |     1 |  8652389613068447419
+      9002 |    25 | -8194081955557116093
+(4 rows)
+
+int_outlet_location_normalized after
+ tenant_id | count |      rows_hash       
+-----------+-------+----------------------
+         1 |    26 | -1047501172151136153
+         3 |    78 | 76441841704339720960
+      9001 |     1 |  8652389613068447419
+      9002 |    25 | -8194081955557116093
+(4 rows)
+
+int_orders_canonical before
+ tenant_id |  count  |        rows_hash        
+-----------+---------+-------------------------
+         1 | 2187266 |  8111159374087579539131
+         3 |  106360 | -2690776986829427204514
+      9001 |   26066 | -1624738932272652349899
+      9002 |  915402 | -5734981765518613787194
+(4 rows)
+
+int_orders_canonical after
+ tenant_id |  count  |        rows_hash        
+-----------+---------+-------------------------
+         1 | 2187266 |  8111159374087579539131
+         3 |  106360 | -2690776986829427204514
+      9001 |   26066 | -1624738932272652349899
+      9002 |  915402 | -5734981765518613787194
+(4 rows)
+
+simulated 9003 and a real genie Tenant 42
+ tenant_id |  region_name  | count |    min     | count 
+-----------+---------------+-------+------------+-------
+         3 | Central       |    45 | 2020-01-01 |    45
+         3 | East Coast    |     3 | 2020-01-01 |     3
+         3 | East Malaysia |    10 | 2020-01-01 |    10
+         3 | North         |     8 | 2020-01-01 |     8
+         3 | South         |    12 | 2020-01-01 |    12
+        42 |               |    79 | 2020-02-03 |    79
+      9001 |               |     1 | 2018-11-16 |     1
+      9002 |               |    25 | 2015-04-24 |    25
+      9003 | Central       |    45 | 2020-02-03 |    45
+      9003 | East Coast    |     3 | 2020-02-03 |     3
+      9003 | East Malaysia |    10 | 2020-02-03 |    10
+      9003 | North         |     8 | 2020-02-03 |     8
+      9003 | South         |    12 | 2020-02-03 |    12
+      9003 |               |     1 | 2020-02-03 |     1
+(14 rows)
+
+assert_demo_orders_have_known_channels on dev as built: rows
+ count 
+-------
+     0
+(1 row)
+
+assert_demo_outlets_have_regions on dev as built: rows
+ count 
+-------
+     0
+(1 row)
+
+ROLLBACK
+
+##### dbt tests (genie_scratch_8d)
+== new dbt tests and the touched models' and seeds' own (scratch database)
+06:20:42  1 of 34 PASS accepted_values_seed_eios_hh_value_maps_map_type__channel__order_type__order_status  [PASS in 0.02s]
+06:20:42  2 of 34 PASS accepted_values_seed_eios_value_displays_map_type__channel__order_type  [PASS in 0.01s]
+06:20:42  3 of 34 PASS active_outlets_have_latitude ...................................... [PASS in 0.02s]
+06:20:42  4 of 34 PASS active_outlets_have_longitude ..................................... [PASS in 0.02s]
+06:20:42  5 of 34 PASS assert_channel_aliases ............................................ [PASS in 0.01s]
+06:20:42  6 of 34 PASS assert_demo_orders_have_known_channels ............................ [PASS in 0.02s]
+06:20:42  7 of 34 PASS assert_demo_outlets_have_regions .................................. [PASS in 0.01s]
+06:20:42  8 of 34 PASS dbt_utils_unique_combination_of_columns_seed_eios_hh_value_maps_map_type__source_value  [PASS in 0.01s]
+06:20:42  9 of 34 PASS dbt_utils_unique_combination_of_columns_seed_eios_value_displays_map_type__alias  [PASS in 0.01s]
+06:20:43  10 of 34 PASS not_null_dim_outlet_geo_outlet_key ............................... [PASS in 0.02s]
+06:20:43  11 of 34 PASS not_null_dim_outlets_display_name ................................ [PASS in 0.01s]
+06:20:43  12 of 34 PASS not_null_dim_outlets_outlet_key .................................. [PASS in 0.01s]
+06:20:43  13 of 34 PASS not_null_seed_eios_hh_outlets_closing_time ....................... [PASS in 0.01s]
+06:20:43  14 of 34 PASS not_null_seed_eios_hh_outlets_display_name ....................... [PASS in 0.01s]
+06:20:43  15 of 34 PASS not_null_seed_eios_hh_outlets_opening_time ....................... [PASS in 0.01s]
+06:20:43  16 of 34 PASS not_null_seed_eios_hh_outlets_outlet_name ........................ [PASS in 0.01s]
+06:20:43  17 of 34 PASS not_null_seed_eios_hh_outlets_postcode ........................... [PASS in 0.01s]
+06:20:43  18 of 34 PASS not_null_seed_eios_hh_outlets_region_name ........................ [PASS in 0.01s]
+06:20:43  19 of 34 PASS not_null_seed_eios_hh_value_maps_map_type ........................ [PASS in 0.01s]
+06:20:43  20 of 34 PASS not_null_seed_eios_hh_value_maps_mapped_value .................... [PASS in 0.01s]
+06:20:43  21 of 34 PASS not_null_seed_eios_hh_value_maps_source_value .................... [PASS in 0.01s]
+06:20:43  22 of 34 PASS not_null_seed_eios_value_displays_alias .......................... [PASS in 0.01s]
+06:20:43  23 of 34 PASS not_null_seed_eios_value_displays_display_value .................. [PASS in 0.01s]
+06:20:43  24 of 34 PASS not_null_seed_eios_value_displays_map_type ....................... [PASS in 0.01s]
+06:20:43  25 of 34 PASS relationships_dim_outlet_geo_outlet_key__outlet_key__ref_dim_outlets_  [PASS in 0.02s]
+06:20:43  26 of 34 PASS unique_dim_outlet_geo_outlet_key ................................. [PASS in 0.02s]
+06:20:43  27 of 34 PASS unique_dim_outlets_outlet_key .................................... [PASS in 0.01s]
+06:20:43  28 of 34 PASS unique_seed_eios_hh_outlets_outlet_name .......................... [PASS in 0.02s]
+06:20:43  29 of 34 PASS int_outlet_display_aliases::demo_outlets_take_hungry_house_regions  [PASS in 0.08s]
+06:20:43  30 of 34 PASS stg_genie_orders::genie_orders_channels .......................... [PASS in 0.06s]
+06:20:43  31 of 34 PASS stg_genie_orders::genie_orders_hour_placed_else_completed ........ [PASS in 0.05s]
+06:20:43  32 of 34 PASS stg_genie_orders::genie_orders_ringgit_aliases_payment ........... [PASS in 0.07s]
+06:20:43  33 of 34 PASS stg_genie_orders::genie_orders_unknown_values_and_voids .......... [PASS in 0.11s]
+06:20:43  34 of 34 PASS stg_genie_outlets::genie_outlets_staging_contract ................ [PASS in 0.12s]
+06:20:43  Done. PASS=34 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=34
+== the Demo's channels, from two generated days
+  channel   | channel_display | order_type_display | count 
+------------+-----------------+--------------------+-------
+ foodpanda  | FoodPanda       | Delivery           |  1483
+ grabfood   | GrabFood        | Delivery           |  2725
+ kiosk      | Kiosk           | Dine-in            |   869
+ kiosk      | Kiosk           | Takeaway           |   245
+ mobile_web | Mini Program    | Dine-in            |  1246
+ mobile_web | Mini Program    | Takeaway           |   347
+ pos        | POS             | Dine-in            |  7268
+ pos        | POS             | Takeaway           |  1746
+ qr         | BYOD            | Dine-in            |  1846
+ qr         | BYOD            | Takeaway           |   469
+ shopeefood | ShopeeFood      | Delivery           |  2925
+(11 rows)
+
+== the Demo's regions beside Tenant 3's, store by store
+  region_name  | tenant_3 | demo_same_name_and_region | demo_opened_from | same_postcode 
+---------------+----------+---------------------------+------------------+---------------
+ Central       |       45 |                        45 | 2015-03-27       | t
+ East Coast    |        3 |                         3 | 2016-09-01       | t
+ East Malaysia |       10 |                        10 | 2015-05-05       | t
+ North         |        8 |                         8 | 2015-02-07       | t
+ South         |       12 |                        12 | 2015-11-20       | t
+(5 rows)
+
+ tenant_id | outlets | with_region 
+-----------+---------+-------------
+         1 |      26 |          26
+         3 |      78 |          78
+      9001 |       1 |           0
+      9002 |      25 |           0
+      9003 |      78 |          78
+(5 rows)
+
+== mutations: a renamed store, an unknown channel, an unknown order type. Both tests must fail
+06:20:46  1 of 2 OK created sql incremental model core.dim_outlets ....................... [SELECT 208 in 0.19s]
+06:20:49  2 of 2 OK created sql incremental model core.fct_orders ........................ [SELECT 47235 in 2.97s]
+06:20:50  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+06:20:52  1 of 2 FAIL 2 assert_demo_orders_have_known_channels ........................... [FAIL 2 in 0.04s]
+06:20:52  2 of 2 FAIL 1 assert_demo_outlets_have_regions ................................. [FAIL 1 in 0.01s]
+06:20:52  Done. PASS=0 WARN=0 ERROR=2 SKIP=0 NO-OP=0 TOTAL=2
+9003 unknown: beep / unknown / delivery
+9003 unknown: grabfood / grabfood / unknown
+== with no Demo Tenant both pass
+06:20:56  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+06:20:56  1 of 2 PASS assert_demo_orders_have_known_channels ............................. [PASS in 0.03s]
+06:20:56  2 of 2 PASS assert_demo_outlets_have_regions ................................... [PASS in 0.01s]
+06:20:56  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+06:20:56  [WARNING][DeprecationsSummary]: Deprecated functionality
+
+##### The scratch database, dropped
+DROP DATABASE
+genie_scratch_8d left: 0
+
+##### Pipeline: pytest test_demo_outlet_regions.py test_demo_data_tests.py test_sync.py
+..........................                                               [100%]
+26 passed in 8.25s
+
+##### CDP: Pest, DemoTenantSeederTest and ProcessPosEventTest
+{"tool":"pest","result":"passed","tests":35,"passed":35,"assertions":2743,"duration_ms":8136}
+
+##### CDP: the whole Vitest suite
+RUN  v3.2.6 /Users/bx.chiew/dev/work/genie-suite/apps/cdp
+
+ ✓ resources/js/segments.test.ts (7 tests) 3ms
+ ✓ resources/js/periodScope.test.ts (29 tests) 52ms
+ ✓ resources/js/changes.test.ts (4 tests) 15ms
+ ✓ resources/js/voucherReview.test.ts (16 tests) 20ms
+ ✓ resources/js/vouchers.test.ts (13 tests) 18ms
+ ✓ resources/js/components/form/Dropdown.test.ts (6 tests) 304ms
+ ✓ resources/js/components/analytics/OutletFilter.test.ts (3 tests) 208ms
+ ✓ resources/js/components/form/TagCombobox.test.ts (7 tests) 314ms
+ ✓ resources/js/components/analytics/RecencyBandDrawer.test.ts (10 tests) 348ms
+ ✓ resources/js/components/analytics/PeriodPicker.test.ts (7 tests) 241ms
+ ✓ resources/js/components/list/ColumnMenu.test.ts (6 tests) 283ms
+ ✓ resources/js/components/campaigns/builder/OfferStep.test.ts (3 tests) 23ms
+ ✓ resources/js/components/analytics/RecencyBands.test.ts (2 tests) 149ms
+ ✓ resources/js/components/charts/TrendChart.test.ts (2 tests) 19ms
+ ✓ resources/js/components/member/MemberOrders.test.ts (7 tests) 166ms
+ ✓ resources/js/trend.test.ts (2 tests) 15ms
+ ✓ resources/js/components/ChannelBadges.test.ts (2 tests) 21ms
+ ✓ resources/js/components/vouchers/ReadyCheck.test.ts (1 test) 21ms
+ ✓ resources/js/hours.test.ts (17 tests) 3ms
+ ✓ resources/js/transactions.test.ts (3 tests) 2ms
+ ✓ resources/js/components/measure/compareWith.test.ts (3 tests) 3ms
+ ✓ resources/js/components/shell/rail.test.ts (2 tests) 3ms
+ ✓ resources/js/pages/Referrals/Index.test.ts (1 test) 12ms
+ ✓ resources/js/pages/Referrals/Performance.test.ts (1 test) 29ms
+ ✓ resources/js/pages/Transactions/Index.test.ts (3 tests) 30ms
+ ✓ resources/js/pages/Loyalty/Analytics.test.ts (1 test) 34ms
+
+ Test Files  26 passed (26)
+      Tests  158 passed (158)
+   Start at  14:19:56
+   Duration  3.74s (transform 3.32s, setup 1.11s, collect 18.14s, tests 2.34s, environment 12.97s, prepare 1.19s)
+
+##### CDP: vue-tsc --noEmit
+vue-tsc exit 0
+
+##### CDP: eslint on segments.ts, segments.test.ts
+eslint exit 0
+
+##### CDP: pint --test on the two test files
+{"tool":"pint","result":"passed"}pint exit 0
+
+##### CDP: salesChannelLabel's strings looked up in each language file
+ms {'POS': 'POS', 'Mini program': 'Program mini', 'App': 'Aplikasi', 'BYOD': 'BYOD', 'Kiosk': 'Kiosk'}
+zh_CN {'POS': 'POS', 'Mini program': '小程序', 'App': '应用', 'BYOD': 'BYOD', 'Kiosk': '自助点餐机'}
+not translated, brand names: ['GrabFood', 'ShopeeFood', 'FoodPanda']

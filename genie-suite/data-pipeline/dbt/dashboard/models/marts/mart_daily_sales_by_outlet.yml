@@ -1,0 +1,39 @@
+version: 2
+
+unit_tests:
+  - name: mart_daily_sales_by_outlet_refunds
+    description: >
+      A refund comes off its order's net sales and never takes one order below
+      nothing; a fully refunded order still counts in orders and gross sales.
+      Order a: gross 40.00, refund 12.51, net 27.49. Order b: gross 40.00,
+      discount 5.00, refunded 45.00, net 0.00 (not -10.00). Day: 2 orders,
+      gross 80.00, net 27.49.
+    model: mart_daily_sales_by_outlet
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              9001::bigint as tenant_id, 'x'::text as source_outlet_id, 'X'::text as source_outlet_name,
+              'ok'::text as outlet_key, 'pos'::text as channel, 'POS'::text as channel_display,
+              'dine_in'::text as order_type, 'Dine in'::text as order_type_display,
+              '2026-11-28'::date as business_date, '2026-11-28 12:00:00'::timestamp as ordered_at,
+              o.order_status, o.gross_amount, o.discount_amount, o.refund_net_amount,
+              o.total_amount, 0::numeric as service_charge_amount, 0::numeric as tax_amount,
+              '2026-12-02T02:00:00Z'::timestamptz as ingested_at
+          from (values
+              ('completed'::text, 40.00::numeric, 0.00::numeric, 12.51::numeric, 40.00::numeric),
+              ('refunded', 40.00, 5.00, 45.00, 45.00)
+          ) as o (order_status, gross_amount, discount_amount, refund_net_amount, total_amount)
+      - input: ref('dim_outlets')
+        format: sql
+        rows: |
+          select 'ok'::text as outlet_key, 'X'::text as display_name
+    expect:
+      rows:
+        - {business_date: 2026-11-28, outlet_id: x, total_orders: 2, gross_sales: '80.00', net_sales: '27.49', total_discounts: '5.00'}
+    config:
+      compare_columns: [business_date, outlet_id, total_orders, gross_sales, net_sales, total_discounts]

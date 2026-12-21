@@ -1,0 +1,518 @@
+/*
+ * The Genie theme, shared by every Genie app.
+ *
+ * Import it from the app's app.css after `tailwindcss` and `tw-animate-css`:
+ *
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "@genie/ui/theme.css";
+ *
+ * It carries the designer tokens (midfi.tokens.css, generated from midfi.tokens.json by
+ * `pnpm --filter @genie/ui tokens:build`), the shadcn variable mapping, the base layer, the
+ * type scale and the rules behind the shared components (AppShell, Panel, PanelEmpty, InfoTip,
+ * LocaleSwitch, the Period and Compare filters). App-specific chrome stays in the app.
+ *
+ * The font itself is not here: each app self-hosts it through Vite (`genieFonts` from @genie/ui/fonts).
+ */
+
+@import "./midfi.tokens.css";
+@import "./charts.css";
+@import "./period-filter.css";
+
+/* Tailwind scans the shared components, so apps need no @source line for @genie/ui. */
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--midfi-typography-font-family-base);
+  --font-heading: var(--midfi-typography-font-family-base);
+}
+
+:root {
+  --background: var(--midfi-color-surface-bg);
+  --foreground: var(--midfi-color-text-navy);
+  --card: var(--midfi-color-surface-white);
+  --card-foreground: var(--midfi-color-text-navy);
+  --popover: var(--midfi-color-surface-white);
+  --popover-foreground: var(--midfi-color-text-navy);
+  --primary: var(--midfi-color-brand-default);
+  --primary-foreground: var(--midfi-color-text-on-brand);
+  --secondary: var(--midfi-color-surface-hover);
+  --secondary-foreground: var(--midfi-color-text-navy);
+  --muted: var(--midfi-color-surface-hover);
+  --muted-foreground: var(--midfi-color-text-muted);
+  --accent: var(--midfi-color-brand-soft);
+  --accent-foreground: var(--midfi-color-brand-default);
+  --destructive: var(--midfi-color-error-default);
+  --destructive-foreground: var(--midfi-color-text-on-brand);
+  --border: var(--midfi-color-outline-visible);
+  --input: var(--midfi-color-outline-visible);
+  --ring: color-mix(in srgb, var(--midfi-color-brand-default) 35%, transparent);
+  --chart-1: var(--midfi-color-dataviz-d1);
+  --chart-2: var(--midfi-color-dataviz-d2);
+  --chart-3: var(--midfi-color-dataviz-d3);
+  --chart-4: var(--midfi-color-dataviz-d4);
+  --chart-5: var(--midfi-color-dataviz-bar);
+  --radius-sm: var(--midfi-dimension-radius-sm);
+  --radius-md: var(--midfi-dimension-radius-panel);
+  --radius-lg: var(--midfi-dimension-radius-lg);
+  --radius-xl: var(--midfi-dimension-radius-xl);
+  --radius-full: var(--midfi-dimension-radius-pill);
+  --radius: var(--midfi-dimension-radius-panel);
+
+  /* Dark rail — midfi's only sidebar treatment. Width (194px) lives in
+     ui/sidebar/utils.ts (SIDEBAR_WIDTH), not here. */
+  /* Pre-existing dangling ref (AppSidebar.vue) had no declaration anywhere;
+     `auto` reproduces that no-op exactly — raise if the sidebar ever needs
+     explicit layering against the topbar (z-45) or insights rail (z-30). */
+  --z-index-sidebar: auto;
+  --sidebar: var(--midfi-color-rail-bg);
+  --sidebar-foreground: var(--midfi-color-rail-ink2);
+  --sidebar-primary: var(--midfi-color-rail-on-bg);
+  --sidebar-primary-foreground: var(--midfi-color-rail-ink);
+  --sidebar-accent: var(--midfi-color-rail-on-bg);
+  --sidebar-accent-foreground: var(--midfi-color-rail-ink);
+  --sidebar-hover: var(--midfi-color-rail-hover);
+  --sidebar-border: var(--midfi-color-rail-line);
+  --sidebar-ring: var(--midfi-color-rail-on-bg);
+
+  /* application-level system tokens */
+  --app-brand-recessed: color-mix(in srgb, var(--midfi-color-brand-default) 4%, transparent);
+  --app-focus-ring: var(--ring);
+  --app-overlay-scrim: color-mix(in srgb, var(--midfi-color-text-navy) 34%, transparent);
+}
+
+@theme inline {
+  /* shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* brand */
+  --color-brand-default: var(--midfi-color-brand-default);
+  --color-brand-tint: var(--midfi-color-brand-tint);
+  --color-brand-container: var(--midfi-color-brand-soft);
+  --color-brand-hover: var(--midfi-color-brand-hover);
+  --color-brand-outline: color-mix(in srgb, var(--midfi-color-brand-default) 35%, transparent);
+  --color-brand-recessed: var(--app-brand-recessed);
+  --color-focus-ring: var(--app-focus-ring);
+  --color-overlay-scrim: var(--app-overlay-scrim);
+  --color-sparkle-default: var(--midfi-color-sparkle-default);
+
+  /* surfaces */
+  --color-surface-bg: var(--midfi-color-surface-bg);
+  --color-surface-default: var(--midfi-color-surface-hover);
+  --color-surface-white: var(--midfi-color-surface-white);
+
+  /* outlines */
+  --color-outline-visible: var(--midfi-color-outline-visible);
+  --color-outline-subtle: var(--midfi-color-outline-subtle);
+
+  /* text */
+  --color-text-navy: var(--midfi-color-text-navy);
+  --color-text-body: var(--midfi-color-text-navy);
+  --color-text-secondary: var(--midfi-color-text-secondary);
+  --color-text-muted: var(--midfi-color-text-muted);
+  --color-text-on-brand: var(--midfi-color-text-on-brand);
+
+  /* dataviz */
+  --color-dataviz-indigo: var(--midfi-color-dataviz-d1);
+  --color-dataviz-teal: var(--midfi-color-dataviz-d2);
+  --color-dataviz-orange: var(--midfi-color-dataviz-d3);
+  --color-dataviz-yellow: var(--midfi-color-dataviz-d4);
+  --color-dataviz-purple: var(--midfi-color-dataviz-bar);
+  --color-dataviz-magenta: var(--midfi-color-dataviz-d3);
+
+  /* status */
+  --color-success-default: var(--midfi-color-success-default);
+  --color-warning-default: var(--midfi-color-warning-default);
+  --color-error-default: var(--midfi-color-error-default);
+  --color-success-bg: var(--midfi-color-success-badge-bg);
+  --color-warning-bg: var(--midfi-color-warning-badge-bg);
+  --color-error-bg: var(--midfi-color-error-badge-bg);
+
+  /* typography */
+  --font-sans: var(--midfi-typography-font-family-base), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--midfi-typography-font-family-base), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* radius */
+  --radius-sm: var(--midfi-dimension-radius-sm);
+  --radius-md: var(--midfi-dimension-radius-panel);
+  --radius-lg: var(--midfi-dimension-radius-lg);
+  --radius-xl: var(--midfi-dimension-radius-xl);
+  --radius-full: var(--midfi-dimension-radius-pill);
+
+  /* spacing — use scale-* keys; bare sm|md|lg|xl|xs hijack max-w-* in Tailwind v4 */
+  --spacing-scale-xs: var(--midfi-dimension-spacing-1);
+  --spacing-scale-sm: var(--midfi-dimension-spacing-2);
+  --spacing-scale-md: var(--midfi-dimension-spacing-4);
+  --spacing-scale-lg: var(--midfi-dimension-spacing-6);
+  --spacing-scale-xl: var(--midfi-dimension-spacing-8);
+  --spacing-section: var(--midfi-dimension-spacing-12);
+  --spacing-element: var(--midfi-dimension-spacing-4);
+  --spacing-gutter: var(--midfi-dimension-spacing-6);
+  --spacing-container: var(--midfi-dimension-spacing-6);
+
+  /* explicit container scale so max-w-sm|md|lg stay rem-sized */
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+
+  /* shadows */
+  --shadow-card: var(--midfi-shadow-kpi);
+  --shadow-card-hover: var(--midfi-shadow-kpi);
+  --shadow-popover: var(--midfi-shadow-dropdown);
+  --shadow-element: var(--midfi-shadow-kpi);
+  --shadow-chart-tooltip: var(--midfi-shadow-kpi);
+  --shadow-md: var(--midfi-shadow-kpi);
+  --shadow-2xl: var(--midfi-shadow-modal);
+
+  /* motion */
+  --duration-fast: var(--midfi-motion-fast);
+  --duration-base: var(--midfi-motion-base);
+  --duration-slow: var(--midfi-motion-slow);
+
+  /* icon sizes */
+  --spacing-icon-sm: var(--midfi-icon-size-sm);
+  --spacing-icon-md: var(--midfi-icon-size-md);
+  --spacing-icon-lg: var(--midfi-icon-size-lg);
+  --spacing-icon-xl: var(--midfi-icon-size-xl);
+  --size-icon-sm: var(--midfi-icon-size-sm);
+  --size-icon-md: var(--midfi-icon-size-md);
+  --size-icon-lg: var(--midfi-icon-size-lg);
+  --size-icon-xl: var(--midfi-icon-size-xl);
+
+  /* card radius role */
+  --radius-card: var(--midfi-dimension-radius-panel);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: var(--midfi-typography-font-weight-floor);
+  }
+}
+
+html[lang='zh-CN'] body {
+  font-family: var(--midfi-typography-font-family-base), 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Type scale below is midfi's fixed 3-step scale (title/body/caption), not a fluid
+   scale — midfi has no display sizes above its 24px KPI figure. text-headline-lg
+   borrows the figure step as the largest available; there is no larger role. */
+.text-headline-lg {
+  font-size: var(--midfi-typography-font-size-figure);
+  line-height: var(--midfi-typography-line-height-figure);
+  font-weight: var(--midfi-typography-font-weight-figure);
+  letter-spacing: var(--midfi-typography-letter-spacing-figure);
+}
+
+.text-headline-sm {
+  font-size: var(--midfi-typography-font-size-title);
+  line-height: var(--midfi-typography-line-height-title);
+  font-weight: var(--midfi-typography-font-weight-title);
+  letter-spacing: var(--midfi-typography-letter-spacing-tight);
+}
+
+.text-body-sm {
+  font-size: var(--midfi-typography-font-size-body);
+  line-height: var(--midfi-typography-line-height-body);
+  font-weight: var(--midfi-typography-font-weight-floor);
+}
+
+.text-label-sm {
+  font-size: var(--midfi-typography-font-size-caption);
+  line-height: var(--midfi-typography-line-height-body);
+  font-weight: var(--midfi-typography-font-weight-label);
+  letter-spacing: var(--midfi-typography-letter-spacing-eyebrow);
+}
+
+.text-label-md {
+  font-size: var(--midfi-typography-font-size-body);
+  line-height: var(--midfi-typography-line-height-body);
+  font-weight: var(--midfi-typography-font-weight-label);
+}
+
+/* Card surfaces (Panel) — unlayered so they override Card.vue utility defaults */
+[data-slot="card"].midfi-surface {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  box-shadow: none;
+  padding: var(--midfi-dimension-spacing-5);
+}
+
+[data-slot="card"].midfi-surface--panel {
+  padding: var(--midfi-dimension-spacing-4);
+}
+
+/* Panel header */
+.midfi-phead {
+  margin-bottom: 0;
+}
+
+.midfi-panel-title {
+  font-size: var(--midfi-typography-font-size-title);
+  font-weight: var(--midfi-typography-font-weight-title);
+  line-height: 1.25;
+  color: var(--midfi-color-text-navy);
+}
+
+.midfi-panel-sub {
+  font-size: var(--midfi-typography-font-size-caption);
+  font-weight: var(--midfi-typography-font-weight-floor);
+  color: var(--midfi-color-text-muted);
+}
+
+.midfi-panel-desc {
+  margin-top: 2px;
+  font-size: var(--midfi-typography-font-size-caption);
+  line-height: 1.4;
+  color: var(--midfi-color-text-muted);
+}
+
+.midfi-panel-sub::before {
+  content: "(";
+}
+
+.midfi-panel-sub::after {
+  content: ")";
+}
+
+/* InfoTip — Midfi .i, a 16px info badge */
+.midfi-info-trigger {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--midfi-color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.midfi-info-trigger svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.midfi-info-trigger:hover {
+  color: var(--midfi-color-brand-default);
+}
+
+/* Portaled info tip, so cards with overflow:hidden do not clip it. */
+[data-slot="tooltip-content"].midfi-info-tip {
+  width: 232px;
+  max-width: 232px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--midfi-color-overlay-tooltip);
+  color: var(--midfi-color-overlay-tooltip-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  animation: none;
+}
+
+[data-slot="tooltip-content"].midfi-info-tip .bg-foreground {
+  background-color: var(--midfi-color-overlay-tooltip);
+  fill: var(--midfi-color-overlay-tooltip);
+}
+
+/* PanelEmpty — quiet empty states */
+.midfi-empty {
+  display: flex;
+  min-height: 140px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--midfi-color-text-muted);
+}
+
+.midfi-empty-title {
+  font-size: var(--midfi-typography-font-size-body);
+  font-weight: 600;
+  color: var(--midfi-color-text-secondary);
+}
+
+.midfi-empty-msg {
+  max-width: 28rem;
+  font-size: var(--midfi-typography-font-size-caption);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--midfi-color-text-muted);
+}
+
+.midfi-empty--panel {
+  min-height: 180px;
+  border-radius: var(--midfi-dimension-radius-panel);
+  background: color-mix(in srgb, var(--midfi-color-outline-subtle) 35%, transparent);
+}
+
+/* LocaleSwitch (@genie/i18n) */
+.locale-switch {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--midfi-dimension-control-height);
+  border: 1px solid var(--midfi-color-outline-visible);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.locale-switch__choice {
+  border: 0;
+  background: transparent;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--midfi-color-text-navy);
+  cursor: pointer;
+}
+
+.locale-switch__choice.on {
+  background: var(--midfi-color-brand-soft);
+  color: var(--midfi-color-brand-default);
+}
+
+/* App shell (AppShell, AppSidebar, AppTopbar, NavUser) */
+:root {
+  /* The topbar grows when its filters wrap; this is its one-row height, a floor for overlays below it. */
+  --app-topbar-height: calc(var(--midfi-dimension-control-height) + (2 * 12px) + 1px);
+}
+
+/* Theme the visual rail only — never set width on [data-slot="sidebar"]
+   (that is the layout peer; locking it at --sidebar-width leaves a ghost strip when collapsed). */
+[data-sidebar="sidebar"] {
+  background-color: var(--midfi-color-rail-bg);
+  color: var(--midfi-color-rail-ink2);
+  border-color: var(--midfi-color-rail-line);
+}
+
+[data-slot="sidebar"] .midfi-nav-icon {
+  color: inherit;
+}
+
+/* Genie-by attribution — Midfi .genieby */
+.midfi-genie-by {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--midfi-color-rail-ink3);
+  border-top: 1px solid var(--midfi-color-rail-line);
+}
+
+.midfi-genie-by b {
+  font-weight: 800;
+  color: var(--midfi-color-rail-ink2);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.main-transition {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  row-gap: 12px;
+  min-height: var(--app-topbar-height);
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--midfi-color-surface-white);
+  border-bottom: 1px solid var(--midfi-color-outline-visible);
+}
+
+.midfi-top-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--midfi-color-text-navy);
+}
+
+.midfi-top-subtitle {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--midfi-color-text-muted);
+}
+
+.sticky-bar .filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  align-items: center;
+}
+
+.sticky-bar .top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sticky-bar [data-slot="button"],
+.sticky-bar button {
+  min-height: var(--midfi-dimension-control-height);
+}

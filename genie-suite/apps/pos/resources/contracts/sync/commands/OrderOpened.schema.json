@@ -1,0 +1,88 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderOpened.schema.json",
+    "title": "POS sync: OrderOpened payload",
+    "description": "A new order, named by the device and numbered from its counter: a takeaway, or a dine-in order seated at a table of the outlet with its guests (B9). The tablet's practice orders name the device's open session; the server refuses any that does (training_mode): practice orders stay on the tablet (B15r).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "type",
+        "number",
+        "business_date"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "type": {
+            "enum": [
+                "takeaway",
+                "dine_in"
+            ]
+        },
+        "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999999,
+            "description": "The counter's next order number."
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date",
+            "description": "The business day the device has open: the order's number is the counter's next for it."
+        },
+        "table_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid",
+            "description": "The outlet's table (dine-in only)."
+        },
+        "guests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99,
+            "description": "Guests at the table: the device sends the table's seats (the prototype has no guest prompt)."
+        },
+        "training_session_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "../definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "The device's open training session, for a practice order the tablet applies itself (B15); absent or null for a real one. The server refuses any OrderOpened that names one (training_mode): practice orders stay on the tablet (B15r). A real one from a device in training is refused too (training_mode)."
+        }
+    },
+    "if": {
+        "properties": {
+            "type": {
+                "const": "dine_in"
+            }
+        },
+        "required": [
+            "type"
+        ]
+    },
+    "then": {
+        "required": [
+            "table_id",
+            "guests"
+        ]
+    },
+    "else": {
+        "not": {
+            "anyOf": [
+                {
+                    "required": [
+                        "table_id"
+                    ]
+                },
+                {
+                    "required": [
+                        "guests"
+                    ]
+                }
+            ]
+        }
+    }
+}

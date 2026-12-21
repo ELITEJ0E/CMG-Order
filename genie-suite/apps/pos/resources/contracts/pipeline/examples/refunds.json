@@ -1,0 +1,28 @@
+{
+    "refunds": [
+        {
+            "pos_order_id": "0193b000-0000-7000-8000-00000000a005",
+            "refund_id": "0193b000-0000-7000-8000-00000000e001",
+            "outlet_id": "0193a000-0000-7000-8000-000000000001",
+            "business_date": "2026-12-11",
+            "refunded_at": "2026-12-11T02:30:18.640Z",
+            "lines": [
+                {
+                    "line_id": "0193b000-0000-7000-8000-000000005b01",
+                    "qty": 1,
+                    "amount": 1251
+                }
+            ],
+            "refund_total": 1251,
+            "net": 1180,
+            "payments": [
+                {
+                    "method": "card",
+                    "amount": 1251
+                }
+            ]
+        }
+    ],
+    "cursor": "djE6cmVmdW5kczowMTkzYTAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDE6NTg",
+    "has_more": false
+}

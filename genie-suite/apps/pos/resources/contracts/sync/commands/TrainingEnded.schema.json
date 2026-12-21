@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/TrainingEnded.schema.json",
+    "title": "POS sync: TrainingEnded payload",
+    "description": "The device leaves training mode (B15): the session ended by anyone signed in. A session ended already is left as it is; another device's or an unknown one is refused (training_session_not_found).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "training_session_id"
+    ],
+    "properties": {
+        "training_session_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        }
+    }
+}

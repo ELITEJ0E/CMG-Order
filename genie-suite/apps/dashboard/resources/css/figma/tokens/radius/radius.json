@@ -1,0 +1,57 @@
+{
+  "sm": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 6,
+    "$description": "Buttons, inputs, small UI elements"
+  },
+  "md": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 8,
+    "$description": "Pills, badges, nav items, popovers"
+  },
+  "lg": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 12,
+    "$description": "Cards, panels, dropdown containers"
+  },
+  "xl": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 16,
+    "$description": "Drawers, modals, bottom sheets"
+  },
+  "full": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.hiddenFromPublishing": false
+    },
+    "$type": "number",
+    "$value": 9999,
+    "$description": "Status badges, count pills, avatars"
+  }
+}

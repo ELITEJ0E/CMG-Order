@@ -1,0 +1,28 @@
+[tenant]
+tenant_id = 1
+# The warehouse database its data lives in, by name (ingestion/tenant_config.py).
+warehouse = "pool_1"
+
+[sources.mp_api]
+data_source_id = 201
+
+[sources.mp_api.client.params]
+store_name = "MK"
+page_size = 10
+
+[sources.mp_db]
+data_source_id = 301
+incremental_start_id = 0
+
+[sources.mp_db.databases]
+orders = "emp"
+
+[sources.eios]
+data_source_id = 101
+lookback_days = 7
+incremental_start_date = "2026-03-01"
+
+[sources.eios.databases]
+boh_menu = "EIOS_BOH_MENU_MK"
+boh = "EIOS_BOH_MK"
+orders = "MK"

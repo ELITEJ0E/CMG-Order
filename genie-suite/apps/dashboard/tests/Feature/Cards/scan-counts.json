@@ -1,0 +1,676 @@
+{
+    "last-28-days": {
+        "home": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 5,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 7,
+            "marts.mart_serving_daily_sales_by_outlet": 11,
+            "marts.mart_serving_hourly_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 1,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_daily_sales_by_customer_segment": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/active-members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 12,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/member-retention-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 12,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/members-at-risk": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/new-members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.items.index": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.margin": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/average-selling-price": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/food-cost": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/recipe-cost-per-unit": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/units-sold": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.popularity": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.top-items-share": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.fulfillment": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/cancellation-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/delivery-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 8,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/fulfillment-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/prep-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 10,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/refund-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/serve-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 10,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.growth": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 8,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 14,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.index": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 5,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 6,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.new-outlet-performance": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.sales-per-outlet": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 5,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.same-store-growth": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 6,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 7,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_hh_loyalty_tiers": 1,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 3,
+            "marts.mart_daily_points_outstanding_by_tier": 6,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/member-sales-share": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 4,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 7,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/member-vs-non-member-order-value": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 4,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/points-outstanding": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_hh_loyalty_tiers": 1,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 2,
+            "marts.mart_daily_points_outstanding_by_tier": 10,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/reward-cost": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 6,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 11,
+            "marts.mart_serving_daily_sales_by_payment_method": 2,
+            "marts.mart_serving_hourly_sales_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales.measure/aov": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 13,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales.measure/gross-profit": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales.measure/net-sales": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 13,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales.measure/orders": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 13,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/channels": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/dayparts": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_hourly_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/order-types": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/payment-methods": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_payment_method": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        }
+    },
+    "month": {
+        "home": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 5,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 5,
+            "marts.mart_serving_daily_sales_by_outlet": 10,
+            "marts.mart_serving_hourly_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 1,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_daily_sales_by_customer_segment": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/active-members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 10,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/member-retention-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 10,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/members-at-risk": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "members.measure/new-members": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_retention_by_outlet": 4,
+            "marts.mart_daily_member_stages_by_outlet": 4,
+            "marts.mart_daily_new_members_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.items.index": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.margin": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/average-selling-price": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/food-cost": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/recipe-cost-per-unit": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.measure/units-sold": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.popularity": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 7,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "menu.top-items-share": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "core.dim_products": 1,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 6,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.fulfillment": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/cancellation-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/delivery-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 8,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/fulfillment-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/prep-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 10,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/refund-rate": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 2,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "operations.measure/serve-time": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 2,
+            "marts.mart_serving_daily_sales_by_outlet": 3,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 10,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.growth": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 8,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 15,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.index": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 5,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_order_cancellations_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 7,
+            "marts.mart_serving_hourly_order_lifecycle_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.new-outlet-performance": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 4,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.sales-per-outlet": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 5,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "outlets.same-store-growth": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlet_geo": 1,
+            "core.dim_outlets": 6,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 8,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_hh_loyalty_tiers": 1,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 3,
+            "marts.mart_daily_points_outstanding_by_tier": 6,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/member-sales-share": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 4,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 7,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/member-vs-non-member-order-value": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 4,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 8,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/points-outstanding": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_hh_loyalty_tiers": 1,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 2,
+            "marts.mart_daily_points_outstanding_by_tier": 9,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "rewards.measure/reward-cost": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_daily_member_orders_by_outlet": 6,
+            "marts.mart_daily_points_outstanding_by_tier": 4,
+            "marts.mart_daily_sales_by_customer_segment": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 9,
+            "marts.mart_serving_daily_sales_by_payment_method": 2,
+            "marts.mart_serving_hourly_sales_by_outlet": 2,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "sales.measure/aov": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 11,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "sales.measure/gross-profit": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 7,
+            "marts.mart_serving_daily_sales_by_outlet": 7,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "sales.measure/net-sales": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 5,
+            "marts.mart_serving_daily_sales_by_outlet": 11,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "sales.measure/orders": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 2,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 11,
+            "marts.mart_serving_monthly_menu_performance_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 4
+        },
+        "sales/channels": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_menu_performance_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/dayparts": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_hourly_sales_by_outlet": 4,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/order-types": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 4,
+            "marts.mart_serving_hourly_sales_by_outlet": 1,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        },
+        "sales/payment-methods": {
+            "core.dim_eios_value_aliases": 2,
+            "core.dim_outlets": 3,
+            "marts.mart_serving_daily_sales_by_outlet": 1,
+            "marts.mart_serving_daily_sales_by_payment_method": 3,
+            "marts.mart_serving_monthly_sales_by_outlet": 2
+        }
+    }
+}

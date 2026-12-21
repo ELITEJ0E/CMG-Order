@@ -1,0 +1,5 @@
+# The packages both projects use, pinned once here: each project gets them by
+# installing this package.
+packages:
+  - package: dbt-labs/dbt_utils
+    version: 1.4.1

@@ -1,0 +1,196 @@
+# Slice 7e test output (2026-12-10, worktree genie-suite-tenant-sim, on 28eba16c + 7e's uncommitted changes)
+
+## apps/cdp: php artisan test --filter=DemoTenant
+Before the edits: 14 passed (2504 assertions). After: 13 passed (2499 assertions): the --sql test is gone.
+
+## apps/cdp: composer test (whole suite, --parallel, this worktree's test databases)
+First run: 201 failures, all 'Class Genie\Period\... / Genie\Export\... not found': this worktree's apps/cdp/vendor
+predated genie/period and genie/export. 'composer install' in apps/cdp (no lock or json change) added them. Then:
+{'tool': 'pest', 'result': 'failed', 'tests': 1763, 'passed': 1760, 'assertions': 21298, 'duration_ms': 64054, 'failed': 2, 'skipped': 1}
+- P\Tests\Arch\CustomerApiTest::__pest_evaluable_the_Customer_API_is_used_only_by_itself__the_providers_that_register_it__and_its_factories__seeders_and | Expecting 'App\Customer\CustomerDatabase' not to be used on 'App\DemoTenants\CheckDemoTenant'.
+- P\Tests\Arch\WarehouseTest::__pest_evaluable_only_App_Warehouse_queries_the_warehouse | Expecting 'App\Warehouse\WarehouseDatabase' not to be used on 'App\DemoTenants\CheckDemoTenant'.
+(both known before this slice: docs/plans/multi-agent-development/plan.md :98)
+
+## bin/demo-tenant
+bash -n: ok. shellcheck: not installed.
+Stub checks (scratch copies of the functions, fake uv / psql_query): a plan line '-- refused: ...' becomes a guard;
+a plan that exits 2 becomes a guard; a request without --planned prints no plan; the migration guard names each
+missing version per database, treats a missing pipeline.schema_migrations as none applied, and passes when all are.
+
+### bin/demo-tenant reset kopitiam --dry-run
+
+==> Checking this checkout's stack
+  No runner is running: start bin/dev in this checkout (/Users/bx.chiew/dev/work/genie-suite-tenant-sim). The Demo's runs go through its runner.
+  ok: apps/dashboard/.env and apps/cdp/.env exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  The run queues lack this checkout's migrations (0003_reset_tenant in genie_analytics; 0003_reset_tenant in genie_cdp_warehouse), which a reset's runs need. Restart bin/dev in this checkout: its runner applies the queue's migrations when it starts.
+
+==> Reset
+This deletes Demo Tenant 'kopitiam' (Tenant 9001)'s data from the shared dev databases, which every checkout uses:
+  1. the CDP (genie_cdp_customer): its Members, orders and Segment memberships (refused if it has points or Moments);
+  2. genie_cdp_warehouse, a run of cdp reset_tenant: its rows in the raw_cdp tables the CDP's own reset empties (Members,
+     their consents, POS Orders with their lines and payments, Segment memberships), as cdp_raw_loader; then a CDP
+     build, which drops it from every mart;
+  3. genie_analytics, a run of dashboard reset_tenant: its rows in every core, marts and staging table with a tenant_id,
+     and its finished runs, as dashboard_transform; as the loader, its raw datasets
+     raw_kopitiam_genie and raw_kopitiam_genie_staging; and dlt's local folder for its pipeline kopitiam_genie, on the runner's machine.
+Both runs refuse a Tenant below 9001, and the second one with another run queued or running. A reset that stops
+part-way is finished by running it again: each step is safe to repeat.
+Kept: the Keycloak login, the Tenant rows in both apps and the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+  [dry run] would ask: Reset Demo Tenant 'kopitiam'? [y/N] (answering yes)
+
+==> CDP: emptying Tenant 9001
+  [dry run] in apps/cdp: php artisan demo-tenant:reset kopitiam
+
+==> CDP warehouse: a run of cdp reset_tenant (Tenant 9001's raw_cdp rows, then a CDP build)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+2026-12-10 10:23:05,564 WARNING runner.warehouses: Warehouse pool_1: Tenants mk (raw_mk_eios), sb (raw_sb_eios_mock) each load a eios source, but the Dashboard's build reads one raw schema per source type, so only one of them reaches the marts.
+2026-12-10 10:23:05,564 WARNING runner.warehouses: Warehouse pool_1: Tenants mk (raw_mk_mp_api), sb (raw_sb_mp_api_mock) each load a mp_api source, but the Dashboard's build reads one raw schema per source type, so only one of them reaches the marts.
+    dry run: cdp reset_tenant of Tenant 9001 in cdp_warehouse would run these; nothing queued
+    delete from raw_cdp.members where tenant_id = 9001;
+    delete from raw_cdp.member_consents where tenant_id = 9001;
+    delete from raw_cdp.pos_orders where tenant_id = 9001;
+    delete from raw_cdp.pos_order_lines where tenant_id = 9001;
+    delete from raw_cdp.pos_order_payments where tenant_id = 9001;
+    delete from raw_cdp.segment_memberships where tenant_id = 9001;
+    -- then the CDP's dbt build (dbt/cdp, target cdp_warehouse)
+  [dry run] in data-pipeline: uv run python -m runner request cdp reset_tenant --tenant-id 9001 --wait
+
+==> Dashboard warehouse: a run of dashboard reset_tenant (Tenant 9001's rows and runs, its raw datasets, dlt's local state)
+  [dry run] the runner's plan for this run (request --dry-run, which only reads):
+2026-12-10 10:23:06,067 WARNING runner.warehouses: Warehouse pool_1: Tenants mk (raw_mk_eios), sb (raw_sb_eios_mock) each load a eios source, but the Dashboard's build reads one raw schema per source type, so only one of them reaches the marts.
+2026-12-10 10:23:06,067 WARNING runner.warehouses: Warehouse pool_1: Tenants mk (raw_mk_mp_api), sb (raw_sb_mp_api_mock) each load a mp_api source, but the Dashboard's build reads one raw schema per source type, so only one of them reaches the marts.
+    dry run: dashboard reset_tenant of Tenant 9001 in pool_1 would run these; nothing queued
+    -- checks passed: Tenant 9001 (tenants/kopitiam.toml) loads only genie, in pool_1; no other run of it is queued or running
+    -- step delete, as the transform, in one transaction:
+    delete from "marts"."mart_daily_active_members" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_campaign_performance_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_customer_acquisition" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_customer_churn" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_customer_visits_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_food_cost_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_inventory_items" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_loyalty_points" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_loyalty_tiers" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_member_activity" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_member_channel_breakdown" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_member_overview" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_members_by_region" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_menu_performance_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_menu_subcategory" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_new_item_performance" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_order_cancellations_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_sales_by_customer_segment" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_sales_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_sales_by_payment_method" where tenant_id::text = '9001';
+    delete from "marts"."mart_daily_sales_mix" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_member_activity" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_menu_performance_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_menu_subcategory" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_order_cancellations_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_order_lifecycle_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_sales_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_hourly_sales_by_payment_method" where tenant_id::text = '9001';
+    delete from "marts"."mart_member_monthly_mix" where tenant_id::text = '9001';
+    delete from "marts"."mart_member_visit_frequency" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_active_members" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_campaign_performance_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_food_cost_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_loyalty_points" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_loyalty_tiers" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_member_channel_breakdown" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_member_overview" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_menu_performance_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_menu_subcategory" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_new_item_performance" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_sales_by_customer_segment" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_sales_by_outlet" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_sales_by_payment_method" where tenant_id::text = '9001';
+    delete from "marts"."mart_monthly_sales_mix" where tenant_id::text = '9001';
+    delete from "marts"."mart_top_members" where tenant_id::text = '9001';
+    delete from "staging"."int_member_visits" where tenant_id::text = '9001';
+    delete from "staging"."seed_display_aliases" where tenant_id::text = '9001';
+    delete from "staging"."seed_display_brand_prefixes" where tenant_id::text = '9001';
+    delete from "staging"."seed_performance_targets" where tenant_id::text = '9001';
+    delete from pipeline.runs where tenant_id = 9001 and status in ('succeeded', 'failed');
+    -- step raw, as the loader, in one transaction:
+    drop schema if exists "raw_kopitiam_genie", "raw_kopitiam_genie_staging" cascade;
+    -- step dlt state: remove /Users/bx.chiew/.dlt/pipelines/kopitiam_genie
+  [dry run] in data-pipeline: uv run python -m runner request dashboard reset_tenant --tenant-id 9001 --wait
+
+==> Done
+Kept: the Keycloak login demo-kopitiam@genie.test, Tenant 9001 in the CDP and the Dashboard with the Dashboard's user, the CDP's Segments, and .demo-tenants/kopitiam.
+Bring it back with: bin/demo-tenant up kopitiam
+
+Dry run: nothing was changed, and a real run would stop at:
+  - No runner is running: start bin/dev in this checkout (/Users/bx.chiew/dev/work/genie-suite-tenant-sim). The Demo's runs go through its runner.
+  - The run queues lack this checkout's migrations (0003_reset_tenant in genie_analytics; 0003_reset_tenant in genie_cdp_warehouse), which a reset's runs need. Restart bin/dev in this checkout: its runner applies the queue's migrations when it starts.
+exit 1
+
+### bin/demo-tenant up kopitiam --dry-run
+
+==> Checking this checkout's stack
+  No runner is running: start bin/dev in this checkout (/Users/bx.chiew/dev/work/genie-suite-tenant-sim). The Demo's runs go through its runner.
+  ok: apps/dashboard/.env and apps/cdp/.env exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  Keycloak (container genie-keycloak) doesn't answer, or has no realm genie: start bin/dev in this checkout.
+
+==> Files: .demo-tenants/kopitiam
+  [dry run] in .: php tools/tenant-generator/tenant-generator verify .demo-tenants/kopitiam
+  branch: extend. The Demo ends on 2026-12-03, before 2026-12-10: it will be regenerated ending 2026-12-10
+  (the same 182 days, so the period slides; the days it has stay as they are), then the new days are loaded below.
+
+==> Plan
+  CDP: branch extend. Tenant 9001 has 26278 orders: the seeder adds the files' days after its latest loaded day (none on the same day).
+  Dashboard: a Sync, then a batch build of pool_1: Tenant 9001 has no Closed Days yet.
+
+==> Shared writes
+This writes to the shared dev databases, which every checkout uses:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001's orders on the files' days after its latest loaded day, if any;
+  - the Dashboard's own database (apps/dashboard/.env's): Tenant 9001's row and the user demo-kopitiam@genie.test;
+  - genie_analytics: schema raw_kopitiam_genie and its grants; a Sync of Tenant 9001, which loads the orders completed by now;
+    a batch build of pool_1, which rebuilds every Tenant in that warehouse;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+And on this machine: .demo-tenants/kopitiam, regenerated ending 2026-12-10 (no reset: the loads add only what's new).
+  [dry run] would ask: Go ahead? [y/N] (answering yes)
+
+==> Files: regenerating .demo-tenants/kopitiam, ending 2026-12-10
+  [dry run] in .: php tools/tenant-generator/tenant-generator generate --archetype=kopitiam --seed=42 --anchor=today --days=182 --out=.demo-tenants/kopitiam --force
+
+==> CDP: Tenant 9001's orders on the files' days after its latest loaded day
+  [dry run] in apps/cdp: php artisan db:seed --class=DemoTenantSeeder --force
+
+==> CDP warehouse: a CDP build
+  [dry run] in data-pipeline: uv run python -m runner request cdp build --wait
+
+==> Dashboard: Tenant 9001 and its login
+  [dry run] in apps/dashboard: php artisan db:seed --class=DemoTenantSeeder --force
+
+==> Dashboard warehouse: schema raw_kopitiam_genie and its grants
+  [dry run] in genie_analytics, in one transaction:
+    create schema if not exists raw_kopitiam_genie authorization dashboard_raw_loader;
+    grant usage on schema raw_kopitiam_genie to dashboard_transform;
+    alter default privileges for role postgres in schema raw_kopitiam_genie grant select on tables to dashboard_transform;
+    grant select on all tables in schema raw_kopitiam_genie to dashboard_transform;
+
+==> Dashboard pipeline: a Sync of Tenant 9001, then a batch build of pool_1
+  [dry run] in data-pipeline: uv run python -m runner request dashboard sync --tenant-id 9001 --wait
+  [dry run] in data-pipeline: uv run python -m runner request dashboard batch_build --warehouse pool_1 --wait
+
+==> Check: the Dashboard
+  [dry run] in apps/dashboard: php artisan demo-tenant:check kopitiam
+
+==> Check: the CDP
+  [dry run] in apps/cdp: php artisan demo-tenant:check kopitiam
+
+==> Signing in
+Dashboard: http://localhost:8000, as demo-kopitiam@genie.test / password: Overview, sales by hour.
+CDP:       http://localhost:8002, the same login through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-10. The Dashboard's orders are loaded up to (none yet) (before this dry run); its Sync adds the rest.
+The CDP holds the files' days in full, through 2026-12-10, today's included.
+On a new day: bin/demo-tenant up kopitiam again extends both.
+
+Dry run: nothing was changed, and a real run would stop at:
+  - No runner is running: start bin/dev in this checkout (/Users/bx.chiew/dev/work/genie-suite-tenant-sim). The Demo's runs go through its runner.
+  - Keycloak (container genie-keycloak) doesn't answer, or has no realm genie: start bin/dev in this checkout.
+exit 1

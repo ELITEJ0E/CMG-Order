@@ -1,0 +1,32 @@
+archetype: cafe
+business:
+  brand_name: Tiga Daun Coffee
+  restaurant_type: cafe
+  currency: MYR
+  timezone: Asia/Kuala_Lumpur
+  outlets: 1
+  monthly_revenue_per_outlet: 150000   # collected, major units
+  average_ticket: 55.00                # collected, major units
+  channel_mix: { pos: 1.0 }
+  order_type_mix: { dine_in: 0.80, takeaway: 0.20 }
+  payment_mix: { card: 0.60, ewallet: 0.30, cash: 0.10 }
+  void_rate: 0.02
+customers:
+  count: 300                           # how many customers the Tenant has, across its outlets
+  order_share: 0.40                    # the share of completed orders that carry a customer_ref
+charges:
+  service_charge: { percent: 10, order_types: [dine_in] }
+  tax: { percent: 6 }                  # on net + service charge
+trading:
+  hours: { opens: "08:00", closes: "18:00" }
+  peaks:
+    - { at: "09:30", spread_minutes: 50, weight: 0.80 }
+    - { at: "12:30", spread_minutes: 60, weight: 1.00 }
+    - { at: "15:30", spread_minutes: 50, weight: 0.45 }
+  base: 0.10
+  weekday_weights: { mon: 0.70, tue: 0.85, wed: 0.85, thu: 0.90, fri: 1.00, sat: 1.50, sun: 1.50 }
+menu:
+  catalogue: cafe
+  items: 20
+  categories: { Brunch: 6, Pastries: 4, Coffee: 6, Tea & Others: 4 }
+  popularity: { zipf_s: 1.0 }

@@ -1,0 +1,8 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+f06_current_drawer	f06-cash-drawer.png	3	1	836	65	0
+g03_summary_report	g03-summary-report.png	22	12	1264	74	9
+g04_counter_modes	g04-manager-tools.png	16	3	902	31	5
+g05_change_pin	g05-change-pin.png	4	5	971	42	0
+g06_devices	g06-devices.png	2	0	826	30	0
+g09_clock_out_staff	g09-end-of-day-clock-out-staff.png	26	5	1064	30	7
+g13_drawer_history	g13-drawer-history.png	2	0	738	46	0

@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Starts Keycloak and the apps named (dashboard :8000, cdp :8002, pos :8004; the Dashboard and the CDP when none is
+# named), each with its Vite dev server (the Dashboard also with its queue workers and log tail, the CDP with its queue
+# workers and Laravel's scheduler; the POS, an API, with its queue worker and no Vite), and the data pipeline's runner,
+# which runs the Syncs the Dashboard queues. Ctrl-C stops them; Keycloak keeps running (docker compose -f
+# infra/docker/docker-compose.dev.yml stop keycloak to stop it). Run bin/setup first.
+#
+#   bin/dev                  the Dashboard and the CDP, where their ports are free, and the runner
+#   bin/dev dashboard        only the Dashboard, and the runner
+#   bin/dev runner           only the runner
+#   bin/dev pos              only the POS backend
+#
+# An app is skipped when something already listens on its port (another checkout owns it), or when it has no .env.
+# The Dashboard's `artisan serve` has no --port, so it would otherwise move to the next free port and clash with
+# another app. The CDP's names its own, which `artisan serve` never moves off: that port is the lock on
+# what the app starts beside its server. A second CDP fails to bind :8002 and --kill-others stops its workers and its
+# scheduler with it, so one scheduler runs against the genie_cdp every checkout shares. The runner is skipped when a
+# runner already runs on this machine (any checkout's: they share the warehouses' run queues), or without
+# data-pipeline/.env.
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT"
+
+# app -> its folder, port (- for none) and log colour
+app_info() {
+    case $1 in
+        cdp) echo "apps/cdp 8002 #86efac" ;;
+        dashboard) echo "apps/dashboard 8000 #fdba74" ;;
+        pos) echo "apps/pos 8004 #a5b4fc" ;;
+        runner) echo "data-pipeline - #c4b5fd" ;;
+        *) return 1 ;;
+    esac
+}
+
+app_command() {
+    case $1 in
+        runner) echo "cd $2 && uv run python -m runner" ;;
+        *) echo "composer --working-dir=$2 run dev" ;;
+    esac
+}
+
+apps=("$@")
+[[ $# -gt 0 ]] || apps=(cdp dashboard)
+# The Dashboard's Sync button queues runs: without a runner none would run.
+if [[ " ${apps[*]} " == *" dashboard "* && " ${apps[*]} " != *" runner "* ]]; then
+    apps+=(runner)
+fi
+
+names=() colors=() commands=()
+for app in "${apps[@]}"; do
+    info=$(app_info "$app") || { echo "Unknown app: $app (one of dashboard, cdp, pos, runner)" >&2; exit 2; }
+    read -r dir port color <<<"$info"
+    if [[ $port != - ]] && lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
+        echo "Port $port is in use: $app is not started."
+    elif [[ $app == runner ]] && pgrep -f -- '-m runner( serve)?$' >/dev/null; then
+        echo "A runner already runs (pgrep -fl 'python -m runner'): runner is not started."
+    elif [[ ! -f $dir/.env ]]; then
+        echo "No $dir/.env: $app is not started (see README.md)."
+    else
+        names+=("$app")
+        colors+=("$color")
+        commands+=("$(app_command "$app" "$dir")")
+    fi
+done
+
+if [[ ${#commands[@]} -eq 0 ]]; then
+    echo "No app to start."
+    exit 0
+fi
+
+docker compose -f infra/docker/docker-compose.dev.yml up -d postgres keycloak
+
+joined() { local IFS=,; echo "$*"; }
+exec pnpm exec concurrently -c "$(joined "${colors[@]}")" --names="$(joined "${names[@]}")" --kill-others "${commands[@]}"

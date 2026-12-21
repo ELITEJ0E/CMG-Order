@@ -1,0 +1,4 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+b16_add_area	b16-edit-floor-plan-add-area.png	3	7	311	21	0
+b17_area_added	b17-edit-floor-plan-area-added-terrace.png	3	3	300	48	0
+b22_edit_banquet	b22-edit-floor-plan-banquet-hall-32-tables.png	3	4	478	66	0

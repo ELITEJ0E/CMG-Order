@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse index benchmark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a benchmark report for the team, finding first, every number from the bench's results.jsonl
+   IDEA an engineering test sheet: before/after readings ruled on one shared axis
+   PICTURE dumbbell chart: Dashboard page-load time per Tenant, without -> with indexes, log scale
+   COLOUR deep sea ground in both themes, sky for "without", signal pink for "with", white text
+   TYPE Hanken Grotesk 300 very large for the finding, Hanken Grotesk for text
+   LAYOUT finding + key figures over the full-width chart; then steps, threads, stuck builds, regression, rollout */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--ink:#ffffff;--soft:#b8cde3;--sky:#8fd3ff;--pink:#ff5c8a;--rule:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.deep{background:var(--deep)}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;max-width:20ch}
+h2{font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:26px 0 8px}
+p,li{color:var(--soft);max-width:72ch}
+p strong,li strong{color:var(--ink)}
+.lede{font-size:18px;color:var(--soft);max-width:66ch;margin:0 0 26px}
+.meta{font-size:14px;color:var(--soft);margin:0 0 22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 28px}
+.fig1{padding:14px 16px 14px 0}
+.fig1 b{display:block;font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--soft)}
+.pink{color:var(--pink)}.sky{color:var(--sky)}
+.head{display:grid;gap:0 56px;margin-bottom:8px}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}.head .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin:10px 0 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.nav{display:flex;gap:18px;overflow-x:auto;font-size:15px;padding-block:12px;border-bottom:1px solid var(--rule)}
+.nav a{color:var(--sky);text-decoration:none;flex:none}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+@media(min-width:900px){.navband{position:sticky;top:0;z-index:2;background:var(--bg)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:24px 40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--sky);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n b{color:var(--pink);font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;color:var(--sky);overflow-wrap:anywhere}
+pre{background:var(--deep);border:1px solid var(--rule);padding:14px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{color:var(--ink)}
+.copy{font:inherit;font-size:14px;color:var(--bg);background:var(--sky);border:0;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.alert{border-left:4px solid var(--pink);padding:2px 0 2px 16px}
+ol li,ul li{margin:4px 0}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sky)}.stack td.n{text-align:right}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<p class="meta">Warehouse index benchmark · branch chore/tenant-date-indexes · 7 Dec 2026</p>
+<div class="head"><div>
+<h1>Tenant-first indexes make Dashboard queries 4× to 70× faster in a shared warehouse</h1>
+<p class="lede">Every fact and mart table is indexed by Tenant first. Builds don't get slower, at 100 or 10,000 orders a day, and ingestion doesn't change. The benchmark also caught a query plan the indexes would have broken in production. It is fixed in the same change.</p>
+</div>
+<div class="figs">
+<div class="fig1"><b class="pink">×70</b><span>kopitiam's pages in the shared pool</span></div>
+<div class="fig1"><b>1 in 41</b><span>builds stuck: a bad plan, fixed</span></div>
+<div class="fig1"><b>+101 MB</b><span>for 46 indexes, shared-pool copy</span></div>
+<div class="fig1"><b>~7 s</b><span>one-off index migration at pool size</span></div>
+</div>
+</div>
+<h2>Time to load every Dashboard page once, in the shared pool</h2>
+<p class="note">The sum of Postgres execution time (median of 5 replays) over all 44–46 pages or 101 AI cards, default period, log scale.</p>
+<div class="fig" id="dumbbell" role="img" aria-label="Dumbbell chart of Dashboard page time without and with indexes for Tenant 3 and kopitiam, pages and AI cards"><svg id="dsvg"></svg></div>
+<div class="key"><span><i style="background:var(--sky)"></i>without indexes (the main branch today)</span><span><i style="background:var(--pink)"></i>with tenant-first indexes</span></div>
+</div>
+</section>
+
+<div class="navband band" style="padding-block:0">
+<nav class="nav wrap" aria-label="Sections">
+<a href="#steps">Step by step</a><a href="#threads">Threads and stuck builds</a><a href="#regression">Regression fixed</a><a href="#rollout">Rollout</a><a href="#method">Method</a><a href="#caveats">Caveats</a>
+</nav>
+</div>
+
+<section class="band" id="steps">
+<div class="wrap">
+<h2>Each step, from ingestion to the Dashboard</h2>
+<div class="cols">
+<div>
+<h3>1. Ingestion (dlt): unchanged</h3>
+<p>The change doesn't touch raw tables.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Load</th><th class="n">Time</th></tr></thead><tbody>
+<tr><td data-l="Load">kopitiam-100, 90 days (9,116 orders)</td><td class="n" data-l="Time">1.2 s</td></tr>
+<tr><td data-l="Load">kopitiam-100, one night (86 orders)</td><td class="n" data-l="Time">0.3–0.4 s</td></tr>
+<tr><td data-l="Load">kopitiam-10k, 90 days (919,565 orders)</td><td class="n" data-l="Time">77.3 s</td></tr>
+<tr><td data-l="Load">kopitiam-10k, one night (8,646 orders)</td><td class="n" data-l="Time">1.3–1.4 s*</td></tr>
+</tbody></table></div>
+<p class="note">* Up to 5.9 s under machine load.</p>
+</div>
+<div>
+<h3>2. dbt builds: no slower</h3>
+<p>The matrices for a Tenant alone are <a href="#threads" style="color:var(--sky)">below</a>: the indexes change nothing there, at 100 or 10,000 orders a day. They add 15 MB to the 10,000-a-day Tenant's 1.96 GB warehouse. On the shared pool, no model built more than 0.3 s slower with them. The one-off index migration took 6.6–7.5 s.</p>
+</div>
+</div>
+
+<h3>3. Dashboard queries: much faster in the shared pool</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tenant</th><th class="n">Pages</th><th class="n">AI cards</th></tr></thead><tbody id="qrows"></tbody></table></div>
+<p class="note">Times are the sum of statement medians, without → with indexes. The 30-day and month periods are within 15% of these. Slowest pages: Tenant 3's menu item detail, 471 → 44 ms, and preview item, 451 → 24 ms; kopitiam's My Dashboard, 323 → 3.7 ms, and gross profit, 289 → 1.4 ms. The small Tenant's Dashboard queries have not been replayed yet.</p>
+</div>
+</section>
+
+<section class="band deep" id="threads">
+<div class="wrap">
+<h2>For a Tenant alone, threads matter and indexes don't</h2>
+<p>Each Tenant alone in a fresh warehouse of its own. Each run is a full refresh, then one night. There were two repetitions, the second in reverse order. "Off" is the dbt models as they are on the <code>main</code> branch today, before this change: no Tenant-first indexes, and <code>int_member_identity_links</code> still an ephemeral CTE. "On" is this branch.</p>
+<h3>kopitiam-100: about 100 orders a day</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>dbt build</th><th class="n">Off, 1 thread</th><th class="n">On, 1 thread</th><th class="n">Off, 4 threads</th><th class="n">On, 4 threads</th></tr></thead><tbody>
+<tr><td data-l="dbt build">Full refresh</td><td class="n" data-l="Off, 1 thread">27.8 / 27.7 s</td><td class="n" data-l="On, 1 thread">27.6 / 27.4 s</td><td class="n" data-l="Off, 4 threads">19.0 / 20.7 s</td><td class="n" data-l="On, 4 threads">19.0 / 18.3 s</td></tr>
+<tr><td data-l="dbt build">Night</td><td class="n" data-l="Off, 1 thread">28.2 / 34.9* s</td><td class="n" data-l="On, 1 thread">27.7 / 27.8 s</td><td class="n" data-l="Off, 4 threads">18.2 / 18.6 s</td><td class="n" data-l="On, 4 threads">23.1* / 18.1 s</td></tr>
+<tr><td data-l="dbt build">Stuck</td><td class="n" data-l="Off, 1 thread">0 of 4</td><td class="n" data-l="On, 1 thread">0 of 4</td><td class="n" data-l="Off, 4 threads">0 of 4</td><td class="n" data-l="On, 4 threads">0 of 4</td></tr>
+</tbody></table></div>
+<p class="note">* Machine load: the extra time was spread over hundreds of nodes, at most 0.7 s on one. A build is 724 nodes (145 models, 524 tests, 42 unit tests, 13 seeds). On 1 thread they summed to 15.8 s, with a median of 15 ms per node: dbt's fixed cost per node dominates a 45 MB warehouse, and 4 threads overlap it.</p>
+
+<h3>kopitiam-10k: about 10,000 orders a day</h3>
+<p>25 outlets, 919,565 orders over 90 days, 40,000 customers. The warehouse is 1.96 GB.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>dbt build</th><th class="n">Off, 1 thread</th><th class="n">On, 1 thread</th><th class="n">Off, 4 threads</th><th class="n">On, 4 threads</th></tr></thead><tbody>
+<tr><td data-l="dbt build">Full refresh</td><td class="n" data-l="Off, 1 thread">56.8 / 53.4 s</td><td class="n" data-l="On, 1 thread">53.1 / 57.5 s</td><td class="n" data-l="Off, 4 threads">42.0 / 67.9† s</td><td class="n" data-l="On, 4 threads">40.9 / 56.9† s</td></tr>
+<tr><td data-l="dbt build">Night</td><td class="n" data-l="Off, 1 thread">48.5 / 48.3 s</td><td class="n" data-l="On, 1 thread">48.3 / 47.5 s</td><td class="n" data-l="Off, 4 threads">35.7 / 54.6† s</td><td class="n" data-l="On, 4 threads">43.7† / 63.3† s</td></tr>
+<tr><td data-l="dbt build">Stuck</td><td class="n" data-l="Off, 1 thread">0 of 4</td><td class="n" data-l="On, 1 thread">0 of 4</td><td class="n" data-l="Off, 4 threads">0 of 4</td><td class="n" data-l="On, 4 threads">0 of 4</td></tr>
+</tbody></table></div>
+<p class="note">† Machine load: other sessions pushed the load average to 8–52 during the 4-thread runs, and 46 models each ran more than 0.2 s slower in the second repetition. The 1-thread runs came on a quieter machine and agree within 5 s. Postgres runs in Docker Desktop's VM, which has 4 of the Mac's 12 CPUs and is shared by every session's databases. 4 dbt threads fill those 4 CPUs, so any other query on the cluster slows them; 1 thread leaves 3 spare.</p>
+<ul>
+<li><strong>Same total.</strong> On 1 thread a night's models take 25.7 s without the indexes and 23.5 s with them; the rest of the 48 s is dbt's per-node overhead and the tests.</li>
+<li><strong>A few marts gain:</strong> <code>mart_daily_member_orders_by_outlet</code> 1.8 → 0.2 s, <code>mart_daily_members_by_region</code> 1.3 → 0.8 s, <code>mart_daily_customer_acquisition</code> 1.1 → 0.7 s. Their incremental delete now finds its rows by (Tenant, date).</li>
+<li><strong><code>fct_orders</code> pays for the upkeep:</strong> 10.1 → 10.8 s on a full refresh, 8.1 → 8.7 s a night.</li>
+<li><strong>4 threads gain a quarter, not a third:</strong> more of the time is real query work, and <code>fct_orders</code> alone is 8–10 s that cannot overlap anything before it.</li>
+<li><strong>Migration:</strong> <code>create_missing_indexes</code> on the existing 10k warehouse created 46 indexes in 3.9 s, including dbt's start-up.</li>
+</ul>
+
+<h3>Stuck builds: one in 41, caused by a query plan</h3>
+<p>Every build is watched: a statement running past 120 s is recorded with its model, wait event, blocking pid and the reason, then cancelled.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Run</th><th class="n">Stuck</th><th>Why</th></tr></thead><tbody>
+<tr><td data-l="Run">kopitiam-100 alone, every setting</td><td class="n" data-l="Stuck">0 of 16</td><td data-l="Why">—</td></tr>
+<tr><td data-l="Run">kopitiam-10k alone, every setting</td><td class="n" data-l="Stuck">0 of 16</td><td data-l="Why">—</td></tr>
+<tr><td data-l="Run">Shared pool, before the fix, indexes off</td><td class="n" data-l="Stuck">0 of 1</td><td data-l="Why">—</td></tr>
+<tr><td data-l="Run">Shared pool, before the fix, indexes on</td><td class="n" data-l="Stuck"><b class="pink">1 of 1</b></td><td data-l="Why">One statement on CPU, waiting on no lock: a bad plan (below)</td></tr>
+<tr><td data-l="Run">Shared pool after the fix</td><td class="n" data-l="Stuck">0 of 7</td><td data-l="Why">5 nights on 4 threads, 2 on 1 thread</td></tr>
+</tbody></table></div>
+<p>One thread would not have prevented the hang: it was a single statement.</p>
+</div>
+</section>
+
+<section class="band" id="regression">
+<div class="wrap cols">
+<div class="alert">
+<h2>A regression found and fixed</h2>
+<p>On the shared pool with the indexes on, <code>mart_daily_member_overview</code> ran for <strong>11 minutes</strong> until it was cancelled. Without the indexes it takes 3 s.</p>
+</div>
+<div>
+<ul>
+<li>About twenty models join orders to <code>int_member_identity_links</code> by normalized phone.</li>
+<li>As an ephemeral CTE, its rows were estimated at <strong>3</strong> (it has <strong>21,905</strong>), because of a <code>member_rank = 1</code> filter.</li>
+<li>The new <code>fct_orders (tenant_id, business_date)</code> index made a Tenant-ordered read cheap. So the planner merge-joined on <code>tenant_id</code> alone, matching every order against every phone link of its Tenant.</li>
+<li><strong>Fix:</strong> the links are now a table, analyzed after each build. The plan is a hash join on (Tenant, phone), and a test fails if the model goes back to ephemeral.</li>
+</ul>
+<p class="note">The tenant-alone benchmark could not show this; only the shared pool did.</p>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="rollout">
+<div class="wrap">
+<h2>Rollout: ship the fix with the indexes, then migrate once</h2>
+<ol>
+<li>Merge it all together: 46 model index configs, the identity-links table, <code>tests/test_tenant_indexes.py</code> and the <code>create_missing_indexes</code> macro.</li>
+<li>Let one build run on the new code, so <code>int_member_identity_links</code> exists as a table. Don't migrate a warehouse that is still building with the old models.</li>
+<li>Outside a build or Sync window, as the warehouse's dbt user, from <code>data-pipeline/dbt/dashboard</code> with <code>../.env</code> loaded. <code>CREATE INDEX</code> blocks writes to each table while it runs, but not reads; it takes about 7 s at today's pool size.</li>
+</ol>
+<pre><code id="cmd">dbt run-operation create_missing_indexes --profiles-dir .. --target pool_1 --args '{dry_run: true}'   # lists 46
+dbt run-operation create_missing_indexes --profiles-dir .. --target pool_1</code></pre>
+<button class="copy" id="copy" type="button">Copy commands</button>
+<p class="note">New warehouses and <code>--full-refresh</code> builds get the indexes from the config, and the test keeps new marts in line.</p>
+</div>
+</section>
+
+<section class="band" id="method">
+<div class="wrap cols">
+<div>
+<h2>How it was measured</h2>
+<ul>
+<li>Scratch databases on the shared Postgres 18.4, one per Tenant alone (dbt reads every Genie raw schema it finds). The live warehouse, <code>genie_analytics</code>, was only read.</li>
+<li><strong>Off and on:</strong> off is the dbt models on the <code>main</code> branch, before this change (no Tenant-first indexes, identity links still ephemeral); on is this branch.</li>
+<li><strong>Dashboard:</strong> every statement of 46 pages, 101 AI cards and 3 periods captured in-process, then replayed 5× with <code>EXPLAIN ANALYZE</code>. Server time only, no PHP or network.</li>
+<li><strong>Interleaving:</strong> other sessions kept the load average at 4–31. So runs alternated off, on, off, on with the same model SQL.</li>
+</ul>
+</div>
+<div>
+<h2>Warehouses</h2>
+<ul>
+<li><strong>Tenants alone:</strong> kopitiam-100, 9,116 orders over 90 days (101 a day, 1 outlet), and kopitiam-10k, 919,565 orders (10,217 a day, 25 outlets). Each in a fresh warehouse of its own; each run is a full refresh, then one night.</li>
+<li><strong>Shared pool:</strong> every other Tenant's marts, <code>fct_orders</code> and dims copied in from <code>genie_analytics</code>, including Tenant 3 (2.29M orders), with kopitiam (12,982 orders over 90 days) loaded beside them. This ran earlier, at dbt's then-default 4 threads. The pool then also held an earlier 10,000-orders-a-day test Tenant, since removed; its pool figures are left out. kopitiam-10k was measured alone.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band deep" id="caveats">
+<div class="wrap">
+<h2>Caveats</h2>
+<ul>
+<li><strong>Noise:</strong> timings drift up to 2× under other sessions' load. The Dashboard gains are far larger than the spread between runs.</li>
+<li><strong>No order items for genie Tenants:</strong> the genie source has no items model, so their menu marts are empty. Without an index those pages still scanned the whole mart (about 278 → 1 ms).</li>
+<li><strong>Genie re-stamps <code>ingested_at</code>:</strong> every load stamps all orders, so a full re-read makes every period "changed". The nights used one-day files.</li>
+<li><strong>Existing issue on a fresh warehouse:</strong> the first build fails on <code>fct_speed_*</code> until <code>batch_watermark</code> exists (also on main).</li>
+<li><strong>Next candidates:</strong> <code>dim_members</code> (about 30 s a night on the shared pool), and two date-unfiltered reads of <code>mart_serving_monthly_sales_by_outlet</code> that run on every page.</li>
+</ul>
+<footer><p>In the repo: <code>docs/plans/warehouse-indexes/</code>, with <code>report.md</code> and <code>bench/results.jsonl</code> (every step's time). The per-model run results, captured Dashboard SQL and replays (about 100 MB) are regenerated by the bench's phase scripts and stay out of git.</p></footer>
+</div>
+</section>
+
+<script>
+{
+const rows=[
+ {t:"Tenant 3 (2.3M orders)",off:6902,on:1701,aoff:6347,aon:1680},
+ {t:"kopitiam (about 140 a day)",off:4567,on:65,aoff:4837,aon:133}
+];
+const bars=rows.flatMap(r=>[{t:r.t.replace(/ \(.*\)/,""),w:"all pages",off:r.off,on:r.on},{t:r.t.replace(/ \(.*\)/,""),w:"all AI cards",off:r.aoff,on:r.aon}]);
+const ms=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+" s":(v<10?v.toFixed(1):Math.round(v))+" ms";
+const x=(a,b)=>"×"+(a/b>=10?Math.round(a/b):(a/b).toFixed(1));
+document.getElementById("qrows").innerHTML=rows.map(r=>`<tr><td data-l="Tenant">${r.t}</td><td class="n" data-l="Pages">${ms(r.off)} → <b>${ms(r.on)}</b> (${x(r.off,r.on)})</td><td class="n" data-l="AI cards">${ms(r.aoff)} → <b>${ms(r.aon)}</b> (${x(r.aoff,r.aon)})</td></tr>`).join("");
+const s=document.getElementById("dsvg");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const L=narrow?12:230,R=narrow?54:70,T=narrow?14:10,B=34;
+ const lo=Math.log10(40),hi=Math.log10(10000),X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(W-L-R);
+ const n=bars.length,step=(H-T-B)/n;
+ const ticks=narrow?[100,1000,10000]:[50,100,200,500,1000,2000,5000,10000];
+ let g=ticks.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(v)}" y="${H-B+22}" fill="var(--soft)" text-anchor="middle">${ms(v)}</text>`).join("");
+ bars.forEach((r,i)=>{
+  const y=T+step*(i+.5)+(narrow?8:0),a=X(r.off),b=X(r.on);
+  g+=narrow?`<text x="${L}" y="${y-16}" fill="var(--ink)">${r.t}, ${r.w}</text>`
+           :`<text x="${L-14}" y="${y-2}" fill="var(--ink)" text-anchor="end">${r.t}</text><text x="${L-14}" y="${y+16}" fill="var(--soft)" text-anchor="end">${r.w}</text>`;
+  g+=`<line x1="${b}" x2="${a}" y1="${y}" y2="${y}" stroke="var(--pink)" stroke-width="6" stroke-opacity=".35" stroke-linecap="round"/>`;
+  g+=`<circle cx="${a}" cy="${y}" r="8" fill="var(--sky)"/><circle cx="${b}" cy="${y}" r="9" fill="var(--pink)"/>`;
+  g+=`<text x="${a+14}" y="${y+5}" fill="var(--pink)" font-weight="700">${x(r.off,r.on)}</text>`;
+ });
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+document.getElementById("copy").addEventListener("click",async e=>{
+ try{await navigator.clipboard.writeText(document.getElementById("cmd").textContent);e.target.textContent="Copied"}
+ catch(err){e.target.textContent="Select the text to copy"}
+});
+}
+</script>
+</body>
+</html>

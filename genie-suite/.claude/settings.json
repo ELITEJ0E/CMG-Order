@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_response.filePath // empty'); case \"$f\" in \"$CLAUDE_PROJECT_DIR\"/apps/dashboard/app/Data/*.php) cd \"$CLAUDE_PROJECT_DIR/apps/dashboard\" && php artisan typescript:transform >/dev/null && printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"php artisan typescript:transform ran after this Laravel Data change. Commit the changed files under apps/dashboard/resources/js/types/generated in the same commit as this Data change.\"}}' ;; esac",
+            "timeout": 60,
+            "statusMessage": "Regenerating TypeScript types from Laravel Data"
+          }
+        ]
+      }
+    ]
+  }
+}

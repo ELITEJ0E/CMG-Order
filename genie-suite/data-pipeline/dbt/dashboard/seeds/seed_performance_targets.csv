@@ -1,0 +1,5 @@
+tenant_id,metric,cadence,target_value,higher_better
+3,sales_amount,weekly,105000,true
+3,gross_margin_pct,weekly,72.0,true
+3,food_cost_pct,weekly,28.0,false
+3,avg_bill_size,weekly,90.00,true

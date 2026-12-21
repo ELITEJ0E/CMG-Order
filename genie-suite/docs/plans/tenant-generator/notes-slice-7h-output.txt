@@ -1,0 +1,114 @@
+== The four pos-only bundled Archetypes, seeds 42 and 7, 28 days to 2026-11-30: before vs after ==
+identical: 48 files (manifests included)
+== kopitiam's pos-only twin (HEAD's kopitiam.yaml) ==
+identical to HEAD's kopitiam: 12 files
+== kopitiam with the new mix vs HEAD's ==
+seed 42 outlets.jsonl: identical
+seed 42 menu_items.jsonl: identical
+seed 42 customers.jsonl: identical
+seed 42 expected.json: identical
+seed 42 orders.jsonl: every order identical but channel (4040 orders)
+seed 42 channels (all orders):
+ 186 app
+ 428 mini_program
+3426 pos
+seed 42 channels (voided):
+   4 app
+  14 mini_program
+  65 pos
+seed 42 manifest diff (sorted keys):
+5c5
+<     "sha256": "02b306cc26b8fcce36df74018d9bbf819b239967133497a5ad94d5cfffb2c0b7"
+---
+>     "sha256": "697caa6d721765af41540a87601d037f320736d6d0c7371d6944f3e6bc58e399"
+25c25
+<       "sha256": "14cd390556146613326b1e3c1ffc26fb991eb6276b07a0fa9f59149990284c78"
+---
+>       "sha256": "5865c07b75be263c1ec2fb3bdafc22652a0350151e44e5b0d1930d7aaa3d2921"
+seed 7 outlets.jsonl: identical
+seed 7 menu_items.jsonl: identical
+seed 7 customers.jsonl: identical
+seed 7 expected.json: identical
+seed 7 orders.jsonl: every order identical but channel (4128 orders)
+seed 7 channels (all orders):
+ 201 app
+ 400 mini_program
+3527 pos
+seed 7 channels (voided):
+   7 app
+  11 mini_program
+  78 pos
+seed 7 manifest diff (sorted keys):
+5c5
+<     "sha256": "02b306cc26b8fcce36df74018d9bbf819b239967133497a5ad94d5cfffb2c0b7"
+---
+>     "sha256": "697caa6d721765af41540a87601d037f320736d6d0c7371d6944f3e6bc58e399"
+25c25
+<       "sha256": "b91d5f11cd59b12a8bb39c30d2443f9639031fc5a2e4c021d342f52a93b3b180"
+---
+>       "sha256": "bf6af0826865fb12b63e1627a954099c28d4fbc230844b6a6a832d419e77f6ef"
+
+== dbt (genie_testing_tenant_sim)
+== dbt parse
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+== dbt unit tests (all) on genie_testing_tenant_sim
+03:14:12  4 of 44 ERROR int_hh_synthetic_campaign_attribution::synthetic_campaign_attributes_a_mini_program_order  [ERROR in 0.10s]
+03:14:12  5 of 44 ERROR int_hh_synthetic_campaign_attribution::synthetic_campaign_attributes_matching_promo_order  [ERROR in 0.03s]
+03:14:12  6 of 44 ERROR int_hh_synthetic_campaign_attribution::synthetic_campaign_skips_zero_promo_discount  [ERROR in 0.09s]
+03:14:12  8 of 44 ERROR int_hh_synthetic_member_tier_history::synthetic_member_tier_history_demotes_when_spend_ages_out  [ERROR in 0.10s]
+03:14:12  7 of 44 ERROR int_hh_synthetic_member_tier_history::synthetic_member_tier_history_collapses_quiet_days  [ERROR in 0.10s]
+03:14:12  9 of 44 ERROR int_hh_synthetic_member_tier_history::synthetic_member_tier_history_promotes_on_trailing_12m_spend  [ERROR in 0.10s]
+03:14:13  10 of 44 ERROR int_hh_synthetic_member_tiers::synthetic_member_tiers_demotes_when_spend_ages_out  [ERROR in 0.04s]
+03:14:13  12 of 44 ERROR int_hh_synthetic_member_tiers::synthetic_member_tiers_skips_walk_in_orders  [ERROR in 0.04s]
+03:14:13  11 of 44 ERROR int_hh_synthetic_member_tiers::synthetic_member_tiers_promotes_on_trailing_12m_spend  [ERROR in 0.04s]
+03:14:13  13 of 44 ERROR int_hh_synthetic_order_loyalty_points::synthetic_points_earns_member_order_with_weekend_boost  [ERROR in 0.04s]
+03:14:13  14 of 44 ERROR int_hh_synthetic_order_loyalty_points::synthetic_points_skips_walk_in_orders  [ERROR in 0.04s]
+03:14:13  Done. PASS=33 WARN=0 ERROR=11 SKIP=0 NO-OP=0 TOTAL=44
+== dbt seed (the seven seeds) into genie_testing_tenant_sim
+03:14:30  2 of 7 OK loaded seed file staging.seed_eios_hh_loyalty_rewards ................ [INSERT 14 in 0.08s]
+03:14:30  3 of 7 OK loaded seed file staging.seed_eios_hh_loyalty_tiers .................. [INSERT 4 in 0.08s]
+03:14:30  4 of 7 OK loaded seed file staging.seed_eios_hh_promo_campaigns ................ [INSERT 18 in 0.08s]
+03:14:30  1 of 7 OK loaded seed file staging.seed_eios_hh_customer_segments .............. [INSERT 30 in 0.08s]
+03:14:30  5 of 7 OK loaded seed file staging.seed_eios_hh_value_maps ..................... [INSERT 22 in 0.04s]
+03:14:30  6 of 7 OK loaded seed file staging.seed_eios_value_displays .................... [INSERT 22 in 0.04s]
+03:14:30  7 of 7 OK loaded seed file staging.seed_eios_value_maps ........................ [INSERT 30 in 0.04s]
+03:14:30  Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+== unit tests of the models this slice touches
+03:14:33  2 of 7 PASS int_hh_synthetic_campaign_attribution::synthetic_campaign_attributes_matching_promo_order  [PASS in 0.18s]
+03:14:33  1 of 7 PASS int_hh_synthetic_campaign_attribution::synthetic_campaign_attributes_a_mini_program_order  [PASS in 0.19s]
+03:14:33  4 of 7 PASS stg_genie_orders::genie_orders_channels ............................ [PASS in 0.18s]
+03:14:33  3 of 7 PASS int_hh_synthetic_campaign_attribution::synthetic_campaign_skips_zero_promo_discount  [PASS in 0.19s]
+03:14:33  7 of 7 PASS stg_genie_orders::genie_orders_unknown_values_and_voids ............ [PASS in 0.10s]
+03:14:33  5 of 7 PASS stg_genie_orders::genie_orders_hour_placed_else_completed .......... [PASS in 0.10s]
+03:14:33  6 of 7 PASS stg_genie_orders::genie_orders_ringgit_aliases_payment ............. [PASS in 0.10s]
+03:14:33  Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+== the seeds' own tests and the two singular tests
+03:14:35  10 of 63 PASS assert_hh_channel_lists_name_hh_channels ......................... [PASS in 0.03s]
+03:14:35  9 of 63 PASS assert_channel_aliases ............................................ [PASS in 0.03s]
+03:14:36  Done. PASS=63 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=63
+== mutation: HH Mini Program back to mobile
+03:14:46  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+03:14:48  2 of 2 FAIL 31 assert_hh_channel_lists_name_hh_channels ........................ [FAIL 31 in 0.03s]
+03:14:48  1 of 2 FAIL 1 assert_channel_aliases ........................................... [FAIL 1 in 0.03s]
+03:14:48  Done. PASS=0 WARN=0 ERROR=2 SKIP=0 NO-OP=0 TOTAL=2
+
+== data-pipeline pytest
+
+tests/test_sync.py:196: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cdp_source.py::test_the_cdp_step_loads_then_builds_the_cdp_models
+FAILED tests/test_eios_fake_source.py::test_ort_product_rows_use_upper_snake_columns
+FAILED tests/test_eios_source.py::test_dimension_table_configs_use_boh_database_keys
+FAILED tests/test_reshape_hh_order_members.py::test_golden_identified_share_for_fixture_seed
+FAILED tests/test_reshape_hh_order_members.py::test_golden_visit_band_mix_for_fixture_seed
+FAILED tests/test_reshape_hh_order_members.py::test_returning_members_can_land_in_silver_spend_band
+FAILED tests/test_sync.py::test_batch_build_advances_the_watermark_after_everything_else
+FAILED tests/test_sync.py::test_failed_batch_build_leaves_the_watermark - Ass...
+8 failed, 433 passed in 35.05s
+
+== Dashboard: Members, DemoTenant, AiData: 71 passed; channel/mix/Cards/mart/filter tests: 193 passed
+== CDP --filter=DemoTenant: 13 passed
+== core Pest: 223 passed; CLI Pest: 23 passed
+== ai-gateway: 139 passed, 6 skipped, 6 failed (tests/test_page_smoke.py, warehouse pool from .env)
+   The same 6 fail on HEAD's ai-gateway (6 failed, 1 passed in a clean copy).

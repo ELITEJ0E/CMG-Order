@@ -1,0 +1,19 @@
+# The macros both the Dashboard's project (../dashboard) and the CDP's (../cdp)
+# use, and the packages both install (packages.yml). Each project installs it
+# through its own packages.yml (`local: ../shared`). Macros only: it builds
+# nothing.
+#
+# dbt finds a package's macros only by their package's name, so callers write
+# `shared.current_business_date()`, and the macros here call each other the
+# same way. A package's vars and its generate_schema_name never reach the
+# projects that install it: each project's generate_schema_name calls the one
+# here, and business_timezone() holds the timezone.
+name: 'shared'
+version: '1.0.0'
+config-version: 2
+
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"

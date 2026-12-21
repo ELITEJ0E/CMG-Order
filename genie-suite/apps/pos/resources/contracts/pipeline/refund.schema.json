@@ -1,0 +1,126 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/pipeline/refund.schema.json",
+    "title": "POS pipeline: refund",
+    "description": "A refund of an order's lines as the data pipeline loads it (B13), filed under the business day it was made on, not the sale's. Final once made: never served again. Keyed by (`pos_order_id`, `refund_id`): a refund ID is unique only within its order. The lines' amounts are the CDP's OrderRefunded v1 `lines`, built by the same code. A payment paid back on its own (an overpayment, a split part) is not a refund here: it shows in its order's `payments` and `collected`.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "pos_order_id",
+        "refund_id",
+        "outlet_id",
+        "business_date",
+        "refunded_at",
+        "lines",
+        "refund_total",
+        "net",
+        "payments"
+    ],
+    "properties": {
+        "pos_order_id": {
+            "$ref": "#/$defs/uuid"
+        },
+        "refund_id": {
+            "$ref": "#/$defs/uuid",
+            "description": "Made by the device that refunded."
+        },
+        "outlet_id": {
+            "$ref": "#/$defs/uuid",
+            "description": "The order's outlet."
+        },
+        "business_date": {
+            "$ref": "#/$defs/date",
+            "description": "The business day the refund was made on."
+        },
+        "refunded_at": {
+            "$ref": "#/$defs/utc",
+            "description": "When it was made, by the device's clock."
+        },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "line_id",
+                    "qty",
+                    "amount"
+                ],
+                "properties": {
+                    "line_id": {
+                        "$ref": "#/$defs/uuid",
+                        "description": "A line of the order (its `lines`)."
+                    },
+                    "qty": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "amount": {
+                        "$ref": "#/$defs/sen",
+                        "description": "The line's share of what the refund paid back, by unit price × units (largest remainder)."
+                    }
+                }
+            }
+        },
+        "refund_total": {
+            "$ref": "#/$defs/sen",
+            "description": "What the refund paid back, with cash rounding."
+        },
+        "net": {
+            "$ref": "#/$defs/sen",
+            "description": "The refund's own net: its lines' price less discounts, before service charge, tax and rounding. What lowers net sales."
+        },
+        "payments": {
+            "type": "array",
+            "description": "How it was paid back, one entry per part: cash may pay back any tender.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "method",
+                    "amount"
+                ],
+                "properties": {
+                    "method": {
+                        "enum": [
+                            "cash",
+                            "card",
+                            "duitnow",
+                            "ewallet"
+                        ],
+                        "description": "The tender, as the CDP's payment methods name it."
+                    },
+                    "amount": {
+                        "$ref": "#/$defs/sen",
+                        "description": "What the part paid back, with cash rounding."
+                    }
+                }
+            }
+        }
+    },
+    "$defs": {
+        "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "A UUID in lowercase: the POS's own ID, the same the CDP receives. Opaque."
+        },
+        "sen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "An amount in sen (RM 12.90 is 1290)."
+        },
+        "utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+            "description": "UTC with milliseconds."
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "A date in the outlet's own time zone."
+        }
+    }
+}

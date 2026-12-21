@@ -1,0 +1,438 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/reports/summary.schema.json",
+    "title": "POS reports: day summary",
+    "description": "A business day's figures from the records given (App\\Domain\\Report\\DaySummary): the end of day's summary, the summary report by counter, and the body of a Z-report. Amounts in sen.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "business_date",
+        "counter",
+        "sales",
+        "orders",
+        "payments",
+        "tenders",
+        "refunds",
+        "drawers",
+        "cash",
+        "flagged_orders"
+    ],
+    "properties": {
+        "business_date": {
+            "$ref": "../sync/definitions.schema.json#/$defs/business_date"
+        },
+        "counter": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "id",
+                        "number",
+                        "name"
+                    ],
+                    "properties": {
+                        "id": {
+                            "$ref": "../sync/definitions.schema.json#/$defs/uuid"
+                        },
+                        "number": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "name": {
+                            "type": "string"
+                        }
+                    }
+                }
+            ]
+        },
+        "sales": {
+            "description": "The bills of the orders sold on the day (completed, and refunded since in part or whole) added up, as the devices sold them.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "gross",
+                "discount",
+                "net",
+                "service_charge",
+                "tax",
+                "total"
+            ],
+            "properties": {
+                "gross": {
+                    "type": "integer"
+                },
+                "discount": {
+                    "type": "integer"
+                },
+                "net": {
+                    "type": "integer"
+                },
+                "service_charge": {
+                    "type": "integer"
+                },
+                "tax": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "orders": {
+            "description": "Orders closed on the day, by how: completed (refunded since or not), cancelled, voided; refunded counts the orders with a sale refund among the day's refunds.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "completed",
+                "cancelled",
+                "voided",
+                "refunded"
+            ],
+            "properties": {
+                "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "cancelled": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "voided": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "refunded": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "payments": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "count",
+                "amount",
+                "rounding",
+                "collected"
+            ],
+            "properties": {
+                "count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "amount": {
+                    "type": "integer",
+                    "description": "What they settled of the bills."
+                },
+                "rounding": {
+                    "type": "integer",
+                    "description": "Cash's 5-sen rounding."
+                },
+                "collected": {
+                    "type": "integer",
+                    "description": "amount + rounding."
+                }
+            }
+        },
+        "tenders": {
+            "type": "array",
+            "description": "Every tender, in this order: cash, card, duitnow, ewallet; collected = online + offline.",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "tender",
+                    "count",
+                    "collected",
+                    "online",
+                    "offline"
+                ],
+                "properties": {
+                    "tender": {
+                        "enum": [
+                            "cash",
+                            "card",
+                            "duitnow",
+                            "ewallet"
+                        ]
+                    },
+                    "count": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "collected": {
+                        "type": "integer"
+                    },
+                    "online": {
+                        "type": "integer"
+                    },
+                    "offline": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "refunds": {
+            "description": "The refunds made on the day, whatever the sale's day.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "count",
+                "amount",
+                "rounding",
+                "total",
+                "sales",
+                "tenders"
+            ],
+            "properties": {
+                "count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "amount": {
+                    "type": "integer",
+                    "description": "The sen of the orders' money they settle."
+                },
+                "rounding": {
+                    "type": "integer",
+                    "description": "Their cash parts' 5-sen rounding."
+                },
+                "total": {
+                    "type": "integer",
+                    "description": "What they paid back: amount + rounding."
+                },
+                "sales": {
+                    "description": "The sale refunds' figures added up, as the devices showed them (a payment refund has none).",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "gross",
+                        "discount",
+                        "net",
+                        "service_charge",
+                        "tax",
+                        "total"
+                    ],
+                    "properties": {
+                        "gross": {
+                            "type": "integer"
+                        },
+                        "discount": {
+                            "type": "integer"
+                        },
+                        "net": {
+                            "type": "integer"
+                        },
+                        "service_charge": {
+                            "type": "integer"
+                        },
+                        "tax": {
+                            "type": "integer"
+                        },
+                        "total": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "tenders": {
+                    "type": "array",
+                    "description": "Every tender, in this order: cash, card, duitnow, ewallet; what went back by it.",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "tender",
+                            "count",
+                            "refunded"
+                        ],
+                        "properties": {
+                            "tender": {
+                                "enum": [
+                                    "cash",
+                                    "card",
+                                    "duitnow",
+                                    "ewallet"
+                                ]
+                            },
+                            "count": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "description": "The refund parts by it."
+                            },
+                            "refunded": {
+                                "type": "integer",
+                                "description": "amount + rounding of those parts."
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "drawers": {
+            "type": "array",
+            "description": "Each drawer session, by counter number then ID.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "drawer_session_id",
+                    "counter",
+                    "status",
+                    "opening_float",
+                    "floats_added",
+                    "cash_sales",
+                    "cash_refunds",
+                    "pickups",
+                    "expected",
+                    "counted",
+                    "variance",
+                    "variance_reason"
+                ],
+                "properties": {
+                    "drawer_session_id": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/uuid7"
+                    },
+                    "counter": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "id",
+                            "number",
+                            "name"
+                        ],
+                        "properties": {
+                            "id": {
+                                "$ref": "../sync/definitions.schema.json#/$defs/uuid"
+                            },
+                            "number": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "status": {
+                        "enum": [
+                            "open",
+                            "counted"
+                        ]
+                    },
+                    "opening_float": {
+                        "type": "integer"
+                    },
+                    "floats_added": {
+                        "type": "integer"
+                    },
+                    "cash_sales": {
+                        "type": "integer"
+                    },
+                    "cash_refunds": {
+                        "type": "integer"
+                    },
+                    "pickups": {
+                        "type": "integer"
+                    },
+                    "expected": {
+                        "type": "integer",
+                        "description": "opening_float + floats_added + cash_sales - pickups - cash_refunds."
+                    },
+                    "counted": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "variance": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "counted - expected."
+                    },
+                    "variance_reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            }
+        },
+        "cash": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "expected",
+                "counted",
+                "variance",
+                "uncounted"
+            ],
+            "properties": {
+                "expected": {
+                    "type": "integer",
+                    "description": "Over every drawer."
+                },
+                "counted": {
+                    "type": "integer",
+                    "description": "Over the counted drawers."
+                },
+                "variance": {
+                    "type": "integer",
+                    "description": "Over the counted drawers."
+                },
+                "uncounted": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "flagged_orders": {
+            "type": "array",
+            "description": "The orders with flags, by ID, each with its flag codes once.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "order_id",
+                    "display_number",
+                    "status",
+                    "flags"
+                ],
+                "properties": {
+                    "order_id": {
+                        "$ref": "../sync/definitions.schema.json#/$defs/uuid7"
+                    },
+                    "display_number": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "enum": [
+                            "completed",
+                            "partially_refunded",
+                            "refunded",
+                            "cancelled",
+                            "voided"
+                        ]
+                    },
+                    "flags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "../sync/definitions.schema.json#/$defs/flag/properties/code"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

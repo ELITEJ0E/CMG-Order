@@ -1,0 +1,217 @@
+unit_tests:
+  - name: synthetic_points_skips_walk_in_orders
+    description: Walk-in orders (customer_id 0) do not earn or redeem.
+    model: int_hh_synthetic_order_loyalty_points
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2026-05-10T00:00:00Z'
+            customer_id: 0
+            customer_code: WALKIN
+            full_name: Walk-in Guest
+            phone: null
+            preferred_lang: en
+            membership_tier: null
+            price_tier_id: null
+            loyalty_points: 0
+            lifetime_spend: 0
+            is_active: true
+            joined_at: null
+            last_visit: null
+      - input: ref('int_hh_synthetic_member_tiers')
+        format: sql
+        rows: |
+          select
+              null::text as order_key,
+              null::bigint as tenant_id,
+              null::bigint as data_source_id,
+              null::text as source_customer_id,
+              null::text as member_key,
+              null::date as business_date,
+              null::numeric as trailing_12m_spend,
+              null::text as tier,
+              null::int as tier_rank,
+              null::numeric as points_earn_per_rm,
+              null::boolean as is_synthetic
+          where false
+      - input: ref('dim_hh_loyalty_rewards')
+        format: sql
+        rows: |
+          select
+              md5('3::RWD-004') as reward_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'RWD-004'::text as reward_code,
+              'BBQ Sauce'::text as reward_name,
+              'Points Redemption'::text as reward_type,
+              80::int as points_price,
+              'Unlimited'::text as terms,
+              'Bronze+'::text as eligible_tiers,
+              'pos'::text as redemption_channels,
+              '90 Days'::text as validity,
+              'free_item'::text as kind,
+              'item_unit_cost'::text as cost_basis,
+              'ADD-006'::text as cost_item_code,
+              null::text as cost_item_name,
+              null::numeric as face_value,
+              1.20::numeric as reward_cost,
+              current_timestamp as refreshed_at
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              'walkin-order-key'::text as order_key,
+              'outlet-key'::text as outlet_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '2026-05-10T00:00:00Z'::timestamptz as ingested_at,
+              'order-walkin'::text as source_order_id,
+              'store-1'::text as source_outlet_id,
+              null::text as source_outlet_name,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00'::timestamp as ordered_at,
+              null::timestamptz as submitted_at,
+              null::timestamptz as kitchen_at,
+              null::timestamptz as ready_at,
+              null::timestamptz as completed_at,
+              30::numeric as gross_amount,
+              0::numeric as discount_amount,
+              0::numeric as service_charge_amount,
+              'MYR'::text as currency,
+              0::numeric as tax_amount,
+              null::numeric as tax_rate,
+              30::numeric as total_before_rounding_amount,
+              0::numeric as rounding_amount,
+              30::numeric as total_amount,
+              'completed'::text as order_status,
+              'pos'::text as channel,
+              'POS'::text as channel_display,
+              'dinein'::text as order_type,
+              'Dine-in'::text as order_type_display,
+              'cash'::text as payment_method,
+              'POS'::text as source_channel,
+              null::text as source_coupon_name,
+              null::text as coupon_name,
+              null::numeric as coupon_amount,
+              '0'::text as source_user_id,
+              null::text as customer_phone,
+              'completed'::text as source_order_status,
+              'cash'::text as source_payment_method,
+              current_timestamp as updated_at
+    expect:
+      rows: []
+
+  - name: synthetic_points_earns_member_order_with_weekend_boost
+    description: >
+      Member orders earn floor(payable * as-of points_earn_per_rm). Weekend
+      orders double collect and stamp RWD-012 on the earn side.
+    model: int_hh_synthetic_order_loyalty_points
+    given:
+      - input: ref('stg_eios_hh_customers')
+        rows:
+          - tenant_id: 3
+            data_source_id: 103
+            ingested_at: '2026-05-10T00:00:00Z'
+            customer_id: 42
+            customer_code: MEM-042
+            full_name: Test Member
+            phone: '60123456789'
+            preferred_lang: en
+            membership_tier: Silver
+            price_tier_id: null
+            loyalty_points: 100
+            lifetime_spend: 500
+            is_active: true
+            joined_at: '2025-01-01'
+            last_visit: '2026-05-01'
+      - input: ref('int_hh_synthetic_member_tiers')
+        format: sql
+        rows: |
+          select
+              'weekend-order-key'::text as order_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '42'::text as source_customer_id,
+              'member-42'::text as member_key,
+              '2026-05-10'::date as business_date,
+              40::numeric as trailing_12m_spend,
+              'SILVER'::text as tier,
+              2::int as tier_rank,
+              1.25::numeric as points_earn_per_rm,
+              true as is_synthetic
+      - input: ref('dim_hh_loyalty_rewards')
+        format: sql
+        rows: |
+          select
+              md5('3::RWD-004') as reward_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              'RWD-004'::text as reward_code,
+              'BBQ Sauce'::text as reward_name,
+              'Points Redemption'::text as reward_type,
+              80::int as points_price,
+              'Unlimited'::text as terms,
+              'Bronze+'::text as eligible_tiers,
+              'pos'::text as redemption_channels,
+              '90 Days'::text as validity,
+              'free_item'::text as kind,
+              'item_unit_cost'::text as cost_basis,
+              'ADD-006'::text as cost_item_code,
+              null::text as cost_item_name,
+              null::numeric as face_value,
+              1.20::numeric as reward_cost,
+              current_timestamp as refreshed_at
+      - input: ref('fct_orders')
+        format: sql
+        rows: |
+          select
+              'weekend-order-key'::text as order_key,
+              'outlet-key'::text as outlet_key,
+              3::bigint as tenant_id,
+              103::bigint as data_source_id,
+              '2026-05-10T00:00:00Z'::timestamptz as ingested_at,
+              'order-weekend'::text as source_order_id,
+              'store-1'::text as source_outlet_id,
+              null::text as source_outlet_name,
+              '2026-05-10'::date as business_date,
+              '2026-05-10T12:00:00'::timestamp as ordered_at,
+              null::timestamptz as submitted_at,
+              null::timestamptz as kitchen_at,
+              null::timestamptz as ready_at,
+              null::timestamptz as completed_at,
+              40::numeric as gross_amount,
+              0::numeric as discount_amount,
+              0::numeric as service_charge_amount,
+              'MYR'::text as currency,
+              0::numeric as tax_amount,
+              null::numeric as tax_rate,
+              40::numeric as total_before_rounding_amount,
+              0::numeric as rounding_amount,
+              40::numeric as total_amount,
+              'completed'::text as order_status,
+              'pos'::text as channel,
+              'POS'::text as channel_display,
+              'dinein'::text as order_type,
+              'Dine-in'::text as order_type_display,
+              'cash'::text as payment_method,
+              'POS'::text as source_channel,
+              null::text as source_coupon_name,
+              null::text as coupon_name,
+              null::numeric as coupon_amount,
+              '42'::text as source_user_id,
+              '60123456789'::text as customer_phone,
+              'completed'::text as source_order_status,
+              'cash'::text as source_payment_method,
+              current_timestamp as updated_at
+    expect:
+      rows:
+        - order_key: weekend-order-key
+          source_customer_id: '42'
+          points_collected: 100
+          points_redeemed: 0
+          earn_boost_reward_code: RWD-012
+          redeem_reward_code: null
+          reward_code: RWD-012
+          is_synthetic: true

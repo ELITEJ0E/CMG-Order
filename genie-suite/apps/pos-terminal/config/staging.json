@@ -1,0 +1,4 @@
+{
+  "FLAVOR": "staging",
+  "API_BASE_URL": "http://192.0.2.37:8086"
+}

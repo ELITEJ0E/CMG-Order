@@ -1,0 +1,27 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/commands/OrderCancelled.schema.json",
+    "title": "POS sync: OrderCancelled payload",
+    "description": "An unpaid order, open or held, cancelled with a reason from the catalogue's cancel list (its text).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "order_id",
+        "reason",
+        "business_date"
+    ],
+    "properties": {
+        "order_id": {
+            "$ref": "../definitions.schema.json#/$defs/uuid7"
+        },
+        "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+        },
+        "business_date": {
+            "$ref": "../definitions.schema.json#/$defs/business_date",
+            "description": "The business day the device has open at the cancellation: the day whose reports count it."
+        }
+    }
+}

@@ -1,0 +1,5 @@
+tier_name,tier_rank,qualification_points_12m,equivalent_annual_spend_rm,points_earn_per_rm,benefits,validity_months,enrolment_channels
+BRONZE,1,0,0,1,Welcome Voucher|Birthday Reward|Member Pricing|Points Collection,12,pos|kiosk|qr|mobile_web
+SILVER,2,500,500,1.25,Welcome Voucher|Birthday Reward|Member Pricing|Points Collection|Priority Promotions|Exclusive Rewards,12,pos|kiosk|qr|mobile_web|web
+GOLD,3,1500,1500,1.5,Welcome Voucher|Birthday Reward|Member Pricing|Points Collection|Priority Promotions|Exclusive Rewards|Birthday Voucher|Free Coffee Reward|Early Campaign Access,12,pos|kiosk|qr|mobile_web|web|call_centre
+PLATINUM,4,3500,3500,2,Welcome Voucher|Birthday Reward|Member Pricing|Points Collection|Priority Promotions|Exclusive Rewards|Birthday Voucher|Free Coffee Reward|Early Campaign Access|VIP Hotline|Exclusive Events|Free Delivery|Premium Rewards,12,pos|kiosk|qr|mobile_web|web|call_centre|drive_thru|beep|foodpanda|grabfood|shopeefood|delivery

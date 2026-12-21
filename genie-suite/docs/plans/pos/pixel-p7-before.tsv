@@ -1,0 +1,8 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+e01_checkout_cash	e01-checkout-cash.png	20	6	1942	72	24
+e09_discounts_no_member	e09-discounts-no-member.png	47	10	1631	109	26
+e12_offline_card	e12-offline-card.png	50	7	1432	91	23
+e17_offline_e_wallet	e17-offline-e-wallet.png	91	8	1480	96	23
+e18_offline_card_reason_picked	e18-offline-card-reason-picked.png	50	7	1473	84	23
+e20_cash_short	e20-toast-above-confirm.png	20	6	1961	75	22
+e32_discounts_applied	e32-discounts-vouchers-applied.png	155	37	2667	98	41

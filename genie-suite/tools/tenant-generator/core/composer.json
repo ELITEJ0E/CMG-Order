@@ -1,0 +1,36 @@
+{
+    "name": "genie/tenant-generator-core",
+    "version": "0.1.0",
+    "description": "The Demo Tenant format (writer, reader, verification) and its generation from an Archetype. Framework-free.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "fakerphp/faker": "~1.24.1",
+        "symfony/yaml": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Genie\\TenantGenerator\\Core\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Genie\\TenantGenerator\\Core\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

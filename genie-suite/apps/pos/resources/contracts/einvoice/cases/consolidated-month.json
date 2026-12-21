@@ -1,0 +1,2081 @@
+{
+    "kind": "consolidated_invoice",
+    "description": "Two counters over several days and a late sale from October (its line dated with its own day): 3 November at counter 1 has every other receipt, cut into two lines at 300 characters; dine-in and takeaway, a discount, cash rounding, cash, card and e-wallet.",
+    "charges": {
+        "service_charge_bp": 1000,
+        "service_charge_on_takeaway": false,
+        "tax_bp": 600,
+        "tax_on_takeaway": true
+    },
+    "supplier": {
+        "name": "Hungry House Sdn. Bhd.",
+        "tin": "C21638015020",
+        "id_type": "BRN",
+        "id_value": "201801012345",
+        "sst_no": "W10-1808-32000123",
+        "tourism_tax_no": null,
+        "msic_code": "56101",
+        "business_activity": "Restaurants",
+        "address": {
+            "line1": "12, Jalan Telawi 3",
+            "line2": "Bangsar Baru",
+            "line3": null,
+            "postcode": "59100",
+            "city": "Kuala Lumpur",
+            "state_code": "14",
+            "country_code": "MYS"
+        },
+        "phone": "+60322820000",
+        "email": "accounts@hungryhouse.com.my"
+    },
+    "period": {
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+    },
+    "number": "INV-2026-00007",
+    "issued_at": "2026-11-30T16:20:04.000Z",
+    "entries": [
+        {
+            "business_date": "2026-10-31",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 88,
+            "display_number": "T2-0088",
+            "bill": {
+                "gross": 4590,
+                "discount": 0,
+                "net": 4590,
+                "service_charge": 459,
+                "tax": 303,
+                "total": 5352
+            },
+            "rounding": 0,
+            "tenders": [
+                "ewallet"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 1,
+            "display_number": "T1-0001",
+            "bill": {
+                "gross": 1190,
+                "discount": 0,
+                "net": 1190,
+                "service_charge": 119,
+                "tax": 79,
+                "total": 1388
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 3,
+            "display_number": "T1-0003",
+            "bill": {
+                "gross": 1210,
+                "discount": 0,
+                "net": 1210,
+                "service_charge": 0,
+                "tax": 73,
+                "total": 1283
+            },
+            "rounding": 2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 5,
+            "display_number": "T1-0005",
+            "bill": {
+                "gross": 1230,
+                "discount": 0,
+                "net": 1230,
+                "service_charge": 123,
+                "tax": 81,
+                "total": 1434
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 7,
+            "display_number": "T1-0007",
+            "bill": {
+                "gross": 1250,
+                "discount": 0,
+                "net": 1250,
+                "service_charge": 0,
+                "tax": 75,
+                "total": 1325
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 9,
+            "display_number": "T1-0009",
+            "bill": {
+                "gross": 1270,
+                "discount": 0,
+                "net": 1270,
+                "service_charge": 127,
+                "tax": 84,
+                "total": 1481
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 11,
+            "display_number": "T1-0011",
+            "bill": {
+                "gross": 1290,
+                "discount": 0,
+                "net": 1290,
+                "service_charge": 0,
+                "tax": 77,
+                "total": 1367
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 13,
+            "display_number": "T1-0013",
+            "bill": {
+                "gross": 1310,
+                "discount": 0,
+                "net": 1310,
+                "service_charge": 131,
+                "tax": 86,
+                "total": 1527
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 15,
+            "display_number": "T1-0015",
+            "bill": {
+                "gross": 1330,
+                "discount": 0,
+                "net": 1330,
+                "service_charge": 0,
+                "tax": 80,
+                "total": 1410
+            },
+            "rounding": 0,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 17,
+            "display_number": "T1-0017",
+            "bill": {
+                "gross": 1350,
+                "discount": 0,
+                "net": 1350,
+                "service_charge": 135,
+                "tax": 89,
+                "total": 1574
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 19,
+            "display_number": "T1-0019",
+            "bill": {
+                "gross": 1370,
+                "discount": 0,
+                "net": 1370,
+                "service_charge": 0,
+                "tax": 82,
+                "total": 1452
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 21,
+            "display_number": "T1-0021",
+            "bill": {
+                "gross": 1390,
+                "discount": 0,
+                "net": 1390,
+                "service_charge": 139,
+                "tax": 92,
+                "total": 1621
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 23,
+            "display_number": "T1-0023",
+            "bill": {
+                "gross": 1410,
+                "discount": 0,
+                "net": 1410,
+                "service_charge": 0,
+                "tax": 85,
+                "total": 1495
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 25,
+            "display_number": "T1-0025",
+            "bill": {
+                "gross": 1430,
+                "discount": 0,
+                "net": 1430,
+                "service_charge": 143,
+                "tax": 94,
+                "total": 1667
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 27,
+            "display_number": "T1-0027",
+            "bill": {
+                "gross": 1450,
+                "discount": 0,
+                "net": 1450,
+                "service_charge": 0,
+                "tax": 87,
+                "total": 1537
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 29,
+            "display_number": "T1-0029",
+            "bill": {
+                "gross": 1470,
+                "discount": 0,
+                "net": 1470,
+                "service_charge": 147,
+                "tax": 97,
+                "total": 1714
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 31,
+            "display_number": "T1-0031",
+            "bill": {
+                "gross": 1490,
+                "discount": 0,
+                "net": 1490,
+                "service_charge": 0,
+                "tax": 89,
+                "total": 1579
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 33,
+            "display_number": "T1-0033",
+            "bill": {
+                "gross": 1510,
+                "discount": 0,
+                "net": 1510,
+                "service_charge": 151,
+                "tax": 100,
+                "total": 1761
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 35,
+            "display_number": "T1-0035",
+            "bill": {
+                "gross": 1530,
+                "discount": 0,
+                "net": 1530,
+                "service_charge": 0,
+                "tax": 92,
+                "total": 1622
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 37,
+            "display_number": "T1-0037",
+            "bill": {
+                "gross": 1550,
+                "discount": 0,
+                "net": 1550,
+                "service_charge": 155,
+                "tax": 102,
+                "total": 1807
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 39,
+            "display_number": "T1-0039",
+            "bill": {
+                "gross": 1570,
+                "discount": 0,
+                "net": 1570,
+                "service_charge": 0,
+                "tax": 94,
+                "total": 1664
+            },
+            "rounding": 1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 41,
+            "display_number": "T1-0041",
+            "bill": {
+                "gross": 1590,
+                "discount": 0,
+                "net": 1590,
+                "service_charge": 159,
+                "tax": 105,
+                "total": 1854
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 43,
+            "display_number": "T1-0043",
+            "bill": {
+                "gross": 1610,
+                "discount": 0,
+                "net": 1610,
+                "service_charge": 0,
+                "tax": 97,
+                "total": 1707
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 45,
+            "display_number": "T1-0045",
+            "bill": {
+                "gross": 1630,
+                "discount": 0,
+                "net": 1630,
+                "service_charge": 163,
+                "tax": 108,
+                "total": 1901
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 47,
+            "display_number": "T1-0047",
+            "bill": {
+                "gross": 1650,
+                "discount": 0,
+                "net": 1650,
+                "service_charge": 0,
+                "tax": 99,
+                "total": 1749
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 49,
+            "display_number": "T1-0049",
+            "bill": {
+                "gross": 1670,
+                "discount": 0,
+                "net": 1670,
+                "service_charge": 167,
+                "tax": 110,
+                "total": 1947
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 51,
+            "display_number": "T1-0051",
+            "bill": {
+                "gross": 1690,
+                "discount": 0,
+                "net": 1690,
+                "service_charge": 0,
+                "tax": 101,
+                "total": 1791
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 53,
+            "display_number": "T1-0053",
+            "bill": {
+                "gross": 1710,
+                "discount": 0,
+                "net": 1710,
+                "service_charge": 171,
+                "tax": 113,
+                "total": 1994
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 55,
+            "display_number": "T1-0055",
+            "bill": {
+                "gross": 1730,
+                "discount": 0,
+                "net": 1730,
+                "service_charge": 0,
+                "tax": 104,
+                "total": 1834
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 57,
+            "display_number": "T1-0057",
+            "bill": {
+                "gross": 1750,
+                "discount": 0,
+                "net": 1750,
+                "service_charge": 175,
+                "tax": 116,
+                "total": 2041
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 59,
+            "display_number": "T1-0059",
+            "bill": {
+                "gross": 1770,
+                "discount": 0,
+                "net": 1770,
+                "service_charge": 0,
+                "tax": 106,
+                "total": 1876
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 61,
+            "display_number": "T1-0061",
+            "bill": {
+                "gross": 1790,
+                "discount": 0,
+                "net": 1790,
+                "service_charge": 179,
+                "tax": 118,
+                "total": 2087
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 63,
+            "display_number": "T1-0063",
+            "bill": {
+                "gross": 1810,
+                "discount": 0,
+                "net": 1810,
+                "service_charge": 0,
+                "tax": 109,
+                "total": 1919
+            },
+            "rounding": 1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 65,
+            "display_number": "T1-0065",
+            "bill": {
+                "gross": 1830,
+                "discount": 0,
+                "net": 1830,
+                "service_charge": 183,
+                "tax": 121,
+                "total": 2134
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 67,
+            "display_number": "T1-0067",
+            "bill": {
+                "gross": 1850,
+                "discount": 0,
+                "net": 1850,
+                "service_charge": 0,
+                "tax": 111,
+                "total": 1961
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 69,
+            "display_number": "T1-0069",
+            "bill": {
+                "gross": 1870,
+                "discount": 0,
+                "net": 1870,
+                "service_charge": 187,
+                "tax": 123,
+                "total": 2180
+            },
+            "rounding": 0,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 71,
+            "display_number": "T1-0071",
+            "bill": {
+                "gross": 1890,
+                "discount": 0,
+                "net": 1890,
+                "service_charge": 0,
+                "tax": 113,
+                "total": 2003
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 73,
+            "display_number": "T1-0073",
+            "bill": {
+                "gross": 1910,
+                "discount": 0,
+                "net": 1910,
+                "service_charge": 191,
+                "tax": 126,
+                "total": 2227
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 75,
+            "display_number": "T1-0075",
+            "bill": {
+                "gross": 1930,
+                "discount": 0,
+                "net": 1930,
+                "service_charge": 0,
+                "tax": 116,
+                "total": 2046
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 77,
+            "display_number": "T1-0077",
+            "bill": {
+                "gross": 1950,
+                "discount": 0,
+                "net": 1950,
+                "service_charge": 195,
+                "tax": 129,
+                "total": 2274
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 79,
+            "display_number": "T1-0079",
+            "bill": {
+                "gross": 1970,
+                "discount": 0,
+                "net": 1970,
+                "service_charge": 0,
+                "tax": 118,
+                "total": 2088
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 81,
+            "display_number": "T1-0081",
+            "bill": {
+                "gross": 1990,
+                "discount": 0,
+                "net": 1990,
+                "service_charge": 199,
+                "tax": 131,
+                "total": 2320
+            },
+            "rounding": 0,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 1,
+            "display_number": "T2-0001",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 236,
+                "tax": 156,
+                "total": 2752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 2,
+            "display_number": "T2-0002",
+            "bill": {
+                "gross": 2360,
+                "discount": 236,
+                "net": 2124,
+                "service_charge": 212,
+                "tax": 140,
+                "total": 2476
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 3,
+            "display_number": "T2-0003",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 236,
+                "tax": 156,
+                "total": 2752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 4,
+            "display_number": "T2-0004",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 236,
+                "tax": 156,
+                "total": 2752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 5,
+            "display_number": "T2-0005",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 236,
+                "tax": 156,
+                "total": 2752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-03",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 6,
+            "display_number": "T2-0006",
+            "bill": {
+                "gross": 2360,
+                "discount": 0,
+                "net": 2360,
+                "service_charge": 236,
+                "tax": 156,
+                "total": 2752
+            },
+            "rounding": -2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-28",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 419,
+            "display_number": "T1-0419",
+            "bill": {
+                "gross": 15158,
+                "discount": 0,
+                "net": 15158,
+                "service_charge": 1516,
+                "tax": 1000,
+                "total": 17674
+            },
+            "rounding": 1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-28",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 420,
+            "display_number": "T1-0420",
+            "bill": {
+                "gross": 15058,
+                "discount": 0,
+                "net": 15058,
+                "service_charge": 1506,
+                "tax": 994,
+                "total": 17558
+            },
+            "rounding": 2,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-28",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 421,
+            "display_number": "T1-0421",
+            "bill": {
+                "gross": 14958,
+                "discount": 0,
+                "net": 14958,
+                "service_charge": 1496,
+                "tax": 987,
+                "total": 17441
+            },
+            "rounding": -1,
+            "tenders": [
+                "cash"
+            ]
+        },
+        {
+            "business_date": "2026-11-28",
+            "counter_id": "0193a000-0000-7000-8000-000000000011",
+            "number": 425,
+            "display_number": "T1-0425",
+            "bill": {
+                "gross": 14558,
+                "discount": 0,
+                "net": 14558,
+                "service_charge": 1456,
+                "tax": 961,
+                "total": 16975
+            },
+            "rounding": 0,
+            "tenders": [
+                "ewallet"
+            ]
+        },
+        {
+            "business_date": "2026-11-28",
+            "counter_id": "0193a000-0000-7000-8000-000000000012",
+            "number": 12,
+            "display_number": "T2-0012",
+            "bill": {
+                "gross": 990,
+                "discount": 0,
+                "net": 990,
+                "service_charge": 0,
+                "tax": 59,
+                "total": 1049
+            },
+            "rounding": 0,
+            "tenders": [
+                "card"
+            ]
+        }
+    ],
+    "expected": {
+        "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+        "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+        "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+        "Invoice": [
+            {
+                "ID": [
+                    {
+                        "_": "INV-2026-00007"
+                    }
+                ],
+                "IssueDate": [
+                    {
+                        "_": "2026-11-30"
+                    }
+                ],
+                "IssueTime": [
+                    {
+                        "_": "16:20:04Z"
+                    }
+                ],
+                "InvoiceTypeCode": [
+                    {
+                        "_": "01",
+                        "listVersionID": "1.0"
+                    }
+                ],
+                "DocumentCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "TaxCurrencyCode": [
+                    {
+                        "_": "MYR"
+                    }
+                ],
+                "InvoicePeriod": [
+                    {
+                        "StartDate": [
+                            {
+                                "_": "2026-11-01"
+                            }
+                        ],
+                        "EndDate": [
+                            {
+                                "_": "2026-11-30"
+                            }
+                        ],
+                        "Description": [
+                            {
+                                "_": "Monthly"
+                            }
+                        ]
+                    }
+                ],
+                "AccountingSupplierParty": [
+                    {
+                        "Party": [
+                            {
+                                "IndustryClassificationCode": [
+                                    {
+                                        "_": "56101",
+                                        "name": "Restaurants"
+                                    }
+                                ],
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "C21638015020",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "201801012345",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "W10-1808-32000123",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "TTX"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "Kuala Lumpur"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "59100"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "14"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "12, Jalan Telawi 3"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "Bangsar Baru"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "Hungry House Sdn. Bhd."
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "+60322820000"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "accounts@hungryhouse.com.my"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "AccountingCustomerParty": [
+                    {
+                        "Party": [
+                            {
+                                "PartyIdentification": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "EI00000000010",
+                                                "schemeID": "TIN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "BRN"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "NA",
+                                                "schemeID": "SST"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PostalAddress": [
+                                    {
+                                        "CityName": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "PostalZone": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "CountrySubentityCode": [
+                                            {
+                                                "_": "17"
+                                            }
+                                        ],
+                                        "AddressLine": [
+                                            {
+                                                "Line": [
+                                                    {
+                                                        "_": "NA"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "Country": [
+                                            {
+                                                "IdentificationCode": [
+                                                    {
+                                                        "_": "MYS",
+                                                        "listID": "ISO3166-1",
+                                                        "listAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "PartyLegalEntity": [
+                                    {
+                                        "RegistrationName": [
+                                            {
+                                                "_": "General Public"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Contact": [
+                                    {
+                                        "Telephone": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ],
+                                        "ElectronicMail": [
+                                            {
+                                                "_": "NA"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "PaymentMeans": [
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "06"
+                            }
+                        ]
+                    },
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "04"
+                            }
+                        ]
+                    },
+                    {
+                        "PaymentMeansCode": [
+                            {
+                                "_": "01"
+                            }
+                        ]
+                    }
+                ],
+                "AllowanceCharge": [
+                    {
+                        "ChargeIndicator": [
+                            {
+                                "_": true
+                            }
+                        ],
+                        "AllowanceChargeReason": [
+                            {
+                                "_": "Service charge"
+                            }
+                        ],
+                        "Amount": [
+                            {
+                                "_": 111.64,
+                                "currencyID": "MYR"
+                            }
+                        ]
+                    }
+                ],
+                "TaxTotal": [
+                    {
+                        "TaxAmount": [
+                            {
+                                "_": 93.36,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxSubtotal": [
+                            {
+                                "TaxableAmount": [
+                                    {
+                                        "_": 1555.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxAmount": [
+                                    {
+                                        "_": 93.36,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "Percent": [
+                                    {
+                                        "_": 6.0
+                                    }
+                                ],
+                                "TaxCategory": [
+                                    {
+                                        "ID": [
+                                            {
+                                                "_": "02"
+                                            }
+                                        ],
+                                        "TaxScheme": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "OTH",
+                                                        "schemeID": "UN/ECE 5153",
+                                                        "schemeAgencyID": "6"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "LegalMonetaryTotal": [
+                    {
+                        "LineExtensionAmount": [
+                            {
+                                "_": 1444.26,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxExclusiveAmount": [
+                            {
+                                "_": 1555.9,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxInclusiveAmount": [
+                            {
+                                "_": 1649.26,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "AllowanceTotalAmount": [
+                            {
+                                "_": 0.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "ChargeTotalAmount": [
+                            {
+                                "_": 111.64,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableRoundingAmount": [
+                            {
+                                "_": -0.14,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "PayableAmount": [
+                            {
+                                "_": 1649.12,
+                                "currencyID": "MYR"
+                            }
+                        ]
+                    }
+                ],
+                "InvoiceLine": [
+                    {
+                        "ID": [
+                            {
+                                "_": "1"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 45.9,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 3.03,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 50.49,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 3.03,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-10-31: T2-0088"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 45.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 45.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "2"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 461.9,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 29.15,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 485.74,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 29.15,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-03: T1-0001, T1-0003, T1-0005, T1-0007, T1-0009, T1-0011, T1-0013, T1-0015, T1-0017, T1-0019, T1-0021, T1-0023, T1-0025, T1-0027, T1-0029, T1-0031, T1-0033, T1-0035, T1-0037, T1-0039, T1-0041, T1-0043, T1-0045, T1-0047, T1-0049, T1-0051, T1-0053, T1-0055, T1-0057, T1-0059, T1-0061"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 461.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 461.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "3"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 190.0,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 11.97,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 199.55,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 11.97,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-03: T1-0063, T1-0065, T1-0067, T1-0069, T1-0071, T1-0073, T1-0075, T1-0077, T1-0079, T1-0081"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 190.0,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 190.0,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "4"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 139.24,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "AllowanceCharge": [
+                            {
+                                "ChargeIndicator": [
+                                    {
+                                        "_": false
+                                    }
+                                ],
+                                "AllowanceChargeReason": [
+                                    {
+                                        "_": "Discount"
+                                    }
+                                ],
+                                "Amount": [
+                                    {
+                                        "_": 2.36,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 9.2,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 153.16,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 9.2,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-03: T2-0001–T2-0006"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 141.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 141.6,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "5"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 597.32,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 39.42,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 657.06,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 39.42,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-28: T1-0419–T1-0421, T1-0425"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 597.32,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 597.32,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "ID": [
+                            {
+                                "_": "6"
+                            }
+                        ],
+                        "InvoicedQuantity": [
+                            {
+                                "_": 1,
+                                "unitCode": "C62"
+                            }
+                        ],
+                        "LineExtensionAmount": [
+                            {
+                                "_": 9.9,
+                                "currencyID": "MYR"
+                            }
+                        ],
+                        "TaxTotal": [
+                            {
+                                "TaxAmount": [
+                                    {
+                                        "_": 0.59,
+                                        "currencyID": "MYR"
+                                    }
+                                ],
+                                "TaxSubtotal": [
+                                    {
+                                        "TaxableAmount": [
+                                            {
+                                                "_": 9.9,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "TaxAmount": [
+                                            {
+                                                "_": 0.59,
+                                                "currencyID": "MYR"
+                                            }
+                                        ],
+                                        "Percent": [
+                                            {
+                                                "_": 6.0
+                                            }
+                                        ],
+                                        "TaxCategory": [
+                                            {
+                                                "ID": [
+                                                    {
+                                                        "_": "02"
+                                                    }
+                                                ],
+                                                "TaxScheme": [
+                                                    {
+                                                        "ID": [
+                                                            {
+                                                                "_": "OTH",
+                                                                "schemeID": "UN/ECE 5153",
+                                                                "schemeAgencyID": "6"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Item": [
+                            {
+                                "CommodityClassification": [
+                                    {
+                                        "ItemClassificationCode": [
+                                            {
+                                                "_": "004",
+                                                "listID": "CLASS"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "Description": [
+                                    {
+                                        "_": "Receipts 2026-11-28: T2-0012"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Price": [
+                            {
+                                "PriceAmount": [
+                                    {
+                                        "_": 9.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ],
+                        "ItemPriceExtension": [
+                            {
+                                "Amount": [
+                                    {
+                                        "_": 9.9,
+                                        "currencyID": "MYR"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

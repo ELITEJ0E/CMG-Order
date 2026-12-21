@@ -1,0 +1,382 @@
+{
+  "description": "A dine-in bill split equally in two and paid part by part, one split cleared, and a split by the amount.",
+  "commands": [
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004001",
+      "sequence": 1,
+      "type": "BusinessDayOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{manager}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "open_business_day"
+      },
+      "payload": {
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004002",
+      "sequence": 2,
+      "type": "StaffClockedIn",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "clock_entry_id": "0193b000-0000-7000-8000-000004f10001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004003",
+      "sequence": 3,
+      "type": "DrawerOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": {
+        "staff_id": "{{manager}}",
+        "permission": "add_float"
+      },
+      "payload": {
+        "drawer_session_id": "0193b000-0000-7000-8000-000004f00001",
+        "business_date": "{{today}}",
+        "opening_float": 30000
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004004",
+      "sequence": 4,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "type": "dine_in",
+        "number": 1,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T2}}",
+        "guests": 2
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004005",
+      "sequence": 5,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000004b00001",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          },
+          {
+            "line_id": "0193b000-0000-7000-8000-000004b00002",
+            "item_id": "{{item:SID-001}}",
+            "item_code": "SID-001",
+            "category_id": "{{category:SIDES}}",
+            "name": "Regular Fries",
+            "item_price": 750,
+            "quantity": 2,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 3220,
+          "discount": 0,
+          "net": 3220,
+          "service_charge": 322,
+          "tax": 213,
+          "total": 3755
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004006",
+      "sequence": 6,
+      "type": "SplitSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "split_id": "0193b000-0000-7000-8000-000004e10001",
+        "mode": "equal",
+        "parts": [
+          {
+            "part_id": "0193b000-0000-7000-8000-000004e20001",
+            "amount": 1877,
+            "lines": [],
+            "bill": null
+          },
+          {
+            "part_id": "0193b000-0000-7000-8000-000004e20002",
+            "amount": 1878,
+            "lines": [],
+            "bill": null
+          }
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004007",
+      "sequence": 7,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "payment_id": "0193b000-0000-7000-8000-000004d00001",
+        "tender": "cash",
+        "amount": 1877,
+        "rounding": -2,
+        "received": 20000,
+        "offline": false,
+        "reason": null,
+        "provider": null,
+        "provider_name": null,
+        "approval_code": null,
+        "trace_number": null,
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": "0193b000-0000-7000-8000-000004e20001",
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004008",
+      "sequence": 8,
+      "type": "PaymentTaken",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "payment_id": "0193b000-0000-7000-8000-000004d00002",
+        "tender": "card",
+        "amount": 1878,
+        "rounding": 0,
+        "received": null,
+        "offline": false,
+        "reason": null,
+        "provider": "visa",
+        "provider_name": "Visa",
+        "approval_code": "482914",
+        "trace_number": "000419",
+        "reference": null,
+        "business_date": "{{today}}",
+        "part_id": "0193b000-0000-7000-8000-000004e20002",
+        "receipt_token": null
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004009",
+      "sequence": 9,
+      "type": "RoundSent",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "round_id": "0193b000-0000-7000-8000-000004c00001",
+        "line_ids": [
+          "0193b000-0000-7000-8000-000004b00001",
+          "0193b000-0000-7000-8000-000004b00002"
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004010",
+      "sequence": 10,
+      "type": "OrderCompleted",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00001",
+        "bill": {
+          "gross": 3220,
+          "discount": 0,
+          "net": 3220,
+          "service_charge": 322,
+          "tax": 213,
+          "total": 3755
+        },
+        "receipt_token": "6f1c2a9d0b7e4c3f8a5d1e2b00040001",
+        "business_date": "{{today}}"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004011",
+      "sequence": 11,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00002",
+        "type": "dine_in",
+        "number": 2,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T3}}",
+        "guests": 4
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004012",
+      "sequence": 12,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00002",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000004b00003",
+            "item_id": "{{item:BUR-002}}",
+            "item_code": "BUR-002",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Smoky BBQ Beef Burger",
+            "item_price": 2040,
+            "quantity": 1,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 2040,
+          "discount": 0,
+          "net": 2040,
+          "service_charge": 204,
+          "tax": 135,
+          "total": 2379
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004013",
+      "sequence": 13,
+      "type": "SplitSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00002",
+        "split_id": "0193b000-0000-7000-8000-000004e10002",
+        "mode": "equal",
+        "parts": [
+          {
+            "part_id": "0193b000-0000-7000-8000-000004e20003",
+            "amount": 793,
+            "lines": [],
+            "bill": null
+          },
+          {
+            "part_id": "0193b000-0000-7000-8000-000004e20004",
+            "amount": 793,
+            "lines": [],
+            "bill": null
+          },
+          {
+            "part_id": "0193b000-0000-7000-8000-000004e20005",
+            "amount": 793,
+            "lines": [],
+            "bill": null
+          }
+        ]
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004014",
+      "sequence": 14,
+      "type": "SplitCleared",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00002",
+        "split_id": "0193b000-0000-7000-8000-000004e10002"
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004015",
+      "sequence": 15,
+      "type": "OrderOpened",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00003",
+        "type": "dine_in",
+        "number": 3,
+        "business_date": "{{today}}",
+        "table_id": "{{table:T4}}",
+        "guests": 4
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004016",
+      "sequence": 16,
+      "type": "LinesAdded",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00003",
+        "lines": [
+          {
+            "line_id": "0193b000-0000-7000-8000-000004b00004",
+            "item_id": "{{item:BUR-001}}",
+            "item_code": "BUR-001",
+            "category_id": "{{category:BURGERS}}",
+            "name": "Classic Beef Burger",
+            "item_price": 1720,
+            "quantity": 2,
+            "options": [],
+            "note": "",
+            "takeaway": false
+          }
+        ],
+        "bill": {
+          "gross": 3440,
+          "discount": 0,
+          "net": 3440,
+          "service_charge": 344,
+          "tax": 227,
+          "total": 4011
+        }
+      }
+    },
+    {
+      "command_id": "0193d000-0000-7000-8000-000000004017",
+      "sequence": 17,
+      "type": "SplitSet",
+      "occurred_at": "{{now}}",
+      "staff_id": "{{staff}}",
+      "approval": null,
+      "payload": {
+        "order_id": "0193b000-0000-7000-8000-000004a00003",
+        "split_id": "0193b000-0000-7000-8000-000004e10003",
+        "mode": "amount",
+        "parts": []
+      }
+    }
+  ],
+  "flags": []
+}

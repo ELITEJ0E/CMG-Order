@@ -1,0 +1,611 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://pos.genie.test/contracts/sync/order.schema.json",
+    "title": "POS sync: order",
+    "description": "An order as the change feed carries it and the reducer answers it (ADR-050). Amounts in sen. A table's state is derived from the open orders on it, never sent: free with none, billed when each has bill_printed_at, seated otherwise.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "outlet_id",
+        "counter_id",
+        "device_id",
+        "type",
+        "number",
+        "display_number",
+        "business_date",
+        "closed_business_date",
+        "status",
+        "note",
+        "lines",
+        "discounts",
+        "payments",
+        "bill",
+        "server_bill",
+        "flags",
+        "cancel_reason",
+        "void_reason",
+        "receipt_token",
+        "receipts",
+        "refunds",
+        "split",
+        "member",
+        "tax_invoice",
+        "training_session_id",
+        "table_id",
+        "guests",
+        "seated_at",
+        "rounds",
+        "bill_printed_at",
+        "bill_printed_by",
+        "merged_into",
+        "opened_by",
+        "opened_at",
+        "held_at",
+        "closed_at",
+        "closed_by",
+        "changed_at",
+        "revision"
+    ],
+    "properties": {
+        "id": {
+            "$ref": "definitions.schema.json#/$defs/uuid7"
+        },
+        "outlet_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "counter_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "device_id": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "type": {
+            "enum": [
+                "dine_in",
+                "takeaway",
+                "delivery"
+            ]
+        },
+        "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99999999
+        },
+        "display_number": {
+            "type": "string",
+            "pattern": "^(TR-)?[A-Z]{1,4}\\d{1,3}-\\d{4,}$",
+            "description": "{prefix}{counter number}-{number, at least 4 digits}: T1-0421; TR-… on the tablet's practice orders only, in their own series: TR-T1-0001."
+        },
+        "business_date": {
+            "$ref": "definitions.schema.json#/$defs/business_date",
+            "description": "The business day it was opened under: its number is the counter's for that day."
+        },
+        "closed_business_date": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/business_date"
+                }
+            ],
+            "description": "The business day it was completed or cancelled under: the day whose reports count it. Null while open or held."
+        },
+        "status": {
+            "enum": [
+                "open",
+                "held",
+                "completed",
+                "cancelled",
+                "voided",
+                "partially_refunded",
+                "refunded",
+                "merged"
+            ],
+            "description": "merged: a table's order whose lines, rounds and discounts went to another table's order (OrdersMerged, merged_into); no sale of its own."
+        },
+        "note": {
+            "type": "string",
+            "description": "The order note (OrderNoteSet sets at most 500 characters); a merge keeps both tables' notes, one per line, so it may be longer."
+        },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "id",
+                    "item_id",
+                    "item_code",
+                    "category_id",
+                    "name",
+                    "item_price",
+                    "unit_price",
+                    "quantity",
+                    "options",
+                    "note",
+                    "takeaway",
+                    "status",
+                    "discount_id",
+                    "round_id",
+                    "void_reason"
+                ],
+                "properties": {
+                    "id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid7"
+                    },
+                    "item_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "item_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "category_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "item_price": {
+                        "$ref": "definitions.schema.json#/$defs/sen"
+                    },
+                    "unit_price": {
+                        "$ref": "definitions.schema.json#/$defs/sen",
+                        "description": "item_price plus each option's price times its quantity."
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 999
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "definitions.schema.json#/$defs/sold_option"
+                        }
+                    },
+                    "note": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "takeaway": {
+                        "type": "boolean"
+                    },
+                    "status": {
+                        "enum": [
+                            "unsent",
+                            "sent",
+                            "served",
+                            "voided"
+                        ],
+                        "description": "unsent until RoundSent; served once its round is ready or collected (RoundStatusSet); voided (LineVoided) stays on the order, off the bill."
+                    },
+                    "discount_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid"
+                            }
+                        ],
+                        "description": "The item discount pinned to the line (DiscountApplied with its line_id), or null."
+                    },
+                    "round_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid7"
+                            }
+                        ],
+                        "description": "The kitchen round the line was sent in; null while unsent."
+                    },
+                    "void_reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 200,
+                        "description": "A voided line's void reason (its text)."
+                    }
+                }
+            }
+        },
+        "discounts": {
+            "type": "array",
+            "description": "Catalogue discounts applied, as sold (B6), in the order applied; one bill discount at most.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "discount_id",
+                    "code",
+                    "name",
+                    "level",
+                    "percent_bp",
+                    "amount",
+                    "cap",
+                    "category_id",
+                    "taken",
+                    "line_id"
+                ],
+                "properties": {
+                    "discount_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "level": {
+                        "enum": [
+                            "bill",
+                            "item"
+                        ]
+                    },
+                    "percent_bp": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 10000
+                    },
+                    "amount": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/sen"
+                            }
+                        ],
+                        "description": "A flat discount, in sen."
+                    },
+                    "cap": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/sen"
+                            }
+                        ],
+                        "description": "A percentage's cap, in sen."
+                    },
+                    "category_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid"
+                            }
+                        ],
+                        "description": "An item discount's category."
+                    },
+                    "taken": {
+                        "$ref": "definitions.schema.json#/$defs/sen",
+                        "description": "What it takes off the bill as the order stands (B2's BillCalculator)."
+                    },
+                    "line_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid7"
+                            }
+                        ],
+                        "description": "The line an item discount comes off; null for a bill discount, or an item discount with no line of its category."
+                    }
+                }
+            }
+        },
+        "payments": {
+            "type": "array",
+            "description": "Payments taken (B6), final once taken, in the order taken. On a split bill each names its part (B10).",
+            "items": {
+                "$ref": "definitions.schema.json#/$defs/payment"
+            }
+        },
+        "bill": {
+            "$ref": "definitions.schema.json#/$defs/bill",
+            "description": "The device's figures, as the till showed them: the order's figures."
+        },
+        "server_bill": {
+            "$ref": "definitions.schema.json#/$defs/bill",
+            "description": "The server's working of the same lines (flag bill_differs when they differ)."
+        },
+        "flags": {
+            "$ref": "definitions.schema.json#/$defs/flags"
+        },
+        "cancel_reason": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 200
+        },
+        "void_reason": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "maxLength": 200,
+            "description": "A voided order's void reason (its text)."
+        },
+        "receipt_token": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/receipt_token"
+                }
+            ],
+            "description": "Its e-receipt, /r/{token}: made by the device in OrderCompleted; null before, or when another order had it."
+        },
+        "receipts": {
+            "type": "array",
+            "description": "Receipts asked for (ReceiptRequested), without any email address: the order's own once it is paid, or one payment's (payment_id, B10), at any time.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "kind",
+                    "staff_id",
+                    "requested_at",
+                    "command_id",
+                    "payment_id"
+                ],
+                "properties": {
+                    "kind": {
+                        "enum": [
+                            "print",
+                            "email",
+                            "qr"
+                        ]
+                    },
+                    "staff_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "requested_at": {
+                        "$ref": "definitions.schema.json#/$defs/utc"
+                    },
+                    "command_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid7"
+                    },
+                    "payment_id": {
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "definitions.schema.json#/$defs/uuid7"
+                            }
+                        ],
+                        "description": "The payment whose receipt it is; null for the order's own."
+                    }
+                }
+            }
+        },
+        "refunds": {
+            "type": "array",
+            "description": "Refunds made since it was paid (B8), or payments paid back at the checkout (B10), final once made, in the order made.",
+            "items": {
+                "$ref": "definitions.schema.json#/$defs/refund"
+            }
+        },
+        "split": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/split"
+                }
+            ],
+            "description": "The bill split (B10); null when it is paid as one."
+        },
+        "member": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/member"
+                }
+            ],
+            "description": "The member it earns for (B11), linked or captured by command; null for none. Never a phone, a name or an email."
+        },
+        "tax_invoice": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/tax_invoice"
+                }
+            ],
+            "description": "The full tax invoice asked for on it (B14a); null for none. One per order from the till; never the buyer."
+        },
+        "training_session_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "The training session a practice order was rung in, on the tablet only (B15r): its own number series (display_number TR-T1-0001), never sent. Null on every document the server holds or sends."
+        },
+        "table_id": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ],
+            "description": "The table a dine-in order is at (the outlet's, from the catalogue's floor); null for a takeaway."
+        },
+        "guests": {
+            "type": [
+                "integer",
+                "null"
+            ],
+            "minimum": 1,
+            "maximum": 9999,
+            "description": "Guests at the table: summed on a merge. Null for a takeaway."
+        },
+        "seated_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ],
+            "description": "When the table was seated (OrderOpened or OrderSeated); the earlier of the two after a merge."
+        },
+        "rounds": {
+            "type": "array",
+            "description": "Kitchen rounds sent (RoundSent): a table's, or a takeaway's with its payment, in the order sent; they only append. Each sent line names its round.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "id",
+                    "sent_at",
+                    "sent_by",
+                    "device_id",
+                    "status",
+                    "status_at"
+                ],
+                "properties": {
+                    "id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid7"
+                    },
+                    "sent_at": {
+                        "$ref": "definitions.schema.json#/$defs/utc"
+                    },
+                    "sent_by": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "device_id": {
+                        "$ref": "definitions.schema.json#/$defs/uuid"
+                    },
+                    "status": {
+                        "enum": [
+                            "new",
+                            "preparing",
+                            "ready",
+                            "collected"
+                        ],
+                        "description": "Its kitchen status on the Queue (RoundStatusSet), forward only but for the Undo after collected (RoundUncollected); ready and collected serve its sent lines."
+                    },
+                    "status_at": {
+                        "$ref": "definitions.schema.json#/$defs/utc",
+                        "description": "When it reached its status: sent_at while new."
+                    }
+                }
+            }
+        },
+        "bill_printed_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ],
+            "description": "The table's Bill state: when the bill was last printed (BillPrinted). Cleared by any command that changes the bill."
+        },
+        "bill_printed_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ],
+            "description": "Who printed the bill; null with bill_printed_at."
+        },
+        "merged_into": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid7"
+                }
+            ],
+            "description": "The order a merged order went into; null otherwise."
+        },
+        "opened_by": {
+            "$ref": "definitions.schema.json#/$defs/uuid"
+        },
+        "opened_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "held_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "closed_at": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/utc"
+                }
+            ]
+        },
+        "closed_by": {
+            "oneOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "definitions.schema.json#/$defs/uuid"
+                }
+            ],
+            "description": "Who cancelled or completed it."
+        },
+        "changed_at": {
+            "$ref": "definitions.schema.json#/$defs/utc"
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "Commands applied to it."
+        }
+    }
+}

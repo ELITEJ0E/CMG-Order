@@ -1,0 +1,148 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "laravel/blank-vue-starter-kit",
+    "type": "project",
+    "description": "The skeleton application for the Laravel framework.",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/genie-auth"
+        },
+        {
+            "type": "path",
+            "url": "../../packages/genie-export"
+        },
+        {
+            "type": "path",
+            "url": "../../packages/genie-period"
+        },
+        {
+            "type": "path",
+            "url": "../../tools/tenant-generator/core"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "dedoc/scramble": "^0.13.49",
+        "devium/toml": "^1.1",
+        "genie/auth": "^0.1",
+        "genie/export": "^0.1",
+        "genie/period": "^0.1",
+        "inertiajs/inertia-laravel": "^3.1",
+        "laravel/fortify": "^1.36",
+        "laravel/framework": "^13.30",
+        "laravel/octane": "^2.28",
+        "laravel/tinker": "^3.0",
+        "laravel/wayfinder": "^0.1.14",
+        "league/flysystem-aws-s3-v3": "^3.35",
+        "openspout/openspout": "^5.14",
+        "spatie/laravel-data": "^4.23",
+        "spatie/laravel-typescript-transformer": "^3.3"
+    },
+    "require-dev": {
+        "egyjs/dbml-to-laravel": "^2.1",
+        "fakerphp/faker": "^1.24",
+        "fruitcake/laravel-debugbar": "^4.3",
+        "genie/tenant-generator-core": "^0.1",
+        "laravel/boost": "^2.4",
+        "laravel/breeze": "^2.4",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "laravel/sail": "^1.53",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9.3",
+        "opis/json-schema": "^2.4",
+        "pestphp/pest": "^4.7",
+        "pestphp/pest-plugin-stressless": "^4.0",
+        "symfony/yaml": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Genie\\Testing\\": "../../packages/testing/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "pnpm install",
+            "pnpm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "pnpm exec concurrently -c \"#93c5fd,#86efac,#fde68a,#a5f3fc,#fb7185,#fdba74\" \"php artisan serve --host=localhost --no-reload\" \"php artisan queue:listen --tries=1 --timeout=700\" \"php artisan queue:listen daily-brief --timeout=0\" \"php artisan queue:listen exports --timeout=0\" \"php artisan pail --timeout=0\" \"pnpm run dev\" --names=server,queue,brief,export,logs,vite --kill-others"
+        ],
+        "lint": [
+            "pint --parallel"
+        ],
+        "lint:check": [
+            "pint --parallel --test"
+        ],
+        "ci:check": [
+            "Composer\\Config::disableProcessTimeout",
+            "pnpm run lint:check",
+            "pnpm run format:check",
+            "pnpm run types:check",
+            "@test"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@lint:check",
+            "@php artisan test --parallel"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        },
+        "pest": {
+            "plugins": [
+                "Genie\\Testing\\ParallelProcesses"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable"
+}

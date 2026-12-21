@@ -1,0 +1,47 @@
+{
+    "name": "genie/tenant-generator",
+    "description": "The Tenant generator's CLI: generates a Demo Tenant from an Archetype, and verifies one.",
+    "type": "project",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "./core"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "genie/tenant-generator-core": "^0.1",
+        "laravel-zero/foundation": "^13.23",
+        "laravel-zero/framework": "^13.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.30.4",
+        "mockery/mockery": "^1.6.12",
+        "pestphp/pest": "^4.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "bin": ["tenant-generator"]
+}

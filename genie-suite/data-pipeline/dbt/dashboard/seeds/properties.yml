@@ -1,0 +1,582 @@
+version: 2
+
+seeds:
+  - name: seed_eios_value_maps
+    description: >
+      EIOS source-value remapping only (source → mapped_value). UI labels for
+      channel/order_type live in seed_eios_value_displays; outlet display names
+      in seed_outlets → dim_outlets.display_name. Intermediate strips
+      _now/_timed into order_type; schedule fidelity stays on source_order_type.
+    config:
+      column_types:
+        map_type: text
+        source_value: text
+        mapped_value: text
+    columns:
+      - name: map_type
+        description: Mapping family — channel, order_type, or order_status.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['channel', 'order_type', 'order_status']
+      - name: source_value
+        description: Raw EIOS source value (e.g. GRAB, DELIVERY NOW).
+        tests:
+          - not_null
+      - name: mapped_value
+        description: >
+          Remapped fine alias (e.g. grab, delivery_now). Order types are
+          schedule-stripped into order_type after this remap.
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - map_type
+              - source_value
+
+  - name: seed_eios_hh_value_maps
+    description: >
+      EIOS HH source-value remapping only (source → mapped_value). Separate from
+      MK seed_eios_value_maps. source_value is HH raw (channel display name,
+      service_type name, order_status). order_status includes cancellation
+      values for mart_daily_order_cancellations_by_outlet when source emits them.
+    config:
+      column_types:
+        map_type: text
+        source_value: text
+        mapped_value: text
+    columns:
+      - name: map_type
+        description: Mapping family — channel, order_type, or order_status.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['channel', 'order_type', 'order_status']
+      - name: source_value
+        description: Raw HH source value (e.g. POS, DINE_IN).
+        tests:
+          - not_null
+      - name: mapped_value
+        description: Remapped fine alias for HH source values.
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - map_type
+              - source_value
+
+  - name: seed_eios_value_displays
+    description: >
+      Curated UI labels for remapped channel and order_type aliases (canonical
+      grain: grab, delivery — schedule already stripped for order_type). Feeds
+      dim_eios_value_aliases and eios_display lookups on facts/marts. Separate
+      from seed_eios_value_maps (remap only) and seed_outlets (outlet names).
+    config:
+      column_types:
+        map_type: text
+        alias: text
+        display_value: text
+    columns:
+      - name: map_type
+        description: channel or order_type.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['channel', 'order_type']
+      - name: alias
+        description: Canonical filter id (e.g. grab, delivery).
+        tests:
+          - not_null
+      - name: display_value
+        description: UI label (e.g. GrabFood, Delivery).
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - map_type
+              - alias
+
+  - name: seed_outlets
+    description: >
+      Curated Madam Kwans outlet display names and override_region (Malaysian
+      state / federal territory labels such as KL, SELANGOR). Joined to
+      stg_eios_outlets on outlet_name in int_outlet_display_aliases to resolve
+      source_outlet_id. No tenant_id column — applies to every matching outlet
+      name. Source of truth for dim_outlets.display_name and override_region.
+    config:
+      column_types:
+        outlet_name: text
+        display_name: text
+        override_region: text
+    columns:
+      - name: outlet_name
+        description: POS / database StoreName (match key).
+        tests:
+          - not_null
+          - unique
+      - name: display_name
+        description: Curated outlet label (ALL CAPS as final casing).
+        tests:
+          - not_null
+      - name: override_region
+        description: >
+          Dashboard grouping / alias scope label (e.g. KL, SELANGOR). Not an
+          EIOS source_region_id — EIOS region columns stay separate.
+        tests:
+          - not_null
+
+  - name: seed_eios_hh_outlets
+    description: >
+      HH counterpart to seed_outlets: curated store display_name,
+      region_name (POS commercial Region stand-in), postcode (mst_store
+      has no zip), and opening_time / closing_time (mst_store has no
+      open/close clock).
+      override_region is not on this seed — HH leaves
+      dim_outlets.override_region null. mst_store has no StoreRegion master.
+      Joined in int_outlet_display_aliases to stg_eios_hh_outlets on
+      outlet_name, and for region_name only to Demo Tenants' stg_genie_outlets
+      (the Hungry House Demo). See data-pipeline/docs/HH_EIOS_SEED_SUBSTITUTES.md.
+    config:
+      column_types:
+        outlet_name: text
+        display_name: text
+        region_name: text
+        postcode: text
+        opening_time: text
+        closing_time: text
+    columns:
+      - name: outlet_name
+        description: POS store_name (match key).
+        tests:
+          - not_null
+          - unique
+      - name: display_name
+        description: Curated outlet label.
+        tests:
+          - not_null
+      - name: region_name
+        description: >
+          POS commercial Region stand-in (Central, South, North, East Coast,
+          East Malaysia). Lands on dim_outlets.region_name when source
+          StoreRegion is missing. Not override_region.
+        tests:
+          - not_null
+      - name: postcode
+        description: >
+          Five-digit Malaysian postcode stand-in for mst_store zip. Lands on
+          dim_outlets.outlet_zip and joins seed_my_postcodes for geo.
+        tests:
+          - not_null
+      - name: opening_time
+        description: >
+          Local open clock as HH:MM. Pair with closing_time; overnight when
+          closing_time < opening_time (e.g. drive-thru 07:00 / 01:00). Not
+          wired into dim_outlets yet — lookup for clock reshape / ops copy.
+        tests:
+          - not_null
+      - name: closing_time
+        description: >
+          Local close clock as HH:MM. May be next-day relative to opening_time.
+        tests:
+          - not_null
+
+
+  - name: seed_eios_hh_item_classes
+    description: >
+      HH mix band (Food, Beverage, Dessert, Merchandise) by sold item_code.
+      Joined in stg_eios_hh_products. Not source category_name or item_type.
+      Menu Category / Sub-Category come from mst_category parent_id, not this
+      seed. See data-pipeline/docs/HH_EIOS_SEED_SUBSTITUTES.md.
+    config:
+      column_types:
+        item_code: text
+        item_name: text
+        item_class: text
+    columns:
+      - name: item_code
+        description: Sold line product code (mst_item.item_code).
+        tests:
+          - not_null
+          - unique
+      - name: item_class
+        description: Mix band for menu performance.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Food', 'Beverage', 'Dessert', 'Merchandise']
+
+  - name: seed_eios_hh_item_unit_costs
+    description: >
+      HH-only SCD2 Ideal Unit Cost book (ADR-015). One RM cost per sold
+      item_code, effective_from inclusive and effective_to exclusive (null =
+      open). Joined as-of business_date on order lines; not Food Cost.
+    config:
+      column_types:
+        item_code: text
+        item_name: text
+        effective_from: date
+        effective_to: date
+        ideal_unit_cost: numeric
+    columns:
+      - name: item_code
+        description: Sold line product code (txn_order_item.item_code).
+        tests:
+          - not_null
+      - name: effective_from
+        tests:
+          - not_null
+      - name: ideal_unit_cost
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - item_code
+              - effective_from
+
+  - name: seed_my_postcodes
+    description: >
+      Malaysian postcode centroids used as the guaranteed floor for outlet
+      geolocation. Derived from GeoNames postal codes (CC BY 4.0) —
+      https://www.geonames.org/. One row per postcode; when GeoNames has
+      multiple places for a postcode, the highest-accuracy row is kept.
+    config:
+      column_types:
+        postcode: text
+        place_name: text
+        state_name: text
+        state_code: text
+        latitude: numeric(9,6)
+        longitude: numeric(9,6)
+        map_pane: text
+    columns:
+      - name: postcode
+        description: Five-digit Malaysian postcode.
+        tests:
+          - unique
+          - not_null
+      - name: latitude
+        tests:
+          - not_null
+      - name: longitude
+        tests:
+          - not_null
+      - name: map_pane
+        description: peninsular or borneo, derived from state.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['peninsular', 'borneo']
+
+  - name: seed_performance_targets
+    description: >
+      Tenant operating targets for Performance summary vs target. Business
+      input — not derived from transaction history. cadence = weekly today.
+      Laravel prorates sales_amount to the selected window (weekly × days / 7);
+      rate metrics (gross_margin_pct, food_cost_pct, avg_bill_size) use
+      target_value as-is. Tenants without a row get an empty scorecard.
+    config:
+      column_types:
+        tenant_id: bigint
+        metric: text
+        cadence: text
+        target_value: numeric
+        higher_better: boolean
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: metric
+        description: >
+          Target metric key. sales_amount = tenant net sales (RM, weekly,
+          prorated). gross_margin_pct / food_cost_pct are theoretical Ideal
+          Food Cost rates (same book as the Gross margin KPI). avg_bill_size
+          is net sales per order.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['sales_amount', 'gross_margin_pct', 'food_cost_pct', 'avg_bill_size']
+      - name: cadence
+        description: How target_value is expressed (weekly only for now).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['weekly']
+      - name: target_value
+        description: >
+          Weekly RM for sales_amount; percentage points for *_pct; RM per
+          order for avg_bill_size.
+        tests:
+          - not_null
+      - name: higher_better
+        description: True when beating the target is good (sales); false for cost metrics.
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - metric
+
+  - name: seed_eios_hh_promo_campaigns
+    description: >
+      HH demo promotion campaign catalog (18 PRO-* rows from business sheet).
+      Used by int_hh_synthetic_campaign_attribution to stamp coupon_name on
+      orders with txn_order.promo_discount > 0. Not POS promo_campaign masters.
+      Retire when order-level promo FK or redemption facts exist.
+    config:
+      column_types:
+        campaign_code: text
+        campaign_name: text
+        start_date: date
+        end_date: date
+        status: text
+        eligible_channels: text
+        eligible_order_types: text
+        days_of_week: text
+        start_time: time
+        end_time: time
+        is_monetary: boolean
+    columns:
+      - name: campaign_code
+        tests:
+          - not_null
+          - unique
+      - name: campaign_name
+        tests:
+          - not_null
+      - name: start_date
+        tests:
+          - not_null
+      - name: end_date
+        tests:
+          - not_null
+      - name: eligible_channels
+        description: Pipe-separated canonical channel aliases (seed_eios_hh_value_maps).
+        tests:
+          - not_null
+      - name: eligible_order_types
+        description: Pipe-separated canonical order_type aliases after eios_order_type_group.
+        tests:
+          - not_null
+      - name: is_monetary
+        description: False skips overlay (e.g. loyalty points-only promos).
+        tests:
+          - not_null
+
+  - name: seed_eios_hh_customer_segments
+    description: >
+      HH demo customer segment catalog (30 SEG-* rows from business sheet).
+      Reference definitions only — segments overlap by design and a member can
+      qualify for several. pct_of_member_base, indicative_members, and
+      behavioural averages are indicative planning numbers for the demo, not
+      computed from membership or transaction facts. Not wired into any mart
+      until a consumer exists. Retire when a real CDP or computed assignment
+      model exists.
+    config:
+      column_types:
+        segment_code: text
+        segment_name: text
+        segment_type: text
+        definition: text
+        qualifying_rule: text
+        primary_day_part: text
+        typical_channels: text
+        typical_categories: text
+        pct_of_member_base: numeric
+        indicative_members: integer
+        avg_order_value: numeric
+        visits_per_month: numeric
+        avg_basket_items: numeric
+        recommended_action: text
+        status: text
+    columns:
+      - name: segment_code
+        description: Stable segment id (SEG-001 … SEG-030).
+        tests:
+          - not_null
+          - unique
+      - name: segment_name
+        tests:
+          - not_null
+      - name: segment_type
+        tests:
+          - not_null
+      - name: definition
+        tests:
+          - not_null
+      - name: qualifying_rule
+        description: Indicative qualifying rule text — not enforced in SQL.
+        tests:
+          - not_null
+      - name: typical_channels
+        description: >
+          Pipe-separated canonical channel aliases where applicable
+          (seed_eios_hh_value_maps); lifecycle segments may use non-order
+          channels (e.g. email|push).
+        tests:
+          - not_null
+      - name: typical_categories
+        description: Pipe-separated menu category labels; Mixed or — when N/A.
+        tests:
+          - not_null
+      - name: pct_of_member_base
+        description: Indicative share of member base (planning number).
+        tests:
+          - not_null
+      - name: indicative_members
+        description: Indicative member count (planning number).
+        tests:
+          - not_null
+      - name: recommended_action
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Active']
+
+  - name: seed_eios_hh_loyalty_rewards
+    description: >
+      HH-only Loyalty Rewards Catalogue. Programme reward master: code, business
+      type, points price, T&C, eligible tiers, redemption channels, validity,
+      kind, cost basis, optional menu item for Ideal Unit Cost, voucher face
+      value. Item face_value is filled from price-tier-1 item_variant_price in
+      dim_hh_loyalty_rewards when blank here. redemption_channels uses
+      pipe-separated canonical aliases from seed_eios_hh_value_maps (the
+      Mini Program maps to mobile_web).
+    config:
+      column_types:
+        reward_code: text
+        reward_name: text
+        reward_type: text
+        points_price: integer
+        terms: text
+        eligible_tiers: text
+        redemption_channels: text
+        validity: text
+        kind: text
+        cost_basis: text
+        cost_item_code: text
+        face_value: numeric
+    columns:
+      - name: reward_code
+        tests:
+          - not_null
+          - unique
+      - name: reward_name
+        tests:
+          - not_null
+      - name: reward_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Welcome Reward', 'Birthday Reward', 'Points Redemption', 'Points Booster']
+      - name: points_price
+        tests:
+          - not_null
+      - name: terms
+        tests:
+          - not_null
+      - name: eligible_tiers
+        tests:
+          - not_null
+      - name: redemption_channels
+        tests:
+          - not_null
+      - name: validity
+        tests:
+          - not_null
+      - name: kind
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['voucher', 'free_item', 'earn_boost']
+      - name: cost_basis
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['face_value', 'item_unit_cost', 'none']
+
+  - name: seed_eios_hh_loyalty_tiers
+    description: >
+      HH loyalty membership-tier ladder (rank, 12-month points qualification,
+      equivalent annual spend, points earn rate, benefits, validity, enrolment
+      channels). Join grain is tier_name = dim_customers.membership_tier.
+      points_earn_per_rm is the rate point-earning rules should use (points
+      per RM1 spend). enrolment_channels uses pipe-separated canonical aliases
+      from seed_eios_hh_value_maps (the Mini Program maps to mobile_web).
+      benefits is the cumulative entitlement list for that tier, pipe-
+      separated. Not a member-assignment fact and not tier-change history.
+      Retire when HH lands a real membership-tier master.
+    config:
+      column_types:
+        tier_name: text
+        tier_rank: integer
+        qualification_points_12m: integer
+        equivalent_annual_spend_rm: numeric
+        points_earn_per_rm: numeric
+        benefits: text
+        validity_months: integer
+        enrolment_channels: text
+    columns:
+      - name: tier_name
+        description: >
+          Programme tier label. Join to dim_customers.membership_tier
+          (current snapshot, not a historical band).
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM']
+      - name: tier_rank
+        description: Ladder order, 1 = lowest.
+        tests:
+          - not_null
+          - unique
+      - name: qualification_points_12m
+        description: Points required in a rolling 12 months to hold this tier.
+        tests:
+          - not_null
+      - name: equivalent_annual_spend_rm
+        description: RM spend that maps to qualification_points_12m at 1:1.
+        tests:
+          - not_null
+      - name: points_earn_per_rm
+        description: Points awarded per RM1 spend at this tier.
+        tests:
+          - not_null
+      - name: benefits
+        description: Cumulative pipe-separated entitlements at this tier.
+        tests:
+          - not_null
+      - name: validity_months
+        description: How long a qualified tier is held before re-evaluation.
+        tests:
+          - not_null
+      - name: enrolment_channels
+        description: >
+          Pipe-separated canonical channel aliases
+          (seed_eios_hh_value_maps) where this tier can enrol or be serviced.
+        tests:
+          - not_null

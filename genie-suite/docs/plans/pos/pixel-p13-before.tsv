@@ -1,0 +1,7 @@
+golden	reference	worst_gap	regions_over_2px	differing_cells	ink_mismatches	one_sided_regions
+f04_order_history	f04-order-history.png	42	69	2738	103	61
+f05_refund_reason	f05-refund-an-order.png	37	49	2278	127	47
+f11_history_filters	f11-order-history-filters-active.png	30	31	2115	116	77
+f12_history_no_results	f12-order-history-no-results.png	30	8	541	57	2
+f13_order_detail	f13-order-history-order-detail.png	42	51	2219	141	52
+t17_order_detail	f13-order-history-order-detail.png	42	51	2219	141	52

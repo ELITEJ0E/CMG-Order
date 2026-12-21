@@ -1,0 +1,770 @@
+version: 2
+
+models:
+  - name: dim_eios_value_aliases
+    description: >
+      Curated alias → display label from seed_eios_value_displays. Remap is
+      seed_eios_value_maps; outlet display is seed_outlets → dim_outlets.
+      Filter contract: id = alias, label = display_value.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - map_type
+              - alias
+    columns:
+      - name: map_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['channel', 'order_type']
+      - name: alias
+        description: Canonical filter id (e.g. grab, delivery).
+        tests:
+          - not_null
+      - name: display_value
+        description: Curated UI label (e.g. GrabFood, Delivery).
+        tests:
+          - not_null
+
+  - name: fct_orders
+    tests:
+      # Enforces the canonical order grain independently of the surrogate hash.
+      # data_source_id is required: source_order_id is only unique within a
+      # (source, outlet, day), so two of a tenant's data sources can otherwise
+      # collide and silently overwrite on merge. See ADR-004.
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - data_source_id
+            - business_date
+            - source_outlet_id
+            - source_order_id
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: data_source_id
+        tests:
+          - not_null
+      - name: source_order_id
+        tests:
+          - not_null
+      - name: channel
+        description: Fine channel alias (store, grab, mobile, mobile_web, app).
+      - name: channel_display
+        description: >
+          Channel UI label from seed_eios_value_displays (via eios_channel_display).
+          Outlet labels use dim_outlets.display_name / seed_outlets.
+      - name: order_type
+        description: >
+          Canonical order type after remap + schedule strip (delivery, dinein,
+          pickup, takeaway). Raw scheduled source stays on source_order_type.
+      - name: order_type_display
+        description: >
+          Order-type UI label from seed_eios_value_displays
+          (via eios_order_type_display).
+      - name: coupon_amount
+        description: >
+          Header-level coupon discount from ORT_COUPON_AMT (MK). HH eios_hh:
+          demo overlay sets this to txn_order.promo_discount when
+          int_hh_synthetic_campaign_attribution matches a seed campaign; null
+          when promo_discount is null/zero or no campaign matches. Not inferred
+          from promo_campaign masters.
+      - name: coupon_name
+        description: >
+          Normalized coupon identifier from ORT_COUPON_NAME (MK). HH eios_hh:
+          demo overlay from seed_eios_hh_promo_campaigns when promo_discount > 0
+          and eligibility matches; null otherwise. Retire overlay when POS has
+          order-level promo FK or redemption facts.
+      - name: source_user_id
+        description: >
+          Source-specific user or customer identifier. MK eios: ORT_USERID (not a
+          Customer master FK). HH eios_hh: txn_order.customer_id cast to text;
+          join to dim_customers on (data_source_id, source_user_id) =
+          (data_source_id, source_customer_id). Null for walk-in HH orders.
+      - name: customer_phone
+        description: Customer phone from ORT_TEL. Treat as PII.
+      - name: service_charge_amount
+        description: >
+          Service charge on the order. HH eios_hh: txn_order.service_charge via
+          stg_eios_hh_orders. MK eios: ORT_TAX1 (ORT_TAX2 is tax_amount).
+      - name: submitted_at
+        description: >
+          Order submitted/accepted timestamp. HH eios_hh: txn_order.submitted_at
+          (fallback created_at in staging). MK eios: null — no multi-stage clocks.
+      - name: kitchen_at
+        description: >
+          Kitchen / makeline start. HH eios_hh only; null for MK.
+      - name: ready_at
+        description: >
+          Food-ready timestamp. HH eios_hh only; null for MK.
+      - name: completed_at
+        description: >
+          Order completed / closed. HH eios_hh only; null for MK. On dine-in this
+          span from ready_at includes customer eating — not Serve Time.
+
+  - name: fct_loyalty_points
+    description: >
+      One row per loyalty points transaction (collect and/or redeem) from the
+      mp_api loyalty_points_report source (MK). HH uses fct_hh_order_loyalty_points
+      instead. No member-identity resolution attempted — see
+      mart_daily_loyalty_points.sql / mart_monthly_loyalty_points.sql for the
+      tenant-level marts built on top, and dim_customers.loyalty_points for the
+      separate current-balance concept ("points liability").
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - points_event_id
+    columns:
+      - name: points_event_id
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        description: transaction_at::date — the mart grain column.
+        tests:
+          - not_null
+
+  - name: fct_hh_order_loyalty_points
+    description: >
+      HH synthetic per-order loyalty points fact from
+      int_hh_synthetic_order_loyalty_points. One row per complete member order
+      with earn and/or redeem. is_synthetic = true — not POS truth. Retire when
+      HH POS carries earn/redeem + order_id.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - points_event_id
+    columns:
+      - name: points_event_id
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: business_date
+        description: ordered_at::date — the mart grain column.
+        tests:
+          - not_null
+      - name: is_synthetic
+        description: Always true — demo overlay, not POS truth.
+
+  - name: dim_customers
+    description: >
+      POS guest records from sources with a customer master (HH mst_customer today).
+      MK eios has no customer master; do not join MK source_user_id here. HH
+      membership_tier is the latest trailing-12-month spend band from
+      int_hh_synthetic_member_tiers (POS snapshot if the member has no overlay
+      row). HH loyalty_points is reconstructed from
+      int_hh_synthetic_order_loyalty_points (flow wins over
+      mst_customer.loyalty_points); members with no ledger events get 0.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - data_source_id
+            - source_customer_id
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: data_source_id
+        tests:
+          - not_null
+      - name: source_customer_id
+        tests:
+          - not_null
+      - name: phone
+        description: Customer phone from source. Treat as PII.
+      - name: normalized_phone
+        description: Malaysian-normalized phone for optional Customer ↔ Member matching.
+      - name: loyalty_points
+        description: >
+          HH: reconstructed balance from int_hh_synthetic_order_loyalty_points
+          (Σ collected − Σ redeemed; 0 if no events). Powers "points liability
+          by tier" (Loyalty > Rewards). MK: POS snapshot from source.
+      - name: membership_tier
+        description: >
+          HH: latest as-of spend band from int_hh_synthetic_member_tiers
+          (trailing 12-month payable vs equivalent_annual_spend_rm); POS
+          mst_customer.membership_tier when the member has no overlay row.
+
+  - name: dim_members
+    description: >
+      One row per identified Member resolved across dim_customers and
+      dim_loyalty_members. Walk-ins are not Members. See ADR-013.
+    columns:
+      - name: member_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: joined_at
+        description: >
+          Earliest source enrolment date for the Member. HH: mst_customer.joined_at.
+          MK: loyalty_member_list.enrollDate. Min across phone-merged sources.
+
+  - name: dim_loyalty_members
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - data_source_id
+            - source_account_id
+    columns:
+      - name: member_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: data_source_id
+        tests:
+          - not_null
+      - name: source_account_id
+        tests:
+          - not_null
+      - name: contact_no
+        description: Loyalty member phone from payload contactNo. Treat as PII.
+      - name: normalized_contact_no
+        description: Malaysian-normalized contact number for joining to order customer_phone at query time.
+      - name: enrolled_at
+        description: >
+          Loyalty enrolment timestamp from loyalty_member_list payload enrollDate.
+
+  - name: fct_order_items
+    tests:
+      # Line grain: same source discriminator rule as fct_orders, plus the line
+      # sequence and line_rank tie-breaker minted in int_order_items_canonical.
+      # See ADR-004.
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - data_source_id
+            - business_date
+            - source_outlet_id
+            - source_order_id
+            - source_line_seq
+            - source_line_sub_seq
+            - line_rank
+    columns:
+      - name: order_item_key
+        tests:
+          - unique
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: order_key
+        tests:
+          - not_null
+      - name: recipe_key
+        description: FK to dim_recipes for MK lines (ADR-005). Null for HH (ADR-015 seed path) and when MK recipe is unmatched or ambiguous.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_recipes')
+                field: recipe_key
+      - name: ideal_unit_cost
+        description: >
+          MK: recursively recipe-exploded cost (ADR-005). HH: RM from
+          seed_eios_hh_item_unit_costs as-of business_date (ADR-015). Null when
+          unmatched.
+      - name: ideal_food_cost
+        description: Line Ideal Food Cost (ideal_unit_cost × quantity). Null when ideal_unit_cost is null.
+      - name: ideal_cost_complete
+        description: >
+          MK: every active BOM leaf priced. HH: seed book covers item_code and
+          business_date. False when unmatched.
+      - name: gross_profit
+        description: gross_amount minus ideal_food_cost. Null when ideal_food_cost is null. May overstate profit when ideal_cost_complete is false.
+
+  - name: dim_outlets
+    description: >
+      Outlet dimension. refs dim_outlet_geo so `+mart_*` builds the geo
+      view Laravel and mask-prepare require; coordinates are not stored here.
+    columns:
+      - name: outlet_key
+        tests:
+          - unique
+          - not_null
+      - name: display_name
+        description: >
+          Outlet label for UI / AI — curated override from seed_outlets
+          (via int_outlet_display_aliases) else raw outlet_name. Never null.
+        tests:
+          - not_null
+      - name: override_region
+        description: >
+          Curated Malaysian state / federal territory label from seed_outlets
+          (e.g. KL, SELANGOR) for dashboard grouping. Null when unmatched.
+          Distinct from EIOS source_region_id / region_name / region_code.
+      - name: outlet_code
+        description: EIOS StoreAbb — short outlet code carried for human-readable keys.
+      - name: start_operation_date
+        description: Calendar date the store began operating (EIOS StoreStartOperationDate). Used for SSSG maturity eligibility.
+      - name: stop_operation_date
+        description: Calendar date the store stopped operating (EIOS StoreStopOperationDate). Null when still open. Used for SSSG eligibility.
+
+  - name: dim_outlet_geo
+    description: >
+      Resolved outlet coordinates. Step 1 resolves from the Malaysian postcode
+      centroid seed only; a geocoder tier will be added later via coalesce without
+      changing consumers. Materialised as a view so future human overrides would
+      appear immediately. dim_outlets refs this model so `+mart_*` builds it
+      for Laravel / mask-prepare; this SQL must not ref dim_outlets (cycle).
+    columns:
+      - name: outlet_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_outlets')
+                field: outlet_key
+      - name: latitude
+        description: WGS84 latitude. Null when the outlet postcode does not resolve.
+        tests:
+          - not_null:
+              name: active_outlets_have_latitude
+              config:
+                # StoreActive lands as varchar; do not use `is true` (Postgres rejects it).
+                where: "lower(coalesce(outlet_status::text, '')) in ('true', '1', 't', 'y', 'yes')"
+      - name: longitude
+        description: WGS84 longitude. Null when the outlet postcode does not resolve.
+        tests:
+          - not_null:
+              name: active_outlets_have_longitude
+              config:
+                where: "lower(coalesce(outlet_status::text, '')) in ('true', '1', 't', 'y', 'yes')"
+      - name: geo_source
+        description: postcode_centroid today; geocoder / manual later.
+      - name: geo_precision
+        description: postcode today; rooftop / street / locality later.
+      - name: map_pane
+        description: peninsular or borneo — derived from postcode state, never hand-entered.
+
+  - name: dim_products
+    description: >
+      Product dimension at PRODUCT_ID grain (EIOS PK). Order items / recipes
+      resolve PRODUCT_CODE → one row via products_by_code CTE
+      (ORDER BY UPD_DATE DESC). recipe_key is a current master-data pointer
+      (one active Recipe per source_product_code). Ideal Unit Cost is not
+      stored here — it is period-dependent on fct_order_items (ADR-005 / ADR-015).
+    columns:
+      - name: product_key
+        tests:
+          - unique
+          - not_null
+      - name: source_product_id
+        tests:
+          - not_null
+      - name: display_name
+        description: >
+          Menu-item label — raw product_name today (no category/menu curated
+          seed). Never null.
+        tests:
+          - not_null
+      - name: category_display_name
+        description: >
+          Category label. HH: mst_category root (parent_id is null). MK: source
+          category_name. Never null.
+        tests:
+          - not_null
+      - name: item_class
+        description: >
+          Curated HH mix band (Food, Beverage, Dessert, Merchandise) from
+          seed_eios_hh_item_classes, joined on item_code. Null for MK and for
+          HH products with no seed row. Not source category_name or item_type.
+      - name: source_product_subcategory
+        description: >
+          Menu Sub-Category. MK: ORT_PRODUCT.PRODUCT_SUB. HH: mst_category
+          name when mst_item.category_id has parent_id; null when the item
+          sits on a root category.
+      - name: recipe_key
+        description: >
+          Resolved active Recipe for this product's source_product_code.
+          Null when no active recipe exists or more than one matches.
+  - name: dim_menu_combos
+    description: >
+      Combo definitions resolved to their sellable product (mst_combo_header.
+      item_id → dim_products), plus menu-definition metadata (bundle_price,
+      combo_type, is_active, slot_count from mst_combo_slot). HH/eios_hh
+      only — mk/eios has no combo/bundle concept anywhere in this pipeline.
+      Timeless (a menu-structure snapshot, not a period-grain fact): combo
+      sales performance is read off the already-live mart_daily/monthly_menu_
+      performance_by_outlet by joining on product_id at query time (see
+      MenuMetricsQuery::comboPerformance()), not duplicated here.
+    columns:
+      - name: product_id
+        description: source_product_code — joins to mart_daily/monthly_menu_performance_by_outlet.product_id.
+        tests:
+          - unique
+          - not_null
+      - name: combo_id
+        tests:
+          - not_null
+      - name: bundle_price
+        description: Listed/menu price for the combo (mst_combo_header.bundle_price) — not the realized average selling price.
+      - name: slot_count
+        description: Distinct mst_combo_slot rows for this combo (e.g. Main/Side/Beverage) — structural complexity, not a sales metric.
+      - name: is_active
+        tests:
+          - not_null
+
+  - name: dim_menu_combo_components
+    description: >
+      Default combo slot items resolved to sellable component products.
+      HH/eios_hh only — one row per combo × default slot item. Timeless
+      menu-structure snapshot read by ProductDetailQuery for combo
+      components (combo SKUs) and featured combos / "Included in"
+      (component SKUs).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - combo_product_id
+              - slot_id
+              - component_product_id
+    columns:
+      - name: combo_product_id
+        description: source_product_code for the combo sellable product.
+        tests:
+          - not_null
+      - name: component_product_id
+        description: source_product_code for the default slot item product.
+        tests:
+          - not_null
+      - name: slot_id
+        tests:
+          - not_null
+      - name: qty
+        description: greatest(slot min_qty, 1).
+        tests:
+          - not_null
+      - name: unit_price
+        description: Lowest sort_order tier list price for the component (nullable).
+
+  - name: dim_product_modifiers
+    description: >
+      Modifier groups and options assigned to each sellable product. HH/eios_hh
+      only — one row per product × modifier option. Timeless menu-structure
+      snapshot read by ProductDetailQuery for the menu item detail right rail.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - product_id
+              - group_id
+              - modifier_id
+    columns:
+      - name: product_id
+        description: source_product_code — joins to dim_products and menu marts.
+        tests:
+          - not_null
+      - name: group_id
+        tests:
+          - not_null
+      - name: modifier_id
+        tests:
+          - not_null
+      - name: flat_upcharge
+        description: Flat upcharge in RM for this modifier option (0 = included).
+
+  - name: dim_product_list_prices
+    description: >
+      Published list prices per product across store tiers and delivery
+      channels. HH/eios_hh only. Collapsed from item_variant_price — one row
+      per (product, tier) for in-store prices plus an optional delivery row.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - product_id
+              - row_kind
+              - tier_id
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+      - name: row_kind
+        description: tier or delivery.
+        tests:
+          - not_null
+      - name: label
+        tests:
+          - not_null
+      - name: price
+        tests:
+          - not_null
+
+  - name: dim_hh_customer_segments
+    description: >
+      HH demo customer segment catalog for Customers › Segments. Sourced from
+      seed_eios_hh_customer_segments — reference definitions only; segments
+      overlap by design; planning stats are indicative demo numbers, not
+      computed from membership facts. Not RFM and not member vs guest. HH
+      tenants only (cross-joined to stg_eios_hh_customers tenant_id).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - segment_code
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: segment_code
+        tests:
+          - not_null
+      - name: segment_name
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Active']
+
+  - name: dim_hh_loyalty_tiers
+    description: >
+      HH loyalty membership-tier ladder for point-earning rules and programme
+      reference. Sourced from seed_eios_hh_loyalty_tiers. Join grain is
+      tier_name = dim_customers.membership_tier (current snapshot — not
+      tier-change history). HH tenants only (cross-joined to
+      stg_eios_hh_customers tenant_id).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - tier_name
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - tier_rank
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: tier_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM']
+      - name: tier_rank
+        tests:
+          - not_null
+      - name: points_earn_per_rm
+        description: Points awarded per RM1 spend. Join key for earn rules.
+        tests:
+          - not_null
+
+  - name: dim_hh_loyalty_rewards
+    description: >
+      HH Loyalty Rewards Catalogue for Loyalty › Rewards. Programme reward
+      master with menu selling price and theoretical redemption cost — not
+      redemption volumes or retention (mart_loyalty_rewards remains deferred).
+      HH tenants only (cross-joined to stg_eios_hh_outlets). Table snapshot
+      (not a view): item face_value uses price-tier-1 item_variant_price at
+      dbt run.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - reward_code
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: reward_code
+        tests:
+          - not_null
+      - name: reward_name
+        tests:
+          - not_null
+      - name: kind
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['voucher', 'free_item', 'earn_boost']
+      - name: reward_type
+        tests:
+          - not_null
+      - name: points_price
+        tests:
+          - not_null
+
+  - name: dim_performance_targets
+    description: >
+      Tenant operating targets for Performance summary vs target. Sourced from
+      seed_performance_targets — business input, not transaction-derived.
+      cadence = weekly; Laravel prorates sales_amount to the selected window.
+      Rate metrics (gross_margin_pct, food_cost_pct, avg_bill_size) are used as-is.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tenant_id
+              - metric
+    columns:
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: metric
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['sales_amount', 'gross_margin_pct', 'food_cost_pct', 'avg_bill_size']
+      - name: cadence
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['weekly']
+      - name: target_value
+        tests:
+          - not_null
+      - name: higher_better
+        tests:
+          - not_null
+
+  - name: dim_regions
+    columns:
+      - name: region_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_inventory_items
+    columns:
+      - name: inventory_item_key
+        tests:
+          - unique
+          - not_null
+      - name: unit_price
+        description: MasterInventory.InventoryUnitPrice for this item. Null when not set in source.
+      - name: cost_per_recipe_uom
+        description: Max active SupplierInventory.CostPerRecipeUOM for this item (recipe UOM). Null when no active priced supplier row exists. Used for Ideal Unit Cost only; actual Food Cost uses ending snapshot unit_price_1 (ADR-006).
+
+  - name: fct_inventory_ending
+    columns:
+      - name: food_cost
+        description: Actual ingredient cost for one inventory item on one outlet-day, computed as (opening + receiving + transfer_in - transfer_out - wastage - ending - staff_meal) × unit_price_1. Null when unit_price_1 is null.
+
+  - name: dim_recipes
+    columns:
+      - name: recipe_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_recipe_components
+    columns:
+      - name: recipe_component_key
+        tests:
+          - unique
+          - not_null
+      - name: recipe_key
+        tests:
+          - not_null
+      - name: inventory_item_key
+        description: FK to dim_inventory_items when RecipeRefType = INVENTORY (priced as recipe_value × cost_per_recipe_uom). Null for BOM components.
+      - name: child_recipe_key
+        description: FK to dim_recipes when RecipeRefType = BOM (nested recipe to explode recursively). Null for INVENTORY components.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_recipes')
+                field: recipe_key
+
+  - name: br_recipe_inventory
+    description: >
+      Exploded Recipe bridge: one row per root recipe × inventory leaf after recursive BOM expansion.
+      Star join surface for Ideal Unit Cost and ingredient analytics.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - recipe_key
+            - inventory_item_key
+    columns:
+      - name: recipe_explosion_key
+        tests:
+          - unique
+          - not_null
+      - name: recipe_key
+        description: FK to dim_recipes (root recipe being exploded).
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_recipes')
+                field: recipe_key
+      - name: inventory_item_key
+        description: FK to dim_inventory_items at the exploded leaf. Null when the path is incomplete.
+      - name: exploded_recipe_value
+        description: Cumulative recipe_value along the BOM path for this leaf.
+      - name: is_incomplete
+        description: True when the path has cycle, dangling nested recipe, unknown ref, or depth cap.
+
+  - name: batch_watermark
+    description: >
+      The watermark: per Tenant, the last business date the batch layer has
+      closed (the newest day in fct_orders). Batch marts hold days up to it,
+      the speed layer days after it. Built last in the nightly job, only when
+      the rest of the build passed.
+    columns:
+      - name: tenant_id
+        tests:
+          - unique
+          - not_null
+      - name: closed_through_date
+        description: Last closed business date; the speed layer starts the day after.
+        tests:
+          - not_null
+
+  - name: fct_speed_orders
+    description: >
+      Speed layer: orders on each Tenant's open business days (after
+      batch_watermark), with fct_orders' columns, recomputed in full from raw on
+      every Sync. Open days change until they close (refunds, voids, unvoids).
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+      - name: updated_at
+        description: When this refresh of the speed layer ran.
+
+  - name: fct_speed_order_items
+    description: >
+      Speed layer: order lines on each Tenant's open business days (after
+      batch_watermark), with fct_order_items' columns and costing, recomputed in
+      full from raw on every Sync, like fct_speed_orders.
+    columns:
+      - name: order_item_key
+        tests:
+          - unique
+          - not_null
+      - name: updated_at
+        description: When this refresh of the speed layer ran.

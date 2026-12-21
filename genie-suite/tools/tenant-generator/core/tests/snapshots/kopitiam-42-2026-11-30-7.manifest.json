@@ -1,0 +1,52 @@
+{
+    "format": "genie.demo-tenant",
+    "format_version": "0.1",
+    "generator": {
+        "name": "tenant-generator",
+        "version": "0.2.0"
+    },
+    "archetype": {
+        "name": "kopitiam",
+        "sha256": "697caa6d721765af41540a87601d037f320736d6d0c7371d6944f3e6bc58e399"
+    },
+    "random_seed": 42,
+    "anchor_date": "2026-11-30",
+    "period": {
+        "from": "2026-11-24",
+        "to": "2026-11-30",
+        "days": 7
+    },
+    "tenant": {
+        "tenant_ref": "kopitiam",
+        "brand_name": "Kopi Lane",
+        "restaurant_type": "kopitiam",
+        "currency": "MYR",
+        "timezone": "Asia/Kuala_Lumpur"
+    },
+    "files": {
+        "outlets": {
+            "path": "outlets.jsonl",
+            "rows": 1,
+            "sha256": "89d328657d190a9e77a81beb0fc1519a755821f58b43da745de5a0ad15bfb0dc"
+        },
+        "menu_items": {
+            "path": "menu_items.jsonl",
+            "rows": 20,
+            "sha256": "4ef00d32a51bd4f45978b478aa89ee4e706cbffaa841b54cd37bdcae80ed0e96"
+        },
+        "customers": {
+            "path": "customers.jsonl",
+            "rows": 400,
+            "sha256": "c20b4d5e8b3b4947cdb5d52b27947d2ff0fbe4fe657415b0489485eadc71f45a"
+        },
+        "orders": {
+            "path": "orders.jsonl",
+            "rows": 1005,
+            "sha256": "92c4399bea89dc55d280e5f9f586ee5723069f58512d9a65547855192a13764c"
+        },
+        "expected": {
+            "path": "expected.json",
+            "sha256": "094b04397bae0060430ab47a93d7d1e046a5b38ab321686cc451fb9682ebe721"
+        }
+    }
+}

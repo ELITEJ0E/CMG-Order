@@ -1,0 +1,273 @@
+Slice 8f, 2026-12-16. Local runs on this checkout; no up, reset or login wrote to dev.
+
+## Before the code: generator (DemoUpTest, RegistryCommandTest, DemoLoginTest)
+  ⨯ it runs every Demo with --all, the next one too when one fails, and… 0.13s  
+  ⨯ it passes with --all when every Demo does, in the Registry's order,… 0.03s  
+  ⨯ it needs no -y with --all in a dry run, which writes nothing         0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--all… 0.03s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--bef… 0.02s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--bef… 0.03s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "--bef… 0.03s  
+  ⨯ it refuses what makes no sense, running nothing with dataset "the f… 2.07s  
+  ⨯ it leaves the Dashboard's Sync and batch build to the nightly with…  0.03s  
+  ⨯ it skips dev's check of the Dashboard with --before-nightly, which…  1.71s  
+  ⨯ it prints an entry as KEY=value lines for bash, resolving yesterday… 0.04s  
+  ⨯ it prints only the names with --names, one a line, in the file's or… 0.01s  
+  ⨯ it takes a name or --names, not both and not neither with dataset "neither"
+  ⨯ it takes a name or --names, not both and not neither with dataset "both"
+  ⨯ it gives staging's Dashboard the same login, the password over stan… 5.18s  
+  ⨯ it leaves the Dashboard alone on dev, in a dry run, when the answer… 5.43s  
+  ⨯ it stops before any write when staging's Dashboard isn't running     3.17s  
+  ⨯ it fails when there is no password to give the Dashboard             1.40s  
+  Tests:    22 failed, 33 passed (191 assertions)
+
+## Before the code: Dashboard (DemoTenantUserTest)
+{"tool":"pest","result":"failed","tests":9,"passed":0,"assertions":15,"duration_ms":1475,"failed":7,"failures":[{"test":
+
+## After: generator CLI suite
+  ✓ it shows every bundled Archetype side by side                        0.13s  
+  ✓ it shows hungry-house's delivery, channels and payments over all or… 0.02s  
+  ✓ it shows the mamak's around-the-clock hours and its after-midnight…  0.02s  
+  ✓ it adds the whole login as the stack's realm file has it, then chan… 7.48s  
+  ✓ it adds the whole login as the stack's realm file has it, then chan… 4.69s  
+  ✓ it never shows a password, in an argument or in its output, even wh… 7.35s  
+  ✓ it never shows a password, in an argument or in its output, even wh… 6.33s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  3.50s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  3.05s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  2.56s  
+  ✓ it adds only the part that is missing, and keeps the rest with its…  2.58s  
+  ✓ it finishes a run that stopped half-way when it is run again         5.16s  
+  ✓ it refuses a password with a control character, which JSON has no p… 2.15s  
+  ✓ it asks no database                                                  1.44s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.09s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.14s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.26s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.12s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.06s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.09s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.33s  
+  ✓ it refuses, before any write, what it could only fix by changing so… 1.49s  
+  ✓ it notes an Organization that differs from the realm file, and leav… 1.14s  
+  ✓ it changes nothing in a dry run, or when the answer is no with data… 6.21s  
+  ✓ it changes nothing in a dry run, or when the answer is no with data… 5.42s  
+  ✓ it gives staging's Dashboard the same login, the password over stan… 5.26s  
+  ✓ it leaves the Dashboard alone on dev, in a dry run, when the answer… 7.56s  
+  ✓ it stops before any write when staging's Dashboard isn't running     2.58s  
+  ✓ it fails when there is no password to give the Dashboard             1.52s  
+  ✓ it refuses on staging when Keycloak's container has no DEMO_TENANT_… 2.24s  
+  ✓ it is the command that up names when the login is missing with ('de… 2.54s  
+  ✓ it is the command that up names when the login is missing with ('co… 4.26s  
+  ✓ it seeds only the Demo named, and checks it with 512 MB              2.82s  
+  ✓ it runs every Demo with --all, the next one too when one fails, and… 3.93s  
+  ✓ it passes with --all when every Demo does, in the Registry's order,… 5.15s  
+  ✓ it needs no -y with --all in a dry run, which writes nothing         4.50s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--all… 0.03s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--all… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--bef… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--bef… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "--bef… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "the f… 0.02s  
+  ✓ it refuses what makes no sense, running nothing with dataset "neith… 0.02s  
+  ✓ it leaves the Dashboard's Sync and batch build to the nightly with…  5.02s  
+  ✓ it skips dev's check of the Dashboard with --before-nightly, which…  2.53s  
+  ✓ it generates a Demo Tenant that verify accepts                       0.07s  
+  ✓ it resolves --anchor=yesterday in the Archetype's time zone          0.04s  
+  ✓ it resolves --anchor=today in the Archetype's time zone              0.03s  
+  ✓ it takes an Archetype by path                                        0.03s  
+  ✓ it refuses a directory that is not empty, unless forced              0.04s  
+  ✓ it refuses a period that starts on or before 2024-12-31, when customers are still joining
+  ✓ it rejects bad input with a clear message with dataset "an unknown Archetype"
+  ✓ it rejects bad input with a clear message with dataset "a malformed anchor"
+  ✓ it rejects bad input with a clear message with dataset "zero days"
+  ✓ it rejects bad input with a clear message with dataset "a seed that is not a number"
+  ✓ it prints an entry as KEY=value lines for bash, resolving yesterday… 0.01s  
+  ✓ it resolves today in the Archetype's time zone
+  ✓ it prints a fixed anchor as written, and with --generate-command only the command that generates the entry
+  ✓ it reads the repo root's Registry by default
+  ✓ it prints only the names with --names, one a line, in the file's order
+  ✓ it takes a name or --names, not both and not neither with dataset "neither"
+  ✓ it takes a name or --names, not both and not neither with dataset "both"
+  ✓ it fails on a name the Registry does not have, listing the ones it has
+  ✓ it prints how a generated Demo Tenant differs from the entry, one l… 0.08s  
+  ✓ it fails with --differences on a directory that holds no Demo Tenant
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  ✓ it has every Registry entry's login and Organization in the realm w… 0.01s  
+  ✓ it fails on a tampered Demo Tenant, listing the reasons              0.04s  
+  ✓ it fails on a directory that holds no Demo Tenant
+  Tests:    72 passed (272 assertions)
+
+## After: core suite
+  Tests:    316 passed (145675 assertions)
+
+## After: Dashboard, DemoTenantTest and DemoTenantUserTest
+{"tool":"pest","result":"passed","tests":21,"passed":21,"assertions":89,"duration_ms":6197}
+
+## After: CDP, DemoTenantSeederTest
+{"tool":"pest","result":"passed","tests":17,"passed":17,"assertions":2635,"duration_ms":6066}
+
+## demo-tenant:user with the core's classes refused by the autoloader
+
+ ERROR Tenant 3 is not a Demo Tenant: their IDs start at 9001. 
+
+## pint --test
+{"tool":"pint","result":"passed"}
+
+## Both units and step 5's block in a throwaway container (its checkout's owner was nobody, hence the warning)
+systemd 252 (252-79.el9_9.1)
+/etc/systemd/system/demo-tenant.service:18: Special user nobody configured, this is not safe!
+verify exit 0
+User=nobody
+ExecStart=/opt/docker/genie-suite/bin/demo-tenant up --all -y --stack compose --before-nightly
+Normalized form: *-*-* 02:00:00 Asia/Kuala_Lumpur
+    Next elapse: Wed 2026-12-16 18:00:00 UTC
+       From now: 8h left
+--- step 5s block that sets PIPELINE_TENANTS (docker faked)
+PIPELINE_TENANTS=1,2,9001,9003
+docker compose up -d runner
+A=1
+B=2
+PIPELINE_TENANTS=1,2,9001,9003
+docker-env-2026-12-16-094214
+
+## Runbook blocks: bash -n
+01.sh ok
+02.sh ok
+03.sh ok
+04.sh ok
+05.sh ok
+06.sh ok
+07.sh ok
+08.sh ok
+09.sh ok
+10.sh ok
+11.sh ok
+12.sh ok
+13.sh ok
+
+## The blocks that call bin/demo-tenant, pasted into one shell that starts in /, fake docker, made-up passwords
+## block 03 done, exit 0, name=kopitiam, in paste
+## block 06 done, exit 0, name=kopitiam, in paste
+## block 09 done, exit 0, name=hungry-house, in paste
+## block 10 done, exit 0, name=hungry-house, in paste
+## block 11 done, exit 0, name=kopitiam, in paste
+## block 12 done, exit 0, name=kopitiam, in paste
+## block 13 done, exit 0, name=kopitiam, in paste
+Dashboard users made:
+{"arguments": ["9001", "Kopi Lane", "demo-kopitiam@genie.test"], "password": "made-up-demo"}
+{"arguments": ["9003", "Hungry House", "demo-hungry-house@genie.test"], "password": "made-up-demo"}
+/private/tmp/claude-502/s/451156139277/scratchpad/paste/out.txt:0
+/private/tmp/claude-502/s/451156139277/scratchpad/paste/fake/arguments.jsonl:0
+
+## up --all -y --stack compose --before-nightly, fake docker
+
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Demo Tenant kopitiam
+
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/kopitiam.toml, and it loads Tenant 9001.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9001 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-kopitiam@genie.test is in an Organization of Tenant 9001.
+
+==> Files: .demo-tenants/kopitiam
+  branch: generate. They are missing: they will be generated, ending 2026-12-16.
+
+==> Plan
+  CDP: branch seed. Tenant 9001 has no orders: the seeder loads the Members and every order in the files, today's in full.
+  Dashboard: no load. --before-nightly leaves it, and pool_1's batch build, to the runner's nightly at 03:00. Tenant 9001 is not built yet.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9001, its Members and every order in the files, today's in full;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+Nothing is loaded into the Dashboard: --before-nightly leaves that, and pool_1's batch build, to the runner's nightly at 03:00.
+And in the volume demo_tenants: .demo-tenants/kopitiam, generated ending 2026-12-16.
+
+==> Files: generating .demo-tenants/kopitiam, ending 2026-12-16
+
+==> CDP: Tenant 9001's Members and every order in the files
+
+==> CDP warehouse: a CDP build
+
+==> Dashboard: Tenant 9001, its login, and schema raw_kopitiam_genie's grants
+  Skipped on --stack compose: bin/demo-tenant login kopitiam --stack compose makes the Tenant row and the login, and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: left to the nightly
+  Sync and batch build skipped: --before-nightly leaves both to the runner's nightly at 03:00.
+
+==> Check: the Dashboard
+  Skipped: --before-nightly loaded nothing into it. The nightly batch build's last step, demo data, checks it.
+
+==> Check: the CDP
+
+==> Signing in
+Dashboard: http://staging.test:8080, as demo-kopitiam@genie.test with DEMO_TENANT_PASSWORD (infra/docker/.env): Overview, sales by hour.
+CDP:       http://staging.test:8082, the same login through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-16. The Dashboard's orders are loaded up to (none yet); --before-nightly leaves the rest, and the build that closes yesterday, to the runner's nightly at 03:00.
+The CDP holds the files' days in full, through 2026-12-16, today's included.
+On a new day: bin/demo-tenant up kopitiam --stack compose again extends both.
+
+==> Demo Tenant hungry-house
+
+==> The Demo image
+  ok: built from this checkout (docker compose --profile demo build --quiet demo; mostly cached).
+
+==> Checking this checkout's stack
+  ok: the runner service runs, its image has tenants/hungry_house.toml, and it loads Tenant 9003.
+  ok: infra/docker/.env and apps/cdp/.env.staging exist.
+  ok: no run of Tenant 9003 (a Sync or a reset), batch build or CDP build is queued or running.
+  ok: demo-hungry-house@genie.test is in an Organization of Tenant 9003.
+
+==> Files: .demo-tenants/hungry-house
+  branch: generate. They are missing: they will be generated, ending 2026-12-16.
+
+==> Plan
+  CDP: branch seed. Tenant 9003 has no orders: the seeder loads the Members and every order in the files, today's in full.
+  Dashboard: no load. --before-nightly leaves it, and pool_1's batch build, to the runner's nightly at 03:00. Tenant 9003 is not built yet.
+
+==> Shared writes
+This writes to the staging stack's databases:
+  - the CDP (genie_cdp, genie_cdp_customer): Tenant 9003, its Members and every order in the files, today's in full;
+  - genie_cdp_warehouse: a CDP build (every Tenant's marts).
+Nothing is loaded into the Dashboard: --before-nightly leaves that, and pool_1's batch build, to the runner's nightly at 03:00.
+And in the volume demo_tenants: .demo-tenants/hungry-house, generated ending 2026-12-16.
+
+==> Files: generating .demo-tenants/hungry-house, ending 2026-12-16
+
+==> CDP: Tenant 9003's Members and every order in the files
+
+==> CDP warehouse: a CDP build
+
+==> Dashboard: Tenant 9003, its login, and schema raw_hungry_house_genie's grants
+  Skipped on --stack compose: bin/demo-tenant login hungry-house --stack compose makes the Tenant row and the login, and warehouse.sql grants every raw schema on each deploy.
+
+==> Dashboard pipeline: left to the nightly
+  Sync and batch build skipped: --before-nightly leaves both to the runner's nightly at 03:00.
+
+==> Check: the Dashboard
+  Skipped: --before-nightly loaded nothing into it. The nightly batch build's last step, demo data, checks it.
+
+==> Check: the CDP
+
+==> Signing in
+Dashboard: http://staging.test:8080, as demo-hungry-house@genie.test with DEMO_TENANT_PASSWORD (infra/docker/.env): Overview, sales by hour.
+CDP:       http://staging.test:8082, the same login through Keycloak: Ordering Habits.
+The Demo runs through 2026-12-16. The Dashboard's orders are loaded up to (none yet); --before-nightly leaves the rest, and the build that closes yesterday, to the runner's nightly at 03:00.
+The CDP holds the files' days in full, through 2026-12-16, today's included.
+On a new day: bin/demo-tenant up hungry-house --stack compose again extends both.
+
+==> Every Demo Tenant
+  ok: kopitiam
+  ok: hungry-house
