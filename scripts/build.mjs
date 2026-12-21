@@ -40,4 +40,6 @@ for (const [path, file] of [
   await mkdir("dist/" + path, { recursive: true });
   await copyFile(file + ".html", "dist/" + path + "/index.html");
 }
-console.log("CMG Order · customer, kitchen and back office built in dist/");
+await rm("public", { recursive: true, force: true });
+await cp("dist", "public", { recursive: true });
+console.log("CMG Order · customer, kitchen and back office built in public/ (with dist/ for the local server).");
