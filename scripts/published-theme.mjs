@@ -7,11 +7,14 @@ const isHex = (value) =>
   typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
 
 export async function publishedTheme(brandId) {
-  if (!brands.some((brand) => brand.id === brandId)) return null;
+  const brand = brands.find((entry) => entry.id === brandId);
+  if (!brand) return null;
   const api = process.env.CMG_BACKOFFICE_API_URL;
   if (!api) return null;
   const aliases = JSON.parse(process.env.CMG_BACKOFFICE_BUSINESSES || "{}");
-  const slug = Object.hasOwn(aliases, brandId) ? aliases[brandId] : brandId;
+  const liveOutlets = JSON.parse(process.env.CMG_GENIE_OUTLETS || "{}");
+  const live = brand.outlets.map((outlet) => liveOutlets[outlet.id]?.business).find(Boolean);
+  const slug = Object.hasOwn(aliases, brandId) ? aliases[brandId] : live || brandId;
   if (!isSlug(slug)) return null;
   const url = new URL(`${api.replace(/\/+$/, "")}/businesses/${slug}`);
   const response = await fetch(url, {

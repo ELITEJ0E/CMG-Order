@@ -1,5 +1,7 @@
 const img = (id) =>
-  id ? "/assets/" + id + ".webp" : "/assets/beely-food-placeholder.svg";
+  /^https?:\/\//i.test(id || "")
+    ? id.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "%3C").replaceAll(">", "%3E")
+    : id ? "/assets/" + id + ".webp" : "/assets/beely-food-placeholder.svg";
 
 const noodles = [
   {

@@ -17,6 +17,7 @@ import { settings, activate, orderTime } from "./catalog.js";
 import { offers, filters, repeat, reorderInfo } from "./sheets.js";
 import { adjust, config, issue, finish } from "./store.js";
 import { kitchenRequest } from "./kitchen-client.js";
+import { genieCart, genieRequest, publishedMenu } from "./genie.js";
 let submitting = false,
   pendingOrder = null;
 import { openVoice } from "./voice-ui.js";
@@ -63,6 +64,78 @@ const money = (value) =>
   );
 const itemById = (id) => menuProducts().find((product) => product.id === id);
 const app = $("#app");
+let genieMode;
+let genieMenuRequest = 0;
+let quoteKey;
+let challenge;
+let authBusy = false;
+
+async function refreshGenieMenu() {
+  if (!genieMode?.enabled || state.genie?.outlet === state.outletId) return;
+  const outlet = state.outletId;
+  const request = ++genieMenuRequest;
+  state.genie = { enabled: true, outlet };
+  quoteKey = null;
+  challenge = null;
+  if (!genieMode.outlets.includes(outlet)) {
+    state.genie.error = "This outlet has no published Genie connection.";
+    return;
+  }
+  try {
+    const [business, menu] = await Promise.all([
+      genieRequest(outlet, "business"),
+      genieRequest(outlet, "menu"),
+    ]);
+    if (request !== genieMenuRequest || state.outletId !== outlet) return;
+    state.genie.catalogue = publishedMenu(business.data, menu.data, genieMode.dummyPayment);
+    state.coupon = null;
+    state.redeemedPoints = 0;
+    state.checkout.slot = "asap";
+    if (!activeBrand().categories.includes(state.category)) state.category = "Popular";
+    render();
+    if (state.genie.catalogue.customers) await refreshGenieMember();
+  } catch (error) {
+    if (request !== genieMenuRequest || state.outletId !== outlet) return;
+    state.genie.error = error.message;
+    render();
+  }
+}
+
+async function refreshGenieMember() {
+  const live = state.genie;
+  try {
+    const data = await genieRequest(state.outletId, "standing");
+    if (state.genie !== live) return;
+    live.member = data.member;
+  } catch (error) {
+    if (state.genie !== live || error.status !== 401) return;
+    live.member = null;
+  }
+  quoteKey = null;
+  render();
+}
+
+async function refreshGenieQuote() {
+  const live = state.genie;
+  if (!live?.catalogue || state.modal !== "checkout" || !state.cart.length || issue())
+    return;
+  const cart = genieCart();
+  const key = JSON.stringify([state.outletId, live.member?.member_id, cart]);
+  if (quoteKey === key) return;
+  quoteKey = key;
+  live.quote = null;
+  live.quoteError = null;
+  try {
+    const { data } = await genieRequest(state.outletId, "quote", cart);
+    if (state.genie !== live || quoteKey !== key) return;
+    live.quote = data;
+    state.redeemedPoints = state.redeemedPoints ? data.points?.offer?.points || 0 : 0;
+  } catch (error) {
+    if (state.genie !== live || quoteKey !== key) return;
+    live.quoteError = error.message;
+  }
+  if (state.modal === "checkout") render();
+}
 
 const paths = {
   sliders:
@@ -225,6 +298,11 @@ function foodCard(product) {
 function cartPanel({ embedded = false } = {}) {
   const count = state.cart.reduce((n, line) => n + line.qty, 0),
     sub = cartSubtotal();
+  if (state.genie?.enabled)
+    return `<section class="cart-card"><header class="cart-header"><h2>Your order</h2><span class="cart-count">${count} items</span></header>
+      <div class="cart-content">${state.cart.map(cartLine).join("") || "<p>Your cart is empty.</p>"}</div>
+      <div class="totals"><div class="total-row"><span>Subtotal</span><b>${money(sub)}</b></div></div>
+      <button class="checkout-button" data-action="checkout" ${!count || issue() ? "disabled" : ""}>Checkout</button></section>`;
   return `<section class="cart-card"><header class="cart-header"><div><h2>${icon("bag", 21)} ${esc(t("cart"))}</h2><p>${esc(activeBrand().name)} · ${state.orderType === "dinein" ? `Table ${state.table}` : state.orderType === "pickup" ? "Takeaway" : "Delivery"}</p></div><span class="cart-count">${count} item${count === 1 ? "" : "s"}</span></header>${state.cart.length ? `<div class="cart-content">${state.cart.map(cartLine).join("")}</div>` : `<div class="cart-empty"><span class="empty-mark">${icon("bag", 23)}</span><strong>${esc(t("empty"))}</strong><p>Add a dish from the menu<br>to start your order.</p></div>`}<div class="coupon"><button class="browse-offers" data-action="offers">${icon("ticket", 17)} View vouchers <span>›</span></button>${state.coupon ? `<div class="coupon-applied"><span>${icon("check", 13)} ${esc(state.coupon.code)} · ${esc(state.coupon.label)}</span><button class="text-action" data-action="remove-coupon">Remove</button></div>` : `<form class="coupon-form" data-form="coupon"><input name="code" aria-label="Promo code" placeholder="Promo or voucher code"><button>APPLY</button></form>`}</div><div class="totals"><div class="total-row"><span>${esc(t("subtotal"))}</span><b>${money(sub)}</b></div>${state.coupon && state.coupon.kind !== "delivery" ? `<div class="total-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(Math.min(sub, discountForDisplay()))}</b></div>` : ""}${state.redeemedPoints ? `<div class="total-row"><span>Rewards redeemed</span><b class="red">− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="total-row"><span>${state.orderType === "delivery" ? "Delivery fee" : "Service fee"}</span><b>${state.orderType === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="total-row final"><span>${esc(t("total"))}</span><b>${money(total())}</b></div></div>${issue() ? `<p class="inline-error">${esc(issue())}</p>` : ""}<button class="checkout-button" data-action="checkout" ${!count || issue() ? "disabled" : ""}>${count ? `${esc(t("continue"))} · ${money(total())}` : "Add items to continue"}</button><div class="payment-note">${icon("check", 11)} &nbsp; You’ll review everything before placing the order</div></section><div class="points-nudge"><span class="points-symbol">${icon("sparkle", 15)}</span><span><b>Earn CMG Rewards</b><small>${Math.floor(total() * appConfig.rewards.pointsPerRm)} points on this order</small></span></div>`;
 }
 function discountForDisplay() {
@@ -249,11 +327,11 @@ function optionSummary(product, options) {
     .join(" · ");
 }
 function cartLine(line, index) {
-  const product = getProduct(line.brandId, line.productId);
+  const product = itemById(line.productId) || getProduct(line.brandId, line.productId);
   return `<div class="cart-line"><img alt="" src="${product ? foodImage(product.image) : ""}"><div><p class="line-name">${esc(line.name)}</p><div class="line-detail">${esc(product ? optionSummary(product, line.options) : "")}${line.note ? ` · Note: ${esc(line.note)}` : ""}</div><div class="line-controls"><button data-action="line-qty" data-index="${index}" data-delta="-1" aria-label="Remove one">−</button><span style="font-size:9px;font-weight:900">${line.qty}</span><button data-action="line-qty" data-index="${index}" data-delta="1" aria-label="Add one">+</button><button class="edit-small" data-action="edit-line" data-index="${index}">Edit</button><button class="edit-small" data-action="remove-line" data-index="${index}">Remove</button></div></div><span class="line-price">${money(line.qty * line.unitPrice)}</span></div>`;
 }
 function checkoutLine(line, index) {
-  const product = getProduct(line.brandId, line.productId);
+  const product = itemById(line.productId) || getProduct(line.brandId, line.productId);
   const details = [
     product ? optionSummary(product, line.options) : "",
     line.note,
@@ -277,6 +355,17 @@ function checkoutLine(line, index) {
   </article>`;
 }
 function checkoutRewards() {
+  if (state.genie?.enabled) {
+    const { catalogue, member, quote } = state.genie;
+    if (!catalogue?.customers) return "";
+    if (!member)
+      return '<section><h3>Rewards</h3><button class="beely-link" data-action="genie-account">Sign in to earn points</button></section>';
+    const offer = quote?.points?.offer;
+    const name = esc(member.points_name?.many || "points");
+    return `<section><h3>Rewards</h3><p>${member.points_available} ${name} available</p>
+      ${offer ? `<button class="beely-rewards" role="switch" aria-checked="${!!state.redeemedPoints}" data-action="redeem-points">Use ${offer.points} ${name} for ${money(offer.discount / 100)} off</button>` : ""}
+      <button class="beely-link" data-action="genie-logout">Sign out</button></section>`;
+  }
   const name = esc(activeBrand().pointsName || "points");
   const value = redeemablePoints();
   const applied = state.redeemedPoints;
@@ -299,16 +388,39 @@ function historyCard(order, index) {
   return `<article class="history-item"><div><strong>${esc(order.brandName)} · ${esc(order.id)}</strong><small>${new Date(order.createdAt).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" })} · ${order.items.length} line${order.items.length === 1 ? "" : "s"} · ${money(order.total)}</small><small>${esc(order.items.map((x) => `${x.qty} × ${x.name}`).join(", "))}</small></div><button class="secondary-button" data-action="track" data-index="${index}">Track · ${esc(order.status)} ›</button><button class="secondary-button" data-action="reorder" data-index="${index}">Order again</button></article>`;
 }
 function rewardsView() {
+  if (state.genie?.enabled)
+    return `${orderContext()}<section class="view-panel"><h1>Rewards</h1>${state.genie.catalogue?.customers
+      ? checkoutRewards()
+      : "<p>Rewards are unavailable at this outlet.</p>"}</section>`;
   const target = appConfig.rewards.redeemEvery,
     canRedeem = state.points >= target;
   return `${orderContext()}<section class="view-panel"><h1>Rewards that feel good.</h1><p class="view-intro">Earn points when you order from any participating CMG brand.</p><div class="rewards-banner"><div><h2>CMG Rewards</h2><p>${state.points < target ? `${target - state.points} more points to redeem RM${appConfig.rewards.redeemValue}.` : "You have enough points for a reward."}</p></div><div class="points-total">${state.points} <span style="font-size:12px">pts</span></div></div><div class="section-head" style="margin-top:22px"><div><h2>Use your points</h2><p>Redeem at checkout on your next order.</p></div></div><div class="reward-tile"><div><strong>RM${appConfig.rewards.redeemValue} off your basket</strong><small>${target} points · Applies at checkout</small></div><button class="secondary-button ${canRedeem ? "red" : ""}" data-action="redeem-points" ${!canRedeem ? "disabled" : ""}>${state.redeemedPoints ? "Added" : "Redeem"}</button></div><div class="reward-tile"><div><strong>Outlet vouchers</strong><small>Check offers for your current basket</small></div><button class="secondary-button" data-action="offers">View offers</button></div></section>`;
 }
 function profileView() {
+  if (state.genie?.enabled) {
+    const member = state.genie.member;
+    return `${orderContext()}<section class="view-panel"><h1>Your profile</h1>${member
+      ? `<p>${esc(member.first_name || "Member")}${member.tier ? " · " + esc(member.tier) : ""}</p><button class="secondary-button" data-action="genie-logout">Sign out</button>`
+      : state.genie.catalogue?.customers
+        ? '<button class="secondary-button" data-action="genie-account">Sign in</button>'
+        : "<p>Guest ordering</p>"}</section>`;
+  }
   const c = state.customer;
   return `${orderContext()}<section class="view-panel"><div class="section-head" style="margin:0 0 4px"><div><h1>Your profile</h1><p class="view-intro">Your details stay on this device in the demo. Guest checkout is always available.</p></div><button class="secondary-button" data-action="account">Edit guest profile</button></div><div class="profile-card"><div class="section-head" style="margin:0 0 14px"><div><h2>Contact details</h2><p>Use these to make checkout quicker.</p></div><span class="status-pill">Guest account</span></div><form data-form="profile" class="form-grid"><div class="form-field"><label for="profile-name">Name</label><input id="profile-name" name="name" value="${esc(c.name)}" placeholder="Your name" autocomplete="name"></div><div class="form-field"><label for="profile-phone">Mobile number</label><input id="profile-phone" name="phone" value="${esc(c.phone)}" placeholder="+60 12 345 6789" autocomplete="tel"></div><div class="form-field full"><label for="profile-email">Email (optional)</label><input id="profile-email" name="email" type="email" value="${esc(c.email)}" placeholder="you@example.com" autocomplete="email"></div><div class="form-field full"><label for="profile-address">Default delivery address</label><input id="profile-address" name="address" value="${esc(c.address)}" placeholder="Building, street and area" autocomplete="street-address"></div><div class="form-field full"><button class="primary-button" style="justify-self:start">Save details</button></div></form></div><div class="settings-card" style="margin-top:13px"><div class="reward-tile"><div><strong>Language</strong><small>Choose the menu display language.</small></div><button class="secondary-button" data-action="language">${state.language === "en" ? "English" : "中文"}</button></div><div class="reward-tile"><div><strong>CMG Rewards balance</strong><small>Points earned across your recent demo orders.</small></div><b style="font-size:11px">${state.points} pts</b></div></div><div style="margin-top:13px"><button class="text-action" data-action="reset-demo">Reset demo data</button></div></section>`;
 }
 function trackingView() {
   const order = currentOrder();
+  if (order?.genie)
+    return `<article class="beely-confirm">
+      <header class="beely-nav"><button data-action="page" data-page="menu" aria-label="Back to menu">${controlIcon("back")}</button><strong>Order received</strong><span></span></header>
+      <div class="beely-confirm-hero"><h1>Order #${esc(order.genie.number)}</h1><span aria-hidden="true">✓</span></div>
+      <p>${order.genie.paid ? "Payment recorded." : "Payment is due at the counter."}</p>
+      <section><h2>${esc(order.outletName)}</h2><p>${order.orderType === "dinein" ? `Table ${order.table}` : "Collect at the counter."}</p></section>
+      <section class="beely-order-summary">
+      ${order.items.map((line) => `<div class="beely-summary-row"><span>${line.qty} × ${esc(line.name)}</span><b>${money(line.qty * line.unitPrice)}</b></div>`).join("")}
+      ${summaryRows(order.subtotal, 0, order.genie.totals.points_discount, order.fee, order.total, "Order total")}
+      <button class="beely-link" data-action="print-summary">Print order summary</button></section>
+      <button class="beely-primary" data-action="page" data-page="menu">Order more</button></article>`;
   if (!order)
     return `<section class="view-panel"><h1>No active order</h1><p class="view-intro">Place a demo order to see its live progress here.</p><button class="primary-button" data-action="page" data-page="menu">Browse menu</button></section>`;
   const stage = [
@@ -403,7 +515,7 @@ function renderContent() {
     const markup = beely
       ? `<main class="beely-app">${mainView()}</main>${
           state.page === "menu" && quantity
-            ? `<div class="beely-bar"><span class="beely-count">${quantity}</span><span>${quantity} ${quantity === 1 ? "item" : "items"} in cart<b>${money(total())}</b></span>
+            ? `<div class="beely-bar"><span class="beely-count">${quantity}</span><span>${quantity} ${quantity === 1 ? "item" : "items"} in cart<b>${state.genie?.enabled ? money(cartSubtotal()) : money(total())}</b></span>
           <button class="beely-primary" data-action="checkout" ${issue() ? "disabled" : ""}>${arrowLabel("Checkout")}</button></div>`
             : ""
         }
@@ -502,6 +614,8 @@ function renderModal() {
       return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}${cartPanel({ embedded: true })}</div></div>`;
     case "account":
       return accountModal();
+    case "genie-account":
+      return genieAccountModal();
     case "help":
       return helpModal();
     default:
@@ -541,8 +655,8 @@ function itemModal() {
       <header class="beely-item-heading"><h2 id="item-title">${esc(p.name)}</h2><b>${money(price)}</b></header>
       <p class="beely-item-description">${esc(p.description)}</p>
       ${(p.options || []).map((group) => optionGroup(p, group)).join("")}
-      <label class="beely-item-note" for="item-note"><b>Special request</b><small>Optional</small></label>
-      <textarea id="item-note" rows="2" placeholder="Any preparation notes?" maxlength="180">${esc(state.itemNote)}</textarea>
+      ${state.genie?.enabled ? "" : `<label class="beely-item-note" for="item-note"><b>Special request</b><small>Optional</small></label>
+      <textarea id="item-note" rows="2" placeholder="Any preparation notes?" maxlength="180">${esc(state.itemNote)}</textarea>`}
       ${validation ? `<p class="beely-item-validation" role="status">${esc(validation)}</p>` : ""}
     </div>`,
     `
@@ -597,6 +711,14 @@ function checkoutModal() {
   const payment = state.checkoutStep === "payment";
   const count = state.cart.reduce((sum, line) => sum + line.qty, 0);
   const discount = state.checkoutStep === "discount";
+  const live = state.genie?.enabled ? state.genie : null;
+  const selectedBill = state.redeemedPoints ? live?.quote?.points?.offer : live?.quote;
+  const totals = selectedBill?.totals;
+  const payments = live
+    ? (live.catalogue?.payments || []).filter((channel) =>
+        state.redeemedPoints ? channel.online || live.quote?.points?.offer?.counter : true)
+    : [{ value: "ewallet", label: "E-wallet" }, { value: "card", label: "Credit or debit card" }];
+  const ready = !live || (totals && (totals.total === 0 || payments.length));
   const stepTitle = payment
     ? "Payment method"
     : discount
@@ -608,16 +730,13 @@ function checkoutModal() {
       <div class="beely-checkout-content">
         ${
           payment
-            ? `<div class="payment-list">${[
-                ["ewallet", "E-wallet"],
-                ["card", "Credit or debit card"],
-              ]
+            ? `<div class="payment-list">${payments
                 .map(
-                  ([id, label]) =>
-                    `<button class="payment-option" aria-pressed="${c.payment === id}" data-action="payment" data-payment="${id}">${label} ${c.payment === id ? "✓" : ""}</button>`,
+                  ({ value, label }) =>
+                    `<button class="payment-option" aria-pressed="${c.payment === value}" data-action="payment" data-payment="${esc(value)}">${esc(label)}${c.payment === value ? " ✓" : ""}</button>`,
                 )
                 .join("")}</div>
-          <p class="beely-demo-note">Demo payment · No charge will be made</p>`
+          ${!live || live.catalogue?.dummyPayment ? '<p class="beely-demo-note">Demo payment · No charge will be made</p>' : ""}`
             : discount
               ? `<form class="beely-discount beely-code-form" data-form="coupon">
               <label for="checkout-code">Enter your discount code</label>
@@ -629,7 +748,7 @@ function checkoutModal() {
               : `
           <div class="beely-store-line"><b>${esc(activeBrand().name)}</b><span>${orderMode(type)}</span></div>
           <div class="beely-review-card"><div><b>${esc(outlet.name)}</b><small>${type === "dinein" ? `Table ${state.table}` : esc(outlet.address)}</small></div>
-            <button class="beely-link" data-action="checkout-settings">Edit</button></div>
+            ${!live || type === "dinein" ? '<button class="beely-link" data-action="checkout-settings">Edit</button>' : ""}</div>
           ${
             type === "delivery"
               ? `<form id="delivery-fields" class="beely-fields">
@@ -648,22 +767,29 @@ function checkoutModal() {
           </form>`
               : ""
           }
-          ${type !== "dinein" ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${scheduleTrigger()}</div>` : ""}
+          ${type !== "dinein" && !live ? `<div class="beely-time"><span>${type === "pickup" ? "Collection time" : "Delivery time"}</span>${scheduleTrigger()}</div>` : ""}
           <section><div class="beely-checkout-heading"><h3>Your order</h3><small>${count} ${count === 1 ? "item" : "items"}</small></div>
             <div class="beely-checkout-items">${state.cart.map(checkoutLine).join("")}</div></section>
           ${checkoutRewards()}
           <section><div class="beely-checkout-heading"><h3>Payment summary</h3></div>
-            <button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : controlIcon("next", 16)}</span></button>
-            <div class="beely-review-card beely-totals" aria-live="polite">${summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
+            ${live ? "" : `<button class="beely-voucher" data-action="checkout-discount"><span>${icon("ticket", 19)} ${state.coupon ? esc(state.coupon.code) : "Add discount code"}</span><span aria-hidden="true">${state.coupon ? "Edit" : controlIcon("next", 16)}</span></button>`}
+            <div class="beely-review-card beely-totals" aria-live="polite">${live
+              ? totals
+                ? summaryRows(totals.subtotal / 100, 0, totals.points_discount, (totals.service_charge + totals.tax) / 100, totals.total / 100, "Total to pay")
+                : live.quoteError
+                  ? `<p>${esc(live.quoteError)}</p><button class="beely-link" data-action="genie-retry-quote">Retry</button>`
+                  : "<p>Getting your total…</p>"
+              : summaryRows(cartSubtotal(), discountForDisplay(), state.redeemedPoints, deliveryFee() + serviceFee(), total(), "Total to pay")}</div>
           </section>`
         }
         ${issue() ? `<p role="status">${esc(issue())}</p>` : ""}
+        ${live && totals?.total > 0 && !payments.length ? "<p>Payment is unavailable at this outlet.</p>" : ""}
       </div>
       ${
         discount
           ? ""
-          : `<footer class="beely-checkout-footer"><div class="beely-bar"><span aria-live="polite">Total to pay<b>${money(total())}</b></span>
-        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count ? "disabled" : ""}>${arrowLabel(payment ? "Pay with demo payment" : "Choose payment method")}</button></div></footer>`
+          : `<footer class="beely-checkout-footer"><div class="beely-bar"><span aria-live="polite">Total to pay<b>${live && !totals ? "—" : money(total())}</b></span>
+        <button class="beely-primary" data-action="${payment ? "place-order" : "choose-payment"}" ${issue() || !count || !ready ? "disabled" : ""}>${arrowLabel(payment ? (live ? "Place order" : "Pay with demo payment") : "Choose payment method")}</button></div></footer>`
       }
     </div></div>`;
 }
@@ -674,6 +800,51 @@ function scheduleTrigger() {
 }
 function accountModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">CMG ORDER</div><h2 class="dialog-title">Keep your favourites close.</h2><p class="dialog-desc">Save your details on this device for quicker checkout.</p><form class="form-grid" data-form="account"><div class="form-field full"><label for="account-name">Your name</label><input id="account-name" name="name" value="${esc(state.customer.name)}" autocomplete="name" placeholder="Your name"></div><div class="form-field full"><label for="account-phone">Mobile number</label><input id="account-phone" name="phone" value="${esc(state.customer.phone)}" autocomplete="tel" placeholder="+60 12 345 6789"></div><div class="form-field full"><button class="primary-button">Continue as guest</button></div></form><p class="field-note">No password or verification code is collected in this prototype.</p></div></div></div>`;
+}
+function genieAccountModal() {
+  const opt = challenge
+    ? '<label for="genie-otp">Verification code</label><input id="genie-otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required>'
+    : '<label for="genie-phone">Mobile number</label><input id="genie-phone" name="phone" type="tel" autocomplete="tel" placeholder="+60123456789" required><label><input type="checkbox" required> I agree to receive marketing by SMS, email and WhatsApp.</label>';
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content">
+    <h2 class="dialog-title">Sign in</h2><form class="form-field" data-form="genie-account">${opt}
+    <button class="primary-button" type="submit">${challenge ? "Verify code" : "Send code"}</button><p role="alert" class="genie-auth-message"></p></form>
+    ${challenge ? '<button class="beely-link" data-action="genie-reset-code">Use a different number</button>' : ""}
+    </div></div></div>`;
+}
+
+async function submitGenieAccount(form) {
+  if (authBusy) return;
+  authBusy = true;
+  const live = state.genie;
+  const data = new FormData(form);
+  const send = form.querySelector('button[type="submit"]');
+  send.disabled = true;
+  try {
+    if (challenge) {
+      const result = await genieRequest(state.outletId, "verify", {
+        challenge_id: challenge,
+        code: data.get("code"),
+      });
+      if (state.genie !== live || state.modal !== "genie-account") return;
+      challenge = null;
+      live.member = result.member;
+      quoteKey = null;
+      handleAction("close", { dataset: {} });
+    } else {
+      let phone = String(data.get("phone")).trim().replace(/[\s()-]/g, "");
+      if (phone.startsWith("0")) phone = "+60" + phone.slice(1);
+      const result = await genieRequest(state.outletId, "code", { phone });
+      if (state.genie !== live || state.modal !== "genie-account") return;
+      challenge = result.challenge_id;
+      render();
+      $("#genie-otp")?.focus();
+    }
+  } catch (error) {
+    form.querySelector(".genie-auth-message").textContent = error.message;
+  } finally {
+    send.disabled = false;
+    authBusy = false;
+  }
 }
 function helpModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">HELP CENTRE</div><h2 class="dialog-title">How can we help?</h2><p class="dialog-desc">For this demo, your basket and order history are saved only in this browser.</p><div class="notice"><strong>Common questions</strong><br>• Need to change a dish? Edit it in your basket before checkout.<br>• Where is my order? Open My orders and tap the order status.<br>• Can I change outlets? Use the outlet selector before starting a new order.<br>• Is payment real? No, all checkout actions are simulated.</div><button class="secondary-button" style="margin-top:12px" data-action="close">Got it</button></div></div></div>`;
@@ -697,6 +868,27 @@ function handleAction(action, button, ev) {
       state.returnToCheckout = true;
       handleAction("order-settings", button, ev);
       break;
+    case "genie-account":
+      challenge = null;
+      state.modal = "genie-account";
+      render();
+      break;
+    case "genie-reset-code":
+      challenge = null;
+      render();
+      break;
+    case "genie-logout":
+      genieRequest(state.outletId, "logout", {}).then(() => {
+        state.genie.member = null;
+        state.redeemedPoints = 0;
+        quoteKey = null;
+        render();
+      }).catch((error) => toast(error.message));
+      break;
+    case "genie-retry-quote":
+      quoteKey = null;
+      render();
+      break;
     case "print-summary":
       window.print();
       break;
@@ -718,7 +910,12 @@ function handleAction(action, button, ev) {
         break;
       }
       state.checkoutStep = "payment";
-      if (!["ewallet", "card"].includes(state.checkout.payment))
+      if (state.genie?.enabled) {
+        const offer = state.genie.quote?.points?.offer;
+        const channels = state.genie.catalogue.payments.filter((channel) =>
+          !state.redeemedPoints || channel.online || offer?.counter);
+        state.checkout.payment = channels[0]?.value || null;
+      } else if (!["ewallet", "card"].includes(state.checkout.payment))
         state.checkout.payment = "ewallet";
       render();
       break;
@@ -837,6 +1034,7 @@ function handleAction(action, button, ev) {
       break;
     case "order-settings":
       if (state.orderType !== "dinein") {
+        if (state.genie?.enabled) break;
         scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
         selectedSchedule = state.checkout.slot;
         state.modal = "schedule";
@@ -1205,7 +1403,7 @@ async function placeDemoOrder() {
     if (note) state.checkout.orderNote = note;
   }
   const draft = makeOrder(false);
-  const key = JSON.stringify({ ...draft, id: null, createdAt: null });
+  const key = JSON.stringify({ ...draft, id: null, createdAt: null, eta: null });
   if (pendingOrder?.key !== key)
     pendingOrder = {
       key,
@@ -1217,10 +1415,35 @@ async function placeDemoOrder() {
   dialog.inert = true;
   $('[data-action="place-order"]').textContent = "Sending order…";
   try {
-    const receipt = await publishOrder(order);
-    order.status = receipt.status;
-    order.kitchenSync = "synced";
-    order.createdAt = receipt.updatedAt;
+    if (state.genie?.enabled) {
+      if (!state.genie.quote) throw new Error("Get a current quote before placing the order.");
+      const { data } = await genieRequest(state.outletId, "order", {
+        ...genieCart(),
+        order_id: order.kitchenId,
+        table: state.orderType === "dinein" ? String(state.table) : null,
+        payment: total() > 0 ? state.checkout.payment : null,
+        points: state.redeemedPoints || undefined,
+        charges: (state.redeemedPoints ? state.genie.quote.points?.offer : state.genie.quote)
+          ?.charges?.map(({ label, amount }) => ({ label, amount: amount / 100 })),
+      });
+      const totalBill = data.totals;
+      Object.assign(order, {
+        id: data.order_id,
+        genie: data,
+        status: data.paid ? "completed" : "received",
+        subtotal: totalBill.subtotal / 100,
+        fee: (totalBill.service_charge + totalBill.tax) / 100,
+        total: totalBill.total / 100,
+        pointsUsed: totalBill.points_discount,
+        kitchenToken: null,
+      });
+      quoteKey = null;
+    } else {
+      const receipt = await publishOrder(order);
+      order.status = receipt.status;
+      order.kitchenSync = "synced";
+      order.createdAt = receipt.updatedAt;
+    }
     finish(order);
     pendingOrder = null;
     state.checkoutStep = null;
@@ -1241,6 +1464,16 @@ async function placeDemoOrder() {
       window.scrollTo(0, 0);
     }
   } catch (error) {
+    if (state.genie?.enabled) {
+      if ([401, 409, 422].includes(error.status)) {
+        state.checkoutStep = null;
+        state.redeemedPoints = 0;
+        quoteKey = null;
+      }
+      render();
+      toast(error.message);
+      return;
+    }
     if (error.status === 400) {
       pendingOrder = null;
       state.checkoutStep = null;
@@ -1296,6 +1529,10 @@ function commitRepeat() {
   toast("Basket updated");
 }
 function submitForm(form) {
+  if (form.dataset.form === "genie-account") {
+    submitGenieAccount(form);
+    return;
+  }
   const data = Object.fromEntries(new FormData(form).entries());
   switch (form.dataset.form) {
     case "coupon": {
@@ -1679,6 +1916,9 @@ let previousModal = null,
   previousCheckoutStep = null,
   focusBack = null;
 function render() {
+  if (genieMode?.enabled && state.genie?.outlet !== state.outletId)
+    void refreshGenieMenu();
+  void refreshGenieQuote();
   if (
     state.preferences &&
     !["order-settings", "schedule"].includes(state.modal)
@@ -1777,6 +2017,7 @@ document.addEventListener("keydown", (e) => {
 });
 let catalogRequest;
 async function refreshCatalog(force = false) {
+  if (genieMode?.enabled) return;
   if (catalogRequest) return catalogRequest;
   catalogRequest = kitchenRequest("catalog")
     .then(({ settings: next }) => {
@@ -1837,7 +2078,13 @@ loadPublishedThemes()
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
   applyBrandTheme(config()?.theme),
 );
-refreshCatalog();
+genieRequest().then((mode) => {
+  genieMode = mode;
+  if (mode.enabled) {
+    void refreshGenieMenu();
+    render();
+  } else refreshCatalog();
+}).catch(() => refreshCatalog());
 const initialCategory = new URLSearchParams(location.search).get("category");
 if (initialCategory && activeBrand().categories.includes(initialCategory))
   state.category = initialCategory;
@@ -1856,7 +2103,7 @@ function kitchenLabel(order) {
 async function refreshKitchen(manual = false, selected = null) {
   const order = selected || currentOrder();
   if (
-    !order?.kitchenId ||
+    !order?.kitchenId || order.genie ||
     kitchenInFlight.has(order.kitchenId) ||
     (order.status === "completed" && !manual)
   )

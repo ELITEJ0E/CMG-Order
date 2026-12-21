@@ -38,6 +38,29 @@ Run **npm ci** followed by **npm start** for development. **npm run build** chec
 - scripts/kitchen-api.mjs handles catalogue, staff access, order submission and status. src/kitchen.js renders the board.
 - EMP-REFERENCE.md separates recovered client details from the new demo API. REVERSE-ENGINEERING.md preserves the earlier reference review.
 
+## Connect a Genie environment
+
+The [Genie Suite source](genie-suite/README.md) includes the CDP, Back Office, Back Office API, POS, and mini program proof of concept. This snapshot is from Genie Suite commit `aa7608e6`, with private staging addresses replaced by documentation addresses and upstream Git history omitted. CMG-Order talks to the Back Office API. Its backend configures the CDP service credentials and links each Business to its CDP Tenant. Follow [the suite setup](genie-suite/README.md) and [CDP integration runbook](genie-suite/docs/plans/full-suite/mp-cdp-deployment.md) for those services. The Back Office and its API have their own database and migrations, so run them separately from the CDP.
+
+Set the API base and map each CMG outlet ID to an existing published Genie Business slug and store code. For example, replace `your-business` and `YOUR-STORE` below with a Business and store you have set up in Genie.
+
+```powershell
+$env:CMG_BACKOFFICE_API_URL = 'http://127.0.0.1:8001/api/v1'
+$env:CMG_BACKOFFICE_PORTAL_URL = 'http://127.0.0.1:8002'
+$env:CMG_GENIE_OUTLETS = '{"nasi-kandar-express-bukit-bintang":{"business":"your-business","store":"YOUR-STORE"}}'
+npm start
+```
+
+With an outlet mapping, CMG-Order loads Genie's published menu and sends checkout quotes and orders to the Back Office API. CDP-enabled Businesses get phone verification, a live points balance, and points redemption where the quote offers it. Pay at counter is available when the store enables it. On a Genie development or staging backend configured with `ORDERS_DUMMY_PAYMENT=true`, set `CMG_GENIE_DUMMY_PAYMENT=1` to show the simulated online payment channels. The connected confirmation uses Genie's order number and paid status. The current Genie storefront API provides no customer kitchen progress or scheduled pickup endpoint. The standalone demo retains those local flows.
+
+For a new local Back Office database, run [the CMG sample seeder](scripts/seed-genie-storefront.php) from the migrated Back Office API app directory. It creates `cmg-nasi-kandar-demo` and store `CMG-BUKIT-BINTANG`. Use those values in the outlet mapping above. For the Docker-based Back Office stack, pipe the seeder into the API container's PHP process from PowerShell:
+
+```powershell
+Get-Content scripts/seed-genie-storefront.php -Raw | docker exec -i backoffice-local-api-1 php
+```
+
+You can also put the storefront settings in a local `.env.local` file before running `npm start`.
+
 The default customer menu uses Nasi Kandar Express, Bukit Bintang, from the Beely reference. The same reference menu is available under its Kopi Hana and Kari House personas.
 
 The included Node server can read the public, published mini theme from Back Office. Configure the API base with its version prefix and the Portal base for uploaded logos. Use a JSON mapping when a demo brand ID differs from the business slug in Back Office.

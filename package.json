@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/build.mjs",
-    "start": "npm run build && node scripts/serve.mjs",
+    "start": "npm run build && node --env-file-if-exists=.env.local scripts/serve.mjs",
     "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
     "demo": "node scripts/serve.mjs"
   },

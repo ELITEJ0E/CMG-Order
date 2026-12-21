@@ -5,5 +5,7 @@ generated_images/
 *.zip
 .codex/
 .cmg/
+.env
+.env.local
 dist/
 /public/

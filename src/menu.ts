@@ -9,9 +9,9 @@ import {
   t,
   config,
 } from "./store.js";
-import { foodImage } from "./data.js";
+import { foodImage, getBrand } from "./data.js";
 type Icon = (key: string, size?: number) => string;
-type Dish = ReturnType<typeof menuProducts>[number] & {
+type Dish = ReturnType<typeof getBrand>["products"][number] & {
   available?: boolean;
   timed?: boolean;
   from?: string;
@@ -26,7 +26,7 @@ const escape = (x: unknown) =>
     .replaceAll('"', "&quot;");
 export function matching() {
   const query = state.query.trim().toLowerCase();
-  let items = menuProducts().filter((p) => {
+  const items = (menuProducts() as Dish[]).filter((p) => {
     const match = [
       p.code,
       p.name,
@@ -118,10 +118,14 @@ export function menu(
   return `<header class="beely-store">
     <div class="beely-logo">${logo ? `<img src="${escape(logo)}" alt="">` : escape(brand.initial)}</div>
     <div class="beely-identity"><h1>${escape(brand.name)}</h1><button data-action="outlets"><span>${escape(outlet.name)}</span>${controlIcon("down", 16)}</button>
-    <button data-action="order-settings" aria-haspopup="dialog"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button></div>
+    ${state.genie?.enabled && state.orderType !== "dinein"
+      ? '<small>As soon as possible</small>'
+      : `<button data-action="order-settings" aria-haspopup="dialog"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button>`}</div>
     <div class="beely-modes" aria-label="Order type">${mode("dinein", "Dine in")}${mode("pickup", "Takeaway")}</div>
   </header>
-  ${state.badLink || !cfg.open || !cfg.methods.includes(state.orderType) ? `<p class="beely-notice">${state.badLink ? "Invalid QR details. Select an outlet." : !cfg.open ? "This outlet has paused orders." : "Choose another order type."}</p>` : ""}
+  ${state.genie?.enabled && !state.genie.catalogue
+    ? `<p class="beely-notice" role="status">${escape(state.genie.error || "Loading menu…")}</p>`
+    : state.badLink || !cfg.open || !cfg.methods.includes(state.orderType) ? `<p class="beely-notice">${state.badLink ? "Invalid QR details. Select an outlet." : !cfg.open ? "This outlet has paused orders." : "This order type is unavailable at this outlet."}</p>` : ""}
   <div class="beely-controls">
     ${picker(
       "menu-category",

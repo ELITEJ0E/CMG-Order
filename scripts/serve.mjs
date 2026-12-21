@@ -1,4 +1,5 @@
 import { publishedTheme } from "./published-theme.mjs";
+import { genieApi } from "./genie-api.mjs";
 import { kitchenApi, kitchenPin } from "./kitchen-api.mjs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
@@ -34,6 +35,8 @@ const server = createServer(async (req, res) => {
       res.end(theme ? JSON.stringify(theme) : undefined);
       return;
     }
+    if (url.pathname === "/api/genie" || url.pathname.startsWith("/api/genie/"))
+      return await genieApi(req, res, url);
     if (url.pathname.startsWith("/api/"))
       return await kitchenApi(req, res, url);
     let pathname = decodeURIComponent(url.pathname);

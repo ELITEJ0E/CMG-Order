@@ -45,6 +45,7 @@ const canRestoreCart =
   saved.outletId === selectedOutlet &&
   (!guestTable || (saved.orderType === "dinein" && saved.table === guestTable));
 export const state = {
+  genie: /** @type {any} */ (null),
   badLink: !!invalidRoute,
   page: resumedOrder ? "tracking" : "menu",
   brandId: urlBrand.id,
@@ -63,7 +64,8 @@ export const state = {
   language: saved.language || "en",
   cart: (canRestoreCart ? saved.cart || [] : []).filter(
     (row) =>
-      row.brandId === urlBrand.id && getProduct(row.brandId, row.productId),
+      row.brandId === urlBrand.id &&
+      (getProduct(row.brandId, row.productId) || /^genie-\d+$/.test(row.productId)),
   ),
   customer: saved.customer || {
     name: "",
@@ -127,10 +129,19 @@ export function persist() {
     localStorage.setItem(KEY, JSON.stringify(payload));
   } catch {}
 }
-export const activeBrand = () => getBrand(state.brandId);
-export const activeOutlet = () =>
-  activeBrand().outlets.find((x) => x.id === state.outletId) ||
-  activeBrand().outlets[0];
+export const activeBrand = () => {
+  const brand = getBrand(state.brandId);
+  const live = state.genie?.catalogue;
+  return live
+    ? { ...brand, name: live.name, products: live.products, categories: ["Popular", ...new Set(live.products.map((item) => item.category))] }
+    : state.genie?.enabled ? { ...brand, products: [] } : brand;
+};
+export const activeOutlet = () => {
+  const brand = activeBrand();
+  const outlet = brand.outlets.find((x) => x.id === state.outletId) || brand.outlets[0];
+  const store = state.genie?.catalogue?.store;
+  return store ? { ...outlet, name: store.name, address: store.address } : outlet;
+};
 export const menuProducts = () => activeBrand().products;
 export function clearCart() {
   state.cart = [];
@@ -319,6 +330,7 @@ export function serviceFee() {
 }
 // Demo points are worth one sen each. Cap redemption at RM10 and at the eligible food subtotal.
 export function redeemablePoints() {
+  if (state.genie?.enabled) return state.genie.quote?.points?.offer?.points || 0;
   return Math.max(
     0,
     Math.min(
@@ -329,6 +341,10 @@ export function redeemablePoints() {
   );
 }
 export function total() {
+  if (state.genie?.enabled) {
+    const quote = state.genie.quote;
+    return ((state.redeemedPoints ? quote?.points?.offer?.totals : quote?.totals)?.total ?? 0) / 100;
+  }
   return Math.max(
     0,
     Math.round(
@@ -341,7 +357,11 @@ export function total() {
     ) / 100,
   );
 }
-export const config = () => settings[state.outletId];
+export const config = () => {
+  const fallback = settings[state.outletId];
+  if (!state.genie?.enabled) return fallback;
+  return { ...fallback, offers: [], methods: state.genie.catalogue?.methods || [] };
+};
 export function validity(code) {
   return dealReason(code, cartSubtotal(), state.orderType, config());
 }
@@ -356,6 +376,7 @@ export function applyCoupon(value) {
   return { ok: true, label: state.coupon.label };
 }
 export function adjust() {
+  if (state.genie?.enabled) return false;
   activate(
     state.outletId,
     orderTime(state.orderType === "dinein" ? "asap" : state.checkout.slot),
@@ -385,6 +406,17 @@ export function adjust() {
 export function issue() {
   if (state.badLink)
     return "Unknown store or table. Select an outlet or scan again.";
+  if (state.genie?.enabled) {
+    if (!state.genie.catalogue) return state.genie.error || "Loading menu…";
+    if (!state.genie.catalogue.methods.includes(state.orderType))
+      return "This order type is unavailable at this outlet.";
+    for (const row of state.cart) {
+      const item = menuProducts().find((product) => product.id === row.productId);
+      if (!item || validateOptions(item, row.options))
+        return "Review or remove " + row.name + " before continuing.";
+    }
+    return "";
+  }
   if (!config().open) return "Orders are paused at this outlet.";
   if (!config().methods.includes(state.orderType))
     return "Choose another order method.";
@@ -443,9 +475,10 @@ export function makeOrder(commit = true) {
 }
 export function finish(order) {
   state.orders.unshift(order);
-  state.points =
-    Math.max(0, state.points - order.pointsUsed) +
-    Math.floor(order.total * appConfig.rewards.pointsPerRm);
+  if (!order.genie)
+    state.points =
+      Math.max(0, state.points - order.pointsUsed) +
+      Math.floor(order.total * appConfig.rewards.pointsPerRm);
   state.cart = [];
   state.coupon = null;
   state.redeemedPoints = 0;
