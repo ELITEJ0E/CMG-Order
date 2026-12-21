@@ -113,12 +113,12 @@ export function menu(
       ? `Table ${state.table}`
       : scheduleLabel(state.checkout.slot);
   const mode = (id: string, label: string) =>
-    `<button data-action="order-type" data-type="${id}" aria-pressed="${state.orderType === id}"
-      ${cfg.methods.includes(id) ? "" : "disabled"}>${label}</button>`;
+    `<span class="beely-mode ${state.orderType === id ? "active" : ""}"
+      ${state.orderType === id ? 'aria-current="true"' : 'aria-disabled="true"'}>${label}</span>`;
   return `<header class="beely-store">
     <div class="beely-logo">${logo ? `<img src="${escape(logo)}" alt="">` : escape(brand.initial)}</div>
     <div class="beely-identity"><h1>${escape(brand.name)}</h1><button data-action="outlets"><span>${escape(outlet.name)}</span>${controlIcon("down", 16)}</button>
-    <button data-action="order-settings"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button></div>
+    <button data-action="order-settings" aria-haspopup="dialog"><span>${escape(when)}${state.orderType === "delivery" ? " · Delivery" : ""}</span>${controlIcon("down", 16)}</button></div>
     <div class="beely-modes" aria-label="Order type">${mode("dinein", "Dine in")}${mode("pickup", "Takeaway")}</div>
   </header>
   ${state.badLink || !cfg.open || !cfg.methods.includes(state.orderType) ? `<p class="beely-notice">${state.badLink ? "Invalid QR details. Select an outlet." : !cfg.open ? "This outlet has paused orders." : "Choose another order type."}</p>` : ""}

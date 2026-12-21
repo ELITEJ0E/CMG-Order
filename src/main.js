@@ -175,7 +175,7 @@ function mobileNav() {
 function orderContext() {
   const type = state.orderType,
     table = state.table;
-  return `<div class="crumb-row"><span class="breadcrumb">CMG Order <span>·</span> ${esc(activeBrand().name)} <span>·</span> ${esc(activeOutlet().name)}</span><div class="crumb-actions"><span class="open-label"><i class="open-dot"></i> ${config().open ? "Taking orders" : "Paused"} · ${esc(activeOutlet().hours)}</span><button class="table-chip" data-action="order-settings">${type === "dinein" ? `${icon("scan", 13)} Table ${table} · ${state.partySize} pax` : type === "pickup" ? `${icon("bag", 13)} Pick-up` : `${icon("pin", 13)} Delivery`} <span class="caret">⌄</span></button></div></div>`;
+  return `<div class="crumb-row"><span class="breadcrumb">CMG Order <span>·</span> ${esc(activeBrand().name)} <span>·</span> ${esc(activeOutlet().name)}</span><div class="crumb-actions"><span class="open-label"><i class="open-dot"></i> ${config().open ? "Taking orders" : "Paused"} · ${esc(activeOutlet().hours)}</span><button class="table-chip" data-action="order-settings" aria-haspopup="dialog">${type === "dinein" ? `${icon("scan", 13)} Table ${table} · ${state.partySize} pax` : type === "pickup" ? `${icon("bag", 13)} ${esc(scheduleLabel(state.checkout.slot))}` : `${icon("pin", 13)} ${esc(scheduleLabel(state.checkout.slot))}`} <span class="caret">⌄</span></button></div></div>`;
 }
 function homeView() {
   const brand = activeBrand(),
@@ -201,18 +201,7 @@ function foodCard(product) {
 function cartPanel({ embedded = false } = {}) {
   const count = state.cart.reduce((n, line) => n + line.qty, 0),
     sub = cartSubtotal();
-  return `<section class="cart-card"><header class="cart-header"><div><h2>${icon("bag", 21)} ${esc(t("cart"))}</h2><p>${esc(activeBrand().name)} · ${state.orderType === "dinein" ? `Table ${state.table}` : state.orderType === "pickup" ? "Pick-up" : "Delivery"}</p></div><span class="cart-count">${count} item${count === 1 ? "" : "s"}</span></header><div class="fulfillment-tabs">${[
-    ["dinein", "dinein"],
-    ["pickup", "pickup"],
-    ["delivery", "delivery"],
-  ]
-    .map(
-      ([v, l]) =>
-        `<button class="${state.orderType === v ? "active" : ""}" data-action="order-type" data-type="${v}" ${config().methods.includes(v) ? "" : "disabled"}>${esc(t(l))}</button>`,
-    )
-    .join(
-      "",
-    )}</div>${state.cart.length ? `<div class="cart-content">${state.cart.map(cartLine).join("")}</div>` : `<div class="cart-empty"><span class="empty-mark">${icon("bag", 23)}</span><strong>${esc(t("empty"))}</strong><p>Add a dish from the menu<br>to start your order.</p></div>`}<div class="coupon"><button class="browse-offers" data-action="offers">${icon("ticket", 17)} View vouchers <span>›</span></button>${state.coupon ? `<div class="coupon-applied"><span>${icon("check", 13)} ${esc(state.coupon.code)} · ${esc(state.coupon.label)}</span><button class="text-action" data-action="remove-coupon">Remove</button></div>` : `<form class="coupon-form" data-form="coupon"><input name="code" aria-label="Promo code" placeholder="Promo or voucher code"><button>APPLY</button></form>`}</div><div class="totals"><div class="total-row"><span>${esc(t("subtotal"))}</span><b>${money(sub)}</b></div>${state.coupon && state.coupon.kind !== "delivery" ? `<div class="total-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(Math.min(sub, discountForDisplay()))}</b></div>` : ""}${state.redeemedPoints ? `<div class="total-row"><span>Rewards redeemed</span><b class="red">− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="total-row"><span>${state.orderType === "delivery" ? "Delivery fee" : "Service fee"}</span><b>${state.orderType === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="total-row final"><span>${esc(t("total"))}</span><b>${money(total())}</b></div></div>${issue() ? `<p class="inline-error">${esc(issue())}</p>` : ""}<button class="checkout-button" data-action="checkout" ${!count || issue() ? "disabled" : ""}>${count ? `${esc(t("continue"))} · ${money(total())}` : "Add items to continue"}</button><div class="payment-note">${icon("check", 11)} &nbsp; You’ll review everything before placing the order</div></section><div class="points-nudge"><span class="points-symbol">${icon("sparkle", 15)}</span><span><b>Earn CMG Rewards</b><small>${Math.floor(total() * appConfig.rewards.pointsPerRm)} points on this order</small></span></div>`;
+  return `<section class="cart-card"><header class="cart-header"><div><h2>${icon("bag", 21)} ${esc(t("cart"))}</h2><p>${esc(activeBrand().name)} · ${state.orderType === "dinein" ? `Table ${state.table}` : state.orderType === "pickup" ? "Takeaway" : "Delivery"}</p></div><span class="cart-count">${count} item${count === 1 ? "" : "s"}</span></header>${state.cart.length ? `<div class="cart-content">${state.cart.map(cartLine).join("")}</div>` : `<div class="cart-empty"><span class="empty-mark">${icon("bag", 23)}</span><strong>${esc(t("empty"))}</strong><p>Add a dish from the menu<br>to start your order.</p></div>`}<div class="coupon"><button class="browse-offers" data-action="offers">${icon("ticket", 17)} View vouchers <span>›</span></button>${state.coupon ? `<div class="coupon-applied"><span>${icon("check", 13)} ${esc(state.coupon.code)} · ${esc(state.coupon.label)}</span><button class="text-action" data-action="remove-coupon">Remove</button></div>` : `<form class="coupon-form" data-form="coupon"><input name="code" aria-label="Promo code" placeholder="Promo or voucher code"><button>APPLY</button></form>`}</div><div class="totals"><div class="total-row"><span>${esc(t("subtotal"))}</span><b>${money(sub)}</b></div>${state.coupon && state.coupon.kind !== "delivery" ? `<div class="total-row"><span>${esc(state.coupon.label)}</span><b class="red">− ${money(Math.min(sub, discountForDisplay()))}</b></div>` : ""}${state.redeemedPoints ? `<div class="total-row"><span>Rewards redeemed</span><b class="red">− ${money(state.redeemedPoints / 100)}</b></div>` : ""}<div class="total-row"><span>${state.orderType === "delivery" ? "Delivery fee" : "Service fee"}</span><b>${state.orderType === "delivery" ? (deliveryFee() === 0 ? "Free" : money(deliveryFee())) : serviceFee() ? money(serviceFee()) : "—"}</b></div><div class="total-row final"><span>${esc(t("total"))}</span><b>${money(total())}</b></div></div>${issue() ? `<p class="inline-error">${esc(issue())}</p>` : ""}<button class="checkout-button" data-action="checkout" ${!count || issue() ? "disabled" : ""}>${count ? `${esc(t("continue"))} · ${money(total())}` : "Add items to continue"}</button><div class="payment-note">${icon("check", 11)} &nbsp; You’ll review everything before placing the order</div></section><div class="points-nudge"><span class="points-symbol">${icon("sparkle", 15)}</span><span><b>Earn CMG Rewards</b><small>${Math.floor(total() * appConfig.rewards.pointsPerRm)} points on this order</small></span></div>`;
 }
 function discountForDisplay() {
   if (!state.coupon) return 0;
@@ -561,18 +550,7 @@ function outletsModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">${esc(brand.name)}</div><h2 class="dialog-title">Choose an outlet</h2><button class="beely-link" data-action="brands">Switch restaurant</button>${brand.outlets.map((outlet) => `<button class="history-item" style="width:100%;background:${outlet.id === state.outletId ? "#fff8f8" : "#fff"};text-align:left;margin:8px 0" data-action="choose-outlet" data-outlet="${outlet.id}"><div><strong>${esc(outlet.name)}</strong><small>${esc(outlet.address)}</small><small>${esc(outlet.hours)} · about ${outlet.prep} min</small></div><span class="status-pill">${outlet.id === state.outletId ? "Selected" : settings[outlet.id].open ? "Open" : "Paused"}</span></button>`).join("")}</div></div></div>`;
 }
 function orderSettingsModal() {
-  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">ORDER PREFERENCES</div><h2 class="dialog-title">Set up your order</h2><p class="dialog-desc">Choose a fulfilment method. A table number from a QR link stays attached to dine-in orders.</p><div class="option-grid">${[
-    ["dinein", "Dine in"],
-    ["pickup", "Pick-up"],
-    ["delivery", "Delivery"],
-  ]
-    .map(
-      ([value, label]) =>
-        `<button class="option-choice ${state.orderType === value ? "selected" : ""}" aria-pressed="${state.orderType === value}" data-selection="radio" data-action="order-type" data-type="${value}" ${config().methods.includes(value) ? "" : "disabled"}>${label}<span class="beely-choice-indicator" aria-hidden="true"></span></button>`,
-    )
-    .join(
-      "",
-    )}</div>${state.orderType === "dinein" ? `<div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button data-action="party-step" data-delta="1">+</button></div></div>` : `<div class="notice" style="margin-top:12px">${state.orderType === "pickup" ? `Pickup from ${esc(activeOutlet().address)}. Choose a collection time below.` : "Enter your delivery address at checkout. A demo delivery fee is calculated from the basket."}</div><div class="form-field"><span>Order time</span>${scheduleTrigger()}</div>`}<button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save and continue</button></div></div></div>`;
+  return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">DINE IN · ${esc(activeOutlet().name)}</div><h2 class="dialog-title">Table details</h2><div class="option-group"><div class="option-head"><strong>Table number</strong><span class="option-hint">Scanned from your QR code</span></div><div class="qty-picker"><button aria-label="Decrease table number" data-action="table-step" data-delta="-1">−</button><b>Table ${state.table}</b><button aria-label="Increase table number" data-action="table-step" data-delta="1">+</button></div><div class="option-head" style="margin-top:14px"><strong>Guests</strong></div><div class="qty-picker"><button aria-label="Remove one guest" data-action="party-step" data-delta="-1">−</button><b>${state.partySize} guest${state.partySize === 1 ? "" : "s"}</b><button aria-label="Add one guest" data-action="party-step" data-delta="1">+</button></div></div><button class="primary-button full" style="margin-top:16px" data-action="save-order-settings">Save details</button></div></div></div>`;
 }
 function scannerModal() {
   return `<div class="modal-backdrop" data-action="backdrop"><div class="dialog small">${closeControl()}<div class="dialog-content"><div class="dialog-kicker">TABLE QR ORDERING</div><h2 class="dialog-title">Scan a table code</h2><p class="dialog-desc">Scan a CMG table QR to open the right brand, outlet and table number.</p><div class="scanner-box" id="scanner-box"><div><span class="empty-mark" style="background:#ffffff18;color:#fff">${icon("scan", 24)}</span><strong style="font-size:10px;display:block;margin-top:8px">Your camera starts only when you choose it.</strong><button class="button-white" style="margin-top:12px" data-action="start-camera">Start camera</button></div></div><p class="scanner-help" id="scanner-help">Camera scanning uses the browser’s QR detector when available. You can also paste a table link or enter a demo table number.</p><form class="form-grid" data-form="qr"><div class="form-field full"><label for="qr-value">QR link or table number</label><input id="qr-value" name="qr" placeholder="Paste a link, or enter 8" autocomplete="off"></div><div class="form-field full"><button class="primary-button">Open table menu</button></div></form><button class="text-action" style="margin-top:11px" data-action="sample-qr">Use demo QR · Yitcha Kota Damansara · Table 8</button></div></div></div>`;
@@ -834,6 +812,13 @@ function handleAction(action, button, ev) {
       }
       break;
     case "order-settings":
+      if (state.orderType !== "dinein") {
+        scheduleDays = scheduleOptions(activeOutlet(), state.orderType);
+        selectedSchedule = state.checkout.slot;
+        state.modal = "schedule";
+        render();
+        break;
+      }
       state.preferences = {
         orderType: state.orderType,
         table: state.table,
@@ -851,19 +836,6 @@ function handleAction(action, button, ev) {
       state.returnToCheckout = false;
       syncQrUrl();
       persist();
-      render();
-      break;
-    case "order-type":
-      if (!config().methods.includes(d.type)) {
-        toast("Unavailable at this outlet");
-        return;
-      }
-      state.checkout.slot = "asap";
-      state.orderType = d.type;
-      if (state.modal !== "order-settings") {
-        persist();
-        syncQrUrl();
-      }
       render();
       break;
     case "table-step":
