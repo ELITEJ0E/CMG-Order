@@ -343,7 +343,6 @@ function checkoutLine(line, index) {
     <div class="beely-line-info">
       <b>${esc(line.name)}</b>
       ${details ? `<small>${esc(details)}</small>` : ""}
-      <button class="beely-link" data-action="edit-line" data-index="${index}" aria-label="Edit ${esc(line.name)}">Edit</button>
     </div>
     <div class="beely-line-end"><b>${money(line.qty * line.unitPrice)}</b>
       <div class="beely-stepper" aria-label="Quantity for ${esc(line.name)}">
@@ -351,6 +350,7 @@ function checkoutLine(line, index) {
         <span aria-live="polite">${line.qty}</span>
         <button data-action="line-qty" data-index="${index}" data-delta="1" aria-label="Increase quantity of ${esc(line.name)}">+</button>
       </div>
+      <button class="beely-link" data-action="edit-line" data-index="${index}" aria-label="Edit ${esc(line.name)}">Edit</button>
     </div>
   </article>`;
 }

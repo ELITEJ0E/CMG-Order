@@ -1231,3 +1231,17 @@
 .beely-outlet-copy { display:grid; gap:4px; }
 .beely-outlet-check { color:var(--m-p); font-weight:800; }
 .beely-outlet-sheet .beely-sheet-footer[hidden] { display:none; }
+
+/* Keep outlet rows intrinsically sized and preserve the original wheel shape. */
+.beely .beely-wheel button,.beely .beely-wheel button[aria-selected="true"] { border-radius:var(--beely-radius); transition:background-color 150ms ease,color 150ms ease; }
+.beely .beely-item-backdrop .dialog.beely-outlet-sheet { grid-template-rows:auto minmax(0,1fr); }
+.beely .beely-outlet-list { display:flex; flex-direction:column; gap:12px; min-height:0; padding:14px 16px max(24px,env(safe-area-inset-bottom)); }
+.beely .beely-outlet-card { flex:0 0 auto; height:auto; min-height:112px; max-height:none; box-sizing:border-box; padding:12px; grid-template-columns:76px minmax(0,1fr) 20px; align-items:center; overflow:hidden; }
+.beely .beely-outlet-card img { display:block; width:76px; height:76px; margin:0; }
+.beely .beely-outlet-copy { min-width:0; display:flex; flex-direction:column; gap:3px; white-space:normal; overflow-wrap:anywhere; }
+.beely .beely-outlet-copy small { display:block; line-height:1.35; white-space:normal; }
+.beely .beely-checkout-line .beely-line-end { display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+.beely .beely-checkout-line .beely-stepper button { width:34px; min-width:34px; height:36px; min-height:36px; font-size:1rem; }
+.beely .beely-checkout-line .beely-stepper span { min-width:18px; }
+.beely .beely-checkout-line .beely-line-end .beely-link { padding:2px 6px; min-height:28px; }
+@media(prefers-reduced-motion:reduce){.beely .beely-wheel button{transition:none}}

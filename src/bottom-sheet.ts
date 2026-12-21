@@ -41,6 +41,7 @@ export function animateSheet(
   close: () => void,
 ) {
   if (previous === next) return;
+  if (previous?.dataset.swipeDismissed === "true") { previous.remove(); previous = null; }
   const animations: Animation[] = [];
   if (previous && !reducedMotion.matches) {
     // Preserve backdrop classes and geometry during dismissal.
@@ -148,7 +149,17 @@ export function animateSheet(
     start = undefined;
     if (distance > 72) {
       closing = true;
-      close();
+      if (reducedMotion.matches) { close(); return; }
+      // Finish the gesture on the mounted panel before changing history or DOM.
+      const from = panel.style.transform || `translateY(${Math.max(0, distance)}px)`;
+      const duration = Math.max(120, Math.min(280, (1 - distance / Math.max(panel.offsetHeight, 1)) * 300));
+      const slide = panel.animate([{ transform: from }, { transform: "translateY(100%)" }], { duration, easing: "cubic-bezier(.22,.61,.36,1)", fill: "forwards" });
+      const fade = next.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: "ease-out", fill: "forwards" });
+      Promise.allSettled([slide.finished, fade.finished]).then(() => {
+        if (!next.isConnected) return;
+        next.dataset.swipeDismissed = "true";
+        close();
+      });
     } else {
       const from = panel.style.transform;
       panel.style.removeProperty("transform");
